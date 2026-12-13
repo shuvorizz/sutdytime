@@ -4127,6 +4127,31 @@
         return t.accumulatedMs;
       }
 
+      function enterFocusFullscreen() {
+        try {
+          const docEl = document.documentElement;
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (isFs) return;
+          const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+          if (typeof req === 'function') {
+            const p = req.call(docEl);
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        } catch (err) {}
+      }
+
+      function exitFocusFullscreen() {
+        try {
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (!isFs) return;
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (typeof exit === 'function') {
+            const p = exit.call(document);
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        } catch (err) {}
+      }
+
       function startOrResumeTimer() {
         const now = Date.now();
         if (state.timer.status === 'running') return;
@@ -4151,6 +4176,7 @@
 
         state.lastVisibleActivityMs = now;
         persistTimer();
+        enterFocusFullscreen();
         playChime('start');
         renderTimerUI();
         renderDashboardStats();
@@ -4178,6 +4204,7 @@
           if (elapsedMs < 1000) {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
+            exitFocusFullscreen();
             showToast('Session under 1 second was not saved.', 'info');
             renderAll();
             return;
@@ -4203,6 +4230,7 @@
 
           state.timer = cloneObj(DEFAULT_TIMER);
           persistTimer();
+          exitFocusFullscreen();
           closeModal('idleModal');
           renderAll();
         } finally {
@@ -4220,6 +4248,7 @@
           onConfirm: function () {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
+            exitFocusFullscreen();
             closeModal('idleModal');
             showToast('Timer reset.', 'info');
             renderAll();
