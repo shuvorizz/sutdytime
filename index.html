@@ -2799,6 +2799,323 @@
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
+
+    /* =========================================================================
+       SPOTIFY NOW PLAYING CARD (DARK BLUE GLASSMORPHISM)
+       ========================================================================= */
+    .spotify-card {
+      background: linear-gradient(150deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 58, 138, 0.22) 52%, rgba(15, 23, 42, 0.62) 100%);
+      border: 1px solid rgba(147, 197, 253, 0.18);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotify-card:hover {
+      border-color: rgba(147, 197, 253, 0.34);
+    }
+
+    .spotify-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px 140px at 92% 8%, rgba(29, 185, 84, 0.11), transparent 70%);
+      pointer-events: none;
+    }
+
+    .spotify-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .spotify-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .spotify-title-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+
+    .spotify-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .spotify-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(29, 185, 84, 0.14);
+      border: 1px solid rgba(29, 185, 84, 0.34);
+      color: #86efac;
+    }
+
+    .spotify-status-pill.is-paused {
+      background: rgba(148, 163, 184, 0.14);
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #cbd5e1;
+    }
+
+    .spotify-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .spotify-eq span {
+      display: block;
+      width: 2.5px;
+      border-radius: 2px;
+      background: #1db954;
+      animation: spotifyEqBounce 0.9s ease-in-out infinite;
+    }
+
+    .spotify-eq span:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .spotify-eq span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+    .spotify-eq span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+
+    .spotify-eq.is-paused span {
+      animation: none;
+      height: 4px;
+      background: #94a3b8;
+    }
+
+    @keyframes spotifyEqBounce {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    .spotify-disconnect-btn {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #93c5fd;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .spotify-disconnect-btn:hover {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+    }
+
+    /* Disconnected State */
+    .spotify-connect-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .spotify-connect-copy {
+      font-size: 0.82rem;
+      color: #93c5fd;
+      opacity: 0.86;
+      max-width: 240px;
+      line-height: 1.4;
+    }
+
+    .spotify-connect-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #1db954 0%, #16a34a 100%);
+      color: #ffffff;
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(29, 185, 84, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .spotify-connect-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 24px rgba(29, 185, 84, 0.38);
+    }
+
+    /* Playing / Paused Track State */
+    .spotify-track-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .spotify-album-art {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.2);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      transition: opacity 200ms ease, filter 200ms ease;
+    }
+
+    .spotify-album-art.is-paused {
+      opacity: 0.72;
+      filter: grayscale(20%);
+    }
+
+    .spotify-track-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .spotify-track-title {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-decoration: none;
+    }
+
+    .spotify-track-title:hover {
+      color: #86efac;
+    }
+
+    .spotify-track-artist {
+      font-size: 0.8rem;
+      color: #93c5fd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .spotify-progress-wrap {
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .spotify-progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+    }
+
+    .spotify-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #1db954 0%, #38bdf8 100%);
+      transition: width 350ms linear;
+    }
+
+    .spotify-progress-fill.is-paused {
+      background: rgba(148, 163, 184, 0.6);
+    }
+
+    .spotify-time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: #93c5fd;
+      opacity: 0.82;
+      margin-top: 5px;
+    }
+
+    /* Idle State */
+    .spotify-idle-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .spotify-idle-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(147, 197, 253, 0.18);
+      color: #93c5fd;
+      flex-shrink: 0;
+    }
+
+    .spotify-idle-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .spotify-idle-sub {
+      font-size: 0.77rem;
+      color: #93c5fd;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    /* Settings > Account & Cloud Sync Spotify row */
+    .spotify-settings-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(147, 197, 253, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .spotify-settings-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .spotify-settings-label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .spotify-settings-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
   </style>
 </head>
 <body>
@@ -2944,6 +3261,67 @@
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
                   Discard &amp; Reset Timer
                 </button>
+              </div>
+            </div>
+
+            <!-- Spotify Now Playing Card -->
+            <div class="card spotify-card" id="spotifyCard" aria-live="polite">
+              <div class="spotify-header">
+                <div class="spotify-title-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#1db954" aria-hidden="true">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                  </svg>
+                  <span class="spotify-title-text">Spotify Now Playing</span>
+                </div>
+                <div class="spotify-header-actions" id="spotifyHeaderActions" style="display:none;">
+                  <span class="spotify-status-pill" id="spotifyStatusPill">
+                    <span class="spotify-eq" id="spotifyEqAnim" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="spotifyStatusLabel">Playing</span>
+                  </span>
+                  <button class="spotify-disconnect-btn" id="btnSpotifyDisconnect" type="button" title="Disconnect Spotify">Disconnect</button>
+                </div>
+              </div>
+
+              <!-- State 1: Disconnected -->
+              <div class="spotify-connect-box" id="spotifyDisconnectedView">
+                <p class="spotify-connect-copy">Link your Spotify account to show your live study soundtrack here.</p>
+                <button class="spotify-connect-btn" id="btnSpotifyConnect" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                  </svg>
+                  Connect Spotify
+                </button>
+              </div>
+
+              <!-- State 2: Connected - Playing / Paused Track -->
+              <div id="spotifyTrackView" style="display:none;">
+                <div class="spotify-track-row">
+                  <img class="spotify-album-art" id="spotifyAlbumArt" src="" alt="Album cover">
+                  <div class="spotify-track-meta">
+                    <a class="spotify-track-title" id="spotifyTrackTitle" href="#" target="_blank" rel="noopener noreferrer">Track Title</a>
+                    <div class="spotify-track-artist" id="spotifyTrackArtist">Artist</div>
+                  </div>
+                </div>
+                <div class="spotify-progress-wrap">
+                  <div class="spotify-progress-track">
+                    <div class="spotify-progress-fill" id="spotifyProgressFill"></div>
+                  </div>
+                  <div class="spotify-time-row">
+                    <span id="spotifyProgressTime">0:00</span>
+                    <span id="spotifyDurationTime">0:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- State 3: Connected - Idle (204 No Content / No Active Playback) -->
+              <div class="spotify-idle-box" id="spotifyIdleView" style="display:none;">
+                <div class="spotify-idle-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="spotify-idle-title">No track currently playing</div>
+                  <div class="spotify-idle-sub" id="spotifyIdleSub">Start playback on Spotify to sync your track here.</div>
+                </div>
               </div>
             </div>
 
@@ -3245,6 +3623,19 @@
                   <button class="btn btn-primary btn-sm" id="btnCloudSyncNow" type="button">Sync Now</button>
                   <button class="btn btn-secondary btn-sm" id="btnCloudLogout" type="button" style="color:#fca5a5;">Logout</button>
                 </div>
+              </div>
+              <!-- Spotify Integration Row -->
+              <div class="spotify-settings-row">
+                <div class="spotify-settings-info">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#1db954" aria-hidden="true">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                  </svg>
+                  <div>
+                    <div class="spotify-settings-label">Spotify Now Playing</div>
+                    <div class="spotify-settings-sub" id="settingsSpotifyStatus">Not connected</div>
+                  </div>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="btnSettingsSpotifyAction" type="button">Connect</button>
               </div>
             </div>
 
@@ -3696,7 +4087,8 @@
           SESSIONS: p + 'sessions_v2',
           SETTINGS: p + 'settings_v2',
           TIMER: p + 'timer_v2',
-          QUEUE: p + 'queue_v2'
+          QUEUE: p + 'queue_v2',
+          SPOTIFY: p + 'spotify_v1'
         };
       }
 
@@ -3917,6 +4309,15 @@
           error: null
         },
         queue: { upserts: {}, deletes: {}, settingsDirty: false },
+        spotify: {
+          tokens: null,
+          status: 'disconnected', // 'disconnected' | 'playing' | 'paused' | 'idle'
+          track: null,
+          progressMs: 0,
+          durationMs: 0,
+          lastFetchedAt: 0,
+          rateLimitedUntil: 0
+        },
         confirmCallback: null,
         tickIntervalId: null
       };
@@ -4017,6 +4418,7 @@
           settingsDirty: Boolean(rawQ && rawQ.settingsDirty)
         };
         state.lastVisibleActivityMs = Date.now();
+        loadSpotifyTokensForNamespace(keys.SPOTIFY);
       }
 
       function persistQueue() {
@@ -4272,6 +4674,9 @@
           // Returning from another tab or minimized browser never counts as inactivity
           state.lastVisibleActivityMs = Date.now();
           renderTimerUI();
+          if (state.spotify && state.spotify.tokens && state.spotify.tokens.accessToken) {
+            pollSpotifyCurrentlyPlaying();
+          }
         }
       }
 
@@ -4666,6 +5071,7 @@
         document.getElementById('storageSummaryText').textContent =
           state.sessions.length + ' sessions stored locally • Total logged: ' + formatDurationHuman(totalAllMs);
         renderCloudUI();
+        renderSpotifyCard();
       }
 
       /* =====================================================================
@@ -5407,7 +5813,37 @@
           }
         }, function () {});
 
-        fbUnsubs.push(unsubSessions, unsubSettings);
+        // 3. Real-time Spotify OAuth Token Sync (per signed-in user)
+        const unsubSpotify = userRef.collection('integrations').doc('spotify').onSnapshot(function (doc) {
+          if (!doc.exists) return;
+          const d = doc.data();
+          if (!d) return;
+          if (d.disconnected === true) {
+            if (state.spotify.tokens) {
+              clearSpotifyState(false);
+            }
+            return;
+          }
+          if (d.accessToken && d.refreshToken) {
+            const localUpdated = (state.spotify.tokens && state.spotify.tokens.updatedAt) || 0;
+            const remoteUpdated = Number(d.updatedAt) || 0;
+            if (!state.spotify.tokens || remoteUpdated > localUpdated) {
+              state.spotify.tokens = {
+                accessToken: d.accessToken,
+                refreshToken: d.refreshToken,
+                expiresAt: Number(d.expiresAt) || 0,
+                scope: d.scope || '',
+                updatedAt: remoteUpdated
+              };
+              const keys = getActiveKeys(uid);
+              safeWriteJSON(keys.SPOTIFY, state.spotify.tokens);
+              startSpotifyPolling();
+              renderSpotifyCard();
+            }
+          }
+        }, function () {});
+
+        fbUnsubs.push(unsubSessions, unsubSettings, unsubSpotify);
       }
 
       function scheduleCloudFlush() {
@@ -6138,6 +6574,21 @@
         });
         document.getElementById('btnImportReplace').addEventListener('click', executeImportReplace);
 
+        // Spotify OAuth & Disconnect Controls
+        document.getElementById('btnSpotifyConnect').addEventListener('click', startSpotifyOAuth);
+        document.getElementById('btnSpotifyDisconnect').addEventListener('click', function () {
+          clearSpotifyState(true);
+          showToast('Spotify disconnected.', 'info');
+        });
+        document.getElementById('btnSettingsSpotifyAction').addEventListener('click', function () {
+          if (state.spotify.tokens && state.spotify.tokens.accessToken) {
+            clearSpotifyState(true);
+            showToast('Spotify disconnected.', 'info');
+          } else {
+            startSpotifyOAuth();
+          }
+        });
+
         // Clear All Data
         document.getElementById('btnClearAllData').addEventListener('click', function () {
           openConfirmModal({
@@ -6228,6 +6679,471 @@
         });
       }
 
+
+      /* =====================================================================
+         16B. SPOTIFY OAUTH 2.0 (PKCE), TOKEN REFRESH & NOW PLAYING SYNC
+         ===================================================================== */
+      const SPOTIFY_SCOPES = 'user-read-currently-playing user-read-playback-state';
+      const SPOTIFY_POLL_INTERVAL_MS = 8000;
+      const SPOTIFY_SESSION_KEYS = {
+        VERIFIER: 'stc_spotify_pkce_verifier',
+        STATE: 'stc_spotify_oauth_state',
+        UID: 'stc_spotify_oauth_uid'
+      };
+      let spotifyPollTimerId = null;
+      let spotifyProgressTimerId = null;
+      let spotifyRefreshPromise = null;
+
+      function getSpotifyConfig() {
+        const cfg = window.STUDY_COUNTER_SPOTIFY_CONFIG || {};
+        const clientId = (cfg.clientId || '').trim();
+        const redirectUri = (cfg.redirectUri || (window.location.origin + window.location.pathname)).trim();
+        return { clientId: clientId, redirectUri: redirectUri };
+      }
+
+      function isSpotifyConfigured() {
+        const cfg = getSpotifyConfig();
+        return Boolean(cfg.clientId && cfg.clientId !== 'YOUR_SPOTIFY_CLIENT_ID');
+      }
+
+      function loadSpotifyTokensForNamespace(storageKey) {
+        const saved = safeReadJSON(storageKey, null);
+        if (saved && saved.accessToken && saved.refreshToken) {
+          state.spotify.tokens = saved;
+          state.spotify.status = 'idle';
+        } else {
+          state.spotify.tokens = null;
+          state.spotify.status = 'disconnected';
+          state.spotify.track = null;
+          state.spotify.progressMs = 0;
+          state.spotify.durationMs = 0;
+        }
+      }
+
+      function persistSpotifyTokens(tokens, syncCloud) {
+        state.spotify.tokens = tokens;
+        const keys = getActiveKeys();
+        if (tokens) {
+          safeWriteJSON(keys.SPOTIFY, tokens);
+        } else {
+          try { window.localStorage.removeItem(keys.SPOTIFY); } catch (e) {}
+        }
+        if (syncCloud !== false && state.cloud.uid && fbDb && navigator.onLine) {
+          const ref = fbDb.collection('users').doc(state.cloud.uid).collection('integrations').doc('spotify');
+          if (tokens) {
+            ref.set({
+              accessToken: tokens.accessToken,
+              refreshToken: tokens.refreshToken,
+              expiresAt: tokens.expiresAt,
+              scope: tokens.scope || SPOTIFY_SCOPES,
+              updatedAt: tokens.updatedAt || Date.now(),
+              disconnected: false
+            }, { merge: true }).catch(function () {});
+          } else {
+            ref.set({
+              accessToken: null,
+              refreshToken: null,
+              expiresAt: 0,
+              updatedAt: Date.now(),
+              disconnected: true
+            }, { merge: true }).catch(function () {});
+          }
+        }
+      }
+
+      function base64UrlEncode(arrayBuffer) {
+        const bytes = new Uint8Array(arrayBuffer);
+        let binary = '';
+        for (let i = 0; i < bytes.byteLength; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function generateRandomString(length) {
+        const charset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
+        const values = new Uint8Array(length);
+        window.crypto.getRandomValues(values);
+        let out = '';
+        for (let i = 0; i < length; i++) {
+          out += charset[values[i] % charset.length];
+        }
+        return out;
+      }
+
+      async function generateCodeChallenge(verifier) {
+        const data = new TextEncoder().encode(verifier);
+        const digest = await window.crypto.subtle.digest('SHA-256', data);
+        return base64UrlEncode(digest);
+      }
+
+      async function startSpotifyOAuth() {
+        const cfg = getSpotifyConfig();
+        if (!isSpotifyConfigured()) {
+          showToast('Set your Spotify Client ID in firebase-config.js first.', 'error');
+          return;
+        }
+        if (!window.crypto || !window.crypto.subtle) {
+          showToast('Spotify PKCE requires HTTPS or localhost.', 'error');
+          return;
+        }
+        const verifier = generateRandomString(64);
+        const oauthState = generateRandomString(24);
+        const challenge = await generateCodeChallenge(verifier);
+
+        try {
+          window.sessionStorage.setItem(SPOTIFY_SESSION_KEYS.VERIFIER, verifier);
+          window.sessionStorage.setItem(SPOTIFY_SESSION_KEYS.STATE, oauthState);
+          window.sessionStorage.setItem(SPOTIFY_SESSION_KEYS.UID, state.cloud.uid || '');
+        } catch (e) {}
+
+        const params = new URLSearchParams({
+          client_id: cfg.clientId,
+          response_type: 'code',
+          redirect_uri: cfg.redirectUri,
+          state: oauthState,
+          scope: SPOTIFY_SCOPES,
+          code_challenge_method: 'S256',
+          code_challenge: challenge
+        });
+
+        window.location.assign('https://accounts.spotify.com/authorize?' + params.toString());
+      }
+
+      async function handleSpotifyOAuthCallbackIfPresent() {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const oauthError = params.get('error');
+        const returnedState = params.get('state');
+        if (!code && !oauthError) return;
+
+        let expectedState = null;
+        let verifier = null;
+        try {
+          expectedState = window.sessionStorage.getItem(SPOTIFY_SESSION_KEYS.STATE);
+          verifier = window.sessionStorage.getItem(SPOTIFY_SESSION_KEYS.VERIFIER);
+          window.sessionStorage.removeItem(SPOTIFY_SESSION_KEYS.STATE);
+          window.sessionStorage.removeItem(SPOTIFY_SESSION_KEYS.VERIFIER);
+          window.sessionStorage.removeItem(SPOTIFY_SESSION_KEYS.UID);
+        } catch (e) {}
+
+        // Clean query params from URL immediately
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+        }
+
+        if (oauthError) {
+          showToast('Spotify connection cancelled: ' + oauthError, 'info');
+          return;
+        }
+
+        if (!returnedState || returnedState !== expectedState || !verifier) {
+          showToast('Spotify OAuth state mismatch. Please try connecting again.', 'error');
+          return;
+        }
+
+        const cfg = getSpotifyConfig();
+        try {
+          const body = new URLSearchParams({
+            client_id: cfg.clientId,
+            grant_type: 'authorization_code',
+            code: code,
+            redirect_uri: cfg.redirectUri,
+            code_verifier: verifier
+          });
+
+          const res = await fetch('https://accounts.spotify.com/api/token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString()
+          });
+
+          if (!res.ok) {
+            throw new Error('Token exchange failed (' + res.status + ')');
+          }
+
+          const data = await res.json();
+          const now = Date.now();
+          const tokens = {
+            accessToken: data.access_token,
+            refreshToken: data.refresh_token,
+            expiresAt: now + ((Number(data.expires_in) || 3600) * 1000),
+            scope: data.scope || SPOTIFY_SCOPES,
+            updatedAt: now
+          };
+
+          persistSpotifyTokens(tokens, true);
+          state.spotify.status = 'idle';
+          showToast('Spotify connected!', 'success');
+          renderSpotifyCard();
+          startSpotifyPolling();
+        } catch (err) {
+          showToast('Could not connect Spotify: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+        }
+      }
+
+      async function refreshSpotifyAccessToken() {
+        if (spotifyRefreshPromise) return spotifyRefreshPromise;
+        const current = state.spotify.tokens;
+        if (!current || !current.refreshToken) return null;
+
+        const cfg = getSpotifyConfig();
+        if (!isSpotifyConfigured()) return null;
+
+        spotifyRefreshPromise = (async function () {
+          try {
+            const body = new URLSearchParams({
+              client_id: cfg.clientId,
+              grant_type: 'refresh_token',
+              refresh_token: current.refreshToken
+            });
+
+            const res = await fetch('https://accounts.spotify.com/api/token', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: body.toString()
+            });
+
+            if (!res.ok) {
+              if (res.status === 400 || res.status === 401) {
+                clearSpotifyState(true);
+                showToast('Spotify session expired. Please reconnect.', 'info');
+              }
+              return null;
+            }
+
+            const data = await res.json();
+            const now = Date.now();
+            const updated = {
+              accessToken: data.access_token,
+              refreshToken: data.refresh_token || current.refreshToken,
+              expiresAt: now + ((Number(data.expires_in) || 3600) * 1000),
+              scope: data.scope || current.scope || SPOTIFY_SCOPES,
+              updatedAt: now
+            };
+            persistSpotifyTokens(updated, true);
+            return updated.accessToken;
+          } catch (e) {
+            return null;
+          } finally {
+            spotifyRefreshPromise = null;
+          }
+        })();
+
+        return spotifyRefreshPromise;
+      }
+
+      async function ensureValidSpotifyToken() {
+        const t = state.spotify.tokens;
+        if (!t || !t.accessToken) return null;
+        if (Date.now() >= (Number(t.expiresAt) || 0) - 60000) {
+          return await refreshSpotifyAccessToken();
+        }
+        return t.accessToken;
+      }
+
+      function clearSpotifyState(syncCloud) {
+        stopSpotifyPolling();
+        state.spotify.status = 'disconnected';
+        state.spotify.track = null;
+        state.spotify.progressMs = 0;
+        state.spotify.durationMs = 0;
+        state.spotify.rateLimitedUntil = 0;
+        persistSpotifyTokens(null, syncCloud);
+        renderSpotifyCard();
+      }
+
+      async function pollSpotifyCurrentlyPlaying(retriedAfterRefresh) {
+        if (!state.spotify.tokens || !state.spotify.tokens.accessToken) return;
+        if (document.visibilityState !== 'visible' || !navigator.onLine) return;
+        if (Date.now() < state.spotify.rateLimitedUntil) return;
+
+        const accessToken = await ensureValidSpotifyToken();
+        if (!accessToken) return;
+
+        try {
+          const res = await fetch('https://api.spotify.com/v1/me/player/currently-playing', {
+            method: 'GET',
+            headers: { 'Authorization': 'Bearer ' + accessToken }
+          });
+
+          if (res.status === 204) {
+            state.spotify.status = 'idle';
+            state.spotify.track = null;
+            state.spotify.progressMs = 0;
+            state.spotify.durationMs = 0;
+            state.spotify.lastFetchedAt = Date.now();
+            renderSpotifyCard();
+            return;
+          }
+
+          if (res.status === 429) {
+            const retrySec = parseInt(res.headers.get('Retry-After') || '15', 10);
+            const waitSec = Number.isFinite(retrySec) && retrySec > 0 ? retrySec : 15;
+            state.spotify.rateLimitedUntil = Date.now() + (waitSec * 1000);
+            return;
+          }
+
+          if (res.status === 401 && !retriedAfterRefresh) {
+            const newToken = await refreshSpotifyAccessToken();
+            if (newToken) {
+              await pollSpotifyCurrentlyPlaying(true);
+            }
+            return;
+          }
+
+          if (!res.ok) return;
+
+          const data = await res.json();
+          if (!data || !data.item) {
+            state.spotify.status = 'idle';
+            state.spotify.track = null;
+            renderSpotifyCard();
+            return;
+          }
+
+          const item = data.item;
+          const images = (item.album && Array.isArray(item.album.images)) ? item.album.images : [];
+          const coverUrl = images.length > 0 ? (images[1] ? images[1].url : images[0].url) : '';
+          const artists = Array.isArray(item.artists)
+            ? item.artists.map(function (a) { return a.name; }).filter(Boolean).join(', ')
+            : 'Unknown Artist';
+
+          state.spotify.status = data.is_playing ? 'playing' : 'paused';
+          state.spotify.track = {
+            id: item.id || '',
+            title: item.name || 'Unknown Track',
+            artists: artists,
+            albumName: (item.album && item.album.name) || '',
+            coverUrl: coverUrl,
+            spotifyUrl: (item.external_urls && item.external_urls.spotify) || 'https://open.spotify.com'
+          };
+          state.spotify.progressMs = Number(data.progress_ms) || 0;
+          state.spotify.durationMs = Number(item.duration_ms) || 0;
+          state.spotify.lastFetchedAt = Date.now();
+          renderSpotifyCard();
+        } catch (e) {
+          // Ignore transient network errors during background polling
+        }
+      }
+
+      function startSpotifyPolling() {
+        stopSpotifyPolling();
+        if (!state.spotify.tokens || !state.spotify.tokens.accessToken) return;
+        pollSpotifyCurrentlyPlaying();
+        spotifyPollTimerId = window.setInterval(function () {
+          pollSpotifyCurrentlyPlaying();
+        }, SPOTIFY_POLL_INTERVAL_MS);
+
+        spotifyProgressTimerId = window.setInterval(function () {
+          if (state.spotify.status === 'playing' && state.spotify.durationMs > 0 && document.visibilityState === 'visible') {
+            state.spotify.progressMs = Math.min(state.spotify.durationMs, state.spotify.progressMs + 1000);
+            updateSpotifyProgressBarOnly();
+          }
+        }, 1000);
+      }
+
+      function stopSpotifyPolling() {
+        if (spotifyPollTimerId) {
+          clearInterval(spotifyPollTimerId);
+          spotifyPollTimerId = null;
+        }
+        if (spotifyProgressTimerId) {
+          clearInterval(spotifyProgressTimerId);
+          spotifyProgressTimerId = null;
+        }
+      }
+
+      function formatTrackMs(ms) {
+        const totalSec = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function updateSpotifyProgressBarOnly() {
+        const fillEl = document.getElementById('spotifyProgressFill');
+        const progEl = document.getElementById('spotifyProgressTime');
+        const durEl = document.getElementById('spotifyDurationTime');
+        if (!fillEl || !progEl || !durEl) return;
+        const dur = Math.max(1, state.spotify.durationMs || 0);
+        const pct = Math.min(100, Math.max(0, (state.spotify.progressMs / dur) * 100));
+        fillEl.style.width = pct.toFixed(1) + '%';
+        progEl.textContent = formatTrackMs(state.spotify.progressMs);
+        durEl.textContent = formatTrackMs(state.spotify.durationMs);
+      }
+
+      function renderSpotifyCard() {
+        const disconnectedView = document.getElementById('spotifyDisconnectedView');
+        const trackView = document.getElementById('spotifyTrackView');
+        const idleView = document.getElementById('spotifyIdleView');
+        const headerActions = document.getElementById('spotifyHeaderActions');
+        const statusPill = document.getElementById('spotifyStatusPill');
+        const statusLabel = document.getElementById('spotifyStatusLabel');
+        const eqAnim = document.getElementById('spotifyEqAnim');
+        const settingsStatus = document.getElementById('settingsSpotifyStatus');
+        const settingsBtn = document.getElementById('btnSettingsSpotifyAction');
+
+        if (!disconnectedView || !trackView || !idleView) return;
+
+        const isConnected = Boolean(state.spotify.tokens && state.spotify.tokens.accessToken);
+        if (settingsStatus && settingsBtn) {
+          settingsStatus.textContent = isConnected ? 'Connected' : 'Not connected';
+          settingsBtn.textContent = isConnected ? 'Disconnect' : 'Connect';
+          settingsBtn.style.color = isConnected ? '#fca5a5' : '';
+        }
+
+        if (!isConnected) {
+          disconnectedView.style.display = 'flex';
+          trackView.style.display = 'none';
+          idleView.style.display = 'none';
+          if (headerActions) headerActions.style.display = 'none';
+          return;
+        }
+
+        disconnectedView.style.display = 'none';
+        if (headerActions) headerActions.style.display = 'flex';
+
+        if ((state.spotify.status === 'playing' || state.spotify.status === 'paused') && state.spotify.track) {
+          const isPlaying = state.spotify.status === 'playing';
+          trackView.style.display = 'block';
+          idleView.style.display = 'none';
+
+          const artEl = document.getElementById('spotifyAlbumArt');
+          const titleEl = document.getElementById('spotifyTrackTitle');
+          const artistEl = document.getElementById('spotifyTrackArtist');
+          const fillEl = document.getElementById('spotifyProgressFill');
+
+          if (artEl) {
+            artEl.src = state.spotify.track.coverUrl || './icon-192.png';
+            artEl.classList.toggle('is-paused', !isPlaying);
+          }
+          if (titleEl) {
+            titleEl.textContent = state.spotify.track.title;
+            titleEl.href = state.spotify.track.spotifyUrl || '#';
+          }
+          if (artistEl) {
+            artistEl.textContent = state.spotify.track.artists;
+          }
+          if (fillEl) {
+            fillEl.classList.toggle('is-paused', !isPlaying);
+          }
+          if (statusPill && statusLabel && eqAnim) {
+            statusPill.style.display = 'inline-flex';
+            statusPill.classList.toggle('is-paused', !isPlaying);
+            eqAnim.classList.toggle('is-paused', !isPlaying);
+            statusLabel.textContent = isPlaying ? 'Playing' : 'Paused';
+          }
+          updateSpotifyProgressBarOnly();
+        } else {
+          trackView.style.display = 'none';
+          idleView.style.display = 'flex';
+          if (statusPill) {
+            statusPill.style.display = 'none';
+          }
+        }
+      }
+
       /* =====================================================================
          17. BOOTSTRAP
          ===================================================================== */
@@ -6257,6 +7173,11 @@
         }
 
         initFirebaseIfPossible();
+        handleSpotifyOAuthCallbackIfPresent().then(function () {
+          if (state.spotify.tokens && state.spotify.tokens.accessToken) {
+            startSpotifyPolling();
+          }
+        });
       }
 
       if (document.readyState === 'loading') {
