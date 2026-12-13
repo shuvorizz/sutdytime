@@ -3209,6 +3209,16 @@
                 <span class="toggle-track" style="display:block;"></span>
               </button>
             </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <h4>Live Pill (HyperIsland / Dynamic Island / Now Bar)</h4>
+                <p>Show live timer in OS media pill via Media Session (turn off while playing music)</p>
+              </div>
+              <button class="switch-btn" id="setLivePillToggle" role="switch" aria-checked="true" type="button" aria-label="Toggle Live Pill">
+                <span class="toggle-track" style="display:block;"></span>
+              </button>
+            </div>
           </div>
 
           <!-- Cloud Account Sync, Backup, Restore & Danger Zone -->
@@ -3704,7 +3714,8 @@
         dailyGoalMinutes: 240,   // 4 hours default
         idleThresholdMinutes: 5, // 5 minutes default
         offlineMode: false,
-        soundEnabled: true
+        soundEnabled: true,
+        livePillEnabled: true
       };
 
       const DEFAULT_TIMER = {
@@ -3884,6 +3895,196 @@
       }
 
       /* =====================================================================
+         4B. LIVE PILL ENGINE (MEDIA SESSION API FOR HYPERISLAND / DYNAMIC ISLAND / NOW BAR / LIVE ALERTS)
+         ===================================================================== */
+      let livePillAudio = null;
+      let livePillAudioUrl = null;
+      let livePillHandlersBound = false;
+      let livePillLastTitle = '';
+      let livePillLastArtist = '';
+      let livePillLastPosUpdateMs = 0;
+
+      function createSilentWavBlobUrl() {
+        // Generate a 2-second 8kHz mono 8-bit PCM silent WAV completely offline
+        const sampleRate = 8000;
+        const numSamples = sampleRate * 2;
+        const buffer = new ArrayBuffer(44 + numSamples);
+        const view = new DataView(buffer);
+        function writeStr(offset, str) {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        }
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);   // PCM
+        view.setUint16(22, 1, true);   // Mono
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate, true);
+        view.setUint16(32, 1, true);
+        view.setUint16(34, 8, true);   // 8-bit
+        writeStr(36, 'data');
+        view.setUint32(40, numSamples, true);
+        // 0x80 is exact digital silence for unsigned 8-bit PCM
+        const samples = new Uint8Array(buffer, 44);
+        samples.fill(128);
+        const blob = new Blob([buffer], { type: 'audio/wav' });
+        return URL.createObjectURL(blob);
+      }
+
+      function ensureLivePillAudio() {
+        if (!livePillAudio) {
+          livePillAudioUrl = createSilentWavBlobUrl();
+          livePillAudio = new Audio(livePillAudioUrl);
+          livePillAudio.loop = true;
+          livePillAudio.preload = 'auto';
+          livePillAudio.volume = 0.01; // Keep unmuted so OS activates Media Session pill
+          livePillAudio.setAttribute('playsinline', '');
+        }
+        if ('mediaSession' in navigator && !livePillHandlersBound) {
+          livePillHandlersBound = true;
+          const safeSetHandler = function (action, fn) {
+            try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) {}
+          };
+          safeSetHandler('play', function () {
+            if (state.timer.status === 'idle_paused') {
+              resolveIdleDiscard();
+            } else {
+              startOrResumeTimer();
+            }
+          });
+          safeSetHandler('pause', function () {
+            if (state.timer.status === 'running') {
+              pauseTimer();
+            }
+          });
+          safeSetHandler('stop', function () {
+            if (state.timer.status !== 'idle') {
+              stopAndSaveTimer();
+            }
+          });
+        }
+        return livePillAudio;
+      }
+
+      function getLivePillArtwork() {
+        try {
+          return [
+            { src: new URL('./icon-192.png', window.location.href).href, sizes: '192x192', type: 'image/png' },
+            { src: new URL('./icon-512.png', window.location.href).href, sizes: '512x512', type: 'image/png' }
+          ];
+        } catch (e) {
+          return [
+            { src: './icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: './icon-512.png', sizes: '512x512', type: 'image/png' }
+          ];
+        }
+      }
+
+      function updateLivePillMetadata(now, force) {
+        if (!('mediaSession' in navigator)) return;
+        if (!state.settings.livePillEnabled || state.timer.status === 'idle') return;
+
+        const ts = now || Date.now();
+        const elapsedMs = getCurrentElapsedMs(ts);
+        const formatted = formatHHMMSS(elapsedMs);
+        const status = state.timer.status;
+
+        const title = status === 'running'
+          ? '⏱ ' + formatted + ' • Studying'
+          : status === 'idle_paused'
+            ? '⚠ ' + formatted + ' • Idle Paused'
+            : '⏸ ' + formatted + ' • Paused';
+
+        const todaySavedMs = state._liveBase ? state._liveBase.todaySavedMs : 0;
+        const todayTotalMs = todaySavedMs + elapsedMs;
+        const goalMs = Math.max(60000, state.settings.dailyGoalMinutes * 60000);
+        const pct = Math.min(999, Math.round((todayTotalMs / goalMs) * 100));
+        const artist = 'Today ' + formatDurationHuman(todayTotalMs) + ' • ' + pct + '% of goal';
+
+        if (force || title !== livePillLastTitle || artist !== livePillLastArtist) {
+          livePillLastTitle = title;
+          livePillLastArtist = artist;
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: title,
+              artist: artist,
+              album: 'Study Time Counter',
+              artwork: getLivePillArtwork()
+            });
+          } catch (e) {}
+        }
+
+        try {
+          navigator.mediaSession.playbackState = status === 'running' ? 'playing' : 'paused';
+        } catch (e) {}
+
+        // Update progress bar (daily goal progress) at most once every 5s or when forced
+        if (force || (ts - livePillLastPosUpdateMs >= 5000)) {
+          livePillLastPosUpdateMs = ts;
+          try {
+            if (typeof navigator.mediaSession.setPositionState === 'function') {
+              const goalSec = Math.max(60, Math.round(goalMs / 1000));
+              const doneSec = Math.max(0, Math.floor(todayTotalMs / 1000));
+              const dur = Math.max(goalSec, doneSec, 1);
+              const pos = Math.min(doneSec, dur);
+              navigator.mediaSession.setPositionState({
+                duration: dur,
+                playbackRate: status === 'running' ? 1 : 0,
+                position: pos
+              });
+            }
+          } catch (e) {}
+        }
+      }
+
+      function syncLivePill(fromUserGesture) {
+        if (!('mediaSession' in navigator)) return;
+        if (!state.settings.livePillEnabled || state.timer.status === 'idle') {
+          stopLivePill();
+          return;
+        }
+
+        const audio = ensureLivePillAudio();
+        if (state.timer.status === 'running') {
+          if (audio.paused) {
+            try {
+              const p = audio.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            } catch (e) {}
+          }
+        } else {
+          // Keep pill in paused state so user can tap Play directly from the pill
+          try {
+            if (!audio.paused) audio.pause();
+          } catch (e) {}
+        }
+        updateLivePillMetadata(Date.now(), true);
+      }
+
+      function stopLivePill() {
+        livePillLastTitle = '';
+        livePillLastArtist = '';
+        livePillLastPosUpdateMs = 0;
+        if (livePillAudio) {
+          try {
+            livePillAudio.pause();
+            livePillAudio.currentTime = 0;
+          } catch (e) {}
+        }
+        if ('mediaSession' in navigator) {
+          try { navigator.mediaSession.playbackState = 'none'; } catch (e) {}
+          try { navigator.mediaSession.metadata = null; } catch (e) {}
+          try {
+            if (typeof navigator.mediaSession.setPositionState === 'function') {
+              navigator.mediaSession.setPositionState(null);
+            }
+          } catch (e) {}
+        }
+      }
+
+      /* =====================================================================
          5. APPLICATION STATE & VALIDATION
          ===================================================================== */
       const nowInit = new Date();
@@ -3934,6 +4135,7 @@
         }
         if (typeof raw.offlineMode === 'boolean') s.offlineMode = raw.offlineMode;
         if (typeof raw.soundEnabled === 'boolean') s.soundEnabled = raw.soundEnabled;
+        if (typeof raw.livePillEnabled === 'boolean') s.livePillEnabled = raw.livePillEnabled;
         return s;
       }
 
@@ -4127,6 +4329,31 @@
         return t.accumulatedMs;
       }
 
+      function enterFocusFullscreen() {
+        try {
+          const docEl = document.documentElement;
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (isFs) return;
+          const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+          if (typeof req === 'function') {
+            const p = req.call(docEl);
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        } catch (err) {}
+      }
+
+      function exitFocusFullscreen() {
+        try {
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (!isFs) return;
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (typeof exit === 'function') {
+            const p = exit.call(document);
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        } catch (err) {}
+      }
+
       function startOrResumeTimer() {
         const now = Date.now();
         if (state.timer.status === 'running') return;
@@ -4151,7 +4378,9 @@
 
         state.lastVisibleActivityMs = now;
         persistTimer();
+        enterFocusFullscreen();
         playChime('start');
+        syncLivePill(true);
         renderTimerUI();
         renderDashboardStats();
       }
@@ -4163,6 +4392,7 @@
         state.timer.segmentStartMs = null;
         state.timer.status = 'paused';
         persistTimer();
+        syncLivePill(false);
         renderTimerUI();
       }
 
@@ -4178,6 +4408,8 @@
           if (elapsedMs < 1000) {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
+            stopLivePill();
+            exitFocusFullscreen();
             showToast('Session under 1 second was not saved.', 'info');
             renderAll();
             return;
@@ -4203,6 +4435,8 @@
 
           state.timer = cloneObj(DEFAULT_TIMER);
           persistTimer();
+          stopLivePill();
+          exitFocusFullscreen();
           closeModal('idleModal');
           renderAll();
         } finally {
@@ -4220,6 +4454,8 @@
           onConfirm: function () {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
+            stopLivePill();
+            exitFocusFullscreen();
             closeModal('idleModal');
             showToast('Timer reset.', 'info');
             renderAll();
@@ -4262,6 +4498,7 @@
           state.timer.status = 'idle_paused';
           persistTimer();
           playChime('idle');
+          syncLivePill(false);
           renderTimerUI();
           openIdleModal();
         }
@@ -4292,6 +4529,7 @@
         persistTimer();
         closeModal('idleModal');
         showToast('Included ' + formatDurationHuman(gapMs) + ' and resumed.', 'success');
+        syncLivePill(true);
         renderTimerUI();
         renderDashboardStats();
       }
@@ -4306,6 +4544,7 @@
         persistTimer();
         closeModal('idleModal');
         showToast('Idle gap discarded. Resumed active study time.', 'info');
+        syncLivePill(true);
         renderTimerUI();
         renderDashboardStats();
       }
@@ -4632,6 +4871,7 @@
         document.getElementById('setIdleMinutes').value = state.settings.idleThresholdMinutes;
         document.getElementById('setOfflineToggle').setAttribute('aria-checked', String(state.settings.offlineMode));
         document.getElementById('setSoundToggle').setAttribute('aria-checked', String(state.settings.soundEnabled));
+        document.getElementById('setLivePillToggle').setAttribute('aria-checked', String(state.settings.livePillEnabled));
 
         const totalAllMs = state.sessions.reduce(function (acc, s) { return acc + s.durationMs; }, 0);
         document.getElementById('storageSummaryText').textContent =
@@ -5099,6 +5339,7 @@
           timerEl.textContent = formatted;
         }
         document.title = formatted + ' • Study Time Counter';
+        updateLivePillMetadata(now, false);
 
         const base = state._liveBase;
         if (!base) return;
@@ -6020,6 +6261,18 @@
           renderSettingsView();
           if (state.settings.soundEnabled) playChime('start');
           showToast('Sound notifications ' + (state.settings.soundEnabled ? 'enabled' : 'muted') + '.', 'info');
+        });
+        document.getElementById('setLivePillToggle').addEventListener('click', function () {
+          state.settings.livePillEnabled = !state.settings.livePillEnabled;
+          persistSettings();
+          renderSettingsView();
+          if (state.settings.livePillEnabled) {
+            if (state.timer.status !== 'idle') syncLivePill(true);
+            showToast('Live Pill enabled (shows when timer is active).', 'success');
+          } else {
+            stopLivePill();
+            showToast('Live Pill disabled.', 'info');
+          }
         });
 
         // Firebase Cloud Account & Sync Events
