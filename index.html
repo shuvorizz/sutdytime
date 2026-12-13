@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#070610">
-  <meta name="description" content="Offline-first Study Time Counter & Productivity Dashboard with Firebase Sync">
+  <meta name="description" content="Offline-first Study Time Counter & Productivity Dashboard">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -181,7 +181,7 @@
       color: var(--text-secondary);
       font-size: 0.92rem;
       font-weight: 600;
-      transition: transform 280ms var(--ease-smooth);
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       border: 1px solid transparent;
     }
 
@@ -256,7 +256,7 @@
       border-radius: var(--radius-pill);
       background: rgba(168, 85, 247, 0.12);
       border: 1px solid rgba(168, 85, 247, 0.28);
-      transition: transform 280ms var(--ease-smooth);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
     .creator-credit .creator-ig:hover {
@@ -271,7 +271,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
+      padding: 14px 14px calc(var(--bottom-nav-h) + 22px);
       max-width: 1280px;
       margin: 0 auto;
       width: 100%;
@@ -305,7 +305,7 @@
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-secondary);
-      transition: transform 280ms var(--ease-smooth);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .offline-pill.on {
@@ -326,7 +326,7 @@
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.14);
       position: relative;
-      transition: transform 280ms var(--ease-smooth);
+      transition: background 0.2s ease;
       flex-shrink: 0;
     }
 
@@ -339,7 +339,7 @@
       height: 16px;
       border-radius: 50%;
       background: #e2e8f0;
-      transition: transform 280ms var(--ease-smooth);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
     }
 
@@ -363,7 +363,7 @@
       display: grid;
       place-items: center;
       color: var(--text-secondary);
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
+      transition: all 0.18s ease;
       flex-shrink: 0;
     }
 
@@ -568,7 +568,7 @@
       font-size: 0.94rem;
       font-weight: 700;
       color: #ffffff;
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
+      transition: transform 0.14s ease, filter 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
       min-height: 46px;
       white-space: nowrap;
     }
@@ -628,7 +628,7 @@
       color: var(--text-secondary);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
+      transition: all 0.16s ease;
     }
 
     .btn-reset-subtle:hover {
@@ -657,7 +657,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       cursor: pointer;
-      transition: transform 280ms var(--ease-smooth);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
       text-align: left;
     }
 
@@ -751,7 +751,7 @@
       color: var(--text-primary);
       font-size: 0.8rem;
       font-weight: 700;
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
+      transition: all 0.18s ease;
       flex-shrink: 0;
     }
 
@@ -781,14 +781,11 @@
 
     .progress-fill {
       height: 100%;
-      width: 100%;
+      width: 0%;
       border-radius: var(--radius-pill);
       background: linear-gradient(90deg, #c084fc 0%, #8b5cf6 52%, #3b82f6 100%);
       box-shadow: 0 0 14px rgba(139, 92, 246, 0.65);
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: transform 360ms var(--ease-smooth);
-      will-change: transform;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .goal-pct {
@@ -832,7 +829,7 @@
       padding: 6px 2px;
       border-radius: 10px;
       cursor: pointer;
-      transition: transform 280ms var(--ease-smooth);
+      transition: background 0.16s ease;
     }
 
     .week-bar-col:hover {
@@ -863,13 +860,10 @@
 
     .week-bar-fill {
       width: 100%;
-      height: 100%;
       border-radius: 7px;
       background: linear-gradient(180deg, #a855f7, #3b82f6);
-      transform-origin: bottom center;
-      transform: scaleY(0);
-      transition: transform 360ms var(--ease-smooth);
-      will-change: transform;
+      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 0;
     }
 
     .week-bar-col.is-today .week-bar-fill {
@@ -914,7 +908,7 @@
       display: grid;
       place-items: center;
       color: var(--text-primary);
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
+      transition: all 0.16s ease;
     }
 
     .cal-nav-btn:hover {
@@ -951,7 +945,7 @@
       gap: 2px;
       border: 1px solid rgba(255, 255, 255, 0.06);
       background: rgba(255, 255, 255, 0.025);
-      transition: transform 280ms var(--ease-smooth);
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       position: relative;
       overflow: hidden;
     }
@@ -1134,7 +1128,7 @@
       gap: 4px;
       padding: 4px 8px;
       border-radius: 8px;
-      transition: transform 280ms var(--ease-smooth);
+      transition: background 0.16s ease;
     }
 
     .link-btn:hover {
@@ -1156,7 +1150,7 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(139, 92, 246, 0.18);
-      transition: transform 280ms var(--ease-smooth);
+      transition: border-color 0.16s ease, background 0.16s ease;
     }
 
     .session-row:hover {
@@ -1234,7 +1228,7 @@
       display: grid;
       place-items: center;
       color: var(--text-secondary);
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
+      transition: all 0.16s ease;
     }
 
     .row-icon-btn:hover {
@@ -1273,7 +1267,7 @@
       border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 700;
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
+      transition: all 0.16s ease;
       min-height: 40px;
     }
 
@@ -1406,450 +1400,6 @@
       background: linear-gradient(155deg, rgba(42, 14, 24, 0.72), rgba(18, 15, 34, 0.82));
     }
 
-    .cloud-card {
-      border-color: rgba(59, 130, 246, 0.4);
-      background: linear-gradient(155deg, rgba(18, 26, 56, 0.84), rgba(18, 15, 34, 0.86));
-    }
-
-    /* Premium Two-Panel Sliding Auth Modal */
-    .auth-backdrop {
-      background:
-        radial-gradient(620px 420px at 20% 15%, rgba(124, 58, 237, 0.36), transparent 65%),
-        radial-gradient(540px 380px at 82% 85%, rgba(37, 99, 235, 0.32), transparent 65%),
-        #05040d;
-      padding: 14px;
-    }
-
-    .auth-backdrop.landing-gate {
-      z-index: 120;
-    }
-
-    .auth-shell {
-      position: relative;
-      width: 100%;
-      max-width: 820px;
-      min-height: 520px;
-      border-radius: 26px;
-      background: linear-gradient(160deg, rgba(19, 13, 42, 0.96) 0%, rgba(11, 9, 24, 0.98) 100%);
-      border: 1px solid rgba(168, 85, 247, 0.52);
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82), 0 0 46px rgba(139, 92, 246, 0.3);
-      overflow: hidden;
-    }
-
-    .auth-close-btn {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 30;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: var(--radius-pill);
-      background: rgba(16, 13, 34, 0.78);
-      border: 1px solid rgba(168, 85, 247, 0.42);
-      color: var(--text-primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      backdrop-filter: blur(10px);
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
-    }
-
-    .auth-close-btn:hover {
-      background: rgba(124, 58, 237, 0.32);
-      border-color: var(--purple-400);
-    }
-
-    .auth-net-pill {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 30;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: rgba(16, 13, 34, 0.78);
-      border: 1px solid rgba(168, 85, 247, 0.32);
-      color: var(--text-secondary);
-      font-size: 0.74rem;
-      font-weight: 700;
-      backdrop-filter: blur(10px);
-    }
-
-    .auth-net-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
-    }
-
-    .auth-net-pill.is-offline .auth-net-dot {
-      background: #fbbf24;
-      box-shadow: 0 0 8px #fbbf24;
-    }
-
-    /* Form Panels (Left = Sign In, Right = Create Account) */
-    .auth-panel-form {
-      position: absolute;
-      top: 0;
-      height: 100%;
-      width: 50%;
-      padding: 62px 34px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      transition: transform 380ms var(--ease-smooth), opacity 380ms var(--ease-smooth);
-    }
-
-    .auth-signin-panel {
-      left: 0;
-      z-index: 5;
-      opacity: 1;
-    }
-
-    .auth-signup-panel {
-      left: 50%;
-      z-index: 4;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .auth-shell.mode-signup .auth-signin-panel {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .auth-shell.mode-signup .auth-signup-panel {
-      z-index: 6;
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    /* Sliding Accent Overlay Panel */
-    .auth-overlay-wrap {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 50%;
-      height: 100%;
-      overflow: hidden;
-      z-index: 15;
-      transition: transform 380ms var(--ease-smooth);
-      border-left: 1px solid rgba(192, 132, 252, 0.28);
-    }
-
-    .auth-shell.mode-signup .auth-overlay-wrap {
-      transform: translateX(-100%);
-      border-left: none;
-      border-right: 1px solid rgba(192, 132, 252, 0.28);
-    }
-
-    .auth-overlay-track {
-      position: relative;
-      left: -100%;
-      width: 200%;
-      height: 100%;
-      display: flex;
-      background:
-        radial-gradient(280px 260px at 25% 25%, rgba(168, 85, 247, 0.45), transparent 70%),
-        radial-gradient(280px 260px at 75% 75%, rgba(59, 130, 246, 0.42), transparent 70%),
-        linear-gradient(145deg, #24124d 0%, #170e38 52%, #111b44 100%);
-      transform: translateX(0);
-      transition: transform 380ms var(--ease-smooth);
-    }
-
-    .auth-shell.mode-signup .auth-overlay-track {
-      transform: translateX(50%);
-    }
-
-    .auth-overlay-pane {
-      width: 50%;
-      height: 100%;
-      padding: 62px 30px 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 12px;
-    }
-
-    .auth-brand-cap {
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.26), rgba(59, 130, 246, 0.22));
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      box-shadow: 0 0 28px rgba(139, 92, 246, 0.4);
-    }
-
-    .auth-brand-name {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .auth-brand-name span {
-      background: linear-gradient(90deg, #c084fc, #60a5fa);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .auth-brand-tag {
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.06em;
-    }
-
-    .auth-heading {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    .auth-subtext {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      max-width: 280px;
-      line-height: 1.45;
-    }
-
-    .auth-form-head {
-      margin-bottom: 16px;
-    }
-
-    .auth-form-head h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-    }
-
-    .auth-form-head p {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    .auth-input-group {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .auth-input-icon {
-      position: absolute;
-      left: 13px;
-      color: var(--purple-400);
-      pointer-events: none;
-      display: grid;
-      place-items: center;
-    }
-
-    .auth-input {
-      width: 100%;
-      background: rgba(12, 10, 28, 0.88);
-      border: 1px solid rgba(139, 92, 246, 0.34);
-      border-radius: 13px;
-      padding: 11px 40px 11px 40px;
-      color: var(--text-primary);
-      font-size: 0.88rem;
-      min-height: 44px;
-      transition: transform 280ms var(--ease-smooth);
-    }
-
-    .auth-input:focus {
-      border-color: var(--purple-400);
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
-    }
-
-    .auth-eye-btn {
-      position: absolute;
-      right: 10px;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      color: var(--text-secondary);
-    }
-
-    .auth-eye-btn:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .auth-cta-btn {
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(90deg, #a855f7 0%, #7c3aed 48%, #3b82f6 100%);
-      color: #ffffff;
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.42);
-      transition: transform 280ms var(--ease-smooth);
-      min-height: 46px;
-    }
-
-    .auth-cta-btn:hover:not(:disabled) {
-      filter: brightness(1.1);
-    }
-
-    .auth-cta-btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .auth-cta-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .auth-ghost-btn {
-      padding: 11px 28px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid rgba(216, 180, 254, 0.65);
-      background: rgba(124, 58, 237, 0.16);
-      color: #ffffff;
-      font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
-      min-height: 44px;
-    }
-
-    .auth-ghost-btn:hover {
-      background: rgba(168, 85, 247, 0.34);
-      border-color: #ffffff;
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.42);
-    }
-
-    .auth-mobile-brand {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 6px;
-      padding: 58px 20px 8px;
-    }
-
-    .auth-mobile-switch {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      text-align: center;
-    }
-
-    .auth-or-line {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .auth-or-line::before,
-    .auth-or-line::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: rgba(139, 92, 246, 0.24);
-    }
-
-    .auth-footer-note {
-      margin-top: 12px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    /* Mobile Stacked Layout (< 720px) */
-    @media (max-width: 719px) {
-      .auth-shell {
-        max-width: 440px;
-        min-height: auto;
-        max-height: 92vh;
-        overflow-y: auto;
-      }
-
-      .auth-overlay-wrap {
-        display: none;
-      }
-
-      .auth-mobile-brand {
-        display: flex;
-      }
-
-      .auth-mobile-switch {
-        display: flex;
-      }
-
-      .auth-panel-form {
-        position: static;
-        width: 100%;
-        height: auto;
-        padding: 12px 20px 24px;
-        transition: none;
-      }
-
-      .auth-shell:not(.mode-signup) .auth-signup-panel {
-        display: none;
-      }
-
-      .auth-shell.mode-signup .auth-signin-panel {
-        display: none;
-      }
-
-      .auth-shell.mode-signup .auth-signup-panel {
-        display: flex;
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      .auth-form-head {
-        text-align: center;
-      }
-    }
-
-    .account-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(139, 92, 246, 0.25);
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .account-email {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      word-break: break-all;
-    }
-
-    .account-meta {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
     /* Mobile Bottom Navigation */
     .bottom-nav {
       position: fixed;
@@ -1878,7 +1428,7 @@
       color: var(--text-secondary);
       font-size: 0.72rem;
       font-weight: 700;
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
+      transition: all 0.18s ease;
     }
 
     .bottom-nav-btn.active {
@@ -2128,432 +1678,9 @@
         font-size: 0.58rem;
       }
     }
-
-    /* =========================================================================
-       LIQUID GLASS UI & SILKY SPRING MOTION OVERLAY
-       ========================================================================= */
-    :root {
-      --glass-bg: linear-gradient(148deg, rgba(255, 255, 255, 0.085) 0%, rgba(168, 85, 247, 0.055) 48%, rgba(255, 255, 255, 0.025) 100%);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-border-hover: rgba(216, 180, 254, 0.45);
-      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(139, 92, 246, 0.14);
-      --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
-      --spring: cubic-bezier(0.32, 0.72, 0, 1);
-      --spring-bounce: cubic-bezier(0.32, 0.72, 0, 1);
-    }
-
-    body {
-      background: #04030a;
-      position: relative;
-    }
-
-    /* Ambient Floating Liquid Aurora Orbs */
-    .liquid-bg-orbs {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .liquid-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(88px);
-      opacity: 0.42;
-      will-change: transform;
-    }
-
-    .liquid-orb.orb-1 {
-      width: 520px;
-      height: 520px;
-      top: -160px;
-      left: -100px;
-      background: radial-gradient(circle, rgba(147, 51, 234, 0.85), rgba(124, 58, 237, 0.1) 70%);
-      animation: auroraDrift1 18s ease-in-out infinite alternate;
-    }
-
-    .liquid-orb.orb-2 {
-      width: 460px;
-      height: 460px;
-      top: 18%;
-      right: -130px;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.78), rgba(56, 189, 248, 0.08) 70%);
-      animation: auroraDrift2 22s ease-in-out infinite alternate;
-    }
-
-    .liquid-orb.orb-3 {
-      width: 480px;
-      height: 480px;
-      bottom: -180px;
-      left: 34%;
-      background: radial-gradient(circle, rgba(192, 38, 211, 0.58), rgba(99, 102, 241, 0.08) 70%);
-      animation: auroraDrift3 26s ease-in-out infinite alternate;
-    }
-
-    @keyframes auroraDrift1 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(70px, 48px, 0) scale(1.12); }
-    }
-
-    @keyframes auroraDrift2 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-65px, 60px, 0) scale(1.08); }
-    }
-
-    @keyframes auroraDrift3 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(55px, -50px, 0) scale(1.14); }
-    }
-
-    .app-shell {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Frosted Liquid Glass Sidebar & Bottom Nav */
-    .sidebar {
-      background: linear-gradient(180deg, rgba(18, 14, 38, 0.68) 0%, rgba(10, 8, 24, 0.78) 100%);
-      border-right: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: inset -1px 0 0 rgba(168, 85, 247, 0.12);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-    }
-
-    .nav-btn {
-      transition: transform 280ms var(--ease-smooth);
-    }
-
-    .nav-btn:active {
-      transform: scale(0.96);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(59, 130, 246, 0.22));
-      border-color: rgba(216, 180, 254, 0.45);
-      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-    }
-
-    /* Instagram iOS Liquid Glass Floating Bottom Tab Bar */
-    .bottom-nav {
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-      max-width: 420px;
-      margin: 0 auto;
-      height: 64px;
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(20, 17, 36, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        0 14px 38px rgba(0, 0, 0, 0.58),
-        inset 0 1px 0 rgba(255, 255, 255, 0.36),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      align-items: center;
-      z-index: 40;
-      --active-idx: 0;
-    }
-
-    .bottom-nav-capsule {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      width: calc((100% - 12px) / 4);
-      height: calc(100% - 12px);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 4px 16px rgba(0, 0, 0, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34);
-      pointer-events: none;
-      z-index: 0;
-      transform: translate3d(calc(var(--active-idx, 0) * 100%), 0, 0);
-      transition: transform 360ms var(--ease-smooth);
-      will-change: transform;
-    }
-
-    .bottom-nav-btn {
-      position: relative;
-      z-index: 1;
-      height: 100%;
-      border-radius: 999px;
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      display: grid;
-      place-items: center;
-      color: rgba(255, 255, 255, 0.78);
-      transition: transform 260ms var(--ease-smooth), opacity 260ms var(--ease-smooth);
-    }
-
-    .bottom-nav-btn:active {
-      transform: scale(0.88);
-    }
-
-    .bottom-nav-btn.active {
-      color: #ffffff;
-    }
-
-    .bottom-nav-btn .icon-filled {
-      display: none;
-    }
-
-    .bottom-nav-btn.active .icon-outline {
-      display: none;
-    }
-
-    .bottom-nav-btn.active .icon-filled {
-      display: block;
-    }
-
-    @media (min-width: 900px) {
-      .bottom-nav {
-        display: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bottom-nav-capsule {
-        transition: none !important;
-        animation: none !important;
-      }
-      .bottom-nav-btn {
-        transition: none !important;
-      }
-    }
-
-    /* Liquid Glass Cards */
-    .card, .mini-stat-card, .sidebar-stat-box {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), var(--glass-specular);
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      transition: transform 280ms var(--ease-smooth);
-    }
-
-    .card:hover {
-      border-color: rgba(216, 180, 254, 0.26);
-    }
-
-    .mini-stat-card:hover {
-      transform: translateY(-3px) scale(1.01);
-      border-color: var(--glass-border-hover);
-      box-shadow: 0 16px 34px rgba(124, 58, 237, 0.22), var(--glass-specular);
-    }
-
-    .mini-stat-card:active {
-      transform: scale(0.98);
-    }
-
-    /* Hero Timer Liquid Glass Jewel */
-    .card-hero {
-      background:
-        radial-gradient(420px 220px at 50% 0%, rgba(168, 85, 247, 0.22), transparent 70%),
-        linear-gradient(150deg, rgba(255, 255, 255, 0.1) 0%, rgba(124, 58, 237, 0.14) 48%, rgba(37, 99, 235, 0.14) 100%);
-      border: 1px solid rgba(216, 180, 254, 0.36);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52), 0 0 38px rgba(139, 92, 246, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(96, 165, 250, 0.2);
-    }
-
-    .card-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.08) 48%, transparent 74%);
-      transform: translateX(-100%);
-      pointer-events: none;
-      transition: transform 400ms var(--ease-smooth);
-    }
-
-    .card-hero:hover::before {
-      transform: translateX(100%);
-    }
-
-    .card-hero.is-running {
-      border-color: rgba(216, 180, 254, 0.72);
-      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.56), 0 0 48px rgba(168, 85, 247, 0.38), 0 0 22px rgba(59, 130, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.38);
-    }
-
-    .timer-digits {
-      text-shadow: 0 0 34px rgba(192, 132, 252, 0.45), 0 2px 12px rgba(0, 0, 0, 0.5);
-      transition: transform 280ms var(--ease-smooth);
-    }
-
-    .today-live-bar {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(14px);
-    }
-
-    /* Glossy Tactile Liquid Buttons */
-    .btn-control, .btn-primary, .auth-cta-btn {
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.36);
-      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
-    }
-
-    .btn-control:hover:not(:disabled),
-    .btn-primary:hover:not(:disabled),
-    .auth-cta-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      filter: brightness(1.09);
-    }
-
-    .btn-control:active:not(:disabled),
-    .btn-primary:active:not(:disabled),
-    .auth-cta-btn:active:not(:disabled) {
-      transform: scale(0.95);
-    }
-
-    .btn-secondary, .offline-pill, .icon-square-btn, .cal-nav-btn, .row-icon-btn, .goal-pill-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(14px);
-      transition: transform 280ms var(--ease-smooth);
-    }
-
-    .btn-secondary:hover, .cal-nav-btn:hover, .row-icon-btn:hover, .goal-pill-btn:hover {
-      transform: translateY(-1px);
-      border-color: rgba(216, 180, 254, 0.48);
-    }
-
-    .btn-secondary:active, .cal-nav-btn:active, .row-icon-btn:active, .goal-pill-btn:active {
-      transform: scale(0.94);
-    }
-
-    .toggle-track::after {
-      transition: transform 280ms var(--ease-smooth);
-    }
-
-    /* Animated Liquid Sheen Progress Bar */
-    .progress-fill {
-      position: relative;
-      overflow: hidden;
-      transition: transform 360ms var(--ease-smooth);
-    }
-
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
-      animation: liquidSheen 2.8s ease-in-out infinite;
-    }
-
-    @keyframes liquidSheen {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-
-    /* Smooth View & Modal Spring Animations */
-    .view-section.active {
-      animation: viewLiquidIn 320ms var(--ease-smooth);
-    }
-
-    @keyframes viewLiquidIn {
-      from { opacity: 0; transform: translate3d(0, 10px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-
-    .modal-backdrop.open {
-      animation: backdropFade 260ms var(--ease-smooth);
-    }
-
-    .modal-backdrop.open .modal-card,
-    .modal-backdrop.open .auth-shell {
-      animation: modalLiquidIn 320ms var(--ease-smooth);
-    }
-
-    @keyframes backdropFade {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes modalLiquidIn {
-      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-
-    .modal-card, .auth-shell {
-      background: linear-gradient(155deg, rgba(28, 20, 58, 0.82) 0%, rgba(13, 10, 29, 0.9) 100%);
-      border: 1px solid rgba(216, 180, 254, 0.38);
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78), 0 0 44px rgba(139, 92, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(32px) saturate(195%);
-      -webkit-backdrop-filter: blur(32px) saturate(195%);
-    }
-
-    .auth-panel-form, .auth-overlay-wrap, .auth-overlay-track {
-      transition-duration: 380ms;
-      transition-timing-function: var(--spring);
-    }
-
-    /* Smooth Calendar Cells & Session Rows */
-    .cal-cell {
-      backdrop-filter: blur(10px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 280ms var(--ease-smooth);
-    }
-
-    .cal-cell:hover {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-    }
-
-    .cal-cell:active {
-      transform: scale(0.94);
-    }
-
-    .session-row {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: transform 280ms var(--ease-smooth);
-    }
-
-    .session-row:hover {
-      transform: translateX(3px);
-      background: rgba(168, 85, 247, 0.11);
-      border-color: rgba(216, 180, 254, 0.38);
-    }
-
-    .week-bar-fill {
-      transition: transform 360ms var(--ease-smooth);
-    }
-
-    .toast {
-      background: linear-gradient(145deg, rgba(30, 22, 62, 0.86), rgba(14, 11, 30, 0.92));
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .liquid-orb, .progress-fill::after, .badge.running .badge-dot {
-        animation: none !important;
-      }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
   </style>
 </head>
 <body>
-  <div class="liquid-bg-orbs" aria-hidden="true">
-    <div class="liquid-orb orb-1"></div>
-    <div class="liquid-orb orb-2"></div>
-    <div class="liquid-orb orb-3"></div>
-  </div>
   <div class="app-shell">
     <!-- Desktop Sidebar -->
     <aside class="sidebar" aria-label="Main navigation">
@@ -2656,7 +1783,6 @@
               <div class="status-badges">
                 <span class="badge" id="timerStateBadge"><span class="badge-dot"></span><span id="timerStateText">Ready</span></span>
                 <span class="badge idle-on" id="idleModeBadge">Idle Pause: 5m</span>
-                <button class="badge" id="heroCloudBadge" type="button" style="cursor:pointer;">Guest (Local)</button>
               </div>
 
               <div class="timer-display-wrap">
@@ -2932,41 +2058,24 @@
             </div>
           </div>
 
-          <!-- Cloud Account Sync, Backup, Restore & Danger Zone -->
+          <!-- Backup, Restore & Danger Zone -->
           <div style="display:flex;flex-direction:column;gap:14px;">
-            <div class="card cloud-card">
-              <div class="section-header" style="margin-bottom:10px;">
-                <div class="section-title">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-                  Account &amp; Cloud Sync
-                </div>
-                <span class="badge" id="cloudStatusPill">Local Only</span>
-              </div>
-
-              <!-- Logged-out state -->
-              <div id="cloudLoggedOutBox">
-                <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:12px;">
-                  App works 100% offline without login. Sign in with Firebase to sync your sessions, edits, deletes, daily goal, and idle timer across Android &amp; laptop.
-                </p>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button class="btn btn-primary btn-sm" id="btnOpenLogin" type="button">Login</button>
-                  <button class="btn btn-secondary btn-sm" id="btnOpenSignup" type="button">Create Account</button>
+            <div class="card">
+              <div class="section-header"><div class="section-title">Account &amp; Sync</div></div>
+              <div id="cloudForm" style="display:flex;flex-direction:column;gap:10px;">
+                <input class="input-field" id="cloudEmail" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+                <input class="input-field" id="cloudPass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn btn-primary" id="btnLogin" type="button">Login</button>
+                  <button class="btn btn-secondary" id="btnSignup" type="button">Sign up</button>
+                  <button class="btn btn-secondary" id="btnForgot" type="button">Forgot password</button>
                 </div>
               </div>
-
-              <!-- Logged-in state -->
-              <div id="cloudLoggedInBox" style="display:none;">
-                <div class="account-box">
-                  <div>
-                    <div class="account-email" id="cloudUserEmail">user@example.com</div>
-                    <div class="account-meta" id="cloudSyncMeta">Synced with Firestore</div>
-                  </div>
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button class="btn btn-primary btn-sm" id="btnCloudSyncNow" type="button">Sync Now</button>
-                  <button class="btn btn-secondary btn-sm" id="btnCloudLogout" type="button" style="color:#fca5a5;">Logout</button>
-                </div>
+              <div id="cloudUser" style="display:none;gap:10px;align-items:center;flex-wrap:wrap;">
+                <span id="cloudEmailShown"></span>
+                <button class="btn btn-secondary" id="btnLogout" type="button">Logout</button>
               </div>
+              <p id="cloudStatus" role="status" style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);">Login nahi kiya hai</p>
             </div>
 
             <div class="card">
@@ -2977,7 +2086,7 @@
                 </div>
               </div>
               <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:14px;">
-                All data stays 100% locally in your browser. Export a JSON backup regularly to move data between Android and laptop.
+                Data is browser mein save hota hai. Login karne par sessions aur goal cloud se sync hote hain; Clear All Data tab cloud se bhi delete karta hai.
               </p>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button class="btn btn-primary" id="btnExportJson" type="button">
@@ -3019,28 +2128,23 @@
       </footer>
     </main>
 
-    <!-- Mobile Bottom Navigation (iOS Liquid Glass Floating Pill) -->
-    <nav class="bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
-      <span class="bottom-nav-capsule" id="bottomNavCapsule" aria-hidden="true"></span>
-
-      <button class="bottom-nav-btn active" data-view="home" type="button" aria-label="Home">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.64 2.46a1 1 0 0 0-1.28 0l-9 7.5A1 1 0 0 0 3 11.73h1V20a2 2 0 0 0 2 2h4.25a.75.75 0 0 0 .75-.75V16a1 1 0 0 1 1-1h0a1 1 0 0 1 1 1v5.25c0 .41.34.75.75.75H18a2 2 0 0 0 2-2v-8.27h1a1 1 0 0 0 .64-1.77l-9-7.5z"/></svg>
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button class="bottom-nav-btn active" data-view="home" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        Home
       </button>
-
-      <button class="bottom-nav-btn" data-view="calendar" type="button" aria-label="Calendar">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zm15 9v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8h20z"/></svg>
+      <button class="bottom-nav-btn" data-view="calendar" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Calendar
       </button>
-
-      <button class="bottom-nav-btn" data-view="sessions" type="button" aria-label="Sessions">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5a1 1 0 1 0-2 0v5c0 .35.19.68.49.86l3.5 2.1a1 1 0 1 0 1.02-1.72L13 11.43V7z"/></svg>
+      <button class="bottom-nav-btn" data-view="sessions" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        Sessions
       </button>
-
-      <button class="bottom-nav-btn" data-view="settings" type="button" aria-label="Settings">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.32 2.25a1.75 1.75 0 0 1 3.36 0l.26 1.01a1.75 1.75 0 0 0 2.38 1.18l.95-.44a1.75 1.75 0 0 1 2.38 2.38l-.44.95a1.75 1.75 0 0 0 1.18 2.38l1.01.26a1.75 1.75 0 0 1 0 3.36l-1.01.26a1.75 1.75 0 0 0-1.18 2.38l.44.95a1.75 1.75 0 0 1-2.38 2.38l-.95-.44a1.75 1.75 0 0 0-2.38 1.18l-.26 1.01a1.75 1.75 0 0 1-3.36 0l-.26-1.01a1.75 1.75 0 0 0-2.38-1.18l-.95.44a1.75 1.75 0 0 1-2.38-2.38l.44-.95a1.75 1.75 0 0 0-1.18-2.38l-1.01-.26a1.75 1.75 0 0 1 0-3.36l1.01-.26a1.75 1.75 0 0 0 1.18-2.38l-.44-.95a1.75 1.75 0 0 1 2.38-2.38l.95.44a1.75 1.75 0 0 0 2.38-1.18l.26-1.01zM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5z"/></svg>
+      <button class="bottom-nav-btn" data-view="settings" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
       </button>
     </nav>
   </div>
@@ -3219,176 +2323,9 @@
     </div>
   </div>
 
-  <!-- MODAL 7: PREMIUM TWO-PANEL SLIDING AUTH SCREEN -->
-  <div class="modal-backdrop auth-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authSigninTitle">
-    <div class="auth-shell" id="authShell">
-      <button class="auth-close-btn" id="btnAuthCloseOrSkip" type="button" aria-label="Continue offline or close login screen">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        <span id="authCloseLabel">Continue Offline</span>
-      </button>
-
-      <div class="auth-net-pill" id="authNetPill">
-        <span class="auth-net-dot"></span>
-        <span id="authNetText">Online</span>
-      </div>
-
-      <!-- Mobile Brand Header (shown only on phones < 720px) -->
-      <div class="auth-mobile-brand">
-        <div class="auth-brand-cap" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3L1 9L12 15L23 9L12 3Z" fill="#c084fc"/>
-            <path d="M5 11.5V16.5C5 18.43 8.13 20 12 20C15.87 20 19 18.43 19 16.5V11.5L12 15.3L5 11.5Z" fill="#7c3aed"/>
-            <path d="M21 10.5V16.5" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="auth-brand-name">Study Time <span>Counter</span></div>
-        <div class="auth-brand-tag">Study &bull; Focus &bull; Achieve</div>
-      </div>
-
-      <!-- LEFT PANEL: SIGN IN FORM -->
-      <div class="auth-panel-form auth-signin-panel">
-        <div class="auth-form-head">
-          <h2 id="authSigninTitle">Welcome Back!</h2>
-          <p>Login to sync and continue your study journey</p>
-        </div>
-
-        <form id="signinForm" class="modal-body" novalidate style="gap:11px;">
-          <div class="auth-input-group">
-            <span class="auth-input-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </span>
-            <input type="email" class="auth-input" id="signinEmail" required autocomplete="email" placeholder="Email Address" aria-label="Email Address">
-          </div>
-
-          <div class="auth-input-group">
-            <span class="auth-input-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </span>
-            <input type="password" class="auth-input" id="signinPassword" required autocomplete="current-password" placeholder="Password" aria-label="Password">
-            <button class="auth-eye-btn" data-toggle-pw="signinPassword" type="button" aria-label="Show password">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-          </div>
-
-          <div style="display:flex;justify-content:flex-end;">
-            <button class="link-btn" id="btnForgotPassword" type="button" style="font-size:0.79rem;padding:2px 4px;">Forgot Password?</button>
-          </div>
-
-          <div class="form-error" id="signinFormError"></div>
-
-          <button class="auth-cta-btn" id="btnSigninSubmit" type="submit">SIGN IN</button>
-        </form>
-
-        <div class="auth-mobile-switch">
-          <div class="auth-or-line">OR</div>
-          <button class="auth-ghost-btn" data-switch-auth="signup" type="button" style="width:100%;">CREATE ACCOUNT</button>
-        </div>
-        <div class="auth-footer-note">Works offline anytime &bull; Cloud sync when signed in</div>
-      </div>
-
-      <!-- RIGHT PANEL: CREATE ACCOUNT FORM -->
-      <div class="auth-panel-form auth-signup-panel">
-        <div class="auth-form-head">
-          <h2>Create Account</h2>
-          <p>Start your personalized study journey</p>
-        </div>
-
-        <form id="signupForm" class="modal-body" novalidate style="gap:11px;">
-          <div class="auth-input-group">
-            <span class="auth-input-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </span>
-            <input type="text" class="auth-input" id="signupName" required maxlength="60" autocomplete="name" placeholder="Full Name" aria-label="Full Name">
-          </div>
-
-          <div class="auth-input-group">
-            <span class="auth-input-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </span>
-            <input type="email" class="auth-input" id="signupEmail" required autocomplete="email" placeholder="Email Address" aria-label="Email Address">
-          </div>
-
-          <div class="auth-input-group">
-            <span class="auth-input-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </span>
-            <input type="password" class="auth-input" id="signupPassword" required autocomplete="new-password" placeholder="Password (min 6 characters)" aria-label="Password">
-            <button class="auth-eye-btn" data-toggle-pw="signupPassword" type="button" aria-label="Show password">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-          </div>
-
-          <div class="form-error" id="signupFormError"></div>
-
-          <button class="auth-cta-btn" id="btnSignupSubmit" type="submit">SIGN UP</button>
-        </form>
-
-        <div class="auth-mobile-switch">
-          <div class="auth-or-line">OR</div>
-          <button class="auth-ghost-btn" data-switch-auth="login" type="button" style="width:100%;">SIGN IN</button>
-        </div>
-        <div class="auth-footer-note">Private per-user Firestore sync &bull; Offline ready</div>
-      </div>
-
-      <!-- SLIDING OVERLAY PANEL (Desktop / Tablet) -->
-      <div class="auth-overlay-wrap" aria-hidden="false">
-        <div class="auth-overlay-track">
-          <!-- Visible on LEFT when in Sign Up mode -->
-          <div class="auth-overlay-pane">
-            <div class="auth-brand-cap" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                <path d="M12 3L1 9L12 15L23 9L12 3Z" fill="#c084fc"/>
-                <path d="M5 11.5V16.5C5 18.43 8.13 20 12 20C15.87 20 19 18.43 19 16.5V11.5L12 15.3L5 11.5Z" fill="#7c3aed"/>
-                <path d="M21 10.5V16.5" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="auth-brand-name">Study Time <span>Counter</span></div>
-            <div class="auth-heading">Welcome Back!</div>
-            <p class="auth-subtext">Already have an account? Sign in to sync your study sessions, goals, and calendar across devices.</p>
-            <button class="auth-ghost-btn" data-switch-auth="login" type="button" style="margin-top:6px;">SIGN IN</button>
-          </div>
-
-          <!-- Visible on RIGHT when in Login mode -->
-          <div class="auth-overlay-pane">
-            <div class="auth-brand-cap" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                <path d="M12 3L1 9L12 15L23 9L12 3Z" fill="#c084fc"/>
-                <path d="M5 11.5V16.5C5 18.43 8.13 20 12 20C15.87 20 19 18.43 19 16.5V11.5L12 15.3L5 11.5Z" fill="#7c3aed"/>
-                <path d="M21 10.5V16.5" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="auth-brand-name">Study Time <span>Counter</span></div>
-            <div class="auth-heading">New Here?</div>
-            <p class="auth-subtext">Create a free account to back up your study hours and sync seamlessly between Android and laptop.</p>
-            <button class="auth-ghost-btn" data-switch-auth="signup" type="button" style="margin-top:6px;">SIGN UP</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 8: MERGE GUEST SESSIONS ON LOGIN -->
-  <div class="modal-backdrop" id="guestMergeModal" role="dialog" aria-modal="true" aria-labelledby="guestMergeTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div class="modal-title" id="guestMergeTitle">Import Local Guest Sessions?</div>
-      </div>
-      <div class="modal-body">
-        <p style="font-size:0.86rem;color:var(--text-secondary);" id="guestMergeMessage">
-          You have local sessions recorded while logged out. Do you want to merge them into your signed-in account?
-        </p>
-        <div class="idle-actions-grid">
-          <button class="btn btn-primary" id="btnMergeGuestYes" type="button">Merge Into Account</button>
-          <button class="btn btn-secondary" id="btnMergeGuestNo" type="button">Keep Separate</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- TOAST CONTAINER -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="./firebase-config.js"></script>
   <script>
     (function () {
       'use strict';
@@ -3396,25 +2333,11 @@
       /* =====================================================================
          1. CONSTANTS & STORAGE KEYS
          ===================================================================== */
-      const LEGACY_KEYS = {
+      const STORAGE_KEYS = {
         SESSIONS: 'stc_sessions_v1',
         SETTINGS: 'stc_settings_v1',
         TIMER: 'stc_timer_v1'
       };
-
-      function getNamespacePrefix(uid) {
-        return uid ? ('stc_u_' + uid + '_') : 'stc_guest_';
-      }
-
-      function getActiveKeys(uid) {
-        const p = getNamespacePrefix(uid !== undefined ? uid : state.cloud.uid);
-        return {
-          SESSIONS: p + 'sessions_v2',
-          SETTINGS: p + 'settings_v2',
-          TIMER: p + 'timer_v2',
-          QUEUE: p + 'queue_v2'
-        };
-      }
 
       const DEFAULT_SETTINGS = {
         dailyGoalMinutes: 240,   // 4 hours default
@@ -3616,17 +2539,6 @@
         lastRenderedDateKey: getLocalDateKey(nowInit),
         isStopping: false,
         pendingImportData: null,
-        cloud: {
-          uid: null,
-          email: null,
-          displayName: null,
-          ready: false,
-          syncing: false,
-          lastSyncedAt: null,
-          authMode: 'login',
-          pendingGuestSessions: []
-        },
-        queue: { upserts: {}, deletes: {}, settingsDirty: false },
         confirmCallback: null,
         tickIntervalId: null
       };
@@ -3663,8 +2575,7 @@
           startMs: Math.round(startMs),
           endMs: Math.round(endMs),
           durationMs: Math.round(durationMs),
-          note: typeof rec.note === 'string' ? rec.note.trim().slice(0, 80) : '',
-          updatedAt: Number.isFinite(Number(rec.updatedAt)) ? Math.round(Number(rec.updatedAt)) : Math.round(endMs)
+          note: typeof rec.note === 'string' ? rec.note.trim().slice(0, 80) : ''
         };
       }
 
@@ -3694,84 +2605,31 @@
         return t;
       }
 
-      function migrateLegacyGuestDataIfNeeded() {
-        try {
-          const guestKeys = getActiveKeys(null);
-          if (!window.localStorage.getItem(guestKeys.SESSIONS) && window.localStorage.getItem(LEGACY_KEYS.SESSIONS)) {
-            window.localStorage.setItem(guestKeys.SESSIONS, window.localStorage.getItem(LEGACY_KEYS.SESSIONS));
-          }
-          if (!window.localStorage.getItem(guestKeys.SETTINGS) && window.localStorage.getItem(LEGACY_KEYS.SETTINGS)) {
-            window.localStorage.setItem(guestKeys.SETTINGS, window.localStorage.getItem(LEGACY_KEYS.SETTINGS));
-          }
-          if (!window.localStorage.getItem(guestKeys.TIMER) && window.localStorage.getItem(LEGACY_KEYS.TIMER)) {
-            window.localStorage.setItem(guestKeys.TIMER, window.localStorage.getItem(LEGACY_KEYS.TIMER));
-          }
-        } catch (err) {}
-      }
-
-      function loadAllState(uidOverride) {
-        migrateLegacyGuestDataIfNeeded();
-        const keys = getActiveKeys(uidOverride !== undefined ? uidOverride : state.cloud.uid);
-        const rawSessions = safeReadJSON(keys.SESSIONS, []);
+      function loadAllState() {
+        const rawSessions = safeReadJSON(STORAGE_KEYS.SESSIONS, []);
         state.sessions = Array.isArray(rawSessions)
           ? rawSessions.map(sanitizeSessionRecord).filter(Boolean)
           : [];
         sortSessionsDesc();
 
-        state.settings = sanitizeSettings(safeReadJSON(keys.SETTINGS, DEFAULT_SETTINGS));
-        state.timer = sanitizeTimer(safeReadJSON(keys.TIMER, DEFAULT_TIMER));
-        const rawQ = safeReadJSON(keys.QUEUE, { upserts: {}, deletes: {}, settingsDirty: false });
-        state.queue = {
-          upserts: rawQ && rawQ.upserts && typeof rawQ.upserts === 'object' ? rawQ.upserts : {},
-          deletes: rawQ && rawQ.deletes && typeof rawQ.deletes === 'object' ? rawQ.deletes : {},
-          settingsDirty: Boolean(rawQ && rawQ.settingsDirty)
-        };
+        state.settings = sanitizeSettings(safeReadJSON(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS));
+        state.timer = sanitizeTimer(safeReadJSON(STORAGE_KEYS.TIMER, DEFAULT_TIMER));
         state.lastVisibleActivityMs = Date.now();
-      }
-
-      function persistQueue() {
-        const keys = getActiveKeys();
-        safeWriteJSON(keys.QUEUE, state.queue);
       }
 
       function persistSessions() {
         sortSessionsDesc();
-        const keys = getActiveKeys();
-        safeWriteJSON(keys.SESSIONS, state.sessions);
+        safeWriteJSON(STORAGE_KEYS.SESSIONS, state.sessions);
+        if (window.STCCloud) window.STCCloud.changed();
       }
 
-      function persistSettings(markDirty) {
-        const keys = getActiveKeys();
-        safeWriteJSON(keys.SETTINGS, state.settings);
-        if (markDirty !== false && state.cloud.uid) {
-          state.queue.settingsDirty = true;
-          persistQueue();
-          scheduleCloudFlush();
-        }
+      function persistSettings() {
+        safeWriteJSON(STORAGE_KEYS.SETTINGS, state.settings);
+        if (window.STCCloud) window.STCCloud.changed();
       }
 
       function persistTimer() {
-        const keys = getActiveKeys();
-        safeWriteJSON(keys.TIMER, state.timer);
-      }
-
-      function queueSessionUpserts(sessionList) {
-        if (!state.cloud.uid || !Array.isArray(sessionList)) return;
-        sessionList.forEach(function (s) {
-          if (!s || !s.id) return;
-          delete state.queue.deletes[s.id];
-          state.queue.upserts[s.id] = s;
-        });
-        persistQueue();
-        scheduleCloudFlush();
-      }
-
-      function queueSessionDelete(sessionId) {
-        if (!state.cloud.uid || !sessionId) return;
-        delete state.queue.upserts[sessionId];
-        state.queue.deletes[sessionId] = Date.now();
-        persistQueue();
-        scheduleCloudFlush();
+        safeWriteJSON(STORAGE_KEYS.TIMER, state.timer);
       }
 
       function sortSessionsDesc() {
@@ -3803,8 +2661,7 @@
               startMs: cursor,
               endMs: segEnd,
               durationMs: dur,
-              note: cleanNote,
-              updatedAt: Date.now()
+              note: cleanNote
             });
           }
           if (segEnd <= cursor) break;
@@ -3903,7 +2760,6 @@
           if (segments.length > 0) {
             state.sessions.push.apply(state.sessions, segments);
             persistSessions();
-            queueSessionUpserts(segments);
             playChime('stop');
             const msg = segments.length > 1
               ? 'Saved ' + formatDurationHuman(elapsedMs) + ' (split across ' + segments.length + ' days).'
@@ -4167,7 +3023,7 @@
         const goalH = Math.floor(state.settings.dailyGoalMinutes / 60);
         const goalM = state.settings.dailyGoalMinutes % 60;
         document.getElementById('valGoalBadge').textContent = goalM > 0 ? (goalH + 'h ' + goalM + 'm') : (goalH + 'h');
-        document.getElementById('goalProgressFill').style.transform = 'scaleX(' + (pctBar / 100).toFixed(4) + ')';
+        document.getElementById('goalProgressFill').style.width = pctBar + '%';
         document.getElementById('goalProgressBarAria').setAttribute('aria-valuenow', String(pctBar));
         document.getElementById('valGoalPct').textContent = pctRaw + '%';
         document.getElementById('valGoalDone').textContent = formatDurationHuman(todayTotalMs);
@@ -4190,19 +3046,13 @@
 
         document.getElementById('valWeeklyTotal').textContent = formatDurationHuman(weeklyTotalMs);
 
-        state._liveBase = {
-          todaySavedMs: dailyMap[todayKey] || 0,
-          weekOtherDaysMs: weeklyTotalMs - todayTotalMs,
-          maxDayMs: maxDayMs
-        };
-
         const weekBarsEl = document.getElementById('weeklyBarsGrid');
         weekBarsEl.innerHTML = weekData.map(function (item) {
-          const scaleY = item.ms > 0 ? Math.max(0.08, Math.min(1, item.ms / maxDayMs)) : 0;
+          const hPct = item.ms > 0 ? Math.max(8, Math.round((item.ms / maxDayMs) * 100)) : 0;
           const shortDur = item.ms > 0 ? formatDurationHuman(item.ms) : '0m';
           return '<button type="button" class="week-bar-col' + (item.isToday ? ' is-today' : '') + '" data-open-day="' + item.dateKey + '" title="' + item.dayLabel + ': ' + shortDur + '">' +
-            '<span class="week-bar-val"' + (item.isToday ? ' id="todayWeekBarVal"' : '') + '>' + shortDur + '</span>' +
-            '<div class="week-bar-track"><div class="week-bar-fill"' + (item.isToday ? ' id="todayWeekBarFill"' : '') + ' style="transform:scaleY(' + scaleY.toFixed(4) + ')"></div></div>' +
+            '<span class="week-bar-val">' + shortDur + '</span>' +
+            '<div class="week-bar-track"><div class="week-bar-fill" style="height:' + hPct + '%"></div></div>' +
             '<span class="week-bar-day">' + item.dayLabel + '</span>' +
           '</button>';
         }).join('');
@@ -4346,7 +3196,6 @@
         const totalAllMs = state.sessions.reduce(function (acc, s) { return acc + s.durationMs; }, 0);
         document.getElementById('storageSummaryText').textContent =
           state.sessions.length + ' sessions stored locally • Total logged: ' + formatDurationHuman(totalAllMs);
-        renderCloudUI();
       }
 
       /* =====================================================================
@@ -4495,8 +3344,6 @@
           state.sessions = state.sessions.filter(function (s) { return s.id !== editId; });
           if (newSegments.length === 1) {
             newSegments[0].id = editId;
-          } else {
-            queueSessionDelete(editId);
           }
           state.sessions.push.apply(state.sessions, newSegments);
           showToast('Session updated.', 'success');
@@ -4506,7 +3353,6 @@
         }
 
         persistSessions();
-        queueSessionUpserts(newSegments);
         closeModal('sessionEditorModal');
         renderAll();
 
@@ -4525,7 +3371,6 @@
           onConfirm: function () {
             state.sessions = state.sessions.filter(function (item) { return item.id !== sessionId; });
             persistSessions();
-            queueSessionDelete(sessionId);
             showToast('Session deleted.', 'info');
             renderAll();
             if (document.getElementById('dayDetailModal').classList.contains('open') && state.selectedDayKey) {
@@ -4637,7 +3482,6 @@
         });
 
         persistSessions();
-        queueSessionUpserts(state.sessions);
         state.pendingImportData = null;
         closeModal('importModal');
         renderAll();
@@ -4648,10 +3492,7 @@
         if (!state.pendingImportData) return;
         if (!document.getElementById('confirmReplaceCheck').checked) return;
 
-        const prevIds = state.sessions.map(function (s) { return s.id; });
         state.sessions = state.pendingImportData.sessions.slice();
-        const nextIdSet = new Set(state.sessions.map(function (s) { return s.id; }));
-        prevIds.forEach(function (id) { if (!nextIdSet.has(id)) queueSessionDelete(id); });
         if (state.pendingImportData.settings) {
           state.settings = state.pendingImportData.settings;
           persistSettings();
@@ -4661,7 +3502,6 @@
           persistTimer();
         }
         persistSessions();
-        queueSessionUpserts(state.sessions);
         state.pendingImportData = null;
         closeModal('importModal');
         renderAll();
@@ -4714,18 +3554,14 @@
         setTimeout(function () {
           el.style.opacity = '0';
           el.style.transform = 'translateY(-6px)';
-          el.style.transition = 'transform 260ms cubic-bezier(0.32, 0.72, 0, 1), opacity 260ms cubic-bezier(0.32, 0.72, 0, 1)';
+          el.style.transition = 'all 0.2s ease';
           setTimeout(function () {
             if (el.parentNode) el.parentNode.removeChild(el);
           }, 220);
         }, 3200);
       }
 
-      const TAB_ORDER = ['home', 'calendar', 'sessions', 'settings'];
-
       function switchView(viewName) {
-        const prevIdx = Math.max(0, TAB_ORDER.indexOf(state.activeView));
-        const nextIdx = Math.max(0, TAB_ORDER.indexOf(viewName));
         state.activeView = viewName;
         document.querySelectorAll('.view-section').forEach(function (sec) {
           sec.classList.toggle('active', sec.id === 'view-' + viewName);
@@ -4733,11 +3569,6 @@
         document.querySelectorAll('[data-view]').forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
         });
-        const navEl = document.getElementById('mobileBottomNav');
-        const capEl = document.getElementById('bottomNavCapsule');
-        if (navEl && capEl) {
-          navEl.style.setProperty('--active-idx', String(nextIdx));
-        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -4798,48 +3629,6 @@
       /* =====================================================================
          15. HEARTBEAT TICK LOOP (1s UI REFRESH, INDEPENDENT OF TIME CALC)
          ===================================================================== */
-      function updateRunningTickUI(now) {
-        const elapsed = getCurrentElapsedMs(now);
-        const formatted = formatHHMMSS(elapsed);
-        const timerEl = document.getElementById('timerDisplay');
-        if (timerEl && timerEl.textContent !== formatted) {
-          timerEl.textContent = formatted;
-        }
-        document.title = formatted + ' • Study Time Counter';
-
-        const base = state._liveBase;
-        if (!base) return;
-        const todayTotalMs = base.todaySavedMs + elapsed;
-        const todayHuman = formatDurationHuman(todayTotalMs);
-        const heroTot = document.getElementById('todayTotalHero');
-        if (heroTot && heroTot.textContent !== todayHuman) {
-          heroTot.textContent = todayHuman;
-          const sideTot = document.getElementById('sidebarTodayTotal');
-          if (sideTot) sideTot.textContent = todayHuman;
-
-          const goalMs = Math.max(60000, state.settings.dailyGoalMinutes * 60000);
-          const pctRaw = Math.round((todayTotalMs / goalMs) * 100);
-          const pctBar = Math.min(100, pctRaw);
-          const remMs = Math.max(0, goalMs - todayTotalMs);
-          document.getElementById('goalProgressFill').style.transform = 'scaleX(' + (pctBar / 100).toFixed(4) + ')';
-          document.getElementById('goalProgressBarAria').setAttribute('aria-valuenow', String(pctBar));
-          document.getElementById('valGoalPct').textContent = pctRaw + '%';
-          document.getElementById('valGoalDone').textContent = todayHuman;
-          document.getElementById('valGoalRem').textContent = remMs === 0 ? 'Goal Reached!' : formatDurationHuman(remMs);
-
-          const weeklyTotalMs = base.weekOtherDaysMs + todayTotalMs;
-          document.getElementById('valWeeklyTotal').textContent = formatDurationHuman(weeklyTotalMs);
-          const barVal = document.getElementById('todayWeekBarVal');
-          const barFill = document.getElementById('todayWeekBarFill');
-          if (barVal) barVal.textContent = todayHuman;
-          if (barFill) {
-            const maxMs = Math.max(base.maxDayMs, todayTotalMs);
-            const scaleY = todayTotalMs > 0 ? Math.max(0.08, Math.min(1, todayTotalMs / maxMs)) : 0;
-            barFill.style.transform = 'scaleY(' + scaleY.toFixed(4) + ')';
-          }
-        }
-      }
-
       function startTickLoop() {
         if (state.tickIntervalId !== null) {
           clearInterval(state.tickIntervalId);
@@ -4856,538 +3645,12 @@
 
           if (state.timer.status === 'running') {
             checkIdleTimeout(now);
-            if (state.timer.status === 'running') {
-              updateRunningTickUI(now);
-            }
+            renderTimerUI();
+            renderDashboardStats();
           } else if (state.timer.status === 'idle_paused') {
             updateIdleModalLive();
           }
         }, 1000);
-      }
-
-      /* =====================================================================
-         15B. FIREBASE EMAIL/PASSWORD AUTH & FIRESTORE OFFLINE-FIRST SYNC
-         ===================================================================== */
-      const FIREBASE_SDK_BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
-      let fbAuth = null;
-      let fbDb = null;
-      let fbUnsubs = [];
-      let flushTimerId = null;
-
-      function getFirebaseConfig() {
-        if (window.STUDY_COUNTER_FIREBASE_CONFIG && window.STUDY_COUNTER_FIREBASE_CONFIG.apiKey) {
-          return window.STUDY_COUNTER_FIREBASE_CONFIG;
-        }
-        return null;
-      }
-
-      function isFirebaseConfigValid(cfg) {
-        return Boolean(cfg && cfg.apiKey && cfg.projectId && cfg.apiKey.indexOf('PASTE_') === -1);
-      }
-
-      function loadScriptOnce(src) {
-        return new Promise(function (resolve, reject) {
-          const existing = document.querySelector('script[src="' + src + '"]');
-          if (existing) {
-            if (existing.getAttribute('data-loaded') === '1') return resolve();
-            existing.addEventListener('load', resolve, { once: true });
-            existing.addEventListener('error', reject, { once: true });
-            return;
-          }
-          const s = document.createElement('script');
-          s.src = src;
-          s.async = false;
-          s.onload = function () { s.setAttribute('data-loaded', '1'); resolve(); };
-          s.onerror = reject;
-          document.head.appendChild(s);
-        });
-      }
-
-      async function initFirebaseIfPossible() {
-        const cfg = getFirebaseConfig();
-        if (!isFirebaseConfigValid(cfg)) {
-          renderCloudUI();
-          return false;
-        }
-        if (state.cloud.ready && fbAuth && fbDb) return true;
-        if (!navigator.onLine) {
-          renderCloudUI();
-          return false;
-        }
-        try {
-          await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-app-compat.js');
-          await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-auth-compat.js');
-          await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-firestore-compat.js');
-          if (!window.firebase) return false;
-          if (!window.firebase.apps.length) {
-            window.firebase.initializeApp(cfg);
-          }
-          fbAuth = window.firebase.auth();
-          fbDb = window.firebase.firestore();
-          state.cloud.ready = true;
-          fbAuth.onAuthStateChanged(handleAuthStateChanged);
-          renderCloudUI();
-          return true;
-        } catch (err) {
-          renderCloudUI();
-          return false;
-        }
-      }
-
-      function detachFirestoreListeners() {
-        fbUnsubs.forEach(function (u) { try { u(); } catch (e) {} });
-        fbUnsubs = [];
-      }
-
-      function handleAuthStateChanged(user) {
-        detachFirestoreListeners();
-
-        if (!user) {
-          const wasLoggedIn = Boolean(state.cloud.uid);
-          state.cloud.uid = null;
-          state.cloud.email = null;
-          state.cloud.displayName = null;
-          state.cloud.lastSyncedAt = null;
-          try {
-            window.localStorage.removeItem(GATE_KEYS.LAST_UID);
-            window.localStorage.removeItem(GATE_KEYS.LAST_EMAIL);
-            window.localStorage.removeItem(GATE_KEYS.LAST_NAME);
-          } catch (e) {}
-          if (wasLoggedIn) {
-            try { window.localStorage.removeItem(GATE_KEYS.GUEST_OK); } catch (e) {}
-            loadAllState(null);
-            renderAll();
-            openAuthModal('login', true);
-          } else {
-            renderCloudUI();
-          }
-          return;
-        }
-
-        // Check if guest has unsaved local sessions before switching namespace
-        const guestKeys = getActiveKeys(null);
-        const rawGuest = safeReadJSON(guestKeys.SESSIONS, []);
-        const guestSessions = Array.isArray(rawGuest)
-          ? rawGuest.map(sanitizeSessionRecord).filter(Boolean)
-          : [];
-
-        state.cloud.uid = user.uid;
-        state.cloud.email = user.email || 'Signed-in user';
-        state.cloud.displayName = user.displayName || '';
-        try {
-          window.localStorage.setItem(GATE_KEYS.LAST_UID, user.uid);
-          window.localStorage.setItem(GATE_KEYS.LAST_EMAIL, state.cloud.email);
-          window.localStorage.setItem(GATE_KEYS.LAST_NAME, state.cloud.displayName);
-        } catch (e) {}
-        closeAuthGateAndEnterApp(false);
-        loadAllState(user.uid);
-        renderAll();
-
-        // Offer merge only if guest has sessions that aren't already in this account
-        if (guestSessions.length > 0) {
-          const accIds = new Set(state.sessions.map(function (s) { return s.id; }));
-          const accSigs = new Set(state.sessions.map(function (s) { return s.startMs + '_' + s.endMs; }));
-          const unmerged = guestSessions.filter(function (gs) {
-            return !accIds.has(gs.id) && !accSigs.has(gs.startMs + '_' + gs.endMs);
-          });
-          if (unmerged.length > 0) {
-            state.cloud.pendingGuestSessions = unmerged;
-            document.getElementById('guestMergeMessage').textContent =
-              'Found ' + unmerged.length + ' local guest session(s) on this device. Merge them into ' + state.cloud.email + '?';
-            openModal('guestMergeModal');
-          }
-        }
-
-        attachFirestoreListeners(user.uid);
-        flushCloudQueue(true);
-      }
-
-      function attachFirestoreListeners(uid) {
-        if (!fbDb || !uid) return;
-        detachFirestoreListeners();
-
-        const userRef = fbDb.collection('users').doc(uid);
-
-        // 1. Real-time Sessions Listener
-        const unsubSessions = userRef.collection('sessions').onSnapshot(function (snapshot) {
-          let changed = false;
-          const localById = Object.create(null);
-          state.sessions.forEach(function (s) { localById[s.id] = s; });
-
-          snapshot.forEach(function (doc) {
-            const data = doc.data();
-            if (!data) return;
-            const id = doc.id;
-            const remoteUpdated = Number(data.updatedAt) || 0;
-
-            // Respect newer local pending delete
-            if (state.queue.deletes[id] && state.queue.deletes[id] >= remoteUpdated) {
-              return;
-            }
-            // Respect newer local pending upsert
-            if (state.queue.upserts[id] && (state.queue.upserts[id].updatedAt || 0) >= remoteUpdated) {
-              return;
-            }
-
-            if (data.deleted === true) {
-              if (localById[id]) {
-                delete localById[id];
-                changed = true;
-              }
-              return;
-            }
-
-            const clean = sanitizeSessionRecord(Object.assign({}, data, { id: id }));
-            if (!clean) return;
-            const existing = localById[id];
-            if (!existing || (clean.updatedAt || 0) > (existing.updatedAt || 0)) {
-              // Prevent duplicate by exact startMs/endMs under different ID
-              const dup = Object.keys(localById).some(function (k) {
-                return k !== id && localById[k].startMs === clean.startMs && localById[k].endMs === clean.endMs;
-              });
-              if (!dup) {
-                localById[id] = clean;
-                changed = true;
-              }
-            }
-          });
-
-          if (changed) {
-            state.sessions = Object.keys(localById).map(function (k) { return localById[k]; });
-            persistSessions();
-            renderAll();
-          }
-          state.cloud.lastSyncedAt = Date.now();
-          renderCloudUI();
-        }, function () {
-          renderCloudUI();
-        });
-
-        // 2. Real-time Settings Listener (dailyGoalMinutes & idleThresholdMinutes)
-        const unsubSettings = userRef.collection('meta').doc('settings').onSnapshot(function (doc) {
-          if (!doc.exists || state.queue.settingsDirty) return;
-          const d = doc.data();
-          if (!d) return;
-          let changed = false;
-          const g = Number(d.dailyGoalMinutes);
-          if (Number.isFinite(g) && g >= 15 && g <= 1080 && g !== state.settings.dailyGoalMinutes) {
-            state.settings.dailyGoalMinutes = Math.round(g);
-            changed = true;
-          }
-          const idle = Number(d.idleThresholdMinutes);
-          if (Number.isFinite(idle) && idle >= 1 && idle <= 120 && idle !== state.settings.idleThresholdMinutes) {
-            state.settings.idleThresholdMinutes = Math.round(idle);
-            changed = true;
-          }
-          if (changed) {
-            persistSettings(false);
-            renderAll();
-          }
-        }, function () {});
-
-        fbUnsubs.push(unsubSessions, unsubSettings);
-      }
-
-      function scheduleCloudFlush() {
-        if (flushTimerId) clearTimeout(flushTimerId);
-        flushTimerId = setTimeout(function () {
-          flushCloudQueue(true);
-        }, 600);
-      }
-
-      function getPendingQueueCount() {
-        return Object.keys(state.queue.upserts).length +
-          Object.keys(state.queue.deletes).length +
-          (state.queue.settingsDirty ? 1 : 0);
-      }
-
-      async function flushCloudQueue(silent) {
-        if (!state.cloud.uid || !fbDb) {
-          if (!silent) showToast('Please sign in first to sync.', 'info');
-          return;
-        }
-        if (!navigator.onLine) {
-          renderCloudUI();
-          if (!silent) showToast('Offline — changes will sync automatically when back online.', 'info');
-          return;
-        }
-        if (state.cloud.syncing) return;
-
-        const upsertIds = Object.keys(state.queue.upserts);
-        const deleteIds = Object.keys(state.queue.deletes);
-        const needSettings = state.queue.settingsDirty;
-
-        state.cloud.syncing = true;
-        renderCloudUI();
-
-        try {
-          const userRef = fbDb.collection('users').doc(state.cloud.uid);
-          const batch = fbDb.batch();
-          let ops = 0;
-
-          upsertIds.forEach(function (id) {
-            const s = state.queue.upserts[id];
-            if (!s) return;
-            batch.set(userRef.collection('sessions').doc(id), {
-              id: s.id,
-              dateKey: s.dateKey,
-              startMs: s.startMs,
-              endMs: s.endMs,
-              durationMs: s.durationMs,
-              note: s.note || '',
-              updatedAt: s.updatedAt || Date.now(),
-              deleted: false
-            }, { merge: true });
-            ops++;
-          });
-
-          deleteIds.forEach(function (id) {
-            const ts = state.queue.deletes[id] || Date.now();
-            batch.set(userRef.collection('sessions').doc(id), {
-              id: id,
-              deleted: true,
-              deletedAt: ts,
-              updatedAt: ts
-            }, { merge: true });
-            ops++;
-          });
-
-          if (needSettings) {
-            batch.set(userRef.collection('meta').doc('settings'), {
-              dailyGoalMinutes: state.settings.dailyGoalMinutes,
-              idleThresholdMinutes: state.settings.idleThresholdMinutes,
-              updatedAt: Date.now()
-            }, { merge: true });
-            ops++;
-          }
-
-          if (ops > 0) {
-            await batch.commit();
-            upsertIds.forEach(function (id) { delete state.queue.upserts[id]; });
-            deleteIds.forEach(function (id) { delete state.queue.deletes[id]; });
-            if (needSettings) state.queue.settingsDirty = false;
-            persistQueue();
-          }
-
-          state.cloud.lastSyncedAt = Date.now();
-          if (!silent) showToast('Cloud sync complete!', 'success');
-        } catch (err) {
-          if (!silent) showToast('Sync paused: ' + (err && err.message ? err.message : 'Check internet or Firestore rules.'), 'error');
-        } finally {
-          state.cloud.syncing = false;
-          renderCloudUI();
-        }
-      }
-
-      function renderCloudUI() {
-        const pill = document.getElementById('cloudStatusPill');
-        const heroBadge = document.getElementById('heroCloudBadge');
-        const outBox = document.getElementById('cloudLoggedOutBox');
-        const inBox = document.getElementById('cloudLoggedInBox');
-        const emailEl = document.getElementById('cloudUserEmail');
-        const metaEl = document.getElementById('cloudSyncMeta');
-        const pending = getPendingQueueCount();
-        const netPill = document.getElementById('authNetPill');
-        const netText = document.getElementById('authNetText');
-        if (netPill && netText) {
-          const isOnline = navigator.onLine;
-          netPill.classList.toggle('is-offline', !isOnline);
-          netText.textContent = isOnline ? 'Online' : 'Offline';
-        }
-
-        if (state.cloud.uid) {
-          outBox.style.display = 'none';
-          inBox.style.display = 'block';
-          emailEl.textContent = state.cloud.displayName
-            ? (state.cloud.displayName + ' (' + (state.cloud.email || '') + ')')
-            : (state.cloud.email || 'Signed In');
-
-          if (state.cloud.syncing) {
-            pill.className = 'badge idle-on';
-            pill.textContent = 'Syncing...';
-            heroBadge.className = 'badge idle-on';
-            heroBadge.textContent = 'Syncing...';
-            metaEl.textContent = 'Updating Firestore...';
-          } else if (!navigator.onLine) {
-            pill.className = 'badge paused';
-            pill.textContent = 'Offline' + (pending ? ' (' + pending + ')' : '');
-            heroBadge.className = 'badge paused';
-            heroBadge.textContent = 'Offline' + (pending ? ' • ' + pending + ' queued' : '');
-            metaEl.textContent = pending > 0 ? (pending + ' change(s) queued for sync') : 'Offline mode — local data active';
-          } else {
-            pill.className = 'badge running';
-            pill.textContent = 'Synced';
-            heroBadge.className = 'badge running';
-            heroBadge.textContent = 'Cloud Synced';
-            metaEl.textContent = state.cloud.lastSyncedAt
-              ? ('Last synced at ' + formatTime12h(state.cloud.lastSyncedAt))
-              : 'Connected to Firestore';
-          }
-        } else {
-          outBox.style.display = 'block';
-          inBox.style.display = 'none';
-          pill.className = 'badge';
-          pill.textContent = 'Local Only';
-          heroBadge.className = 'badge';
-          heroBadge.textContent = 'Guest (Local)';
-        }
-      }
-
-      function setAuthModalMode(mode) {
-        state.cloud.authMode = mode === 'signup' ? 'signup' : 'login';
-        const shell = document.getElementById('authShell');
-        shell.classList.toggle('mode-signup', state.cloud.authMode === 'signup');
-        document.getElementById('signinFormError').classList.remove('visible');
-        document.getElementById('signupFormError').classList.remove('visible');
-      }
-
-      const GATE_KEYS = {
-        GUEST_OK: 'stc_guest_entered_v2',
-        LAST_UID: 'stc_last_uid_v2',
-        LAST_EMAIL: 'stc_last_email_v2',
-        LAST_NAME: 'stc_last_name_v2'
-      };
-
-      function openAuthModal(mode, isLandingGate) {
-        setAuthModalMode(mode);
-        const modal = document.getElementById('authModal');
-        const label = document.getElementById('authCloseLabel');
-        modal.classList.toggle('landing-gate', Boolean(isLandingGate));
-        if (label) {
-          label.textContent = isLandingGate ? 'Continue Offline' : 'Back';
-        }
-        renderCloudUI();
-        openModal('authModal');
-      }
-
-      function closeAuthGateAndEnterApp(markGuest) {
-        if (markGuest) {
-          try { window.localStorage.setItem(GATE_KEYS.GUEST_OK, '1'); } catch (e) {}
-        }
-        const modal = document.getElementById('authModal');
-        modal.classList.remove('landing-gate');
-        closeModal('authModal');
-      }
-
-      function friendlyAuthError(err) {
-        const code = err && err.code ? err.code : '';
-        if (code === 'auth/invalid-email') return 'Please enter a valid email address.';
-        if (code === 'auth/email-already-in-use') return 'An account with this email already exists. Try signing in.';
-        if (code === 'auth/weak-password') return 'Password must be at least 6 characters.';
-        if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Incorrect email or password.';
-        if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a moment and try again.';
-        if (code === 'auth/network-request-failed') return 'No internet connection. Try again when online.';
-        return (err && err.message) ? err.message : 'Authentication failed.';
-      }
-
-      async function handleSigninSubmit(e) {
-        e.preventDefault();
-        const errEl = document.getElementById('signinFormError');
-        function showErr(msg) { errEl.textContent = msg; errEl.classList.add('visible'); }
-        errEl.classList.remove('visible');
-
-        const email = document.getElementById('signinEmail').value.trim();
-        const pw = document.getElementById('signinPassword').value;
-        if (!email || !pw) { showErr('Please enter your email address and password.'); return; }
-
-        const ok = await initFirebaseIfPossible();
-        if (!ok || !fbAuth) {
-          showErr('Cannot connect to Firebase. Check your internet connection.');
-          return;
-        }
-
-        const btn = document.getElementById('btnSigninSubmit');
-        btn.disabled = true;
-        btn.textContent = 'SIGNING IN...';
-        try {
-          await fbAuth.signInWithEmailAndPassword(email, pw);
-          document.getElementById('signinPassword').value = '';
-          closeModal('authModal');
-          showToast('Welcome back! Signed in successfully.', 'success');
-        } catch (err) {
-          showErr(friendlyAuthError(err));
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'SIGN IN';
-        }
-      }
-
-      async function handleSignupSubmit(e) {
-        e.preventDefault();
-        const errEl = document.getElementById('signupFormError');
-        function showErr(msg) { errEl.textContent = msg; errEl.classList.add('visible'); }
-        errEl.classList.remove('visible');
-
-        const fullName = document.getElementById('signupName').value.trim();
-        const email = document.getElementById('signupEmail').value.trim();
-        const pw = document.getElementById('signupPassword').value;
-
-        if (fullName.length < 2) { showErr('Please enter your Full Name.'); return; }
-        if (!email) { showErr('Please enter a valid Email Address.'); return; }
-        if (pw.length < 6) { showErr('Password must be at least 6 characters.'); return; }
-
-        const ok = await initFirebaseIfPossible();
-        if (!ok || !fbAuth) {
-          showErr('Cannot connect to Firebase. Check your internet connection.');
-          return;
-        }
-
-        const btn = document.getElementById('btnSignupSubmit');
-        btn.disabled = true;
-        btn.textContent = 'CREATING ACCOUNT...';
-        try {
-          const cred = await fbAuth.createUserWithEmailAndPassword(email, pw);
-          if (cred && cred.user) {
-            await cred.user.updateProfile({ displayName: fullName });
-            state.cloud.displayName = fullName;
-            renderCloudUI();
-          }
-          document.getElementById('signupPassword').value = '';
-          closeModal('authModal');
-          showToast('Account created! Welcome, ' + fullName + '.', 'success');
-        } catch (err) {
-          showErr(friendlyAuthError(err));
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'SIGN UP';
-        }
-      }
-
-      async function handleForgotPassword() {
-        const errEl = document.getElementById('signinFormError');
-        errEl.classList.remove('visible');
-        const email = document.getElementById('signinEmail').value.trim();
-        if (!email) {
-          errEl.textContent = 'Enter your email address above first, then click Forgot Password.';
-          errEl.classList.add('visible');
-          return;
-        }
-        const ok = await initFirebaseIfPossible();
-        if (!ok || !fbAuth) {
-          errEl.textContent = 'Connect to the internet first to reset your password.';
-          errEl.classList.add('visible');
-          return;
-        }
-        try {
-          await fbAuth.sendPasswordResetEmail(email);
-          showToast('Password reset link sent to ' + email, 'success');
-        } catch (err) {
-          errEl.textContent = friendlyAuthError(err);
-          errEl.classList.add('visible');
-        }
-      }
-
-      async function handleCloudLogout() {
-        if (!fbAuth) return;
-        try {
-          if (getPendingQueueCount() > 0 && navigator.onLine) {
-            await flushCloudQueue(true);
-          }
-          await fbAuth.signOut();
-          showToast('Logged out. Switched to Guest mode.', 'info');
-        } catch (err) {
-          showToast('Logout failed: ' + err.message, 'error');
-        }
       }
 
       /* =====================================================================
@@ -5527,68 +3790,6 @@
           showToast('Sound notifications ' + (state.settings.soundEnabled ? 'enabled' : 'muted') + '.', 'info');
         });
 
-        // Firebase Cloud Account & Sync Events
-        document.getElementById('heroCloudBadge').addEventListener('click', function () {
-          if (state.cloud.uid) {
-            flushCloudQueue(false);
-          } else {
-            openAuthModal('login');
-          }
-        });
-        document.getElementById('btnAuthCloseOrSkip').addEventListener('click', function () {
-          const isGate = document.getElementById('authModal').classList.contains('landing-gate');
-          closeAuthGateAndEnterApp(isGate);
-        });
-        document.getElementById('btnOpenLogin').addEventListener('click', function () { openAuthModal('login', false); });
-        document.getElementById('btnOpenSignup').addEventListener('click', function () { openAuthModal('signup', false); });
-        document.querySelectorAll('[data-switch-auth]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            setAuthModalMode(btn.getAttribute('data-switch-auth'));
-          });
-        });
-        document.querySelectorAll('[data-toggle-pw]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const inp = document.getElementById(btn.getAttribute('data-toggle-pw'));
-            if (!inp) return;
-            const isPw = inp.type === 'password';
-            inp.type = isPw ? 'text' : 'password';
-            btn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
-          });
-        });
-        document.getElementById('signinForm').addEventListener('submit', handleSigninSubmit);
-        document.getElementById('signupForm').addEventListener('submit', handleSignupSubmit);
-        document.getElementById('btnForgotPassword').addEventListener('click', handleForgotPassword);
-        document.getElementById('btnCloudSyncNow').addEventListener('click', function () { flushCloudQueue(false); });
-        document.getElementById('btnCloudLogout').addEventListener('click', handleCloudLogout);
-
-        document.getElementById('btnMergeGuestYes').addEventListener('click', function () {
-          const list = state.cloud.pendingGuestSessions || [];
-          if (list.length > 0) {
-            const stamped = list.map(function (s) { return Object.assign({}, s, { updatedAt: Date.now() }); });
-            state.sessions.push.apply(state.sessions, stamped);
-            persistSessions();
-            queueSessionUpserts(stamped);
-            // Clear guest sessions so they don't prompt again
-            safeWriteJSON(getActiveKeys(null).SESSIONS, []);
-            renderAll();
-            showToast('Merged ' + stamped.length + ' guest session(s) into your account.', 'success');
-          }
-          state.cloud.pendingGuestSessions = [];
-          closeModal('guestMergeModal');
-        });
-        document.getElementById('btnMergeGuestNo').addEventListener('click', function () {
-          state.cloud.pendingGuestSessions = [];
-          closeModal('guestMergeModal');
-        });
-
-        window.addEventListener('online', function () {
-          initFirebaseIfPossible().then(function (ok) {
-            if (ok && state.cloud.uid) flushCloudQueue(true);
-          });
-          renderCloudUI();
-        });
-        window.addEventListener('offline', renderCloudUI);
-
         // Export & Import JSON
         document.getElementById('btnExportJson').addEventListener('click', exportBackupJSON);
         document.getElementById('btnImportJson').addEventListener('click', function () {
@@ -5611,7 +3812,6 @@
             okLabel: 'Erase Everything',
             requireTyped: true,
             onConfirm: function () {
-              state.sessions.forEach(function (s) { queueSessionDelete(s.id); });
               state.sessions = [];
               state.settings = cloneObj(DEFAULT_SETTINGS);
               state.timer = cloneObj(DEFAULT_TIMER);
@@ -5673,8 +3873,8 @@
             return;
           }
 
-          // Backdrop click closes non-critical modals (not idleModal or first-screen landing gate)
-          if (e.target.classList.contains('modal-backdrop') && e.target.id !== 'idleModal' && !e.target.classList.contains('landing-gate')) {
+          // Backdrop click closes non-critical modals (not idleModal)
+          if (e.target.classList.contains('modal-backdrop') && e.target.id !== 'idleModal') {
             e.target.classList.remove('open');
           }
         });
@@ -5696,32 +3896,28 @@
       /* =====================================================================
          17. BOOTSTRAP
          ===================================================================== */
-      function init() {
-        let cachedUid = null;
-        let guestOk = false;
-        try {
-          cachedUid = window.localStorage.getItem(GATE_KEYS.LAST_UID);
-          guestOk = window.localStorage.getItem(GATE_KEYS.GUEST_OK) === '1';
-          if (cachedUid) {
-            state.cloud.uid = cachedUid;
-            state.cloud.email = window.localStorage.getItem(GATE_KEYS.LAST_EMAIL) || '';
-            state.cloud.displayName = window.localStorage.getItem(GATE_KEYS.LAST_NAME) || '';
-          }
-        } catch (e) {}
+      window.STC = {
+        get: function () { return { sessions: state.sessions, settings: state.settings }; },
+        apply: function (upserts, removed, settings) {
+          const drop = new Set(removed.concat(upserts.map(function (s) { return s.id; })));
+          state.sessions = state.sessions.filter(function (s) { return !drop.has(s.id); })
+            .concat(upserts.map(sanitizeSessionRecord).filter(Boolean));
+          if (settings) state.settings = sanitizeSettings(Object.assign({}, state.settings, settings));
+          persistSessions();
+          if (settings) persistSettings();
+          renderAll();
+        }
+      };
 
-        loadAllState(cachedUid || null);
+      function init() {
+        loadAllState();
         bindEvents();
         renderAll();
         startTickLoop();
 
         if (state.timer.status === 'idle_paused') {
           openIdleModal();
-        } else if (!cachedUid && !guestOk) {
-          // New visitor: show full-page Login / Create Account screen first
-          openAuthModal('login', true);
         }
-
-        initFirebaseIfPossible();
       }
 
       if (document.readyState === 'loading') {
@@ -5733,10 +3929,14 @@
       /* Lightweight Service Worker Registration (HTTPS & localhost only) */
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {
+            // Silently ignore if SW registration is blocked by browser settings
+          });
         });
       }
     })();
   </script>
+  <script src="./cloud.js"></script>
+  <script src="./leaderboard.js"></script>
 </body>
 </html>

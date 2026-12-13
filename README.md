@@ -1,29 +1,21 @@
-# ⏱️ Study Time Counter (PWA + Firebase Cloud Sync)
+# Study Time Counter
 
-A personal, offline-first **Study Time Counter** dashboard built as a Progressive Web App (PWA) with **Firebase Email/Password Authentication** and real-time **Cloud Firestore Sync**.
+A 100% offline, privacy-focused personal Study Time Counter dashboard built with pure HTML5, CSS, and Vanilla JavaScript.
 
 **Made by Shuv** • Instagram [@shuv.rizzz](https://instagram.com/shuv.rizzz)
 
----
+## Privacy & Data Storage
 
-## ✨ Features
+- GitHub Pages hosts **only the static application code**.
+- All study sessions, settings, and active timer states are stored in browser `localStorage`. After login, sessions, daily goal and idle threshold also sync to your Firebase Firestore. Upload `cloud.js` too; publish `firestore.rules` in Firebase.
+- Never commit exported `study-backup-*.json` files to this repository (`.gitignore` already excludes them).
+- Use **Settings → Export JSON Backup** and **Import JSON (Merge / Replace)** to transfer or back up data safely between Android and laptop.
 
-- **Offline-First PWA:** Works seamlessly without an internet connection via Service Workers (`sw.js`) and installs natively on Android/Desktop.
-- **Cloud Sync & Guest Mode:** Track study sessions locally without logging in, or sign in with Email/Password to sync your progress across devices via Firestore.
-- **Clean Dashboard:** Lightweight, fast-loading interface designed for distraction-free study tracking.
+## Deploy on GitHub Pages
 
----
-
-## 📁 Project Structure
-
-```text
-├── index.html          # Main application UI & logic
-├── firebase-config.js  # Firebase project credentials & initialization
-├── firestore.rules     # Security rules for Cloud Firestore
-├── manifest.json       # PWA manifest for installability
-├── sw.js               # Service Worker for offline caching
-├── icon.svg            # Vector app icon
-├── icon-192.png        # Android/PWA icon (192x192)
-├── icon-512.png        # Android/PWA splash icon (512x512)
-├── .gitignore          # Git ignore rules
-└── README.md           # Project documentation
+1. Create a new repository on GitHub (e.g. `study-time-counter`).
+2. Upload all files from this folder (`index.html`, `sw.js`, `manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png`, `.gitignore`, `README.md`) to the repository root (`main` branch).
+3. Go to **Repository Settings → Pages**.
+4. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, then click **Save**.
+5. Wait ~1 minute and open your HTTPS URL (`https://<your-username>.github.io/study-time-counter/`).
+6. On Android Chrome, open the URL once while online so the Service Worker caches the app, then tap **⋮ → Add to Home screen / Install app** for full offline app access.
