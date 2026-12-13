@@ -1,9 +1,8 @@
-const CACHE_NAME = 'study-time-counter-v3';
+const CACHE_NAME = 'study-time-counter-v8';
 const APP_ASSETS = [
   './',
   './index.html',
-  './cloud.js',
-  './leaderboard.js',
+  './firebase-config.js',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
@@ -35,8 +34,8 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
-
   const url = new URL(event.request.url);
+  // Only cache same-origin app shell files; never intercept Firebase/Firestore API calls
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
@@ -55,7 +54,6 @@ self.addEventListener('fetch', function (event) {
         }
         return cached;
       });
-
       return cached || networkFetch;
     })
   );

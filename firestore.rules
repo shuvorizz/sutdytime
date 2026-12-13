@@ -1,13 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /groups/{code}/members/{uid} {
-      allow read: if request.auth != null && exists(
-        /databases/$(database)/documents/groups/$(code)/members/$(request.auth.uid));
-      allow write: if request.auth != null && request.auth.uid == uid;
-    }
+    // Private per-user sessions & settings
     match /users/{uid}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Shared Top 100 Leaderboard (signed-in users can read all, write ONLY their own entry)
+    match /leaderboard/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
     }
   }
 }
