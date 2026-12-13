@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Study Counter">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <title>Study Time Counter</title>
   <style>
@@ -126,6 +126,14 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
+    }
+
+    .app-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      display: block;
     }
 
     .brand-icon {
@@ -2812,11 +2820,7 @@
     <aside class="sidebar" aria-label="Main navigation">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3L1 9L12 15L23 9L12 3Z" fill="#a855f7"/>
-            <path d="M5 11.5V16.5C5 18.43 8.13 20 12 20C15.87 20 19 18.43 19 16.5V11.5L12 15.3L5 11.5Z" fill="#7c3aed"/>
-            <path d="M21 10.5V16.5" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+          <img class="app-logo-img" src="./icon-192.png" alt="Study Time Counter">
         </div>
         <div class="brand-text">
           <div class="brand-title">Study Time <span class="accent">Counter</span></div>
@@ -2869,11 +2873,7 @@
       <header class="top-header">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3L1 9L12 15L23 9L12 3Z" fill="#a855f7"/>
-              <path d="M5 11.5V16.5C5 18.43 8.13 20 12 20C15.87 20 19 18.43 19 16.5V11.5L12 15.3L5 11.5Z" fill="#7c3aed"/>
-              <path d="M21 10.5V16.5" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/>
-            </svg>
+            <img class="app-logo-img" src="./icon-192.png" alt="Study Time Counter">
           </div>
           <div class="brand-text">
             <div class="brand-title">Study Time <span class="accent">Counter</span></div>
@@ -3519,11 +3519,7 @@
       <!-- Mobile Brand Header (shown only on phones < 720px) -->
       <div class="auth-mobile-brand">
         <div class="auth-brand-cap" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3L1 9L12 15L23 9L12 3Z" fill="#c084fc"/>
-            <path d="M5 11.5V16.5C5 18.43 8.13 20 12 20C15.87 20 19 18.43 19 16.5V11.5L12 15.3L5 11.5Z" fill="#7c3aed"/>
-            <path d="M21 10.5V16.5" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+          <img class="app-logo-img" src="./icon-192.png" alt="Study Time Counter">
         </div>
         <div class="auth-brand-name">Study Time <span>Counter</span></div>
         <div class="auth-brand-tag">Study &bull; Focus &bull; Achieve</div>
@@ -3620,11 +3616,7 @@
           <!-- Visible on LEFT when in Sign Up mode -->
           <div class="auth-overlay-pane">
             <div class="auth-brand-cap" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                <path d="M12 3L1 9L12 15L23 9L12 3Z" fill="#c084fc"/>
-                <path d="M5 11.5V16.5C5 18.43 8.13 20 12 20C15.87 20 19 18.43 19 16.5V11.5L12 15.3L5 11.5Z" fill="#7c3aed"/>
-                <path d="M21 10.5V16.5" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
-              </svg>
+              <img class="app-logo-img" src="./icon-192.png" alt="Study Time Counter">
             </div>
             <div class="auth-brand-name">Study Time <span>Counter</span></div>
             <div class="auth-heading">Welcome Back!</div>
@@ -3635,11 +3627,7 @@
           <!-- Visible on RIGHT when in Login mode -->
           <div class="auth-overlay-pane">
             <div class="auth-brand-cap" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                <path d="M12 3L1 9L12 15L23 9L12 3Z" fill="#c084fc"/>
-                <path d="M5 11.5V16.5C5 18.43 8.13 20 12 20C15.87 20 19 18.43 19 16.5V11.5L12 15.3L5 11.5Z" fill="#7c3aed"/>
-                <path d="M21 10.5V16.5" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
-              </svg>
+              <img class="app-logo-img" src="./icon-192.png" alt="Study Time Counter">
             </div>
             <div class="auth-brand-name">Study Time <span>Counter</span></div>
             <div class="auth-heading">New Here?</div>
@@ -3712,7 +3700,9 @@
         sessionStartMs: null,
         segmentStartMs: null,
         accumulatedMs: 0,
-        idleStartMs: null
+        idleStartMs: null,
+        bgPausedAtMs: null,
+        lastHeartbeatMs: null
       };
 
       const MONTH_NAMES = [
@@ -3970,6 +3960,8 @@
         t.sessionStartMs = Number.isFinite(Number(raw.sessionStartMs)) ? Math.round(Number(raw.sessionStartMs)) : null;
         t.segmentStartMs = Number.isFinite(Number(raw.segmentStartMs)) ? Math.round(Number(raw.segmentStartMs)) : null;
         t.idleStartMs = Number.isFinite(Number(raw.idleStartMs)) ? Math.round(Number(raw.idleStartMs)) : null;
+        t.bgPausedAtMs = Number.isFinite(Number(raw.bgPausedAtMs)) ? Math.round(Number(raw.bgPausedAtMs)) : null;
+        t.lastHeartbeatMs = Number.isFinite(Number(raw.lastHeartbeatMs)) ? Math.round(Number(raw.lastHeartbeatMs)) : null;
 
         // Consistency guard
         if (t.status === 'running' && !t.segmentStartMs) {
@@ -4010,6 +4002,18 @@
 
         state.settings = sanitizeSettings(safeReadJSON(keys.SETTINGS, DEFAULT_SETTINGS));
         state.timer = sanitizeTimer(safeReadJSON(keys.TIMER, DEFAULT_TIMER));
+        if (state.timer.status === 'running' && !state.settings.offlineMode && state.timer.segmentStartMs) {
+          const capEnd = state.timer.lastHeartbeatMs && state.timer.lastHeartbeatMs >= state.timer.segmentStartMs
+            ? state.timer.lastHeartbeatMs
+            : state.timer.segmentStartMs;
+          if (Date.now() - capEnd > 8000) {
+            state.timer.accumulatedMs += Math.max(0, capEnd - state.timer.segmentStartMs);
+            state.timer.segmentStartMs = null;
+            state.timer.status = 'paused';
+            state.timer.bgPausedAtMs = capEnd;
+            safeWriteJSON(keys.TIMER, state.timer);
+          }
+        }
         const rawQ = safeReadJSON(keys.QUEUE, { upserts: {}, deletes: {}, settingsDirty: false });
         state.queue = {
           upserts: rawQ && rawQ.upserts && typeof rawQ.upserts === 'object' ? rawQ.upserts : {},
@@ -4174,6 +4178,8 @@
           state.timer.idleStartMs = null;
         }
 
+        state.timer.bgPausedAtMs = null;
+        state.timer.lastHeartbeatMs = now;
         state.lastVisibleActivityMs = now;
         persistTimer();
         enterFocusFullscreen();
@@ -4268,9 +4274,28 @@
       }
 
       function handleVisibilityChange() {
-        if (document.visibilityState === 'visible') {
-          // Returning from another tab or minimized browser never counts as inactivity
-          state.lastVisibleActivityMs = Date.now();
+        const now = Date.now();
+        if (document.visibilityState === 'hidden') {
+          if (state.timer.status === 'running' && !state.settings.offlineMode) {
+            // Auto-pause when user leaves app (e.g. Instagram / Recent Tasks) so background time is NOT counted
+            state.timer.accumulatedMs = getCurrentElapsedMs(now);
+            state.timer.segmentStartMs = null;
+            state.timer.status = 'paused';
+            state.timer.bgPausedAtMs = now;
+            state.timer.lastHeartbeatMs = now;
+            persistTimer();
+            renderTimerUI();
+          }
+        } else if (document.visibilityState === 'visible') {
+          state.lastVisibleActivityMs = now;
+          if (state.timer.status === 'paused' && state.timer.bgPausedAtMs && !state.settings.offlineMode) {
+            const awayMs = Math.max(0, now - state.timer.bgPausedAtMs);
+            state.timer.bgPausedAtMs = null;
+            persistTimer();
+            if (awayMs >= 3000) {
+              showToast('App background mein tha (' + formatDurationHuman(awayMs) + ') — wo time count nahi hua. Resume karein.', 'info');
+            }
+          }
           renderTimerUI();
         }
       }
@@ -5180,6 +5205,10 @@
             checkIdleTimeout(now);
             if (state.timer.status === 'running') {
               updateRunningTickUI(now);
+              if (!state.timer.lastHeartbeatMs || now - state.timer.lastHeartbeatMs >= 5000) {
+                state.timer.lastHeartbeatMs = now;
+                persistTimer();
+              }
             }
           } else if (state.timer.status === 'idle_paused') {
             updateIdleModalLive();
