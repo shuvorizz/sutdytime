@@ -1,20 +1,29 @@
-# Study Time Counter (PWA + Firebase Cloud Sync)
+# ⏱️ Study Time Counter (PWA + Firebase Cloud Sync)
 
-Personal offline-first Study Time Counter dashboard with Firebase Email/Password Login & Firestore Sync.
+A personal, offline-first **Study Time Counter** dashboard built as a Progressive Web App (PWA) with **Firebase Email/Password Authentication** and real-time **Cloud Firestore Sync**.
 
 **Made by Shuv** • Instagram [@shuv.rizzz](https://instagram.com/shuv.rizzz)
 
-## Setup Steps (Hinglish)
+---
 
-1. **Firebase Console Setup:**
-   - Firebase Console mein apna project kholein (`study-counter-4d8d9` ya naya project).
-   - **Authentication → Sign-in method** mein **Email/Password** enable karein.
-   - **Authentication → Settings → Authorized domains** mein apna GitHub Pages domain (`<username>.github.io`) add karein.
-   - **Firestore Database** create karein (Production mode) aur **Rules** tab mein `firestore.rules` ka code paste karke **Publish** kar dein.
-2. **Firebase Config:**
-   - `firebase-config.js` mein aapka `firebaseConfig` already dala hua hai (agar naya project banaya ho toh wahan paste kar dein).
-3. **GitHub Pages Upload:**
-   - Saari files (`index.html`, `firebase-config.js`, `sw.js`, `manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png`, `firestore.rules`, `.gitignore`, `README.md`) apne GitHub repo ke root (`main` branch) mein upload karein.
-   - **Settings → Pages → Deploy from a branch (`main` / `root`)** save karein.
-4. **Install on Android:**
-   - Chrome mein apna HTTPS link open karein, **⋮ → Install app** tap karein, aur bina login ya login karke use karein!
+## ✨ Features
+
+- **Offline-First PWA:** Works seamlessly without an internet connection via Service Workers (`sw.js`) and installs natively on Android/Desktop.
+- **Cloud Sync & Guest Mode:** Track study sessions locally without logging in, or sign in with Email/Password to sync your progress across devices via Firestore.
+- **Clean Dashboard:** Lightweight, fast-loading interface designed for distraction-free study tracking.
+
+---
+
+## 📁 Project Structure
+
+```text
+├── index.html          # Main application UI & logic
+├── firebase-config.js  # Firebase project credentials & initialization
+├── firestore.rules     # Security rules for Cloud Firestore
+├── manifest.json       # PWA manifest for installability
+├── sw.js               # Service Worker for offline caching
+├── icon.svg            # Vector app icon
+├── icon-192.png        # Android/PWA icon (192x192)
+├── icon-512.png        # Android/PWA splash icon (512x512)
+├── .gitignore          # Git ignore rules
+└── README.md           # Project documentation
