@@ -2700,6 +2700,40 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      max-height: 52vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 2px 4px 10px 0;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(168, 85, 247, 0.45) transparent;
+    }
+
+    .lb-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .lb-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .lb-list::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.42);
+      border-radius: 999px;
+    }
+
+    .lb-row.is-open {
+      opacity: 0.46;
+    }
+
+    .podium-slot.is-open .podium-avatar {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      box-shadow: none;
+    }
+
+    .podium-slot.is-open .podium-block {
+      opacity: 0.42;
     }
 
     .lb-row {
@@ -4093,6 +4127,31 @@
         return t.accumulatedMs;
       }
 
+      function enterFocusFullscreen() {
+        try {
+          const docEl = document.documentElement;
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (isFs) return;
+          const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+          if (typeof req === 'function') {
+            const p = req.call(docEl);
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        } catch (err) {}
+      }
+
+      function exitFocusFullscreen() {
+        try {
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (!isFs) return;
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (typeof exit === 'function') {
+            const p = exit.call(document);
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        } catch (err) {}
+      }
+
       function startOrResumeTimer() {
         const now = Date.now();
         if (state.timer.status === 'running') return;
@@ -4117,6 +4176,7 @@
 
         state.lastVisibleActivityMs = now;
         persistTimer();
+        enterFocusFullscreen();
         playChime('start');
         renderTimerUI();
         renderDashboardStats();
@@ -4144,6 +4204,7 @@
           if (elapsedMs < 1000) {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
+            exitFocusFullscreen();
             showToast('Session under 1 second was not saved.', 'info');
             renderAll();
             return;
@@ -4169,6 +4230,7 @@
 
           state.timer = cloneObj(DEFAULT_TIMER);
           persistTimer();
+          exitFocusFullscreen();
           closeModal('idleModal');
           renderAll();
         } finally {
@@ -4186,6 +4248,7 @@
           onConfirm: function () {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
+            exitFocusFullscreen();
             closeModal('idleModal');
             showToast('Timer reset.', 'info');
             renderAll();
@@ -5790,25 +5853,27 @@
           return;
         }
 
-        const entries = state.leaderboard.entries;
+        const entries = state.leaderboard.entries || [];
         subEl.textContent = state.leaderboard.error
           ? state.leaderboard.error
-          : 'Top 100, scroll karke dekho (' + entries.length + ' active)';
+          : 'Top 100, scroll karke dekho (' + entries.length + ' / 100 active)';
 
-        if (!entries || entries.length === 0) {
-          podiumEl.innerHTML = '';
-          listEl.innerHTML = '<div class="empty-state"><p>No study time logged for this period yet. Start your timer to claim #1!</p></div>';
-          return;
-        }
+        // Top 3 Podium (always renders #2 left, #1 center, #3 right; empty spots show Open)
+        const slots = [
+          { rank: 2, item: entries[1] || null },
+          { rank: 1, item: entries[0] || null },
+          { rank: 3, item: entries[2] || null }
+        ];
 
-        // Top 3 Podium (ordered visually: #2 left, #1 center, #3 right)
-        const top3 = entries.slice(0, 3);
-        const visualOrder = [];
-        if (top3[1]) visualOrder.push({ rank: 2, item: top3[1] });
-        if (top3[0]) visualOrder.push({ rank: 1, item: top3[0] });
-        if (top3[2]) visualOrder.push({ rank: 3, item: top3[2] });
-
-        podiumEl.innerHTML = '<div class="lb-podium">' + visualOrder.map(function (slot) {
+        podiumEl.innerHTML = '<div class="lb-podium">' + slots.map(function (slot) {
+          if (!slot.item) {
+            return '<div class="podium-slot rank-' + slot.rank + ' is-open">' +
+              '<div class="podium-avatar">&mdash;</div>' +
+              '<div class="podium-name">Open #' + slot.rank + '</div>' +
+              '<div class="podium-dur">0m</div>' +
+              '<div class="podium-block">' + slot.rank + '</div>' +
+            '</div>';
+          }
           const initial = escapeHtml((slot.item.name || 'S').charAt(0).toUpperCase());
           const labelName = escapeHtml(slot.item.name) + (slot.item.isMe ? ' (You)' : '');
           return '<div class="podium-slot rank-' + slot.rank + (slot.item.isMe ? ' is-me' : '') + '">' +
@@ -5819,23 +5884,34 @@
           '</div>';
         }).join('') + '</div>';
 
-        const rest = entries.slice(3);
-        if (rest.length === 0) {
-          listEl.innerHTML = '';
-          return;
+        // Scrollable Ranks #4 to #100 (real signed-up users first, open rank slots up to 100)
+        const rows = [];
+        for (let rank = 4; rank <= 100; rank++) {
+          const entry = entries[rank - 1] || null;
+          if (entry) {
+            const youTag = entry.isMe ? '<span class="lb-you-tag">You</span>' : '';
+            rows.push(
+              '<div class="lb-row' + (entry.isMe ? ' is-me' : '') + '">' +
+                '<div class="lb-row-left">' +
+                  '<span class="lb-rank">' + rank + '</span>' +
+                  '<span class="lb-name">' + escapeHtml(entry.name) + youTag + '</span>' +
+                '</div>' +
+                '<span class="lb-dur">' + formatDurationHuman(entry.ms) + '</span>' +
+              '</div>'
+            );
+          } else {
+            rows.push(
+              '<div class="lb-row is-open">' +
+                '<div class="lb-row-left">' +
+                  '<span class="lb-rank">' + rank + '</span>' +
+                  '<span class="lb-name">Open rank #' + rank + '</span>' +
+                '</div>' +
+                '<span class="lb-dur">0m</span>' +
+              '</div>'
+            );
+          }
         }
-
-        listEl.innerHTML = rest.map(function (entry, i) {
-          const rank = i + 4;
-          const youTag = entry.isMe ? '<span class="lb-you-tag">You</span>' : '';
-          return '<div class="lb-row' + (entry.isMe ? ' is-me' : '') + '">' +
-            '<div class="lb-row-left">' +
-              '<span class="lb-rank">' + rank + '</span>' +
-              '<span class="lb-name">' + escapeHtml(entry.name) + youTag + '</span>' +
-            '</div>' +
-            '<span class="lb-dur">' + formatDurationHuman(entry.ms) + '</span>' +
-          '</div>';
-        }).join('');
+        listEl.innerHTML = rows.join('');
       }
 
       /* =====================================================================

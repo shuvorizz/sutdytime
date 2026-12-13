@@ -1,15 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Private per-user sessions & settings
     match /users/{uid}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
-
-    // Shared Top 100 Leaderboard (signed-in users can read all, write ONLY their own entry)
     match /leaderboard/{uid} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'todayKey', 'todayMs', 'weekKey', 'weekMs', 'updatedAt'])
+        && request.resource.data.todayMs is number && request.resource.data.todayMs >= 0 && request.resource.data.todayMs <= 86400000
+        && request.resource.data.weekMs is number && request.resource.data.weekMs >= 0 && request.resource.data.weekMs <= 604800000;
     }
   }
 }
