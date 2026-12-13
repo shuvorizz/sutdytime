@@ -181,7 +181,7 @@
       color: var(--text-secondary);
       font-size: 0.92rem;
       font-weight: 600;
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 280ms var(--ease-smooth);
       border: 1px solid transparent;
     }
 
@@ -256,7 +256,7 @@
       border-radius: var(--radius-pill);
       background: rgba(168, 85, 247, 0.12);
       border: 1px solid rgba(168, 85, 247, 0.28);
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      transition: transform 280ms var(--ease-smooth);
     }
 
     .creator-credit .creator-ig:hover {
@@ -271,7 +271,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      padding: 14px 14px calc(var(--bottom-nav-h) + 22px);
+      padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
       max-width: 1280px;
       margin: 0 auto;
       width: 100%;
@@ -305,7 +305,7 @@
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-secondary);
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 280ms var(--ease-smooth);
     }
 
     .offline-pill.on {
@@ -326,7 +326,7 @@
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.14);
       position: relative;
-      transition: background 0.2s ease;
+      transition: transform 280ms var(--ease-smooth);
       flex-shrink: 0;
     }
 
@@ -339,7 +339,7 @@
       height: 16px;
       border-radius: 50%;
       background: #e2e8f0;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+      transition: transform 280ms var(--ease-smooth);
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
     }
 
@@ -363,7 +363,7 @@
       display: grid;
       place-items: center;
       color: var(--text-secondary);
-      transition: all 0.18s ease;
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
       flex-shrink: 0;
     }
 
@@ -568,7 +568,7 @@
       font-size: 0.94rem;
       font-weight: 700;
       color: #ffffff;
-      transition: transform 0.14s ease, filter 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
       min-height: 46px;
       white-space: nowrap;
     }
@@ -628,7 +628,7 @@
       color: var(--text-secondary);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: all 0.16s ease;
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
     }
 
     .btn-reset-subtle:hover {
@@ -657,7 +657,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+      transition: transform 280ms var(--ease-smooth);
       text-align: left;
     }
 
@@ -751,7 +751,7 @@
       color: var(--text-primary);
       font-size: 0.8rem;
       font-weight: 700;
-      transition: all 0.18s ease;
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
       flex-shrink: 0;
     }
 
@@ -781,11 +781,14 @@
 
     .progress-fill {
       height: 100%;
-      width: 0%;
+      width: 100%;
       border-radius: var(--radius-pill);
       background: linear-gradient(90deg, #c084fc 0%, #8b5cf6 52%, #3b82f6 100%);
       box-shadow: 0 0 14px rgba(139, 92, 246, 0.65);
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 360ms var(--ease-smooth);
+      will-change: transform;
     }
 
     .goal-pct {
@@ -829,7 +832,7 @@
       padding: 6px 2px;
       border-radius: 10px;
       cursor: pointer;
-      transition: background 0.16s ease;
+      transition: transform 280ms var(--ease-smooth);
     }
 
     .week-bar-col:hover {
@@ -860,10 +863,13 @@
 
     .week-bar-fill {
       width: 100%;
+      height: 100%;
       border-radius: 7px;
       background: linear-gradient(180deg, #a855f7, #3b82f6);
-      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-      min-height: 0;
+      transform-origin: bottom center;
+      transform: scaleY(0);
+      transition: transform 360ms var(--ease-smooth);
+      will-change: transform;
     }
 
     .week-bar-col.is-today .week-bar-fill {
@@ -908,7 +914,7 @@
       display: grid;
       place-items: center;
       color: var(--text-primary);
-      transition: all 0.16s ease;
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
     }
 
     .cal-nav-btn:hover {
@@ -945,7 +951,7 @@
       gap: 2px;
       border: 1px solid rgba(255, 255, 255, 0.06);
       background: rgba(255, 255, 255, 0.025);
-      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 280ms var(--ease-smooth);
       position: relative;
       overflow: hidden;
     }
@@ -1128,7 +1134,7 @@
       gap: 4px;
       padding: 4px 8px;
       border-radius: 8px;
-      transition: background 0.16s ease;
+      transition: transform 280ms var(--ease-smooth);
     }
 
     .link-btn:hover {
@@ -1150,7 +1156,7 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(139, 92, 246, 0.18);
-      transition: border-color 0.16s ease, background 0.16s ease;
+      transition: transform 280ms var(--ease-smooth);
     }
 
     .session-row:hover {
@@ -1228,7 +1234,7 @@
       display: grid;
       place-items: center;
       color: var(--text-secondary);
-      transition: all 0.16s ease;
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
     }
 
     .row-icon-btn:hover {
@@ -1267,7 +1273,7 @@
       border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 700;
-      transition: all 0.16s ease;
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
       min-height: 40px;
     }
 
@@ -1446,7 +1452,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       backdrop-filter: blur(10px);
-      transition: all 0.18s ease;
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
     }
 
     .auth-close-btn:hover {
@@ -1495,7 +1501,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease;
+      transition: transform 380ms var(--ease-smooth), opacity 380ms var(--ease-smooth);
     }
 
     .auth-signin-panel {
@@ -1531,7 +1537,7 @@
       height: 100%;
       overflow: hidden;
       z-index: 15;
-      transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+      transition: transform 380ms var(--ease-smooth);
       border-left: 1px solid rgba(192, 132, 252, 0.28);
     }
 
@@ -1552,7 +1558,7 @@
         radial-gradient(280px 260px at 75% 75%, rgba(59, 130, 246, 0.42), transparent 70%),
         linear-gradient(145deg, #24124d 0%, #170e38 52%, #111b44 100%);
       transform: translateX(0);
-      transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+      transition: transform 380ms var(--ease-smooth);
     }
 
     .auth-shell.mode-signup .auth-overlay-track {
@@ -1656,7 +1662,7 @@
       color: var(--text-primary);
       font-size: 0.88rem;
       min-height: 44px;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 280ms var(--ease-smooth);
     }
 
     .auth-input:focus {
@@ -1691,7 +1697,7 @@
       font-weight: 800;
       letter-spacing: 0.04em;
       box-shadow: 0 8px 24px rgba(124, 58, 237, 0.42);
-      transition: filter 0.18s ease, transform 0.14s ease;
+      transition: transform 280ms var(--ease-smooth);
       min-height: 46px;
     }
 
@@ -1717,7 +1723,7 @@
       font-size: 0.86rem;
       font-weight: 800;
       letter-spacing: 0.06em;
-      transition: all 0.18s ease;
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
       min-height: 44px;
     }
 
@@ -1872,7 +1878,7 @@
       color: var(--text-secondary);
       font-size: 0.72rem;
       font-weight: 700;
-      transition: all 0.18s ease;
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
     }
 
     .bottom-nav-btn.active {
@@ -2122,9 +2128,432 @@
         font-size: 0.58rem;
       }
     }
+
+    /* =========================================================================
+       LIQUID GLASS UI & SILKY SPRING MOTION OVERLAY
+       ========================================================================= */
+    :root {
+      --glass-bg: linear-gradient(148deg, rgba(255, 255, 255, 0.085) 0%, rgba(168, 85, 247, 0.055) 48%, rgba(255, 255, 255, 0.025) 100%);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-hover: rgba(216, 180, 254, 0.45);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(139, 92, 246, 0.14);
+      --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --spring-bounce: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    body {
+      background: #04030a;
+      position: relative;
+    }
+
+    /* Ambient Floating Liquid Aurora Orbs */
+    .liquid-bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .liquid-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+
+    .liquid-orb.orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(147, 51, 234, 0.85), rgba(124, 58, 237, 0.1) 70%);
+      animation: auroraDrift1 18s ease-in-out infinite alternate;
+    }
+
+    .liquid-orb.orb-2 {
+      width: 460px;
+      height: 460px;
+      top: 18%;
+      right: -130px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.78), rgba(56, 189, 248, 0.08) 70%);
+      animation: auroraDrift2 22s ease-in-out infinite alternate;
+    }
+
+    .liquid-orb.orb-3 {
+      width: 480px;
+      height: 480px;
+      bottom: -180px;
+      left: 34%;
+      background: radial-gradient(circle, rgba(192, 38, 211, 0.58), rgba(99, 102, 241, 0.08) 70%);
+      animation: auroraDrift3 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(70px, 48px, 0) scale(1.12); }
+    }
+
+    @keyframes auroraDrift2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-65px, 60px, 0) scale(1.08); }
+    }
+
+    @keyframes auroraDrift3 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(55px, -50px, 0) scale(1.14); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Frosted Liquid Glass Sidebar & Bottom Nav */
+    .sidebar {
+      background: linear-gradient(180deg, rgba(18, 14, 38, 0.68) 0%, rgba(10, 8, 24, 0.78) 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset -1px 0 0 rgba(168, 85, 247, 0.12);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+    }
+
+    .nav-btn {
+      transition: transform 280ms var(--ease-smooth);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(59, 130, 246, 0.22));
+      border-color: rgba(216, 180, 254, 0.45);
+      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+
+    /* Instagram iOS Liquid Glass Floating Bottom Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      max-width: 420px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(20, 17, 36, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 14px 38px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      align-items: center;
+      z-index: 40;
+      --active-idx: 0;
+    }
+
+    .bottom-nav-capsule {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: calc((100% - 12px) / 4);
+      height: calc(100% - 12px);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate3d(calc(var(--active-idx, 0) * 100%), 0, 0);
+      transition: transform 360ms var(--ease-smooth);
+      will-change: transform;
+    }
+
+    .bottom-nav-btn {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      border-radius: 999px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      display: grid;
+      place-items: center;
+      color: rgba(255, 255, 255, 0.78);
+      transition: transform 260ms var(--ease-smooth), opacity 260ms var(--ease-smooth);
+    }
+
+    .bottom-nav-btn:active {
+      transform: scale(0.88);
+    }
+
+    .bottom-nav-btn.active {
+      color: #ffffff;
+    }
+
+    .bottom-nav-btn .icon-filled {
+      display: none;
+    }
+
+    .bottom-nav-btn.active .icon-outline {
+      display: none;
+    }
+
+    .bottom-nav-btn.active .icon-filled {
+      display: block;
+    }
+
+    @media (min-width: 900px) {
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bottom-nav-capsule {
+        transition: none !important;
+        animation: none !important;
+      }
+      .bottom-nav-btn {
+        transition: none !important;
+      }
+    }
+
+    /* Liquid Glass Cards */
+    .card, .mini-stat-card, .sidebar-stat-box {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), var(--glass-specular);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      transition: transform 280ms var(--ease-smooth);
+    }
+
+    .card:hover {
+      border-color: rgba(216, 180, 254, 0.26);
+    }
+
+    .mini-stat-card:hover {
+      transform: translateY(-3px) scale(1.01);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 16px 34px rgba(124, 58, 237, 0.22), var(--glass-specular);
+    }
+
+    .mini-stat-card:active {
+      transform: scale(0.98);
+    }
+
+    /* Hero Timer Liquid Glass Jewel */
+    .card-hero {
+      background:
+        radial-gradient(420px 220px at 50% 0%, rgba(168, 85, 247, 0.22), transparent 70%),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.1) 0%, rgba(124, 58, 237, 0.14) 48%, rgba(37, 99, 235, 0.14) 100%);
+      border: 1px solid rgba(216, 180, 254, 0.36);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52), 0 0 38px rgba(139, 92, 246, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(96, 165, 250, 0.2);
+    }
+
+    .card-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.08) 48%, transparent 74%);
+      transform: translateX(-100%);
+      pointer-events: none;
+      transition: transform 400ms var(--ease-smooth);
+    }
+
+    .card-hero:hover::before {
+      transform: translateX(100%);
+    }
+
+    .card-hero.is-running {
+      border-color: rgba(216, 180, 254, 0.72);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.56), 0 0 48px rgba(168, 85, 247, 0.38), 0 0 22px rgba(59, 130, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    .timer-digits {
+      text-shadow: 0 0 34px rgba(192, 132, 252, 0.45), 0 2px 12px rgba(0, 0, 0, 0.5);
+      transition: transform 280ms var(--ease-smooth);
+    }
+
+    .today-live-bar {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+    }
+
+    /* Glossy Tactile Liquid Buttons */
+    .btn-control, .btn-primary, .auth-cta-btn {
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      transition: transform 280ms var(--ease-smooth), opacity 280ms var(--ease-smooth);
+    }
+
+    .btn-control:hover:not(:disabled),
+    .btn-primary:hover:not(:disabled),
+    .auth-cta-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.09);
+    }
+
+    .btn-control:active:not(:disabled),
+    .btn-primary:active:not(:disabled),
+    .auth-cta-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .btn-secondary, .offline-pill, .icon-square-btn, .cal-nav-btn, .row-icon-btn, .goal-pill-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      transition: transform 280ms var(--ease-smooth);
+    }
+
+    .btn-secondary:hover, .cal-nav-btn:hover, .row-icon-btn:hover, .goal-pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(216, 180, 254, 0.48);
+    }
+
+    .btn-secondary:active, .cal-nav-btn:active, .row-icon-btn:active, .goal-pill-btn:active {
+      transform: scale(0.94);
+    }
+
+    .toggle-track::after {
+      transition: transform 280ms var(--ease-smooth);
+    }
+
+    /* Animated Liquid Sheen Progress Bar */
+    .progress-fill {
+      position: relative;
+      overflow: hidden;
+      transition: transform 360ms var(--ease-smooth);
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      animation: liquidSheen 2.8s ease-in-out infinite;
+    }
+
+    @keyframes liquidSheen {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Smooth View & Modal Spring Animations */
+    .view-section.active {
+      animation: viewLiquidIn 320ms var(--ease-smooth);
+    }
+
+    @keyframes viewLiquidIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .modal-backdrop.open {
+      animation: backdropFade 260ms var(--ease-smooth);
+    }
+
+    .modal-backdrop.open .modal-card,
+    .modal-backdrop.open .auth-shell {
+      animation: modalLiquidIn 320ms var(--ease-smooth);
+    }
+
+    @keyframes backdropFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalLiquidIn {
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .modal-card, .auth-shell {
+      background: linear-gradient(155deg, rgba(28, 20, 58, 0.82) 0%, rgba(13, 10, 29, 0.9) 100%);
+      border: 1px solid rgba(216, 180, 254, 0.38);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78), 0 0 44px rgba(139, 92, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(32px) saturate(195%);
+      -webkit-backdrop-filter: blur(32px) saturate(195%);
+    }
+
+    .auth-panel-form, .auth-overlay-wrap, .auth-overlay-track {
+      transition-duration: 380ms;
+      transition-timing-function: var(--spring);
+    }
+
+    /* Smooth Calendar Cells & Session Rows */
+    .cal-cell {
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 280ms var(--ease-smooth);
+    }
+
+    .cal-cell:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .cal-cell:active {
+      transform: scale(0.94);
+    }
+
+    .session-row {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 280ms var(--ease-smooth);
+    }
+
+    .session-row:hover {
+      transform: translateX(3px);
+      background: rgba(168, 85, 247, 0.11);
+      border-color: rgba(216, 180, 254, 0.38);
+    }
+
+    .week-bar-fill {
+      transition: transform 360ms var(--ease-smooth);
+    }
+
+    .toast {
+      background: linear-gradient(145deg, rgba(30, 22, 62, 0.86), rgba(14, 11, 30, 0.92));
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .liquid-orb, .progress-fill::after, .badge.running .badge-dot {
+        animation: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="liquid-bg-orbs" aria-hidden="true">
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="liquid-orb orb-3"></div>
+  </div>
   <div class="app-shell">
     <!-- Desktop Sidebar -->
     <aside class="sidebar" aria-label="Main navigation">
@@ -2590,23 +3019,28 @@
       </footer>
     </main>
 
-    <!-- Mobile Bottom Navigation -->
-    <nav class="bottom-nav" aria-label="Mobile navigation">
-      <button class="bottom-nav-btn active" data-view="home" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
-        Home
+    <!-- Mobile Bottom Navigation (iOS Liquid Glass Floating Pill) -->
+    <nav class="bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+      <span class="bottom-nav-capsule" id="bottomNavCapsule" aria-hidden="true"></span>
+
+      <button class="bottom-nav-btn active" data-view="home" type="button" aria-label="Home">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.64 2.46a1 1 0 0 0-1.28 0l-9 7.5A1 1 0 0 0 3 11.73h1V20a2 2 0 0 0 2 2h4.25a.75.75 0 0 0 .75-.75V16a1 1 0 0 1 1-1h0a1 1 0 0 1 1 1v5.25c0 .41.34.75.75.75H18a2 2 0 0 0 2-2v-8.27h1a1 1 0 0 0 .64-1.77l-9-7.5z"/></svg>
       </button>
-      <button class="bottom-nav-btn" data-view="calendar" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        Calendar
+
+      <button class="bottom-nav-btn" data-view="calendar" type="button" aria-label="Calendar">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zm15 9v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8h20z"/></svg>
       </button>
-      <button class="bottom-nav-btn" data-view="sessions" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-        Sessions
+
+      <button class="bottom-nav-btn" data-view="sessions" type="button" aria-label="Sessions">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5a1 1 0 1 0-2 0v5c0 .35.19.68.49.86l3.5 2.1a1 1 0 1 0 1.02-1.72L13 11.43V7z"/></svg>
       </button>
-      <button class="bottom-nav-btn" data-view="settings" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        Settings
+
+      <button class="bottom-nav-btn" data-view="settings" type="button" aria-label="Settings">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.32 2.25a1.75 1.75 0 0 1 3.36 0l.26 1.01a1.75 1.75 0 0 0 2.38 1.18l.95-.44a1.75 1.75 0 0 1 2.38 2.38l-.44.95a1.75 1.75 0 0 0 1.18 2.38l1.01.26a1.75 1.75 0 0 1 0 3.36l-1.01.26a1.75 1.75 0 0 0-1.18 2.38l.44.95a1.75 1.75 0 0 1-2.38 2.38l-.95-.44a1.75 1.75 0 0 0-2.38 1.18l-.26 1.01a1.75 1.75 0 0 1-3.36 0l-.26-1.01a1.75 1.75 0 0 0-2.38-1.18l-.95.44a1.75 1.75 0 0 1-2.38-2.38l.44-.95a1.75 1.75 0 0 0-1.18-2.38l-1.01-.26a1.75 1.75 0 0 1 0-3.36l1.01-.26a1.75 1.75 0 0 0 1.18-2.38l-.44-.95a1.75 1.75 0 0 1 2.38-2.38l.95.44a1.75 1.75 0 0 0 2.38-1.18l.26-1.01zM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5z"/></svg>
       </button>
     </nav>
   </div>
@@ -3733,7 +4167,7 @@
         const goalH = Math.floor(state.settings.dailyGoalMinutes / 60);
         const goalM = state.settings.dailyGoalMinutes % 60;
         document.getElementById('valGoalBadge').textContent = goalM > 0 ? (goalH + 'h ' + goalM + 'm') : (goalH + 'h');
-        document.getElementById('goalProgressFill').style.width = pctBar + '%';
+        document.getElementById('goalProgressFill').style.transform = 'scaleX(' + (pctBar / 100).toFixed(4) + ')';
         document.getElementById('goalProgressBarAria').setAttribute('aria-valuenow', String(pctBar));
         document.getElementById('valGoalPct').textContent = pctRaw + '%';
         document.getElementById('valGoalDone').textContent = formatDurationHuman(todayTotalMs);
@@ -3756,13 +4190,19 @@
 
         document.getElementById('valWeeklyTotal').textContent = formatDurationHuman(weeklyTotalMs);
 
+        state._liveBase = {
+          todaySavedMs: dailyMap[todayKey] || 0,
+          weekOtherDaysMs: weeklyTotalMs - todayTotalMs,
+          maxDayMs: maxDayMs
+        };
+
         const weekBarsEl = document.getElementById('weeklyBarsGrid');
         weekBarsEl.innerHTML = weekData.map(function (item) {
-          const hPct = item.ms > 0 ? Math.max(8, Math.round((item.ms / maxDayMs) * 100)) : 0;
+          const scaleY = item.ms > 0 ? Math.max(0.08, Math.min(1, item.ms / maxDayMs)) : 0;
           const shortDur = item.ms > 0 ? formatDurationHuman(item.ms) : '0m';
           return '<button type="button" class="week-bar-col' + (item.isToday ? ' is-today' : '') + '" data-open-day="' + item.dateKey + '" title="' + item.dayLabel + ': ' + shortDur + '">' +
-            '<span class="week-bar-val">' + shortDur + '</span>' +
-            '<div class="week-bar-track"><div class="week-bar-fill" style="height:' + hPct + '%"></div></div>' +
+            '<span class="week-bar-val"' + (item.isToday ? ' id="todayWeekBarVal"' : '') + '>' + shortDur + '</span>' +
+            '<div class="week-bar-track"><div class="week-bar-fill"' + (item.isToday ? ' id="todayWeekBarFill"' : '') + ' style="transform:scaleY(' + scaleY.toFixed(4) + ')"></div></div>' +
             '<span class="week-bar-day">' + item.dayLabel + '</span>' +
           '</button>';
         }).join('');
@@ -4274,14 +4714,18 @@
         setTimeout(function () {
           el.style.opacity = '0';
           el.style.transform = 'translateY(-6px)';
-          el.style.transition = 'all 0.2s ease';
+          el.style.transition = 'transform 260ms cubic-bezier(0.32, 0.72, 0, 1), opacity 260ms cubic-bezier(0.32, 0.72, 0, 1)';
           setTimeout(function () {
             if (el.parentNode) el.parentNode.removeChild(el);
           }, 220);
         }, 3200);
       }
 
+      const TAB_ORDER = ['home', 'calendar', 'sessions', 'settings'];
+
       function switchView(viewName) {
+        const prevIdx = Math.max(0, TAB_ORDER.indexOf(state.activeView));
+        const nextIdx = Math.max(0, TAB_ORDER.indexOf(viewName));
         state.activeView = viewName;
         document.querySelectorAll('.view-section').forEach(function (sec) {
           sec.classList.toggle('active', sec.id === 'view-' + viewName);
@@ -4289,6 +4733,11 @@
         document.querySelectorAll('[data-view]').forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
         });
+        const navEl = document.getElementById('mobileBottomNav');
+        const capEl = document.getElementById('bottomNavCapsule');
+        if (navEl && capEl) {
+          navEl.style.setProperty('--active-idx', String(nextIdx));
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -4349,6 +4798,48 @@
       /* =====================================================================
          15. HEARTBEAT TICK LOOP (1s UI REFRESH, INDEPENDENT OF TIME CALC)
          ===================================================================== */
+      function updateRunningTickUI(now) {
+        const elapsed = getCurrentElapsedMs(now);
+        const formatted = formatHHMMSS(elapsed);
+        const timerEl = document.getElementById('timerDisplay');
+        if (timerEl && timerEl.textContent !== formatted) {
+          timerEl.textContent = formatted;
+        }
+        document.title = formatted + ' • Study Time Counter';
+
+        const base = state._liveBase;
+        if (!base) return;
+        const todayTotalMs = base.todaySavedMs + elapsed;
+        const todayHuman = formatDurationHuman(todayTotalMs);
+        const heroTot = document.getElementById('todayTotalHero');
+        if (heroTot && heroTot.textContent !== todayHuman) {
+          heroTot.textContent = todayHuman;
+          const sideTot = document.getElementById('sidebarTodayTotal');
+          if (sideTot) sideTot.textContent = todayHuman;
+
+          const goalMs = Math.max(60000, state.settings.dailyGoalMinutes * 60000);
+          const pctRaw = Math.round((todayTotalMs / goalMs) * 100);
+          const pctBar = Math.min(100, pctRaw);
+          const remMs = Math.max(0, goalMs - todayTotalMs);
+          document.getElementById('goalProgressFill').style.transform = 'scaleX(' + (pctBar / 100).toFixed(4) + ')';
+          document.getElementById('goalProgressBarAria').setAttribute('aria-valuenow', String(pctBar));
+          document.getElementById('valGoalPct').textContent = pctRaw + '%';
+          document.getElementById('valGoalDone').textContent = todayHuman;
+          document.getElementById('valGoalRem').textContent = remMs === 0 ? 'Goal Reached!' : formatDurationHuman(remMs);
+
+          const weeklyTotalMs = base.weekOtherDaysMs + todayTotalMs;
+          document.getElementById('valWeeklyTotal').textContent = formatDurationHuman(weeklyTotalMs);
+          const barVal = document.getElementById('todayWeekBarVal');
+          const barFill = document.getElementById('todayWeekBarFill');
+          if (barVal) barVal.textContent = todayHuman;
+          if (barFill) {
+            const maxMs = Math.max(base.maxDayMs, todayTotalMs);
+            const scaleY = todayTotalMs > 0 ? Math.max(0.08, Math.min(1, todayTotalMs / maxMs)) : 0;
+            barFill.style.transform = 'scaleY(' + scaleY.toFixed(4) + ')';
+          }
+        }
+      }
+
       function startTickLoop() {
         if (state.tickIntervalId !== null) {
           clearInterval(state.tickIntervalId);
@@ -4365,8 +4856,9 @@
 
           if (state.timer.status === 'running') {
             checkIdleTimeout(now);
-            renderTimerUI();
-            renderDashboardStats();
+            if (state.timer.status === 'running') {
+              updateRunningTickUI(now);
+            }
           } else if (state.timer.status === 'idle_paused') {
             updateIdleModalLive();
           }
