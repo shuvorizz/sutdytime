@@ -1,0 +1,9 @@
+# Never upload personal study backup files to GitHub
+study-backup-*.json
+*backup*.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
