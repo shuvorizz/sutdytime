@@ -8,6 +8,6 @@ window.STUDY_COUNTER_FIREBASE_CONFIG = {
 
 // Spotify OAuth 2.0 (PKCE) config — paste your Client ID from Spotify Developer Dashboard:
 window.STUDY_COUNTER_SPOTIFY_CONFIG = {
-  clientId: "f44ee09ee94142aeb5c72a606e1b016e",
+  clientId: "257df80698744932bf08ca7cef53197f",
   redirectUri: window.location.origin + window.location.pathname
 };
