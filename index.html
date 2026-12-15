@@ -4448,6 +4448,7 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="./firebase-config.js"></script>
+  <script src="./anti-cheat.js"></script>
   <script>
     (function () {
       'use strict';
@@ -5076,6 +5077,10 @@
         // Reset active session state; discard all unconfirmed pending time without syncing
         state.timer = cloneObj(DEFAULT_TIMER);
         persistTimer();
+        if (window.StudyAntiCheat) {
+          window.StudyAntiCheat.releaseTabLease();
+          window.StudyAntiCheat.registerActiveDeviceSession(null);
+        }
         exitFocusFullscreen();
         closeModal('confirmStudyModal');
         closeModal('idleModal');
@@ -5173,7 +5178,33 @@
           const endMs = now;
           const startMs = Math.max(state.timer.originalStartMs || 0, endMs - pendingMs);
           const idPrefix = state.timer.sessionId + '_chk_' + seq;
-          const segments = splitSessionByMidnight(startMs, endMs, 'Confirmed checkpoint #' + seq, idPrefix);
+          let acResult = { allowed: true, status: 'VERIFIED' };
+          if (window.StudyAntiCheat) {
+            const integ = window.StudyAntiCheat.verifySessionIntegrity(state.timer, state.cloud.uid || 'guest');
+            if (!integ.valid) {
+              showToast('Session integrity error: ' + (integ.reasons[0] || 'Invalid session.'), 'error');
+              return;
+            }
+            acResult = window.StudyAntiCheat.validateCheckpointSubmission({
+              uid: state.cloud.uid || null,
+              sessionId: state.timer.sessionId,
+              checkpointSeq: seq,
+              startMs: startMs,
+              endMs: endMs,
+              nowMs: now,
+              expectedSegmentPrefix: idPrefix
+            });
+            if (!acResult.allowed) {
+              showToast('Checkpoint blocked (' + acResult.status + '): ' + acResult.reason, 'error');
+              return;
+            }
+          }
+          const segments = splitSessionByMidnight(startMs, endMs, 'Confirmed checkpoint #' + seq, idPrefix)
+            .map(function (seg) {
+              seg.integrityStatus = acResult.status || 'VERIFIED';
+              if (acResult.idempotencyKey) seg.idempotencyKey = acResult.idempotencyKey;
+              return seg;
+            });
 
           if (segments.length > 0) {
             upsertLocalSessionsIdempotent(segments);
@@ -5255,6 +5286,13 @@
 
         if (state.timer.status === 'idle') {
           const newSessionId = 'sess_' + now.toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          if (window.StudyAntiCheat) {
+            const lease = window.StudyAntiCheat.acquireTabLease(newSessionId);
+            if (!lease.acquired) {
+              showToast('Another browser tab already has an active study session for this account.', 'error');
+              return;
+            }
+          }
           state.timer = cloneObj(DEFAULT_TIMER);
           state.timer.sessionId = newSessionId;
           state.timer.status = 'running';
@@ -5264,6 +5302,11 @@
           state.timer.segmentStartMs = now;
           state.timer.lastConfirmedWallMs = now;
           state.timer.nextPromptElapsedMs = getFirstConfirmIntervalMs();
+          if (window.StudyAntiCheat) {
+            window.StudyAntiCheat.createSessionSeal(state.timer, state.cloud.uid || 'guest');
+            window.StudyAntiCheat.resetClockAnchors(now);
+            window.StudyAntiCheat.registerActiveDeviceSession(newSessionId);
+          }
         } else if (state.timer.status === 'paused') {
           // Resuming from manual pause preserves originalStartMs and immutable absoluteExpirationMs
           state.timer.status = 'running';
@@ -5316,7 +5359,28 @@
             const endMs = now;
             const startMs = Math.max(state.timer.originalStartMs || 0, endMs - remainingPendingMs);
             const idPrefix = (state.timer.sessionId || generateId()) + '_final';
-            const segments = splitSessionByMidnight(startMs, endMs, '', idPrefix);
+            let acFinal = { allowed: true, status: 'VERIFIED' };
+            if (window.StudyAntiCheat) {
+              acFinal = window.StudyAntiCheat.validateCheckpointSubmission({
+                uid: state.cloud.uid || null,
+                sessionId: state.timer.sessionId,
+                checkpointSeq: 'final',
+                startMs: startMs,
+                endMs: endMs,
+                nowMs: now,
+                expectedSegmentPrefix: idPrefix
+              });
+            }
+            const segments = acFinal.allowed
+              ? splitSessionByMidnight(startMs, endMs, '', idPrefix).map(function (seg) {
+                  seg.integrityStatus = acFinal.status || 'VERIFIED';
+                  if (acFinal.idempotencyKey) seg.idempotencyKey = acFinal.idempotencyKey;
+                  return seg;
+                })
+              : [];
+            if (!acFinal.allowed) {
+              showToast('Final segment rejected (' + acFinal.status + '): ' + acFinal.reason, 'error');
+            }
             if (segments.length > 0) {
               upsertLocalSessionsIdempotent(segments);
               queueSessionUpserts(segments);
@@ -5335,6 +5399,10 @@
 
           state.timer = cloneObj(DEFAULT_TIMER);
           persistTimer();
+          if (window.StudyAntiCheat) {
+            window.StudyAntiCheat.releaseTabLease();
+            window.StudyAntiCheat.registerActiveDeviceSession(null);
+          }
           exitFocusFullscreen();
           closeModal('confirmStudyModal');
           closeModal('idleModal');
@@ -6289,6 +6357,7 @@
               return;
             }
             if (state.timer.status === 'running') {
+              if (window.StudyAntiCheat) window.StudyAntiCheat.checkClockIntegrity(now);
               checkPeriodicConfirmationDue(now);
               if (state.timer.status === 'running') {
                 updateRunningTickUI(now);
@@ -6613,7 +6682,7 @@
 
           upsertIds.forEach(function (id) {
             const s = state.queue.upserts[id];
-            if (!s) return;
+            if (!s || s.integrityStatus === 'INVALID') return;
             batch.set(userRef.collection('sessions').doc(id), {
               id: s.id,
               dateKey: s.dateKey,
@@ -6621,6 +6690,7 @@
               endMs: s.endMs,
               durationMs: s.durationMs,
               note: s.note || '',
+              integrityStatus: s.integrityStatus || 'VERIFIED',
               updatedAt: s.updatedAt || Date.now(),
               deleted: false
             }, { merge: true });
@@ -7982,6 +8052,32 @@
         } catch (e) {}
 
         loadAllState(cachedUid || null);
+        if (window.StudyAntiCheat) {
+          window.StudyAntiCheat.init({
+            getUid: function () { return state.cloud.uid; },
+            getExpiredMap: function () { return state.expiredSessionIds; },
+            getSessions: function () { return state.sessions; },
+            getTimer: function () { return state.timer; },
+            getDb: function () { return fbDb; },
+            onRemoteSessionSync: function () {
+              loadAllState(state.cloud.uid);
+              renderAll();
+            },
+            onSessionRevoked: function () {
+              state.timer = cloneObj(DEFAULT_TIMER);
+              persistTimer();
+              renderAll();
+              showToast('This device session was revoked from account security.', 'error');
+            }
+          });
+          if (state.timer.status !== 'idle') {
+            const bootInteg = window.StudyAntiCheat.verifySessionIntegrity(state.timer, state.cloud.uid || 'guest');
+            if (!bootInteg.valid) {
+              state.timer = cloneObj(DEFAULT_TIMER);
+              persistTimer();
+            }
+          }
+        }
         bindEvents();
         renderAll();
         startTickLoop();
