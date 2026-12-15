@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-time-counter-v12';
+const CACHE_NAME = 'study-time-counter-v13';
 const APP_ASSETS = [
   './',
   './index.html',

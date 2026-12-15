@@ -3116,6 +3116,307 @@
       color: var(--text-secondary);
     }
 
+    /* =====================================================================
+       SMART STUDY SESSION, PERIODIC CONFIRMATION & LEADERBOARD UPGRADES
+       ===================================================================== */
+    .badge.pending-warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      cursor: pointer;
+      animation: pendingPulse 2.2s ease-in-out infinite;
+    }
+
+    .badge.pending-warn:hover {
+      background: rgba(245, 158, 11, 0.26);
+      border-color: rgba(251, 191, 36, 0.7);
+      transform: translateY(-1px);
+    }
+
+    @keyframes pendingPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.28); }
+      50% { box-shadow: 0 0 14px 2px rgba(245, 158, 11, 0.22); }
+    }
+
+    .smart-session-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .smart-session-panel.visible {
+      display: block;
+    }
+
+    .smart-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .smart-metric-cell {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .smart-metric-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .smart-metric-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .smart-metric-val.is-confirmed { color: #34d399; }
+    .smart-metric-val.is-pending { color: #fbbf24; }
+    .smart-metric-val.is-synced { color: #60a5fa; }
+    .smart-metric-val.is-deadline-soon { color: #f87171; }
+
+    .smart-deadline-bar-wrap {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .smart-deadline-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .smart-deadline-chip.danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(248, 113, 113, 0.42);
+      color: #fca5a5;
+    }
+
+    .confirm-study-card {
+      border: 1px solid rgba(168, 85, 247, 0.36);
+      background: linear-gradient(155deg, rgba(28, 19, 54, 0.92), rgba(14, 17, 36, 0.94));
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 36px rgba(168, 85, 247, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .confirm-study-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .confirm-stat-box {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: center;
+    }
+
+    .confirm-stat-box .cs-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .confirm-stat-box .cs-value {
+      margin-top: 3px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .confirm-study-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .expired-modal-card {
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: linear-gradient(155deg, rgba(48, 16, 28, 0.94), rgba(15, 14, 28, 0.95));
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68), 0 0 36px rgba(239, 68, 68, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .expired-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .lb-my-rank-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(168, 85, 247, 0.11);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      font-size: 0.82rem;
+    }
+
+    .lb-my-rank-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .lb-my-rank-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Compact Hero Timer Card on Mobile so Spotify Card stays visible above the fold */
+    @media (max-width: 767px) {
+      .home-col-left {
+        gap: 10px;
+      }
+
+      .card-hero {
+        padding: 12px 14px;
+      }
+
+      .hero-top {
+        gap: 8px;
+      }
+
+      .hero-prompt {
+        font-size: 0.95rem;
+      }
+
+      .status-badges {
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .card-hero .badge {
+        padding: 3px 8px;
+        font-size: 0.68rem;
+      }
+
+      .timer-display-wrap {
+        padding: 8px 4px 6px;
+      }
+
+      .timer-digits {
+        font-size: clamp(2.15rem, 9.8vw, 2.85rem);
+      }
+
+      .today-live-bar {
+        margin-top: 6px;
+        padding: 3px 11px;
+        font-size: 0.76rem;
+      }
+
+      .timer-controls {
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .btn-control {
+        min-height: 40px;
+        padding: 9px 10px;
+        font-size: 0.86rem;
+      }
+
+      .smart-session-panel {
+        margin-top: 8px;
+        padding: 8px 10px;
+        border-radius: 13px;
+      }
+
+      .smart-telemetry-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .smart-metric-cell {
+        padding: 5px 7px;
+        border-radius: 9px;
+      }
+
+      .smart-metric-label {
+        font-size: 0.61rem;
+      }
+
+      .smart-metric-val {
+        font-size: 0.79rem;
+      }
+
+      .smart-deadline-bar-wrap {
+        margin-top: 6px;
+        gap: 6px;
+        font-size: 0.69rem;
+      }
+
+      .smart-deadline-chip {
+        padding: 3px 8px;
+      }
+
+      .hero-secondary-row {
+        margin-top: 4px;
+        min-height: 0;
+      }
+
+      .spotify-card {
+        padding: 12px 14px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -3229,7 +3530,8 @@
 
               <div class="status-badges">
                 <span class="badge" id="timerStateBadge"><span class="badge-dot"></span><span id="timerStateText">Ready</span></span>
-                <span class="badge idle-on" id="idleModeBadge">Idle Pause: 5m</span>
+                <span class="badge idle-on" id="idleModeBadge">Check-in: 120m</span>
+                <button class="badge pending-warn" id="pendingConfirmBadge" type="button" style="display:none;" title="Click to confirm and sync pending study time">Pending Confirmation</button>
                 <button class="badge" id="heroCloudBadge" type="button" style="cursor:pointer;">Guest (Local)</button>
               </div>
 
@@ -3254,6 +3556,27 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg>
                   Stop
                 </button>
+              </div>
+
+              <div class="smart-session-panel" id="smartSessionPanel" aria-live="polite">
+                <div class="smart-telemetry-grid">
+                  <div class="smart-metric-cell">
+                    <span class="smart-metric-label">Confirmed</span>
+                    <span class="smart-metric-val is-confirmed" id="valSessionConfirmed">0m</span>
+                  </div>
+                  <div class="smart-metric-cell">
+                    <span class="smart-metric-label">Pending</span>
+                    <span class="smart-metric-val is-pending" id="valSessionPending">0m</span>
+                  </div>
+                  <div class="smart-metric-cell">
+                    <span class="smart-metric-label">Synced</span>
+                    <span class="smart-metric-val is-synced" id="valSessionSynced">0m</span>
+                  </div>
+                </div>
+                <div class="smart-deadline-bar-wrap">
+                  <span class="smart-deadline-chip" id="valNextCheckinChip">Next check-in: <strong id="valNextCheckin">--:--</strong></span>
+                  <span class="smart-deadline-chip" id="valDeadlineChip">6h Deadline: <strong id="valSessionDeadline">06:00:00</strong></span>
+                </div>
               </div>
 
               <div class="hero-secondary-row">
@@ -3506,6 +3829,10 @@
             <button class="lb-seg-btn" id="btnLbWeek" data-lb-period="week" role="tab" aria-selected="false" type="button">This week</button>
           </div>
 
+          <div class="lb-my-rank-bar" id="lbMyRankBar" style="display:none;">
+            <div class="lb-my-rank-left" id="lbMyRankLeft">Your Rank: —</div>
+            <div class="lb-my-rank-right" id="lbMyRankRight">Confirmed &amp; Synced: 0m</div>
+          </div>
           <div id="lbPodiumContainer"></div>
           <div class="lb-list" id="lbListContainer"></div>
         </div>
@@ -3559,19 +3886,23 @@
 
             <div class="setting-row">
               <div class="setting-info">
-                <h4>Idle Detection Threshold</h4>
-                <p>Auto-pause after inactivity while page is visible (minutes)</p>
+                <h4>Periodic Confirmation Interval</h4>
+                <p>First check-in prompt interval (repeats every 60m; strict 6h max deadline)</p>
               </div>
               <div class="goal-inputs">
-                <input type="number" class="input-field" id="setIdleMinutes" min="1" max="120" step="1" aria-label="Idle minutes">
-                <span style="font-size:0.82rem;color:var(--text-secondary);">min</span>
+                <select class="input-field" id="setConfirmInterval" aria-label="Confirmation interval" style="width:auto;min-width:118px;">
+                  <option value="60">60 min (1h)</option>
+                  <option value="90">90 min (1.5h)</option>
+                  <option value="120">120 min (2h)</option>
+                </select>
+                <input type="hidden" id="setIdleMinutes" value="5">
               </div>
             </div>
 
             <div class="setting-row">
               <div class="setting-info">
                 <h4>Offline Study Mode</h4>
-                <p>Disable idle detection completely (great for textbook/paper study)</p>
+                <p>Continuous study focus badge (timer never auto-pauses on tab or screen lock)</p>
               </div>
               <button class="switch-btn" id="setOfflineToggle" role="switch" aria-checked="false" type="button" aria-label="Toggle Offline Study Mode">
                 <span class="toggle-track" style="display:block;"></span>
@@ -3742,6 +4073,59 @@
         <p style="font-size:0.74rem;color:var(--text-muted);text-align:center;">
           KEEP includes the idle gap and resumes. DISCARD excludes it and resumes from active time.
         </p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL 1B: PERIODIC STUDY CONFIRMATION POPUP (LIQUID GLASS) -->
+  <div class="modal-backdrop" id="confirmStudyModal" role="dialog" aria-modal="true" aria-labelledby="confirmStudyTitle">
+    <div class="modal-card confirm-study-card">
+      <div class="modal-header">
+        <div class="modal-title" id="confirmStudyTitle">Are you still studying?</div>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.5;">
+          Your study timer is still running. Confirm your progress to sync your accumulated study time.
+        </p>
+        <div class="confirm-study-stats">
+          <div class="confirm-stat-box">
+            <div class="cs-label">Pending To Sync</div>
+            <div class="cs-value" id="confirmModalPending" style="color:#fbbf24;">00:00:00</div>
+          </div>
+          <div class="confirm-stat-box">
+            <div class="cs-label">6h Deadline Left</div>
+            <div class="cs-value" id="confirmModalDeadline" style="color:#c084fc;">06:00:00</div>
+          </div>
+        </div>
+        <p style="font-size:0.76rem;color:var(--text-muted);text-align:center;" id="confirmModalSubnote">
+          Timer continues running uninterrupted. Already confirmed: 0m.
+        </p>
+        <div class="confirm-study-actions">
+          <button class="btn btn-primary" id="btnConfirmStudyYes" type="button" style="width:100%;justify-content:center;">YES, CONFIRM &amp; SYNC</button>
+          <button class="btn btn-secondary" id="btnConfirmStudyLater" type="button" style="width:100%;justify-content:center;">REMIND ME LATER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1C: SESSION EXPIRED (6-HOUR STRICT DEADLINE) -->
+  <div class="modal-backdrop" id="sessionExpiredModal" role="dialog" aria-modal="true" aria-labelledby="sessionExpiredTitle">
+    <div class="modal-card expired-modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="expired-badge-pill">6-Hour Deadline Reached</div>
+          <div class="modal-title" id="sessionExpiredTitle">SESSION EXPIRED</div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.88rem;color:var(--text-primary);line-height:1.55;">
+          Your study session was not confirmed within 6 hours. All unconfirmed study time has been cancelled.
+        </p>
+        <p style="font-size:0.8rem;color:var(--text-secondary);line-height:1.45;margin-top:8px;" id="sessionExpiredProtectionNote"></p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnSessionExpiredOk" type="button" data-close-modal="sessionExpiredModal">Understood</button>
       </div>
     </div>
   </div>
@@ -4081,6 +4465,9 @@
         return uid ? ('stc_u_' + uid + '_') : 'stc_guest_';
       }
 
+      const SESSION_MAX_DURATION_MS = 6 * 60 * 60 * 1000; // Strict immutable 6-hour maximum deadline
+      const REPEAT_CONFIRM_INTERVAL_MS = 60 * 60 * 1000;  // 60-minute repeat confirmation checkpoints
+
       function getActiveKeys(uid) {
         const p = getNamespacePrefix(uid !== undefined ? uid : state.cloud.uid);
         return {
@@ -4088,22 +4475,36 @@
           SETTINGS: p + 'settings_v2',
           TIMER: p + 'timer_v2',
           QUEUE: p + 'queue_v2',
-          SPOTIFY: p + 'spotify_v1'
+          SPOTIFY: p + 'spotify_v1',
+          EXPIRED: p + 'expired_sessions_v1'
         };
       }
 
       const DEFAULT_SETTINGS = {
-        dailyGoalMinutes: 240,   // 4 hours default
-        idleThresholdMinutes: 5, // 5 minutes default
+        dailyGoalMinutes: 240,        // 4 hours default
+        idleThresholdMinutes: 5,      // Legacy field kept for backward compatibility
+        confirmIntervalMinutes: 120,  // Default 120m first checkpoint (60 / 90 / 120 selectable)
         offlineMode: false,
         soundEnabled: true
       };
 
       const DEFAULT_TIMER = {
-        status: 'idle',          // 'idle' | 'running' | 'paused' | 'idle_paused'
-        sessionStartMs: null,
+        sessionId: null,
+        status: 'idle',               // 'idle' | 'running' | 'paused'
+        originalStartMs: null,        // Immutable original start timestamp
+        absoluteExpirationMs: null,   // Immutable originalStartMs + 6 hours
+        sessionStartMs: null,         // Alias for backward compatibility
         segmentStartMs: null,
-        accumulatedMs: 0,
+        accumulatedMs: 0,             // Total tracked ms across completed segments
+        confirmedMs: 0,               // Cumulative study ms confirmed by user
+        syncedMs: 0,                  // Cumulative study ms successfully synced to cloud
+        lastConfirmedAtMs: null,
+        lastConfirmedWallMs: null,
+        nextPromptElapsedMs: null,    // Elapsed ms threshold for next confirmation popup
+        promptVisible: false,
+        dismissedCount: 0,
+        checkpointSeq: 0,
+        confirmedCheckpoints: [],     // [{ id, seq, startMs, endMs, durationMs, sessionIds, syncStatus }]
         idleStartMs: null
       };
 
@@ -4291,6 +4692,8 @@
         lastActivityEventMs: 0,
         lastRenderedDateKey: getLocalDateKey(nowInit),
         isStopping: false,
+        isConfirmingCheckpoint: false,
+        expiredSessionIds: {},
         pendingImportData: null,
         cloud: {
           uid: null,
@@ -4305,6 +4708,10 @@
         leaderboard: {
           period: 'today',
           entries: [],
+          allEntriesCount: 0,
+          myRank: null,
+          myScoreMs: 0,
+          requestSeq: 0,
           loading: false,
           error: null
         },
@@ -4333,6 +4740,10 @@
         if (Number.isFinite(idle) && idle >= 1 && idle <= 180) {
           s.idleThresholdMinutes = Math.round(idle);
         }
+        const ci = Number(raw.confirmIntervalMinutes);
+        if (ci === 60 || ci === 90 || ci === 120) {
+          s.confirmIntervalMinutes = ci;
+        }
         if (typeof raw.offlineMode === 'boolean') s.offlineMode = raw.offlineMode;
         if (typeof raw.soundEnabled === 'boolean') s.soundEnabled = raw.soundEnabled;
         return s;
@@ -4359,27 +4770,63 @@
         };
       }
 
-      function sanitizeTimer(raw) {
+      function getFirstConfirmIntervalMs() {
+        const mins = Number(state.settings && state.settings.confirmIntervalMinutes) || 120;
+        return Math.max(1, mins) * 60 * 1000;
+      }
+
+      function sanitizeTimer(raw, expiredMap) {
         const t = cloneObj(DEFAULT_TIMER);
         if (!raw || typeof raw !== 'object') return t;
         const validStatuses = ['idle', 'running', 'paused', 'idle_paused'];
         if (!validStatuses.includes(raw.status)) return t;
-        t.status = raw.status;
+        // Never restore legacy idle_paused as auto-paused; convert safely to paused
+        t.status = raw.status === 'idle_paused' ? 'paused' : raw.status;
+        if (t.status === 'idle') return cloneObj(DEFAULT_TIMER);
+
+        t.sessionId = (typeof raw.sessionId === 'string' && raw.sessionId.trim())
+          ? raw.sessionId.trim()
+          : ('sess_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8));
+
+        // Block recovery of any previously EXPIRED session
+        if (expiredMap && expiredMap[t.sessionId]) {
+          return cloneObj(DEFAULT_TIMER);
+        }
+
         t.accumulatedMs = Number.isFinite(Number(raw.accumulatedMs)) && Number(raw.accumulatedMs) >= 0
           ? Math.round(Number(raw.accumulatedMs))
           : 0;
-        t.sessionStartMs = Number.isFinite(Number(raw.sessionStartMs)) ? Math.round(Number(raw.sessionStartMs)) : null;
+        const origStart = Number.isFinite(Number(raw.originalStartMs))
+          ? Math.round(Number(raw.originalStartMs))
+          : (Number.isFinite(Number(raw.sessionStartMs)) ? Math.round(Number(raw.sessionStartMs)) : null);
+        t.originalStartMs = origStart;
+        t.sessionStartMs = origStart;
+        t.absoluteExpirationMs = Number.isFinite(Number(raw.absoluteExpirationMs))
+          ? Math.round(Number(raw.absoluteExpirationMs))
+          : (origStart !== null ? origStart + SESSION_MAX_DURATION_MS : null);
         t.segmentStartMs = Number.isFinite(Number(raw.segmentStartMs)) ? Math.round(Number(raw.segmentStartMs)) : null;
-        t.idleStartMs = Number.isFinite(Number(raw.idleStartMs)) ? Math.round(Number(raw.idleStartMs)) : null;
+        t.confirmedMs = Number.isFinite(Number(raw.confirmedMs)) && Number(raw.confirmedMs) >= 0
+          ? Math.round(Number(raw.confirmedMs))
+          : 0;
+        t.syncedMs = Number.isFinite(Number(raw.syncedMs)) && Number(raw.syncedMs) >= 0
+          ? Math.round(Number(raw.syncedMs))
+          : 0;
+        t.lastConfirmedAtMs = Number.isFinite(Number(raw.lastConfirmedAtMs)) ? Math.round(Number(raw.lastConfirmedAtMs)) : null;
+        t.lastConfirmedWallMs = Number.isFinite(Number(raw.lastConfirmedWallMs)) ? Math.round(Number(raw.lastConfirmedWallMs)) : origStart;
+        t.nextPromptElapsedMs = Number.isFinite(Number(raw.nextPromptElapsedMs)) && Number(raw.nextPromptElapsedMs) > 0
+          ? Math.round(Number(raw.nextPromptElapsedMs))
+          : getFirstConfirmIntervalMs();
+        t.promptVisible = Boolean(raw.promptVisible);
+        t.dismissedCount = Number.isFinite(Number(raw.dismissedCount)) ? Math.max(0, Math.round(Number(raw.dismissedCount))) : 0;
+        t.checkpointSeq = Number.isFinite(Number(raw.checkpointSeq)) ? Math.max(0, Math.round(Number(raw.checkpointSeq))) : 0;
+        t.confirmedCheckpoints = Array.isArray(raw.confirmedCheckpoints) ? raw.confirmedCheckpoints.slice(0, 64) : [];
+        t.idleStartMs = null;
 
         // Consistency guard
         if (t.status === 'running' && !t.segmentStartMs) {
           t.status = t.accumulatedMs > 0 ? 'paused' : 'idle';
         }
-        if (t.status === 'idle_paused' && !t.idleStartMs) {
-          t.status = t.accumulatedMs > 0 ? 'paused' : 'idle';
-        }
-        if (t.status === 'idle') {
+        if (t.status === 'idle' || !t.originalStartMs || !t.absoluteExpirationMs) {
           return cloneObj(DEFAULT_TIMER);
         }
         return t;
@@ -4400,6 +4847,11 @@
         } catch (err) {}
       }
 
+      function persistExpiredSessions() {
+        const keys = getActiveKeys();
+        safeWriteJSON(keys.EXPIRED, state.expiredSessionIds);
+      }
+
       function loadAllState(uidOverride) {
         migrateLegacyGuestDataIfNeeded();
         const keys = getActiveKeys(uidOverride !== undefined ? uidOverride : state.cloud.uid);
@@ -4410,7 +4862,9 @@
         sortSessionsDesc();
 
         state.settings = sanitizeSettings(safeReadJSON(keys.SETTINGS, DEFAULT_SETTINGS));
-        state.timer = sanitizeTimer(safeReadJSON(keys.TIMER, DEFAULT_TIMER));
+        const rawExpired = safeReadJSON(keys.EXPIRED, {});
+        state.expiredSessionIds = rawExpired && typeof rawExpired === 'object' ? rawExpired : {};
+        state.timer = sanitizeTimer(safeReadJSON(keys.TIMER, DEFAULT_TIMER), state.expiredSessionIds);
         const rawQ = safeReadJSON(keys.QUEUE, { upserts: {}, deletes: {}, settingsDirty: false });
         state.queue = {
           upserts: rawQ && rawQ.upserts && typeof rawQ.upserts === 'object' ? rawQ.upserts : {},
@@ -4475,7 +4929,7 @@
       /* =====================================================================
          6. MIDNIGHT-CROSSING SESSION SPLITTER & OVERLAP CHECKER
          ===================================================================== */
-      function splitSessionByMidnight(startMs, endMs, note) {
+      function splitSessionByMidnight(startMs, endMs, note, deterministicIdPrefix) {
         const segments = [];
         if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs <= startMs) return segments;
         let cursor = Math.round(startMs);
@@ -4489,8 +4943,11 @@
           const segEnd = Math.min(finalEnd, nextMid);
           const dur = segEnd - cursor;
           if (dur >= 1000) {
+            const segId = deterministicIdPrefix
+              ? (deterministicIdPrefix + '_p' + (guard - 1))
+              : generateId();
             segments.push({
-              id: generateId(),
+              id: segId,
               dateKey: getLocalDateKey(cursor),
               startMs: cursor,
               endMs: segEnd,
@@ -4517,7 +4974,8 @@
       }
 
       /* =====================================================================
-         7. TIMER ENGINE (Date.now() BASED STATE MACHINE)
+         7. SMART STUDY SESSION ENGINE (CONTINUOUS TIMESTAMPS, PERIODIC
+            CONFIRMATION & STRICT IMMUTABLE 6-HOUR AUTO-CANCELLATION)
          ===================================================================== */
       function getCurrentElapsedMs(nowMs) {
         const now = typeof nowMs === 'number' ? nowMs : Date.now();
@@ -4527,6 +4985,45 @@
           return t.accumulatedMs + Math.max(0, now - t.segmentStartMs);
         }
         return t.accumulatedMs;
+      }
+
+      function getPendingElapsedMs(nowMs) {
+        if (state.timer.status === 'idle') return 0;
+        return Math.max(0, getCurrentElapsedMs(nowMs) - (state.timer.confirmedMs || 0));
+      }
+
+      function getDeadlineRemainingMs(nowMs) {
+        const now = typeof nowMs === 'number' ? nowMs : Date.now();
+        if (state.timer.status === 'idle' || !state.timer.absoluteExpirationMs) return SESSION_MAX_DURATION_MS;
+        return Math.max(0, state.timer.absoluteExpirationMs - now);
+      }
+
+      function recomputeTimerSyncedMs() {
+        const cps = Array.isArray(state.timer.confirmedCheckpoints) ? state.timer.confirmedCheckpoints : [];
+        let synced = 0;
+        cps.forEach(function (cp) {
+          if (cp && cp.syncStatus === 'synced') {
+            synced += Number(cp.durationMs) || 0;
+          }
+        });
+        state.timer.syncedMs = synced;
+        return synced;
+      }
+
+      function upsertLocalSessionsIdempotent(segments) {
+        const existingIdx = Object.create(null);
+        state.sessions.forEach(function (s, idx) {
+          existingIdx[s.id] = idx;
+        });
+        segments.forEach(function (seg) {
+          if (Object.prototype.hasOwnProperty.call(existingIdx, seg.id)) {
+            state.sessions[existingIdx[seg.id]] = seg;
+          } else {
+            existingIdx[seg.id] = state.sessions.length;
+            state.sessions.push(seg);
+          }
+        });
+        persistSessions();
       }
 
       function enterFocusFullscreen() {
@@ -4554,23 +5051,221 @@
         } catch (err) {}
       }
 
+      function checkStrictSixHourExpiration(nowMs) {
+        const now = typeof nowMs === 'number' ? nowMs : Date.now();
+        const t = state.timer;
+        if (t.status === 'idle') return false;
+        if (!t.absoluteExpirationMs) return false;
+        if (now < t.absoluteExpirationMs) return false;
+
+        // Strict 6-hour deadline reached or passed!
+        const expiredSessionId = t.sessionId || ('sess_exp_' + now);
+        const preservedConfirmedMs = Math.max(0, t.confirmedMs || 0);
+        const cancelledPendingMs = Math.max(0, getCurrentElapsedMs(now) - preservedConfirmedMs);
+
+        // Permanently mark session ID as EXPIRED so it can NEVER be recovered
+        state.expiredSessionIds[expiredSessionId] = {
+          expiredAtMs: now,
+          originalStartMs: t.originalStartMs,
+          absoluteExpirationMs: t.absoluteExpirationMs,
+          preservedConfirmedMs: preservedConfirmedMs,
+          cancelledPendingMs: cancelledPendingMs
+        };
+        persistExpiredSessions();
+
+        // Reset active session state; discard all unconfirmed pending time without syncing
+        state.timer = cloneObj(DEFAULT_TIMER);
+        persistTimer();
+        exitFocusFullscreen();
+        closeModal('confirmStudyModal');
+        closeModal('idleModal');
+
+        const protNote = document.getElementById('sessionExpiredProtectionNote');
+        if (protNote) {
+          if (preservedConfirmedMs > 0) {
+            protNote.textContent = 'Confirmed Time Protection: Your previously confirmed study time (' +
+              formatDurationHuman(preservedConfirmedMs) + ') remains safely saved in your statistics and account. Only the remaining unconfirmed time (' +
+              formatDurationHuman(cancelledPendingMs) + ') was cancelled.';
+          } else {
+            protNote.textContent = 'Unconfirmed time (' + formatDurationHuman(cancelledPendingMs) + ') was discarded and was not added to your statistics or leaderboard.';
+          }
+        }
+
+        playChime('idle');
+        renderAll();
+        openModal('sessionExpiredModal');
+        return true;
+      }
+
+      function checkPeriodicConfirmationDue(nowMs) {
+        const now = typeof nowMs === 'number' ? nowMs : Date.now();
+        const t = state.timer;
+        if (t.status !== 'running') return false;
+        if (checkStrictSixHourExpiration(now)) return false;
+
+        const elapsedMs = getCurrentElapsedMs(now);
+        const pendingMs = getPendingElapsedMs(now);
+        const nextThreshold = t.nextPromptElapsedMs || getFirstConfirmIntervalMs();
+
+        if (pendingMs >= 1000 && elapsedMs >= nextThreshold) {
+          if (!t.promptVisible) {
+            t.promptVisible = true;
+            persistTimer();
+            playChime('confirm');
+            openConfirmStudyModal();
+          }
+          return true;
+        }
+        return false;
+      }
+
+      function openConfirmStudyModal() {
+        if (state.timer.status === 'idle') return;
+        const now = Date.now();
+        if (checkStrictSixHourExpiration(now)) return;
+        updateConfirmStudyModalLive(now);
+        openModal('confirmStudyModal');
+      }
+
+      function updateConfirmStudyModalLive(nowMs) {
+        if (state.timer.status === 'idle') return;
+        const now = typeof nowMs === 'number' ? nowMs : Date.now();
+        const pendingEl = document.getElementById('confirmModalPending');
+        const deadlineEl = document.getElementById('confirmModalDeadline');
+        const subEl = document.getElementById('confirmModalSubnote');
+        const pendingMs = getPendingElapsedMs(now);
+        const deadlineLeftMs = getDeadlineRemainingMs(now);
+        if (pendingEl) pendingEl.textContent = formatHHMMSS(pendingMs);
+        if (deadlineEl) deadlineEl.textContent = formatHHMMSS(deadlineLeftMs);
+        if (subEl) {
+          subEl.textContent = 'Timer continues running uninterrupted. Already confirmed: ' +
+            formatDurationHuman(state.timer.confirmedMs || 0) + '.';
+        }
+      }
+
+      async function confirmPendingStudyTime() {
+        if (state.isConfirmingCheckpoint) return;
+        if (state.timer.status === 'idle') return;
+        const now = Date.now();
+        if (checkStrictSixHourExpiration(now)) return;
+
+        state.isConfirmingCheckpoint = true;
+        const yesBtn = document.getElementById('btnConfirmStudyYes');
+        if (yesBtn) {
+          yesBtn.disabled = true;
+          yesBtn.textContent = 'CONFIRMING & SYNCING...';
+        }
+
+        try {
+          const elapsedMs = getCurrentElapsedMs(now);
+          const prevConfirmedMs = state.timer.confirmedMs || 0;
+          const pendingMs = Math.max(0, elapsedMs - prevConfirmedMs);
+
+          if (pendingMs < 1000) {
+            state.timer.promptVisible = false;
+            persistTimer();
+            closeModal('confirmStudyModal');
+            showToast('All study time is already confirmed.', 'info');
+            return;
+          }
+
+          const seq = (state.timer.checkpointSeq || 0) + 1;
+          const endMs = now;
+          const startMs = Math.max(state.timer.originalStartMs || 0, endMs - pendingMs);
+          const idPrefix = state.timer.sessionId + '_chk_' + seq;
+          const segments = splitSessionByMidnight(startMs, endMs, 'Confirmed checkpoint #' + seq, idPrefix);
+
+          if (segments.length > 0) {
+            upsertLocalSessionsIdempotent(segments);
+            state.timer.checkpointSeq = seq;
+            state.timer.confirmedMs = elapsedMs;
+            state.timer.lastConfirmedAtMs = now;
+            state.timer.lastConfirmedWallMs = endMs;
+            state.timer.promptVisible = false;
+
+            // Advance next confirmation prompt by 60-minute repeat interval (strict 6h deadline NEVER changes)
+            let nextTarget = (state.timer.nextPromptElapsedMs || getFirstConfirmIntervalMs());
+            while (nextTarget <= elapsedMs) {
+              nextTarget += REPEAT_CONFIRM_INTERVAL_MS;
+            }
+            state.timer.nextPromptElapsedMs = nextTarget;
+
+            state.timer.confirmedCheckpoints.push({
+              id: idPrefix,
+              seq: seq,
+              startMs: startMs,
+              endMs: endMs,
+              durationMs: pendingMs,
+              sessionIds: segments.map(function (s) { return s.id; }),
+              syncStatus: state.cloud.uid ? 'pending_sync' : 'local_confirmed'
+            });
+
+            recomputeTimerSyncedMs();
+            persistTimer();
+            closeModal('confirmStudyModal');
+            renderAll();
+
+            if (state.cloud.uid) {
+              queueSessionUpserts(segments);
+              const syncedOk = await flushCloudQueue(true);
+              if (syncedOk) {
+                showToast('Confirmed & synced ' + formatDurationHuman(pendingMs) + ' to your account!', 'success');
+              } else {
+                showToast('Confirmed ' + formatDurationHuman(pendingMs) + ' locally — queued for cloud sync when online.', 'info');
+              }
+            } else {
+              showToast('Confirmed ' + formatDurationHuman(pendingMs) + ' (saved locally; sign in to sync to cloud).', 'success');
+            }
+            playChime('stop');
+          }
+        } finally {
+          state.isConfirmingCheckpoint = false;
+          if (yesBtn) {
+            yesBtn.disabled = false;
+            yesBtn.textContent = 'YES, CONFIRM & SYNC';
+          }
+          renderTimerUI();
+        }
+      }
+
+      function dismissConfirmStudyLater() {
+        if (state.timer.status === 'idle') return;
+        const now = Date.now();
+        if (checkStrictSixHourExpiration(now)) return;
+
+        // Timer keeps running; unconfirmed time stays pending; deadline NEVER extends
+        const elapsedMs = getCurrentElapsedMs(now);
+        let nextTarget = state.timer.nextPromptElapsedMs || getFirstConfirmIntervalMs();
+        while (nextTarget <= elapsedMs) {
+          nextTarget += REPEAT_CONFIRM_INTERVAL_MS;
+        }
+        state.timer.nextPromptElapsedMs = nextTarget;
+        state.timer.promptVisible = false;
+        state.timer.dismissedCount = (state.timer.dismissedCount || 0) + 1;
+        persistTimer();
+        closeModal('confirmStudyModal');
+        renderTimerUI();
+        showToast('Timer continues running. Confirm before the 6-hour deadline to sync pending time.', 'info');
+      }
+
       function startOrResumeTimer() {
         const now = Date.now();
         if (state.timer.status === 'running') return;
-        if (state.timer.status === 'idle_paused') {
-          openIdleModal();
-          return;
-        }
+        if (state.timer.status !== 'idle' && checkStrictSixHourExpiration(now)) return;
 
         if (state.timer.status === 'idle') {
-          state.timer = {
-            status: 'running',
-            sessionStartMs: now,
-            segmentStartMs: now,
-            accumulatedMs: 0,
-            idleStartMs: null
-          };
+          const newSessionId = 'sess_' + now.toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          state.timer = cloneObj(DEFAULT_TIMER);
+          state.timer.sessionId = newSessionId;
+          state.timer.status = 'running';
+          state.timer.originalStartMs = now;
+          state.timer.sessionStartMs = now;
+          state.timer.absoluteExpirationMs = now + SESSION_MAX_DURATION_MS;
+          state.timer.segmentStartMs = now;
+          state.timer.lastConfirmedWallMs = now;
+          state.timer.nextPromptElapsedMs = getFirstConfirmIntervalMs();
         } else if (state.timer.status === 'paused') {
+          // Resuming from manual pause preserves originalStartMs and immutable absoluteExpirationMs
           state.timer.status = 'running';
           state.timer.segmentStartMs = now;
           state.timer.idleStartMs = null;
@@ -4587,6 +5282,7 @@
       function pauseTimer() {
         if (state.timer.status !== 'running') return;
         const now = Date.now();
+        if (checkStrictSixHourExpiration(now)) return;
         state.timer.accumulatedMs = getCurrentElapsedMs(now);
         state.timer.segmentStartMs = null;
         state.timer.status = 'paused';
@@ -4597,42 +5293,50 @@
       function stopAndSaveTimer() {
         if (state.isStopping) return;
         if (state.timer.status === 'idle') return;
+        const now = Date.now();
+        if (checkStrictSixHourExpiration(now)) return;
+
         state.isStopping = true;
-
         try {
-          const now = Date.now();
           const elapsedMs = getCurrentElapsedMs(now);
+          const alreadyConfirmedMs = state.timer.confirmedMs || 0;
+          const remainingPendingMs = Math.max(0, elapsedMs - alreadyConfirmedMs);
 
-          if (elapsedMs < 1000) {
+          if (elapsedMs < 1000 && alreadyConfirmedMs === 0) {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
             exitFocusFullscreen();
+            closeModal('confirmStudyModal');
             showToast('Session under 1 second was not saved.', 'info');
             renderAll();
             return;
           }
 
-          // Preserve exact active duration ending at now (or idleStartMs if stopped while idle_paused)
-          const endMs = state.timer.status === 'idle_paused' && state.timer.idleStartMs
-            ? state.timer.idleStartMs
-            : now;
-          const startMs = Math.max(0, endMs - elapsedMs);
-
-          const segments = splitSessionByMidnight(startMs, endMs, '');
-          if (segments.length > 0) {
-            state.sessions.push.apply(state.sessions, segments);
-            persistSessions();
-            queueSessionUpserts(segments);
+          if (remainingPendingMs >= 1000) {
+            const endMs = now;
+            const startMs = Math.max(state.timer.originalStartMs || 0, endMs - remainingPendingMs);
+            const idPrefix = (state.timer.sessionId || generateId()) + '_final';
+            const segments = splitSessionByMidnight(startMs, endMs, '', idPrefix);
+            if (segments.length > 0) {
+              upsertLocalSessionsIdempotent(segments);
+              queueSessionUpserts(segments);
+              playChime('stop');
+              const msg = alreadyConfirmedMs > 0
+                ? 'Session ended. Final ' + formatDurationHuman(remainingPendingMs) + ' saved (total: ' + formatDurationHuman(elapsedMs) + ').'
+                : (segments.length > 1
+                  ? 'Saved ' + formatDurationHuman(remainingPendingMs) + ' (split across ' + segments.length + ' days).'
+                  : 'Session saved: ' + formatDurationHuman(remainingPendingMs));
+              showToast(msg, 'success');
+            }
+          } else if (alreadyConfirmedMs > 0) {
             playChime('stop');
-            const msg = segments.length > 1
-              ? 'Saved ' + formatDurationHuman(elapsedMs) + ' (split across ' + segments.length + ' days).'
-              : 'Session saved: ' + formatDurationHuman(elapsedMs);
-            showToast(msg, 'success');
+            showToast('Session ended. All ' + formatDurationHuman(alreadyConfirmedMs) + ' already confirmed and saved.', 'success');
           }
 
           state.timer = cloneObj(DEFAULT_TIMER);
           persistTimer();
           exitFocusFullscreen();
+          closeModal('confirmStudyModal');
           closeModal('idleModal');
           renderAll();
         } finally {
@@ -4642,24 +5346,29 @@
 
       function requestResetTimer() {
         if (state.timer.status === 'idle') return;
-        const elapsed = formatHHMMSS(getCurrentElapsedMs());
+        const pending = formatHHMMSS(getPendingElapsedMs());
+        const confirmed = state.timer.confirmedMs || 0;
+        const extraMsg = confirmed > 0
+          ? ' Previously confirmed time (' + formatDurationHuman(confirmed) + ') will remain safely saved.'
+          : '';
         openConfirmModal({
           title: 'Reset Active Timer?',
-          message: 'This will discard the current unsaved session (' + elapsed + ') and reset the timer to 00:00:00.',
+          message: 'This will discard pending unconfirmed time (' + pending + ') and reset the active timer to 00:00:00.' + extraMsg,
           okLabel: 'Discard & Reset',
           onConfirm: function () {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
             exitFocusFullscreen();
+            closeModal('confirmStudyModal');
             closeModal('idleModal');
-            showToast('Timer reset.', 'info');
+            showToast('Active timer reset.', 'info');
             renderAll();
           }
         });
       }
 
       /* =====================================================================
-         8. IDLE DETECTION (VISIBLE PAGE ONLY + OFFLINE STUDY MODE)
+         8. VISIBILITY, RECOVERY & CONTINUOUS TIMER (NEVER AUTO-PAUSES)
          ===================================================================== */
       function recordUserActivity() {
         if (document.visibilityState !== 'visible') return;
@@ -4669,83 +5378,43 @@
         state.lastVisibleActivityMs = now;
       }
 
+      function handleAppResumeFromBackground() {
+        const now = Date.now();
+        state.lastVisibleActivityMs = now;
+        // 1. Check strict 6-hour deadline FIRST on resume/focus/pageshow
+        if (checkStrictSixHourExpiration(now)) {
+          return;
+        }
+        // 2. Check if a confirmation checkpoint became overdue while suspended/locked
+        checkPeriodicConfirmationDue(now);
+        renderTimerUI();
+        renderDashboardStats();
+        if (state.timer.promptVisible) {
+          openConfirmStudyModal();
+        }
+      }
+
       function handleVisibilityChange() {
         if (document.visibilityState === 'visible') {
-          // Returning from another tab or minimized browser never counts as inactivity
-          state.lastVisibleActivityMs = Date.now();
-          renderTimerUI();
+          handleAppResumeFromBackground();
           if (state.spotify && state.spotify.tokens && state.spotify.tokens.accessToken) {
             pollSpotifyCurrentlyPlaying();
           }
-        }
-      }
-
-      function checkIdleTimeout(now) {
-        if (state.timer.status !== 'running') return;
-        if (state.settings.offlineMode) return;
-        if (document.visibilityState !== 'visible') return;
-
-        const thresholdMs = state.settings.idleThresholdMinutes * 60 * 1000;
-        const idleElapsed = now - state.lastVisibleActivityMs;
-        if (idleElapsed >= thresholdMs) {
-          const idleStart = state.lastVisibleActivityMs;
-          const activeMs = state.timer.accumulatedMs + Math.max(0, idleStart - state.timer.segmentStartMs);
-          state.timer.accumulatedMs = activeMs;
-          state.timer.segmentStartMs = null;
-          state.timer.idleStartMs = idleStart;
-          state.timer.status = 'idle_paused';
+        } else if (state.timer.status !== 'idle') {
+          // Persist latest timestamps when going to background / locking phone
           persistTimer();
-          playChime('idle');
-          renderTimerUI();
-          openIdleModal();
         }
       }
 
-      function openIdleModal() {
-        updateIdleModalLive();
-        openModal('idleModal');
-      }
-
-      function updateIdleModalLive() {
-        if (state.timer.status !== 'idle_paused') return;
-        const now = Date.now();
-        const gapMs = state.timer.idleStartMs ? Math.max(0, now - state.timer.idleStartMs) : 0;
-        document.getElementById('idleGapDisplay').textContent = formatHHMMSS(gapMs);
-        document.getElementById('idleActivePreserved').textContent = formatHHMMSS(state.timer.accumulatedMs);
-      }
-
-      function resolveIdleKeep() {
-        if (state.timer.status !== 'idle_paused') return;
-        const now = Date.now();
-        const gapMs = state.timer.idleStartMs ? Math.max(0, now - state.timer.idleStartMs) : 0;
-        state.timer.accumulatedMs += gapMs;
-        state.timer.segmentStartMs = now;
-        state.timer.idleStartMs = null;
-        state.timer.status = 'running';
-        state.lastVisibleActivityMs = now;
-        persistTimer();
-        closeModal('idleModal');
-        showToast('Included ' + formatDurationHuman(gapMs) + ' and resumed.', 'success');
-        renderTimerUI();
-        renderDashboardStats();
-      }
-
-      function resolveIdleDiscard() {
-        if (state.timer.status !== 'idle_paused') return;
-        const now = Date.now();
-        state.timer.segmentStartMs = now;
-        state.timer.idleStartMs = null;
-        state.timer.status = 'running';
-        state.lastVisibleActivityMs = now;
-        persistTimer();
-        closeModal('idleModal');
-        showToast('Idle gap discarded. Resumed active study time.', 'info');
-        renderTimerUI();
-        renderDashboardStats();
-      }
+      // Auto-idle pausing is disabled by design: only manual STOP, manual PAUSE, or the strict 6h deadline can stop a session.
+      function checkIdleTimeout() {}
+      function openIdleModal() {}
+      function updateIdleModalLive() {}
+      function resolveIdleKeep() { closeModal('idleModal'); }
+      function resolveIdleDiscard() { closeModal('idleModal'); }
 
       /* =====================================================================
-         9. AGGREGATION & METRICS
+         9. AGGREGATION & METRICS (CONFIRMED SESSIONS ONLY)
          ===================================================================== */
       function buildDailyTotalsMap() {
         const map = Object.create(null);
@@ -4757,10 +5426,10 @@
       }
 
       function getTodayTotalWithLiveMs(dailyMap, nowMs) {
+        // Daily and total statistics reflect confirmed/saved study sessions only.
+        // Unconfirmed pending timer time is displayed separately until confirmed.
         const todayKey = getLocalDateKey(nowMs);
-        const savedToday = dailyMap[todayKey] || 0;
-        const liveMs = state.timer.status !== 'idle' ? getCurrentElapsedMs(nowMs) : 0;
-        return savedToday + liveMs;
+        return dailyMap[todayKey] || 0;
       }
 
       function getHeatmapLevel(ms) {
@@ -4799,12 +5468,74 @@
         });
         settingsSwitch.setAttribute('aria-checked', String(isOn));
 
+        const checkMins = state.settings.confirmIntervalMinutes || 120;
         if (isOn) {
           idleBadge.className = 'badge offline-on';
-          idleBadge.textContent = 'Offline Study ON • Idle Off';
+          idleBadge.textContent = 'Offline Focus • Check-in ' + checkMins + 'm';
         } else {
           idleBadge.className = 'badge idle-on';
-          idleBadge.textContent = 'Idle Pause: ' + state.settings.idleThresholdMinutes + 'm';
+          idleBadge.textContent = 'Check-in: ' + checkMins + 'm • 6h Max';
+        }
+      }
+
+      function renderSmartSessionTelemetry(nowMs) {
+        const now = typeof nowMs === 'number' ? nowMs : Date.now();
+        const panel = document.getElementById('smartSessionPanel');
+        const pendingBadge = document.getElementById('pendingConfirmBadge');
+        if (!panel) return;
+
+        const status = state.timer.status;
+        if (status === 'idle') {
+          panel.classList.remove('visible');
+          if (pendingBadge) pendingBadge.style.display = 'none';
+          return;
+        }
+
+        panel.classList.add('visible');
+        const elapsedMs = getCurrentElapsedMs(now);
+        const confirmedMs = state.timer.confirmedMs || 0;
+        const pendingMs = Math.max(0, elapsedMs - confirmedMs);
+        const syncedMs = recomputeTimerSyncedMs();
+        const deadlineLeftMs = getDeadlineRemainingMs(now);
+        const nextThreshold = state.timer.nextPromptElapsedMs || getFirstConfirmIntervalMs();
+        const nextCheckinLeftMs = Math.max(0, nextThreshold - elapsedMs);
+
+        const elConf = document.getElementById('valSessionConfirmed');
+        const elPend = document.getElementById('valSessionPending');
+        const elSync = document.getElementById('valSessionSynced');
+        const elNext = document.getElementById('valNextCheckin');
+        const elDead = document.getElementById('valSessionDeadline');
+        const elDeadChip = document.getElementById('valDeadlineChip');
+
+        if (elConf) elConf.textContent = formatDurationHuman(confirmedMs);
+        if (elPend) elPend.textContent = formatDurationHuman(pendingMs);
+        if (elSync) {
+          elSync.textContent = state.cloud.uid
+            ? formatDurationHuman(syncedMs)
+            : (confirmedMs > 0 ? formatDurationHuman(confirmedMs) + ' (Local)' : '0m');
+        }
+        if (elNext) {
+          elNext.textContent = nextCheckinLeftMs === 0 ? 'Due now' : formatHHMMSS(nextCheckinLeftMs);
+        }
+        if (elDead) {
+          elDead.textContent = formatHHMMSS(deadlineLeftMs);
+        }
+        if (elDeadChip) {
+          elDeadChip.classList.toggle('danger', deadlineLeftMs <= 60 * 60 * 1000);
+        }
+
+        if (pendingBadge) {
+          const showPendingBadge = pendingMs >= 1000 && (
+            state.timer.dismissedCount > 0 ||
+            elapsedMs >= getFirstConfirmIntervalMs() ||
+            pendingMs >= 60 * 1000
+          );
+          if (showPendingBadge) {
+            pendingBadge.style.display = 'inline-flex';
+            pendingBadge.textContent = 'Confirm ' + formatDurationHuman(pendingMs) + ' Pending';
+          } else {
+            pendingBadge.style.display = 'none';
+          }
         }
       }
 
@@ -4845,15 +5576,6 @@
           btnStop.disabled = false;
           btnReset.classList.remove('hidden');
           document.title = 'Paused ' + formatted + ' • Study Time Counter';
-        } else if (status === 'idle_paused') {
-          badge.className = 'badge paused';
-          badgeText.textContent = 'Idle Paused';
-          btnStart.disabled = false;
-          btnStartLabel.textContent = 'Resume';
-          btnPause.disabled = true;
-          btnStop.disabled = false;
-          btnReset.classList.remove('hidden');
-          document.title = 'Idle? ' + formatted + ' • Study Time Counter';
         } else {
           badge.className = 'badge';
           badgeText.textContent = 'Ready';
@@ -4864,6 +5586,8 @@
           btnReset.classList.add('hidden');
           document.title = 'Study Time Counter';
         }
+
+        renderSmartSessionTelemetry(now);
       }
 
       function renderDashboardStats() {
@@ -5063,7 +5787,10 @@
         const goalM = state.settings.dailyGoalMinutes % 60;
         document.getElementById('setGoalHours').value = goalH;
         document.getElementById('setGoalMins').value = goalM;
-        document.getElementById('setIdleMinutes').value = state.settings.idleThresholdMinutes;
+        const ciSel = document.getElementById('setConfirmInterval');
+        if (ciSel) ciSel.value = String(state.settings.confirmIntervalMinutes || 120);
+        const idleInp = document.getElementById('setIdleMinutes');
+        if (idleInp) idleInp.value = state.settings.idleThresholdMinutes;
         document.getElementById('setOfflineToggle').setAttribute('aria-checked', String(state.settings.offlineMode));
         document.getElementById('setSoundToggle').setAttribute('aria-checked', String(state.settings.soundEnabled));
 
@@ -5511,17 +6238,19 @@
         showToast('Daily goal updated.', 'success');
       }
 
-      function updateIdleThresholdInput() {
-        let mins = parseInt(document.getElementById('setIdleMinutes').value, 10);
-        if (Number.isNaN(mins) || mins < 1) mins = 1;
-        if (mins > 120) mins = 120;
-        state.settings.idleThresholdMinutes = mins;
-        state.lastVisibleActivityMs = Date.now();
+      function updateConfirmIntervalInput() {
+        const sel = document.getElementById('setConfirmInterval');
+        if (!sel) return;
+        const mins = parseInt(sel.value, 10);
+        if (mins !== 60 && mins !== 90 && mins !== 120) return;
+        state.settings.confirmIntervalMinutes = mins;
         persistSettings();
         renderOfflineControls();
         renderSettingsView();
-        showToast('Idle detection set to ' + mins + ' min.', 'success');
+        showToast('Confirmation check-in interval set to ' + mins + ' min.', 'success');
       }
+
+      function updateIdleThresholdInput() {}
 
       /* =====================================================================
          15. HEARTBEAT TICK LOOP (1s UI REFRESH, INDEPENDENT OF TIME CALC)
@@ -5534,37 +6263,9 @@
           timerEl.textContent = formatted;
         }
         document.title = formatted + ' • Study Time Counter';
-
-        const base = state._liveBase;
-        if (!base) return;
-        const todayTotalMs = base.todaySavedMs + elapsed;
-        const todayHuman = formatDurationHuman(todayTotalMs);
-        const heroTot = document.getElementById('todayTotalHero');
-        if (heroTot && heroTot.textContent !== todayHuman) {
-          heroTot.textContent = todayHuman;
-          const sideTot = document.getElementById('sidebarTodayTotal');
-          if (sideTot) sideTot.textContent = todayHuman;
-
-          const goalMs = Math.max(60000, state.settings.dailyGoalMinutes * 60000);
-          const pctRaw = Math.round((todayTotalMs / goalMs) * 100);
-          const pctBar = Math.min(100, pctRaw);
-          const remMs = Math.max(0, goalMs - todayTotalMs);
-          document.getElementById('goalProgressFill').style.transform = 'scaleX(' + (pctBar / 100).toFixed(4) + ')';
-          document.getElementById('goalProgressBarAria').setAttribute('aria-valuenow', String(pctBar));
-          document.getElementById('valGoalPct').textContent = pctRaw + '%';
-          document.getElementById('valGoalDone').textContent = todayHuman;
-          document.getElementById('valGoalRem').textContent = remMs === 0 ? 'Goal Reached!' : formatDurationHuman(remMs);
-
-          const weeklyTotalMs = base.weekOtherDaysMs + todayTotalMs;
-          document.getElementById('valWeeklyTotal').textContent = formatDurationHuman(weeklyTotalMs);
-          const barVal = document.getElementById('todayWeekBarVal');
-          const barFill = document.getElementById('todayWeekBarFill');
-          if (barVal) barVal.textContent = todayHuman;
-          if (barFill) {
-            const maxMs = Math.max(base.maxDayMs, todayTotalMs);
-            const scaleY = todayTotalMs > 0 ? Math.max(0.08, Math.min(1, todayTotalMs / maxMs)) : 0;
-            barFill.style.transform = 'scaleY(' + scaleY.toFixed(4) + ')';
-          }
+        renderSmartSessionTelemetry(now);
+        if (document.getElementById('confirmStudyModal') && document.getElementById('confirmStudyModal').classList.contains('open')) {
+          updateConfirmStudyModalLive(now);
         }
       }
 
@@ -5582,13 +6283,19 @@
             renderAll();
           }
 
-          if (state.timer.status === 'running') {
-            checkIdleTimeout(now);
-            if (state.timer.status === 'running') {
-              updateRunningTickUI(now);
+          if (state.timer.status !== 'idle') {
+            // Strict 6-hour expiration check runs continuously (whether running or paused)
+            if (checkStrictSixHourExpiration(now)) {
+              return;
             }
-          } else if (state.timer.status === 'idle_paused') {
-            updateIdleModalLive();
+            if (state.timer.status === 'running') {
+              checkPeriodicConfirmationDue(now);
+              if (state.timer.status === 'running') {
+                updateRunningTickUI(now);
+              }
+            } else if (state.timer.status === 'paused') {
+              renderSmartSessionTelemetry(now);
+            }
           }
         }, 1000);
       }
@@ -5859,17 +6566,38 @@
           (state.queue.settingsDirty ? 1 : 0);
       }
 
+      function markCommittedCheckpointsSynced() {
+        if (!state.timer || !Array.isArray(state.timer.confirmedCheckpoints)) return;
+        let changed = false;
+        state.timer.confirmedCheckpoints.forEach(function (cp) {
+          if (!cp || cp.syncStatus === 'synced') return;
+          const ids = Array.isArray(cp.sessionIds) ? cp.sessionIds : [];
+          const anyPending = ids.some(function (sid) {
+            return Object.prototype.hasOwnProperty.call(state.queue.upserts, sid);
+          });
+          if (!anyPending && ids.length > 0) {
+            cp.syncStatus = 'synced';
+            changed = true;
+          }
+        });
+        if (changed) {
+          recomputeTimerSyncedMs();
+          persistTimer();
+          renderSmartSessionTelemetry();
+        }
+      }
+
       async function flushCloudQueue(silent) {
         if (!state.cloud.uid || !fbDb) {
           if (!silent) showToast('Please sign in first to sync.', 'info');
-          return;
+          return false;
         }
         if (!navigator.onLine) {
           renderCloudUI();
-          if (!silent) showToast('Offline — changes will sync automatically when back online.', 'info');
-          return;
+          if (!silent) showToast('Offline — confirmed data is safely queued and will sync when back online.', 'info');
+          return false;
         }
-        if (state.cloud.syncing) return;
+        if (state.cloud.syncing) return false;
 
         const upsertIds = Object.keys(state.queue.upserts);
         const deleteIds = Object.keys(state.queue.deletes);
@@ -5914,6 +6642,7 @@
             batch.set(userRef.collection('meta').doc('settings'), {
               dailyGoalMinutes: state.settings.dailyGoalMinutes,
               idleThresholdMinutes: state.settings.idleThresholdMinutes,
+              confirmIntervalMinutes: state.settings.confirmIntervalMinutes || 120,
               updatedAt: Date.now()
             }, { merge: true });
             ops++;
@@ -5925,13 +6654,17 @@
             deleteIds.forEach(function (id) { delete state.queue.deletes[id]; });
             if (needSettings) state.queue.settingsDirty = false;
             persistQueue();
+            markCommittedCheckpointsSynced();
           }
 
           await publishLeaderboardScore();
           state.cloud.lastSyncedAt = Date.now();
           if (!silent) showToast('Cloud sync complete!', 'success');
+          return true;
         } catch (err) {
+          // Never mark failed sync as successful; keep all items safely in queue
           if (!silent) showToast('Sync paused: ' + (err && err.message ? err.message : 'Check internet or Firestore rules.'), 'error');
+          return false;
         } finally {
           state.cloud.syncing = false;
           renderCloudUI();
@@ -6154,19 +6887,36 @@
       /* =====================================================================
          15C. LEADERBOARD ENGINE (TOP 100 • USES SIGN-UP FULL NAME)
          ===================================================================== */
-      function computeUserTodayAndWeekMs() {
+      function computeUserTodayAndWeekMs(requireSyncedOnly) {
+        // Strictly sum CONFIRMED sessions only (never unconfirmed live timer ms).
+        // When signed in and publishing to the cloud leaderboard, exclude unsynced queued upserts.
         const now = Date.now();
-        const dailyMap = buildDailyTotalsMap();
         const todayKey = getLocalDateKey(now);
-        const todayMs = getTodayTotalWithLiveMs(dailyMap, now);
         const mondayDate = getMondayOfWeekDate(now);
         const weekKey = getLocalDateKey(mondayDate);
-        let weekMs = 0;
+        const weekKeys = Object.create(null);
         for (let i = 0; i < 7; i++) {
           const d = new Date(mondayDate.getFullYear(), mondayDate.getMonth(), mondayDate.getDate() + i);
-          const dk = getLocalDateKey(d);
-          weekMs += (dk === todayKey) ? todayMs : (dailyMap[dk] || 0);
+          weekKeys[getLocalDateKey(d)] = true;
         }
+
+        const pendingUpserts = (state.queue && state.queue.upserts) ? state.queue.upserts : {};
+        let todayMs = 0;
+        let weekMs = 0;
+
+        for (let i = 0; i < state.sessions.length; i++) {
+          const s = state.sessions[i];
+          if (!s || !Number.isFinite(s.durationMs) || s.durationMs <= 0) continue;
+          if (requireSyncedOnly && state.cloud.uid && Object.prototype.hasOwnProperty.call(pendingUpserts, s.id)) {
+            continue;
+          }
+          if (s.dateKey === todayKey) todayMs += s.durationMs;
+          if (weekKeys[s.dateKey]) weekMs += s.durationMs;
+        }
+
+        // Clamp strictly to firestore.rules anti-cheat bounds (24h / 168h)
+        todayMs = Math.max(0, Math.min(86400000, Math.round(todayMs)));
+        weekMs = Math.max(0, Math.min(604800000, Math.round(weekMs)));
         return { todayKey: todayKey, todayMs: todayMs, weekKey: weekKey, weekMs: weekMs };
       }
 
@@ -6178,27 +6928,28 @@
       }
 
       async function publishLeaderboardScore(explicitName) {
-        if (!state.cloud.uid || !fbDb || !navigator.onLine) return;
+        if (!state.cloud.uid || !fbDb || !navigator.onLine) return false;
         try {
-          const stats = computeUserTodayAndWeekMs();
+          const stats = computeUserTodayAndWeekMs(true);
           const displayName = getCurrentLeaderboardName(explicitName);
           await fbDb.collection('leaderboard').doc(state.cloud.uid).set({
             uid: state.cloud.uid,
             name: displayName,
             todayKey: stats.todayKey,
-            todayMs: Math.round(stats.todayMs),
+            todayMs: stats.todayMs,
             weekKey: stats.weekKey,
-            weekMs: Math.round(stats.weekMs),
+            weekMs: stats.weekMs,
             updatedAt: Date.now()
           }, { merge: true });
+          return true;
         } catch (err) {
-          // Silently ignore if leaderboard rules are not yet published
+          return false;
         }
       }
 
       async function loadLeaderboardData(silent) {
+        const reqSeq = ++state.leaderboard.requestSeq;
         const period = state.leaderboard.period;
-        const stats = computeUserTodayAndWeekMs();
         const segEl = document.getElementById('lbSegment');
         if (segEl) segEl.style.setProperty('--seg-idx', period === 'week' ? '1' : '0');
         document.getElementById('btnLbToday').classList.toggle('active', period === 'today');
@@ -6206,18 +6957,28 @@
         document.getElementById('btnLbToday').setAttribute('aria-selected', String(period === 'today'));
         document.getElementById('btnLbWeek').setAttribute('aria-selected', String(period === 'week'));
 
+        // Lazy-init Firebase if user has cached UID and opens Leaderboard early
+        if (state.cloud.uid && !fbDb && navigator.onLine) {
+          await initFirebaseIfPossible();
+          if (reqSeq !== state.leaderboard.requestSeq) return;
+        }
+
+        const stats = computeUserTodayAndWeekMs(Boolean(state.cloud.uid));
+        const myMs = period === 'week' ? stats.weekMs : stats.todayMs;
+
         if (!state.cloud.uid || !fbDb || !navigator.onLine) {
-          // Local / offline fallback: show user's own real score only
-          const myMs = period === 'week' ? stats.weekMs : stats.todayMs;
           state.leaderboard.entries = myMs > 0 ? [{
             uid: state.cloud.uid || 'local',
             name: getCurrentLeaderboardName(),
             ms: myMs,
             isMe: true
           }] : [];
+          state.leaderboard.myRank = myMs > 0 ? 1 : null;
+          state.leaderboard.myScoreMs = myMs;
+          state.leaderboard.loading = false;
           state.leaderboard.error = !state.cloud.uid
             ? 'Sign in with your account to see the live Top 100 leaderboard.'
-            : 'Offline — showing your local study time until back online.';
+            : 'Offline — showing your confirmed study time until back online.';
           renderLeaderboardUI();
           return;
         }
@@ -6228,7 +6989,18 @@
 
         try {
           await publishLeaderboardScore();
-          const snap = await fbDb.collection('leaderboard').limit(200).get();
+          if (reqSeq !== state.leaderboard.requestSeq) return;
+
+          const orderField = period === 'today' ? 'todayMs' : 'weekMs';
+          let snap;
+          try {
+            snap = await fbDb.collection('leaderboard').orderBy(orderField, 'desc').limit(100).get();
+          } catch (orderErr) {
+            // Graceful fallback if Firestore index is missing
+            snap = await fbDb.collection('leaderboard').limit(200).get();
+          }
+          if (reqSeq !== state.leaderboard.requestSeq) return;
+
           const list = [];
           let foundMe = false;
 
@@ -6238,12 +7010,12 @@
             const isMe = doc.id === state.cloud.uid;
             let ms = 0;
             if (period === 'today') {
-              ms = d.todayKey === stats.todayKey ? (Number(d.todayMs) || 0) : 0;
+              ms = d.todayKey === stats.todayKey ? Math.min(86400000, Math.max(0, Number(d.todayMs) || 0)) : 0;
             } else {
-              ms = d.weekKey === stats.weekKey ? (Number(d.weekMs) || 0) : 0;
+              ms = d.weekKey === stats.weekKey ? Math.min(604800000, Math.max(0, Number(d.weekMs) || 0)) : 0;
             }
             if (isMe) {
-              ms = period === 'today' ? stats.todayMs : stats.weekMs;
+              ms = myMs;
               foundMe = true;
             }
             if (ms > 0 || isMe) {
@@ -6260,20 +7032,30 @@
             list.push({
               uid: state.cloud.uid,
               name: getCurrentLeaderboardName(),
-              ms: period === 'today' ? stats.todayMs : stats.weekMs,
+              ms: myMs,
               isMe: true
             });
           }
 
-          list.sort(function (a, b) { return b.ms - a.ms; });
+          list.sort(function (a, b) {
+            if (b.ms !== a.ms) return b.ms - a.ms;
+            return a.name.localeCompare(b.name);
+          });
+
+          const myIdx = list.findIndex(function (e) { return e.isMe; });
+          state.leaderboard.myRank = myIdx >= 0 ? (myIdx + 1) : null;
+          state.leaderboard.myScoreMs = myMs;
           state.leaderboard.entries = list.slice(0, 100);
           state.leaderboard.error = null;
         } catch (err) {
-          state.leaderboard.error = 'Update Firestore Rules to allow leaderboard read/write (see README).';
-          if (!silent) showToast('Could not load leaderboard: check Firestore rules.', 'error');
+          if (reqSeq !== state.leaderboard.requestSeq) return;
+          state.leaderboard.error = 'Could not load leaderboard — check connection or Firestore rules.';
+          if (!silent) showToast('Could not load leaderboard: check internet or Firestore rules.', 'error');
         } finally {
-          state.leaderboard.loading = false;
-          renderLeaderboardUI();
+          if (reqSeq === state.leaderboard.requestSeq) {
+            state.leaderboard.loading = false;
+            renderLeaderboardUI();
+          }
         }
       }
 
@@ -6281,7 +7063,16 @@
         const podiumEl = document.getElementById('lbPodiumContainer');
         const listEl = document.getElementById('lbListContainer');
         const subEl = document.getElementById('lbSubText');
+        const refreshBtn = document.getElementById('btnRefreshLeaderboard');
+        const rankBar = document.getElementById('lbMyRankBar');
+        const rankLeft = document.getElementById('lbMyRankLeft');
+        const rankRight = document.getElementById('lbMyRankRight');
         if (!podiumEl || !listEl) return;
+
+        if (refreshBtn) {
+          refreshBtn.disabled = Boolean(state.leaderboard.loading);
+          refreshBtn.textContent = state.leaderboard.loading ? 'Refreshing...' : 'Refresh';
+        }
 
         if (state.leaderboard.loading) {
           podiumEl.innerHTML = '';
@@ -6292,7 +7083,21 @@
         const entries = state.leaderboard.entries || [];
         subEl.textContent = state.leaderboard.error
           ? state.leaderboard.error
-          : 'Top 100, scroll karke dekho (' + entries.length + ' / 100 active)';
+          : 'Top 100 confirmed & synced (' + entries.length + ' / 100 active)';
+
+        if (rankBar && rankLeft && rankRight) {
+          if (state.cloud.uid || state.leaderboard.myScoreMs > 0) {
+            rankBar.style.display = 'flex';
+            rankLeft.textContent = state.leaderboard.myRank
+              ? ('Your Rank: #' + state.leaderboard.myRank)
+              : 'Your Rank: Unranked';
+            const pendingLiveMs = getPendingElapsedMs();
+            const pendingHint = pendingLiveMs >= 60000 ? (' • ' + formatDurationHuman(pendingLiveMs) + ' pending') : '';
+            rankRight.textContent = 'Confirmed & Synced: ' + formatDurationHuman(state.leaderboard.myScoreMs || 0) + pendingHint;
+          } else {
+            rankBar.style.display = 'none';
+          }
+        }
 
         // Top 3 Podium (always renders #2 left, #1 center, #3 right; empty spots show Open)
         const slots = [
@@ -6382,7 +7187,14 @@
         document.getElementById('btnStop').addEventListener('click', stopAndSaveTimer);
         document.getElementById('btnResetTimer').addEventListener('click', requestResetTimer);
 
-        // Idle Modal Actions
+        // Periodic Confirmation Modal & Pending Badge Actions
+        document.getElementById('btnConfirmStudyYes').addEventListener('click', confirmPendingStudyTime);
+        document.getElementById('btnConfirmStudyLater').addEventListener('click', dismissConfirmStudyLater);
+        const pendingBadgeBtn = document.getElementById('pendingConfirmBadge');
+        if (pendingBadgeBtn) {
+          pendingBadgeBtn.addEventListener('click', openConfirmStudyModal);
+        }
+        // Legacy Idle Modal buttons kept safe
         document.getElementById('btnIdleKeep').addEventListener('click', resolveIdleKeep);
         document.getElementById('btnIdleDiscard').addEventListener('click', resolveIdleDiscard);
 
@@ -6478,7 +7290,8 @@
         // Settings Inputs
         document.getElementById('setGoalHours').addEventListener('change', updateGoalFromSettingsInputs);
         document.getElementById('setGoalMins').addEventListener('change', updateGoalFromSettingsInputs);
-        document.getElementById('setIdleMinutes').addEventListener('change', updateIdleThresholdInput);
+        const ciSelectEl = document.getElementById('setConfirmInterval');
+        if (ciSelectEl) ciSelectEl.addEventListener('change', updateConfirmIntervalInput);
         document.getElementById('setSoundToggle').addEventListener('click', function () {
           state.settings.soundEnabled = !state.settings.soundEnabled;
           persistSettings();
@@ -6659,17 +7472,25 @@
             return;
           }
 
-          // Backdrop click closes non-critical modals (not idleModal or first-screen landing gate)
-          if (e.target.classList.contains('modal-backdrop') && e.target.id !== 'idleModal' && !e.target.classList.contains('landing-gate')) {
+          // Backdrop click closes non-critical modals (not confirmation/expired/landing gate)
+          if (
+            e.target.classList.contains('modal-backdrop') &&
+            e.target.id !== 'idleModal' &&
+            e.target.id !== 'confirmStudyModal' &&
+            e.target.id !== 'sessionExpiredModal' &&
+            !e.target.classList.contains('landing-gate')
+          ) {
             e.target.classList.remove('open');
           }
         });
 
-        // Idle Activity Listeners (Passive where appropriate)
+        // Activity & Mobile/Desktop Lifecycle Recovery Listeners
         ['mousemove', 'keydown', 'mousedown', 'click', 'touchstart', 'touchmove', 'scroll', 'wheel'].forEach(function (evt) {
           window.addEventListener(evt, recordUserActivity, { passive: true });
         });
         document.addEventListener('visibilitychange', handleVisibilityChange);
+        window.addEventListener('focus', handleAppResumeFromBackground);
+        window.addEventListener('pageshow', handleAppResumeFromBackground);
 
         // Save timer state safely before tab unload
         window.addEventListener('beforeunload', function () {
@@ -7165,9 +7986,14 @@
         renderAll();
         startTickLoop();
 
-        if (state.timer.status === 'idle_paused') {
-          openIdleModal();
-        } else if (!cachedUid && !guestOk) {
+        // Check strict 6-hour expiration IMMEDIATELY on boot/reopen before restoring active UI
+        const expiredOnBoot = checkStrictSixHourExpiration(Date.now());
+        if (!expiredOnBoot && state.timer.status !== 'idle') {
+          checkPeriodicConfirmationDue(Date.now());
+          if (state.timer.promptVisible) {
+            openConfirmStudyModal();
+          }
+        } else if (!expiredOnBoot && !cachedUid && !guestOk) {
           // New visitor: show full-page Login / Create Account screen first
           openAuthModal('login', true);
         }
