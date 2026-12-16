@@ -1,8 +1,7 @@
-const CACHE_NAME = 'study-time-counter-v15';
+const CACHE_NAME = 'study-time-counter-v14';
 const APP_ASSETS = [
   './',
   './index.html',
-  './style.css',
   './firebase-config.js',
   './anti-cheat.js',
   './manifest.json',
