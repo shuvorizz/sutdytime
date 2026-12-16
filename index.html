@@ -4850,6 +4850,8 @@
           lastSyncedAt: null,
           authMode: 'login',
           pendingGuestSessions: [],
+          authChecked: false,
+          guestEntered: false,
           sessionsHydrated: false,
           firestoreSessions: {},
           lastPublishedLbSig: ''
@@ -6608,20 +6610,27 @@
             window.localStorage.removeItem(GATE_KEYS.LAST_EMAIL);
             window.localStorage.removeItem(GATE_KEYS.LAST_NAME);
           } catch (e) {}
+          const isFirstAuthCheck = !state.cloud.authChecked;
+          state.cloud.authChecked = true;
           if (wasLoggedIn) {
-            try { window.localStorage.removeItem(GATE_KEYS.GUEST_OK); } catch (e) {}
+            state.cloud.guestEntered = false;
             loadAllState(null);
             renderAll();
             openAuthModal('login', true);
           } else {
             renderCloudUI();
             if (state.activeView === 'leaderboard') renderLeaderboardUI();
+            if (isFirstAuthCheck && !state.cloud.guestEntered) {
+              openAuthModal('login', true);
+            }
           }
           return;
         }
 
         const guestSessions = [];
 
+        state.cloud.authChecked = true;
+        state.cloud.guestEntered = false;
         const parsedCreatedAt = user.metadata && user.metadata.creationTime
           ? Date.parse(user.metadata.creationTime)
           : NaN;
@@ -7044,6 +7053,7 @@
       }
 
       function closeAuthGateAndEnterApp(markGuest) {
+        if (markGuest) state.cloud.guestEntered = true;
         const modal = document.getElementById('authModal');
         modal.classList.remove('landing-gate');
         closeModal('authModal');
@@ -8532,10 +8542,11 @@
         renderAll();
         startTickLoop();
 
-        // New visitor: show full-page Login / Create Account screen until Firebase auth resolves
-        openAuthModal('login', true);
-
-        initFirebaseIfPossible();
+        initFirebaseIfPossible().then(function (ok) {
+          if (!ok && !state.cloud.uid && !state.cloud.guestEntered) {
+            openAuthModal('login', true);
+          }
+        });
         handleSpotifyOAuthCallbackIfPresent().then(function () {
           if (state.spotify.tokens && state.spotify.tokens.accessToken) {
             startSpotifyPolling();
