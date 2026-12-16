@@ -6,50 +6,56 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid;
     }
 
-    function validSessionWrite(data) {
-      // Allow soft-deletes by owner
-      return (
-        data.deleted == true
-        && data.id is string
-        && data.updatedAt is number
-      ) || (
-        data.deleted == false
-        && data.id is string
-        && data.dateKey is string
-        && data.startMs is number
-        && data.endMs is number
-        && data.durationMs is number
-        && data.endMs > data.startMs
-        // Exact arithmetic consistency: durationMs MUST equal endMs - startMs
-        && data.durationMs == (data.endMs - data.startMs)
-        // Enforce 1 second minimum and strict 6-hour (21,600,000 ms) maximum per session record
-        && data.durationMs >= 1000
-        && data.durationMs <= 21600000
-        // Reject future timestamps (> 2 min ahead of Firestore server clock)
-        && data.endMs <= (request.time.toMillis() + 120000)
-        // Reject any record flagged as INVALID
-        && (!('integrityStatus' in data) || data.integrityStatus != 'INVALID')
+    function validSessionWrite(data, sessionId) {
+      return data.keys().hasOnly([
+        'id', 'dateKey', 'startMs', 'endMs', 'durationMs', 'note',
+        'integrityStatus', 'updatedAt', 'deleted', 'deletedAt'
+      ]) && (
+        // Soft-delete by owner
+        (
+          data.deleted == true
+          && data.id is string
+          && data.id == sessionId
+          && data.updatedAt is number
+        ) || (
+          data.deleted == false
+          && data.id is string
+          && data.id == sessionId
+          && data.dateKey is string
+          && data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && data.startMs is number
+          && data.endMs is number
+          && data.durationMs is number
+          && data.endMs > data.startMs
+          && data.durationMs == (data.endMs - data.startMs)
+          && data.durationMs >= 1000
+          && data.durationMs <= 21600000
+          && data.endMs <= (request.time.toMillis() + 120000)
+          && (!('note' in data) || (data.note is string && data.note.size() <= 2000))
+          && (!('integrityStatus' in data) || data.integrityStatus != 'INVALID')
+        )
       );
     }
 
-    // 1. Per-user Study Sessions (strict ownership + backend timestamp/duration validation)
+    // 1. Sessions: owner-only + shape/duration checks.
+    //    NOTE: the 10h/day cap and overlap removal cannot be expressed in rules (rules cannot sum documents);
+    //    the Cloud Function (functions/anti-cheat-backend.js) enforces them.
     match /users/{uid}/sessions/{sessionId} {
       allow read: if isOwner(uid);
-      allow create, update: if isOwner(uid) && validSessionWrite(request.resource.data);
+      allow create, update: if isOwner(uid) && validSessionWrite(request.resource.data, sessionId);
       allow delete: if isOwner(uid);
     }
 
-    // 2. Append-Only Idempotency Ledger (prevents replay & duplicate checkpoint submissions)
+    // 2. Append-only idempotency ledger
     match /users/{uid}/idempotency/{idemKey} {
       allow read: if isOwner(uid);
       allow create: if isOwner(uid)
-        && !exists(/databases/$(database)/documents/users/$(uid)/idempotency/$(idemKey))
         && request.resource.data.requestId is string
         && request.resource.data.createdAt is number;
       allow update, delete: if false;
     }
 
-    // 3. Append-Only Integrity Audit Logs (client cannot erase or alter tamper history)
+    // 3. Append-only integrity logs (written by both the client and the server)
     match /users/{uid}/integrityLogs/{logId} {
       allow read: if isOwner(uid);
       allow create: if isOwner(uid)
@@ -60,7 +66,7 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // 4. Authorized Device Tracking & Revocation
+    // 4. Devices
     match /users/{uid}/devices/{deviceId} {
       allow read: if isOwner(uid);
       allow create, update: if isOwner(uid)
@@ -70,28 +76,18 @@ service cloud.firestore {
       allow delete: if isOwner(uid);
     }
 
-    // 5. User Settings & Spotify Meta (preserved verbatim for existing app functionality)
+    // 5. Settings (meta) + Spotify (integrations)
     match /users/{uid}/meta/{docId} {
       allow read, write: if isOwner(uid);
     }
+    match /users/{uid}/integrations/{docId} {
+      allow read, write: if isOwner(uid);
+    }
 
-    // 6. Top 100 Leaderboard (ownership + strict anti-cheat caps + server-clock guard)
+    // 6. Leaderboard: ONLY the server (Cloud Function, Admin SDK) can write. Client writes are denied.
     match /leaderboard/{uid} {
       allow read: if request.auth != null;
-      allow write: if isOwner(uid)
-        && request.resource.data.keys().hasOnly([
-          'uid', 'name', 'todayKey', 'todayMs', 'weekKey', 'weekMs', 'updatedAt', 'integrityStatus'
-        ])
-        && request.resource.data.uid == uid
-        && request.resource.data.todayMs is number
-        && request.resource.data.todayMs >= 0
-        && request.resource.data.todayMs <= 86400000
-        && request.resource.data.weekMs is number
-        && request.resource.data.weekMs >= 0
-        && request.resource.data.weekMs <= 604800000
-        && request.resource.data.updatedAt is number
-        && request.resource.data.updatedAt <= (request.time.toMillis() + 120000)
-        && (!('integrityStatus' in request.resource.data) || request.resource.data.integrityStatus != 'INVALID');
+      allow write: if false;
     }
   }
 }

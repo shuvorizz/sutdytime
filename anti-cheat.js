@@ -7,7 +7,7 @@
  * Client-side checks improve detection, UX integrity, and multi-tab/device coordination,
  * but browser-side JavaScript can NEVER be impossible to bypass completely.
  * Authoritative security MUST be enforced on the backend (`firestore.rules` +
- * `functions/anti-cheat-backend.js` using Firestore transactions and server timestamps).
+ * `functions/index.js` + `functions/anti-cheat-backend.js` (Cloud Functions: 10h/day cap, overlap removal, server-computed leaderboard)).
  */
 (function (global) {
   'use strict';

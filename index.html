@@ -447,6 +447,35 @@
       color: var(--text-primary);
     }
 
+    .hero-title-group { flex: 1; }
+
+    .hero-clock {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.38), rgba(96, 165, 250, 0.26));
+      border: 1px solid rgba(192, 132, 252, 0.7);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-clock::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c084fc;
+      box-shadow: 0 0 10px #c084fc;
+    }
+
     .status-badges {
       display: flex;
       flex-wrap: wrap;
@@ -641,7 +670,7 @@
       display: none;
     }
 
-    /* Previous Days Cards (Kal / Parso) */
+    /* Previous Days Cards (Yesterday / 2 Days Ago) */
     .prev-days-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -3336,6 +3365,13 @@
 
       .hero-prompt {
         font-size: 0.95rem;
+        line-height: 1.2;
+      }
+
+      .hero-clock {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+        gap: 6px;
       }
 
       .status-badges {
@@ -3495,7 +3531,6 @@
           </div>
           <div class="brand-text">
             <div class="brand-title">Study Time <span class="accent">Counter</span></div>
-            <div class="brand-sub">Study &bull; Focus &bull; Achieve</div>
           </div>
         </div>
 
@@ -3504,9 +3539,6 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
             <span class="offline-pill-label">Offline<br>Study</span>
             <span class="toggle-track"></span>
-          </button>
-          <button class="icon-square-btn" id="mobileSettingsBtn" type="button" aria-label="Open Settings">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
         </div>
       </header>
@@ -3521,7 +3553,8 @@
               <div class="hero-top">
                 <div class="hero-title-group">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                  <span class="hero-prompt">Aaj kitna padha?</span>
+                  <span class="hero-prompt">How much did you study today?</span>
+                  <span class="hero-clock" id="heroClock" title="India (Delhi) time" aria-label="Current time in India">--:-- -- IST</span>
                 </div>
                 <button class="row-icon-btn" id="heroCalendarJumpBtn" type="button" title="Jump to Calendar" aria-label="Open Calendar">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -3655,7 +3688,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                 </div>
                 <div>
-                  <div class="mini-label">Kal (Yesterday)</div>
+                  <div class="mini-label">Yesterday</div>
                   <div class="mini-value" id="valYesterday">0m</div>
                 </div>
               </button>
@@ -3665,7 +3698,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                 </div>
                 <div>
-                  <div class="mini-label">Parso (2 Days Ago)</div>
+                  <div class="mini-label">2 Days Ago</div>
                   <div class="mini-value" id="valDayBefore">0m</div>
                 </div>
               </button>
@@ -3679,7 +3712,7 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                   </div>
                   <div>
-                    <div class="weekly-kicker">Is hafte ka total</div>
+                    <div class="weekly-kicker">This Week's Total</div>
                     <div class="weekly-total" id="valWeeklyTotal">0m</div>
                   </div>
                 </div>
@@ -3818,7 +3851,7 @@
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <div class="lb-header">
               <h2 class="lb-title">Leaderboard</h2>
-              <p class="lb-sub" id="lbSubText">Top 100, scroll karke dekho</p>
+              <p class="lb-sub" id="lbSubText">Top 100 — scroll to view</p>
             </div>
             <button class="btn btn-secondary btn-sm" id="btnRefreshLeaderboard" type="button">Refresh</button>
           </div>
@@ -3915,6 +3948,16 @@
                 <p>Play subtle offline chimes on start, stop, and idle pause</p>
               </div>
               <button class="switch-btn" id="setSoundToggle" role="switch" aria-checked="true" type="button" aria-label="Toggle Sound Notifications">
+                <span class="toggle-track" style="display:block;"></span>
+              </button>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <h4>Haptic Feedback</h4>
+                <p id="setHapticHint">Subtle vibration on taps, timer start/pause/stop, confirmations and errors</p>
+              </div>
+              <button class="switch-btn" id="setHapticToggle" role="switch" aria-checked="true" type="button" aria-label="Toggle Haptic Feedback">
                 <span class="toggle-track" style="display:block;"></span>
               </button>
             </div>
@@ -4051,11 +4094,11 @@
     </nav>
   </div>
 
-  <!-- MODAL 1: IDLE DETECTION ("Ye time count karna hai?") -->
+  <!-- MODAL 1: IDLE DETECTION ("Count this time?") -->
   <div class="modal-backdrop" id="idleModal" role="dialog" aria-modal="true" aria-labelledby="idleModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="idleModalTitle">Ye time count karna hai?</div>
+        <div class="modal-title" id="idleModalTitle">Count this time?</div>
       </div>
       <div class="modal-body">
         <p style="font-size:0.86rem;color:var(--text-secondary);">
@@ -4467,6 +4510,8 @@
       }
 
       const SESSION_MAX_DURATION_MS = 6 * 60 * 60 * 1000; // Strict immutable 6-hour maximum deadline
+      const DAILY_STUDY_CAP_MS = 10 * 60 * 60 * 1000;     // Maximum of 10 study hours per day count on the leaderboard (the server enforces the same limit)
+      const FUNCTIONS_REGION = 'us-central1';            // Must match REGION in functions/index.js
       const REPEAT_CONFIRM_INTERVAL_MS = 60 * 60 * 1000;  // 60-minute repeat confirmation checkpoints
 
       function getActiveKeys(uid) {
@@ -4486,7 +4531,8 @@
         idleThresholdMinutes: 5,      // Legacy field kept for backward compatibility
         confirmIntervalMinutes: 120,  // Default 120m first checkpoint (60 / 90 / 120 selectable)
         offlineMode: false,
-        soundEnabled: true
+        soundEnabled: true,
+        hapticsEnabled: true
       };
 
       const DEFAULT_TIMER = {
@@ -4638,11 +4684,80 @@
       }
 
       /* =====================================================================
+         3B. HAPTIC ENGINE (Vibration API on Android; best-effort switch trick on iOS)
+         ===================================================================== */
+      const HAPTIC_PATTERNS = {
+        tap: [8], select: [12], pause: [12], start: [22],
+        stop: [18, 45, 18], success: [10, 40, 24], prompt: [14, 50, 14],
+        warning: [24, 60, 24], idle: [20, 70, 20], error: [40, 70, 40, 70, 40]
+      };
+      const HAPTIC_PRIORITY = {
+        tap: 1, select: 1, pause: 2, start: 2, success: 3, stop: 3,
+        prompt: 4, warning: 4, idle: 4, error: 5
+      };
+      let hapticLastAt = 0;
+      let hapticLastPri = 0;
+      let hapticIosLabel = null;
+
+      function hapticIsIOS() {
+        return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      function hapticSupported() {
+        return typeof navigator.vibrate === 'function' || hapticIsIOS();
+      }
+
+      function hapticIosTick() {
+        try {
+          if (!hapticIosLabel) {
+            hapticIosLabel = document.createElement('label');
+            hapticIosLabel.setAttribute('aria-hidden', 'true');
+            hapticIosLabel.setAttribute('data-haptic-ios', '1');
+            hapticIosLabel.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+            const inp = document.createElement('input');
+            inp.type = 'checkbox';
+            inp.setAttribute('switch', '');
+            inp.tabIndex = -1;
+            hapticIosLabel.appendChild(inp);
+            document.body.appendChild(hapticIosLabel);
+          }
+          hapticIosLabel.click();
+        } catch (e) {}
+      }
+
+      function haptic(type) {
+        try {
+          if (!state || !state.settings || !state.settings.hapticsEnabled) return;
+          const pattern = HAPTIC_PATTERNS[type] || HAPTIC_PATTERNS.tap;
+          const pri = HAPTIC_PRIORITY[type] || 1;
+          const now = Date.now();
+          // Prevent overlapping haptics at the same moment (e.g. tap + start): skip the lower-priority one
+          if (now - hapticLastAt < 150 && pri <= hapticLastPri) return;
+          hapticLastAt = now;
+          hapticLastPri = pri;
+          if (typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          } else if (hapticIsIOS()) {
+            // iOS Safari has no Vibration API; the switch-checkbox trick only works inside tap/click handlers
+            let offset = 0;
+            pattern.forEach(function (ms, i) {
+              if (i % 2 === 0) {
+                if (offset === 0) hapticIosTick(); else setTimeout(hapticIosTick, offset);
+              }
+              offset += ms;
+            });
+          }
+        } catch (e) {}
+      }
+
+      /* =====================================================================
          4. SOUND ENGINE (100% OFFLINE WEB AUDIO SYNTHESIS)
          ===================================================================== */
       let audioCtx = null;
 
       function playChime(type) {
+        haptic(type === 'start' ? 'start' : type === 'stop' ? 'stop' : type === 'idle' ? 'idle' : type === 'confirm' ? 'prompt' : 'tap');
         if (!state.settings.soundEnabled) return;
         try {
           const AudioCtor = window.AudioContext || window.webkitAudioContext;
@@ -4747,6 +4862,7 @@
         }
         if (typeof raw.offlineMode === 'boolean') s.offlineMode = raw.offlineMode;
         if (typeof raw.soundEnabled === 'boolean') s.soundEnabled = raw.soundEnabled;
+        if (typeof raw.hapticsEnabled === 'boolean') s.hapticsEnabled = raw.hapticsEnabled;
         return s;
       }
 
@@ -5331,6 +5447,7 @@
         state.timer.status = 'paused';
         persistTimer();
         renderTimerUI();
+        haptic('pause');
       }
 
       function stopAndSaveTimer() {
@@ -5861,6 +5978,9 @@
         if (idleInp) idleInp.value = state.settings.idleThresholdMinutes;
         document.getElementById('setOfflineToggle').setAttribute('aria-checked', String(state.settings.offlineMode));
         document.getElementById('setSoundToggle').setAttribute('aria-checked', String(state.settings.soundEnabled));
+        document.getElementById('setHapticToggle').setAttribute('aria-checked', String(state.settings.hapticsEnabled));
+        const hapticHintEl = document.getElementById('setHapticHint');
+        if (hapticHintEl && !hapticSupported()) hapticHintEl.textContent = 'Not supported by this browser/device (works on most Android phones).';
 
         const totalAllMs = state.sessions.reduce(function (acc, s) { return acc + s.durationMs; }, 0);
         document.getElementById('storageSummaryText').textContent =
@@ -6225,12 +6345,30 @@
         openModal('confirmModal');
       }
 
+      /* India (Delhi) time, 12-hour format, independent of the device time zone */
+      const INDIA_CLOCK_FMT = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true
+      });
+      function updateIndiaClock() {
+        const el = document.getElementById('heroClock');
+        if (!el) return;
+        let txt;
+        try { txt = INDIA_CLOCK_FMT.format(new Date()) + ' IST'; } catch (e) { return; }
+        if (el.textContent !== txt) el.textContent = txt;
+      }
+      function startIndiaClock() {
+        updateIndiaClock();
+        setInterval(updateIndiaClock, 1000);
+      }
+
       function showToast(message, type) {
         const container = document.getElementById('toastContainer');
         const el = document.createElement('div');
         el.className = 'toast' + (type ? ' ' + type : '');
         el.textContent = message;
         container.appendChild(el);
+        if (type === 'error') haptic('error');
+        else if (type === 'success') haptic('success');
         setTimeout(function () {
           el.style.opacity = '0';
           el.style.transform = 'translateY(-6px)';
@@ -6375,6 +6513,7 @@
       const FIREBASE_SDK_BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
       let fbAuth = null;
       let fbDb = null;
+      let fbFunctions = null;
       let fbUnsubs = [];
       let flushTimerId = null;
 
@@ -6422,12 +6561,14 @@
           await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-app-compat.js');
           await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-auth-compat.js');
           await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-firestore-compat.js');
+          await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-functions-compat.js');
           if (!window.firebase) return false;
           if (!window.firebase.apps.length) {
             window.firebase.initializeApp(cfg);
           }
           fbAuth = window.firebase.auth();
           fbDb = window.firebase.firestore();
+          fbFunctions = window.firebase.app().functions(FUNCTIONS_REGION);
           state.cloud.ready = true;
           fbAuth.onAuthStateChanged(handleAuthStateChanged);
           renderCloudUI();
@@ -6971,22 +7112,24 @@
         }
 
         const pendingUpserts = (state.queue && state.queue.upserts) ? state.queue.upserts : {};
-        let todayMs = 0;
-        let weekMs = 0;
-
+        const perDay = Object.create(null);
         for (let i = 0; i < state.sessions.length; i++) {
           const s = state.sessions[i];
           if (!s || !Number.isFinite(s.durationMs) || s.durationMs <= 0) continue;
           if (requireSyncedOnly && state.cloud.uid && Object.prototype.hasOwnProperty.call(pendingUpserts, s.id)) {
             continue;
           }
-          if (s.dateKey === todayKey) todayMs += s.durationMs;
-          if (weekKeys[s.dateKey]) weekMs += s.durationMs;
+          perDay[s.dateKey] = (perDay[s.dateKey] || 0) + s.durationMs;
         }
 
-        // Clamp strictly to firestore.rules anti-cheat bounds (24h / 168h)
-        todayMs = Math.max(0, Math.min(86400000, Math.round(todayMs)));
-        weekMs = Math.max(0, Math.min(604800000, Math.round(weekMs)));
+        // Daily 10-hour cap: no single day counts for more than DAILY_STUDY_CAP_MS
+        let todayMs = Math.min(DAILY_STUDY_CAP_MS, perDay[todayKey] || 0);
+        let weekMs = 0;
+        Object.keys(weekKeys).forEach(function (k) {
+          weekMs += Math.min(DAILY_STUDY_CAP_MS, perDay[k] || 0);
+        });
+        todayMs = Math.max(0, Math.round(todayMs));
+        weekMs = Math.max(0, Math.round(weekMs));
         return { todayKey: todayKey, todayMs: todayMs, weekKey: weekKey, weekMs: weekMs };
       }
 
@@ -6998,19 +7141,11 @@
       }
 
       async function publishLeaderboardScore(explicitName) {
-        if (!state.cloud.uid || !fbDb || !navigator.onLine) return false;
+        // The leaderboard is now calculated by the SERVER (Cloud Function). The client cannot write scores directly;
+        // it only asks the server to refresh (for example, so a new name appears after sign-up).
+        if (!state.cloud.uid || !fbFunctions || !navigator.onLine) return false;
         try {
-          const stats = computeUserTodayAndWeekMs(true);
-          const displayName = getCurrentLeaderboardName(explicitName);
-          await fbDb.collection('leaderboard').doc(state.cloud.uid).set({
-            uid: state.cloud.uid,
-            name: displayName,
-            todayKey: stats.todayKey,
-            todayMs: stats.todayMs,
-            weekKey: stats.weekKey,
-            weekMs: stats.weekMs,
-            updatedAt: Date.now()
-          }, { merge: true });
+          await fbFunctions.httpsCallable('refreshLeaderboard')();
           return true;
         } catch (err) {
           return false;
@@ -7080,9 +7215,9 @@
             const isMe = doc.id === state.cloud.uid;
             let ms = 0;
             if (period === 'today') {
-              ms = d.todayKey === stats.todayKey ? Math.min(86400000, Math.max(0, Number(d.todayMs) || 0)) : 0;
+              ms = d.todayKey === stats.todayKey ? Math.min(DAILY_STUDY_CAP_MS, Math.max(0, Number(d.todayMs) || 0)) : 0;
             } else {
-              ms = d.weekKey === stats.weekKey ? Math.min(604800000, Math.max(0, Number(d.weekMs) || 0)) : 0;
+              ms = d.weekKey === stats.weekKey ? Math.min(7 * DAILY_STUDY_CAP_MS, Math.max(0, Number(d.weekMs) || 0)) : 0;
             }
             if (isMe) {
               ms = myMs;
@@ -7236,9 +7371,6 @@
           });
         });
 
-        document.getElementById('mobileSettingsBtn').addEventListener('click', function () {
-          switchView('settings');
-        });
         document.getElementById('heroCalendarJumpBtn').addEventListener('click', function () {
           switchView('calendar');
         });
@@ -7369,6 +7501,30 @@
           if (state.settings.soundEnabled) playChime('start');
           showToast('Sound notifications ' + (state.settings.soundEnabled ? 'enabled' : 'muted') + '.', 'info');
         });
+
+        // Haptic feedback: toggle + global tap/selection feedback
+        document.getElementById('setHapticToggle').addEventListener('click', function () {
+          state.settings.hapticsEnabled = !state.settings.hapticsEnabled;
+          persistSettings();
+          renderSettingsView();
+          hapticLastAt = 0;
+          haptic('select');
+          showToast('Haptic feedback ' + (state.settings.hapticsEnabled ? 'enabled' : 'off') + '.', 'info');
+        });
+        document.addEventListener('click', function (ev) {
+          const el = ev.target && ev.target.closest
+            ? ev.target.closest('button, .btn, .nav-btn, .bottom-nav-btn, [role="button"], [data-view]')
+            : null;
+          if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+          haptic('tap');
+        }, true);
+        document.addEventListener('change', function (ev) {
+          const el = ev.target;
+          if (!el || (el.closest && el.closest('[data-haptic-ios]'))) return;
+          if (el.tagName === 'SELECT' || (el.tagName === 'INPUT' && (el.type === 'checkbox' || el.type === 'radio'))) {
+            haptic('select');
+          }
+        }, true);
 
         // Firebase Cloud Account & Sync Events
         document.getElementById('heroCloudBadge').addEventListener('click', function () {
@@ -8039,6 +8195,7 @@
          17. BOOTSTRAP
          ===================================================================== */
       function init() {
+        startIndiaClock();
         let cachedUid = null;
         let guestOk = false;
         try {
