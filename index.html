@@ -1465,6 +1465,10 @@
       overflow: hidden;
     }
 
+    .auth-backdrop.landing-gate .auth-close-btn {
+      display: none;
+    }
+
     .auth-close-btn {
       position: absolute;
       top: 14px;
@@ -1489,36 +1493,8 @@
       border-color: var(--purple-400);
     }
 
-    .auth-net-pill {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 30;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: rgba(16, 13, 34, 0.78);
-      border: 1px solid rgba(168, 85, 247, 0.32);
-      color: var(--text-secondary);
-      font-size: 0.74rem;
-      font-weight: 700;
-      backdrop-filter: blur(10px);
-    }
 
-    .auth-net-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
-    }
 
-    .auth-net-pill.is-offline .auth-net-dot {
-      background: #fbbf24;
-      box-shadow: 0 0 8px #fbbf24;
-    }
 
     /* Form Panels (Left = Sign In, Right = Create Account) */
     .auth-panel-form {
@@ -4364,10 +4340,6 @@
         <span id="authCloseLabel">Continue Offline</span>
       </button>
 
-      <div class="auth-net-pill" id="authNetPill">
-        <span class="auth-net-dot"></span>
-        <span id="authNetText">Online</span>
-      </div>
 
       <!-- Mobile Brand Header (shown only on phones < 720px) -->
       <div class="auth-mobile-brand">
