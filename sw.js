@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-time-counter-v23';
+const CACHE_NAME = 'study-time-counter-v22';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -39,30 +39,6 @@ self.addEventListener('fetch', function (event) {
   // Only cache same-origin app shell files; never intercept Firebase/Firestore or Spotify API calls
   if (url.origin !== self.location.origin) return;
 
-  const isCodeOrNav = event.request.mode === 'navigate' ||
-    url.pathname.endsWith('.html') ||
-    url.pathname.endsWith('.js');
-
-  if (isCodeOrNav) {
-    // Network-first for HTML & JS so every device immediately receives bug fixes when online
-    event.respondWith(
-      fetch(event.request).then(function (response) {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(event.request, clone);
-          });
-        }
-        return response;
-      }).catch(function () {
-        return caches.match(event.request).then(function (cached) {
-          return cached || (event.request.mode === 'navigate' ? caches.match('./index.html') : undefined);
-        });
-      })
-    );
-    return;
-  }
-
   event.respondWith(
     caches.match(event.request).then(function (cached) {
       const networkFetch = fetch(event.request).then(function (response) {
@@ -74,6 +50,9 @@ self.addEventListener('fetch', function (event) {
         }
         return response;
       }).catch(function () {
+        if (event.request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
         return cached;
       });
       return cached || networkFetch;

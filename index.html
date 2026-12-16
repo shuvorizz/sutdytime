@@ -6150,12 +6150,8 @@
           showErr('Session duration must be at least 1 minute and end time must be after start time.');
           return;
         }
-        if (diff > SESSION_MAX_DURATION_MS) {
-          showErr('A single session cannot exceed 6 hours (split longer study blocks into two sessions).');
-          return;
-        }
-        if (ts.endMs > Date.now() + 60000) {
-          showErr('Session end time cannot be in the future.');
+        if (diff > 24 * 60 * 60 * 1000) {
+          showErr('A single session cannot exceed 24 hours.');
           return;
         }
 
@@ -6439,8 +6435,6 @@
         }
         if (viewName === 'leaderboard') {
           loadLeaderboardData(false);
-        } else {
-          detachLeaderboardListener();
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -6631,7 +6625,6 @@
       function detachFirestoreListeners() {
         fbUnsubs.forEach(function (u) { try { u(); } catch (e) {} });
         fbUnsubs = [];
-        detachLeaderboardListener();
       }
 
       function handleAuthStateChanged(user) {
@@ -6910,68 +6903,10 @@
           }
 
           if (ops > 0) {
-            try {
-              await batch.commit();
-              upsertIds.forEach(function (id) { delete state.queue.upserts[id]; });
-              deleteIds.forEach(function (id) { delete state.queue.deletes[id]; });
-              if (needSettings) state.queue.settingsDirty = false;
-            } catch (batchErr) {
-              // Fallback: commit items individually so one rejected doc cannot block all other syncs
-              for (let i = 0; i < upsertIds.length; i++) {
-                const id = upsertIds[i];
-                const s = state.queue.upserts[id];
-                if (!s || s.integrityStatus === 'INVALID') {
-                  delete state.queue.upserts[id];
-                  continue;
-                }
-                try {
-                  await userRef.collection('sessions').doc(id).set({
-                    id: s.id,
-                    dateKey: s.dateKey,
-                    startMs: s.startMs,
-                    endMs: s.endMs,
-                    durationMs: s.durationMs,
-                    note: s.note || '',
-                    integrityStatus: s.integrityStatus || 'VERIFIED',
-                    updatedAt: s.updatedAt || Date.now(),
-                    deleted: false
-                  }, { merge: true });
-                  delete state.queue.upserts[id];
-                } catch (docErr) {
-                  if (docErr && docErr.code === 'permission-denied') {
-                    delete state.queue.upserts[id];
-                  }
-                }
-              }
-              for (let i = 0; i < deleteIds.length; i++) {
-                const id = deleteIds[i];
-                const ts = state.queue.deletes[id] || Date.now();
-                try {
-                  await userRef.collection('sessions').doc(id).set({
-                    id: id,
-                    deleted: true,
-                    deletedAt: ts,
-                    updatedAt: ts
-                  }, { merge: true });
-                  delete state.queue.deletes[id];
-                } catch (docErr) {
-                  if (docErr && docErr.code === 'permission-denied') {
-                    delete state.queue.deletes[id];
-                  }
-                }
-              }
-              if (needSettings) {
-                try {
-                  await userRef.collection('meta').doc('settings').set({
-                    dailyGoalMinutes: state.settings.dailyGoalMinutes,
-                    idleThresholdMinutes: state.settings.idleThresholdMinutes,
-                    confirmIntervalMinutes: state.settings.confirmIntervalMinutes || 120,
-                    updatedAt: Date.now()
-                  }, { merge: true });
-                  state.queue.settingsDirty = false;
-                } catch (setErr) {}
-              }
-            }
+            await batch.commit();
+            upsertIds.forEach(function (id) { delete state.queue.upserts[id]; });
+            deleteIds.forEach(function (id) { delete state.queue.deletes[id]; });
+            if (needSettings) state.queue.settingsDirty = false;
             persistQueue();
             markCommittedCheckpointsSynced();
           }
@@ -7268,87 +7203,39 @@
       }
 
       /* =====================================================================
-         15C. LEADERBOARD ENGINE (TOP 100 • REAL-TIME & IST-ALIGNED)
+         15C. LEADERBOARD ENGINE (TOP 100 • USES SIGN-UP FULL NAME)
          ===================================================================== */
-      const LB_TZ_OFFSET_MS = 5.5 * 60 * 60 * 1000; // Matches CANONICAL_TZ_OFFSET_MS in anti-cheat-backend.js
-      let lbUnsub = null;
-
-      function detachLeaderboardListener() {
-        if (lbUnsub) {
-          try { lbUnsub(); } catch (e) {}
-          lbUnsub = null;
-        }
-      }
-
-      function getLeaderboardDateKey(ms) {
-        return new Date(ms + LB_TZ_OFFSET_MS).toISOString().slice(0, 10);
-      }
-
-      function getLeaderboardWeekKey(ms) {
-        const key = getLeaderboardDateKey(ms);
-        const utcMs = Date.parse(key + 'T00:00:00Z');
-        const back = (new Date(utcMs).getUTCDay() + 6) % 7; // Monday = 0
-        return new Date(utcMs - back * 86400000).toISOString().slice(0, 10);
-      }
-
-      function nextLeaderboardMidnightMs(ms) {
-        const DAY = 86400000;
-        const shifted = ms + LB_TZ_OFFSET_MS;
-        const nextShiftedDay = (Math.floor(shifted / DAY) + 1) * DAY;
-        return nextShiftedDay - LB_TZ_OFFSET_MS;
-      }
-
       function computeUserTodayAndWeekMs(requireSyncedOnly) {
-        // Sums confirmed & deduplicated sessions using canonical IST (UTC+5:30) day/week buckets
-        // so local fallback matches the server's anti-cheat-backend.js calculation identically.
+        // Strictly sum CONFIRMED sessions only (never unconfirmed live timer ms).
+        // When signed in and publishing to the cloud leaderboard, exclude unsynced queued upserts.
         const now = Date.now();
-        const todayKey = getLeaderboardDateKey(now);
-        const weekKey = getLeaderboardWeekKey(now);
-        const weekStartUtcMs = Date.parse(weekKey + 'T00:00:00Z');
+        const todayKey = getLocalDateKey(now);
+        const mondayDate = getMondayOfWeekDate(now);
+        const weekKey = getLocalDateKey(mondayDate);
         const weekKeys = Object.create(null);
         for (let i = 0; i < 7; i++) {
-          weekKeys[new Date(weekStartUtcMs + i * 86400000).toISOString().slice(0, 10)] = true;
+          const d = new Date(mondayDate.getFullYear(), mondayDate.getMonth(), mondayDate.getDate() + i);
+          weekKeys[getLocalDateKey(d)] = true;
         }
 
         const pendingUpserts = (state.queue && state.queue.upserts) ? state.queue.upserts : {};
-        const valid = [];
+        const perDay = Object.create(null);
         for (let i = 0; i < state.sessions.length; i++) {
           const s = state.sessions[i];
-          if (!s || !Number.isFinite(s.startMs) || !Number.isFinite(s.endMs) || s.endMs <= s.startMs) continue;
+          if (!s || !Number.isFinite(s.durationMs) || s.durationMs <= 0) continue;
           if (requireSyncedOnly && state.cloud.uid && Object.prototype.hasOwnProperty.call(pendingUpserts, s.id)) {
             continue;
           }
-          valid.push(s);
-        }
-        valid.sort(function (a, b) { return a.startMs - b.startMs || a.endMs - b.endMs; });
-
-        const perDay = Object.create(null);
-        let cursor = -Infinity;
-        for (let i = 0; i < valid.length; i++) {
-          const s = valid[i];
-          const effStart = Math.max(s.startMs, cursor);
-          cursor = Math.max(cursor, s.endMs);
-          if (s.endMs <= effStart) continue;
-          let segCursor = effStart;
-          let guard = 0;
-          while (segCursor < s.endMs && guard < 16) {
-            guard++;
-            const nextMid = nextLeaderboardMidnightMs(segCursor);
-            const segEnd = Math.min(s.endMs, nextMid);
-            if (segEnd > segCursor) {
-              const k = getLeaderboardDateKey(segCursor);
-              perDay[k] = (perDay[k] || 0) + (segEnd - segCursor);
-            }
-            if (segEnd <= segCursor) break;
-            segCursor = segEnd;
-          }
+          perDay[s.dateKey] = (perDay[s.dateKey] || 0) + s.durationMs;
         }
 
-        const todayMs = Math.max(0, Math.round(Math.min(DAILY_STUDY_CAP_MS, perDay[todayKey] || 0)));
+        // Daily 10-hour cap: no single day counts for more than DAILY_STUDY_CAP_MS
+        let todayMs = Math.min(DAILY_STUDY_CAP_MS, perDay[todayKey] || 0);
         let weekMs = 0;
         Object.keys(weekKeys).forEach(function (k) {
           weekMs += Math.min(DAILY_STUDY_CAP_MS, perDay[k] || 0);
         });
+        todayMs = Math.max(0, Math.round(todayMs));
         weekMs = Math.max(0, Math.round(weekMs));
         return { todayKey: todayKey, todayMs: todayMs, weekKey: weekKey, weekMs: weekMs };
       }
@@ -7361,8 +7248,8 @@
       }
 
       async function publishLeaderboardScore(explicitName) {
-        // The leaderboard is calculated by the SERVER (Cloud Function). The client cannot write scores directly;
-        // it only asks the server to refresh (e.g. after sign-up, name change, or day rollover).
+        // The leaderboard is now calculated by the SERVER (Cloud Function). The client cannot write scores directly;
+        // it only asks the server to refresh (for example, so a new name appears after sign-up).
         if (!state.cloud.uid || !fbFunctions || !navigator.onLine) return false;
         try {
           await fbFunctions.httpsCallable('refreshLeaderboard')();
@@ -7375,8 +7262,6 @@
       async function loadLeaderboardData(silent) {
         const reqSeq = ++state.leaderboard.requestSeq;
         const period = state.leaderboard.period;
-        detachLeaderboardListener();
-
         const segEl = document.getElementById('lbSegment');
         if (segEl) segEl.style.setProperty('--seg-idx', period === 'week' ? '1' : '0');
         document.getElementById('btnLbToday').classList.toggle('active', period === 'today');
@@ -7391,17 +7276,17 @@
         }
 
         const stats = computeUserTodayAndWeekMs(Boolean(state.cloud.uid));
-        const fallbackMyMs = period === 'week' ? stats.weekMs : stats.todayMs;
+        const myMs = period === 'week' ? stats.weekMs : stats.todayMs;
 
         if (!state.cloud.uid || !fbDb || !navigator.onLine) {
-          state.leaderboard.entries = fallbackMyMs > 0 ? [{
+          state.leaderboard.entries = myMs > 0 ? [{
             uid: state.cloud.uid || 'local',
             name: getCurrentLeaderboardName(),
-            ms: fallbackMyMs,
+            ms: myMs,
             isMe: true
           }] : [];
-          state.leaderboard.myRank = fallbackMyMs > 0 ? 1 : null;
-          state.leaderboard.myScoreMs = fallbackMyMs;
+          state.leaderboard.myRank = myMs > 0 ? 1 : null;
+          state.leaderboard.myScoreMs = myMs;
           state.leaderboard.loading = false;
           state.leaderboard.error = !state.cloud.uid
             ? 'Sign in with your account to see the live Top 100 leaderboard.'
@@ -7414,66 +7299,76 @@
         state.leaderboard.error = null;
         renderLeaderboardUI();
 
-        // Ask server to refresh current user's doc in background (updates automatically via onSnapshot)
-        publishLeaderboardScore();
+        try {
+          await publishLeaderboardScore();
+          if (reqSeq !== state.leaderboard.requestSeq) return;
 
-        const keyField = period === 'today' ? 'todayKey' : 'weekKey';
-        const targetKey = period === 'today' ? stats.todayKey : stats.weekKey;
-        const capMs = period === 'today' ? DAILY_STUDY_CAP_MS : (7 * DAILY_STUDY_CAP_MS);
+          const orderField = period === 'today' ? 'todayMs' : 'weekMs';
+          let snap;
+          try {
+            snap = await fbDb.collection('leaderboard').orderBy(orderField, 'desc').limit(100).get();
+          } catch (orderErr) {
+            // Graceful fallback if Firestore index is missing
+            snap = await fbDb.collection('leaderboard').limit(200).get();
+          }
+          if (reqSeq !== state.leaderboard.requestSeq) return;
 
-        // Real-time listener filtered strictly to active period key so stale scores never crowd out active ranks (including Rank 3)
-        lbUnsub = fbDb.collection('leaderboard')
-          .where(keyField, '==', targetKey)
-          .limit(200)
-          .onSnapshot(function (snap) {
-            if (reqSeq !== state.leaderboard.requestSeq) return;
+          const list = [];
+          let foundMe = false;
 
-            const list = [];
-            let myServerMs = 0;
-
-            snap.forEach(function (doc) {
-              const d = doc.data();
-              if (!d) return;
-              const isMe = doc.id === state.cloud.uid;
-              const rawMs = period === 'today' ? Number(d.todayMs) : Number(d.weekMs);
-              const ms = Number.isFinite(rawMs) ? Math.min(capMs, Math.max(0, Math.round(rawMs))) : 0;
-
-              if (isMe) {
-                myServerMs = ms;
-              }
-              // Only rank users with > 0ms so every device sees the exact same podium (Rank 1, 2, 3) and Top 100
-              if (ms > 0) {
-                list.push({
-                  uid: doc.id,
-                  name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar',
-                  ms: ms,
-                  isMe: isMe
-                });
-              }
-            });
-
-            // Deterministic tie-breaking across all devices: score desc -> name asc -> uid asc
-            list.sort(function (a, b) {
-              if (b.ms !== a.ms) return b.ms - a.ms;
-              const nameCmp = a.name.localeCompare(b.name);
-              if (nameCmp !== 0) return nameCmp;
-              return a.uid.localeCompare(b.uid);
-            });
-
-            const myIdx = list.findIndex(function (e) { return e.isMe; });
-            state.leaderboard.myRank = myIdx >= 0 ? (myIdx + 1) : null;
-            state.leaderboard.myScoreMs = myServerMs;
-            state.leaderboard.entries = list.slice(0, 100);
-            state.leaderboard.error = null;
-            state.leaderboard.loading = false;
-            renderLeaderboardUI();
-          }, function () {
-            if (reqSeq !== state.leaderboard.requestSeq) return;
-            state.leaderboard.loading = false;
-            state.leaderboard.error = 'Could not load leaderboard — check connection or Firestore rules.';
-            renderLeaderboardUI();
-            if (!silent) showToast('Could not load leaderboard: check internet or Firestore rules.', 'error');
+          snap.forEach(function (doc) {
+            const d = doc.data();
+            if (!d) return;
+            const isMe = doc.id === state.cloud.uid;
+            let ms = 0;
+            if (period === 'today') {
+              ms = d.todayKey === stats.todayKey ? Math.min(DAILY_STUDY_CAP_MS, Math.max(0, Number(d.todayMs) || 0)) : 0;
+            } else {
+              ms = d.weekKey === stats.weekKey ? Math.min(7 * DAILY_STUDY_CAP_MS, Math.max(0, Number(d.weekMs) || 0)) : 0;
+            }
+            if (isMe) {
+              ms = myMs;
+              foundMe = true;
+            }
+            if (ms > 0 || isMe) {
+              list.push({
+                uid: doc.id,
+                name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar',
+                ms: ms,
+                isMe: isMe
+              });
+            }
           });
+
+          if (!foundMe) {
+            list.push({
+              uid: state.cloud.uid,
+              name: getCurrentLeaderboardName(),
+              ms: myMs,
+              isMe: true
+            });
+          }
+
+          list.sort(function (a, b) {
+            if (b.ms !== a.ms) return b.ms - a.ms;
+            return a.name.localeCompare(b.name);
+          });
+
+          const myIdx = list.findIndex(function (e) { return e.isMe; });
+          state.leaderboard.myRank = myIdx >= 0 ? (myIdx + 1) : null;
+          state.leaderboard.myScoreMs = myMs;
+          state.leaderboard.entries = list.slice(0, 100);
+          state.leaderboard.error = null;
+        } catch (err) {
+          if (reqSeq !== state.leaderboard.requestSeq) return;
+          state.leaderboard.error = 'Could not load leaderboard — check connection or Firestore rules.';
+          if (!silent) showToast('Could not load leaderboard: check internet or Firestore rules.', 'error');
+        } finally {
+          if (reqSeq === state.leaderboard.requestSeq) {
+            state.leaderboard.loading = false;
+            renderLeaderboardUI();
+          }
+        }
       }
 
       function renderLeaderboardUI() {
@@ -7516,11 +7411,11 @@
           }
         }
 
-        // Top 3 Podium (#2 left, #1 center, #3 right; empty spots show Open)
+        // Top 3 Podium (always renders #2 left, #1 center, #3 right; empty spots show Open)
         const slots = [
-          { rank: 2, item: entries.length > 1 ? entries[1] : null },
-          { rank: 1, item: entries.length > 0 ? entries[0] : null },
-          { rank: 3, item: entries.length > 2 ? entries[2] : null }
+          { rank: 2, item: entries[1] || null },
+          { rank: 1, item: entries[0] || null },
+          { rank: 3, item: entries[2] || null }
         ];
 
         podiumEl.innerHTML = '<div class="lb-podium">' + slots.map(function (slot) {
