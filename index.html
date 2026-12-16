@@ -447,6 +447,35 @@
       color: var(--text-primary);
     }
 
+    .hero-title-group { flex: 1; }
+
+    .hero-clock {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.38), rgba(96, 165, 250, 0.26));
+      border: 1px solid rgba(192, 132, 252, 0.7);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-clock::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c084fc;
+      box-shadow: 0 0 10px #c084fc;
+    }
+
     .status-badges {
       display: flex;
       flex-wrap: wrap;
@@ -641,7 +670,7 @@
       display: none;
     }
 
-    /* Previous Days Cards (Kal / Parso) */
+    /* Previous Days Cards (Yesterday / 2 Days Ago) */
     .prev-days-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1436,6 +1465,10 @@
       overflow: hidden;
     }
 
+    .auth-backdrop.landing-gate .auth-close-btn {
+      display: none;
+    }
+
     .auth-close-btn {
       position: absolute;
       top: 14px;
@@ -1460,36 +1493,8 @@
       border-color: var(--purple-400);
     }
 
-    .auth-net-pill {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 30;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: rgba(16, 13, 34, 0.78);
-      border: 1px solid rgba(168, 85, 247, 0.32);
-      color: var(--text-secondary);
-      font-size: 0.74rem;
-      font-weight: 700;
-      backdrop-filter: blur(10px);
-    }
 
-    .auth-net-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
-    }
 
-    .auth-net-pill.is-offline .auth-net-dot {
-      background: #fbbf24;
-      box-shadow: 0 0 8px #fbbf24;
-    }
 
     /* Form Panels (Left = Sign In, Right = Create Account) */
     .auth-panel-form {
@@ -1711,6 +1716,41 @@
 
     .auth-cta-btn:disabled {
       opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .auth-social-divider {
+      margin: 14px 0 12px;
+    }
+
+    .auth-google-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: #1f1f1f;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 280ms var(--ease-smooth), filter 280ms var(--ease-smooth);
+    }
+
+    .auth-google-btn:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    .auth-google-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .auth-google-btn:disabled {
+      opacity: 0.6;
       cursor: not-allowed;
     }
 
@@ -3336,6 +3376,13 @@
 
       .hero-prompt {
         font-size: 0.95rem;
+        line-height: 1.2;
+      }
+
+      .hero-clock {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+        gap: 6px;
       }
 
       .status-badges {
@@ -3495,7 +3542,6 @@
           </div>
           <div class="brand-text">
             <div class="brand-title">Study Time <span class="accent">Counter</span></div>
-            <div class="brand-sub">Study &bull; Focus &bull; Achieve</div>
           </div>
         </div>
 
@@ -3504,9 +3550,6 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
             <span class="offline-pill-label">Offline<br>Study</span>
             <span class="toggle-track"></span>
-          </button>
-          <button class="icon-square-btn" id="mobileSettingsBtn" type="button" aria-label="Open Settings">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
         </div>
       </header>
@@ -3521,7 +3564,8 @@
               <div class="hero-top">
                 <div class="hero-title-group">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                  <span class="hero-prompt">Aaj kitna padha?</span>
+                  <span class="hero-prompt">How much did you study today?</span>
+                  <span class="hero-clock" id="heroClock" title="India (Delhi) time" aria-label="Current time in India">--:-- -- IST</span>
                 </div>
                 <button class="row-icon-btn" id="heroCalendarJumpBtn" type="button" title="Jump to Calendar" aria-label="Open Calendar">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -3655,7 +3699,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                 </div>
                 <div>
-                  <div class="mini-label">Kal (Yesterday)</div>
+                  <div class="mini-label">Yesterday</div>
                   <div class="mini-value" id="valYesterday">0m</div>
                 </div>
               </button>
@@ -3665,7 +3709,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                 </div>
                 <div>
-                  <div class="mini-label">Parso (2 Days Ago)</div>
+                  <div class="mini-label">2 Days Ago</div>
                   <div class="mini-value" id="valDayBefore">0m</div>
                 </div>
               </button>
@@ -3679,7 +3723,7 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                   </div>
                   <div>
-                    <div class="weekly-kicker">Is hafte ka total</div>
+                    <div class="weekly-kicker">This Week's Total</div>
                     <div class="weekly-total" id="valWeeklyTotal">0m</div>
                   </div>
                 </div>
@@ -3818,7 +3862,7 @@
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <div class="lb-header">
               <h2 class="lb-title">Leaderboard</h2>
-              <p class="lb-sub" id="lbSubText">Top 100, scroll karke dekho</p>
+              <p class="lb-sub" id="lbSubText">Top 100 — scroll to view</p>
             </div>
             <button class="btn btn-secondary btn-sm" id="btnRefreshLeaderboard" type="button">Refresh</button>
           </div>
@@ -3918,6 +3962,16 @@
                 <span class="toggle-track" style="display:block;"></span>
               </button>
             </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <h4>Haptic Feedback</h4>
+                <p id="setHapticHint">Subtle vibration on taps, timer start/pause/stop, confirmations and errors</p>
+              </div>
+              <button class="switch-btn" id="setHapticToggle" role="switch" aria-checked="true" type="button" aria-label="Toggle Haptic Feedback">
+                <span class="toggle-track" style="display:block;"></span>
+              </button>
+            </div>
           </div>
 
           <!-- Cloud Account Sync, Backup, Restore & Danger Zone -->
@@ -3978,7 +4032,7 @@
                 </div>
               </div>
               <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:14px;">
-                All data stays 100% locally in your browser. Export a JSON backup regularly to move data between Android and laptop.
+                All study data is saved directly to your Firebase account (browser local storage disabled). Export or import JSON backups anytime.
               </p>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button class="btn btn-primary" id="btnExportJson" type="button">
@@ -4051,11 +4105,11 @@
     </nav>
   </div>
 
-  <!-- MODAL 1: IDLE DETECTION ("Ye time count karna hai?") -->
+  <!-- MODAL 1: IDLE DETECTION ("Count this time?") -->
   <div class="modal-backdrop" id="idleModal" role="dialog" aria-modal="true" aria-labelledby="idleModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="idleModalTitle">Ye time count karna hai?</div>
+        <div class="modal-title" id="idleModalTitle">Count this time?</div>
       </div>
       <div class="modal-body">
         <p style="font-size:0.86rem;color:var(--text-secondary);">
@@ -4286,10 +4340,6 @@
         <span id="authCloseLabel">Continue Offline</span>
       </button>
 
-      <div class="auth-net-pill" id="authNetPill">
-        <span class="auth-net-dot"></span>
-        <span id="authNetText">Online</span>
-      </div>
 
       <!-- Mobile Brand Header (shown only on phones < 720px) -->
       <div class="auth-mobile-brand">
@@ -4338,6 +4388,9 @@
           <button class="auth-cta-btn" id="btnSigninSubmit" type="submit">SIGN IN</button>
         </form>
 
+        <div class="auth-or-line auth-social-divider">OR</div>
+        <button class="auth-google-btn" id="btnGoogleSignin" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="auth-google-label">Continue with Google</span></button>
+
         <div class="auth-mobile-switch">
           <div class="auth-or-line">OR</div>
           <button class="auth-ghost-btn" data-switch-auth="signup" type="button" style="width:100%;">CREATE ACCOUNT</button>
@@ -4381,6 +4434,9 @@
 
           <button class="auth-cta-btn" id="btnSignupSubmit" type="submit">SIGN UP</button>
         </form>
+
+        <div class="auth-or-line auth-social-divider">OR</div>
+        <button class="auth-google-btn" id="btnGoogleSignup" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="auth-google-label">Sign up with Google</span></button>
 
         <div class="auth-mobile-switch">
           <div class="auth-or-line">OR</div>
@@ -4485,7 +4541,8 @@
         idleThresholdMinutes: 5,      // Legacy field kept for backward compatibility
         confirmIntervalMinutes: 120,  // Default 120m first checkpoint (60 / 90 / 120 selectable)
         offlineMode: false,
-        soundEnabled: true
+        soundEnabled: true,
+        hapticsEnabled: true
       };
 
       const DEFAULT_TIMER = {
@@ -4528,14 +4585,9 @@
         }
       }
 
-      function safeWriteJSON(key, value) {
-        try {
-          window.localStorage.setItem(key, JSON.stringify(value));
-          return true;
-        } catch (err) {
-          showToast('Storage warning: could not save to localStorage.', 'error');
-          return false;
-        }
+      function safeWriteJSON() {
+        // Local storage disabled: Firebase Firestore is the sole persistent store
+        return true;
       }
 
       function cloneObj(o) {
@@ -4637,11 +4689,104 @@
       }
 
       /* =====================================================================
+         3B. PREMIUM HAPTIC ENGINE (Crisp multi-pulse envelopes on Android; switch ticks on iOS)
+         ===================================================================== */
+      const HAPTIC_PATTERNS = {
+        tap:     [18],
+        nav:     [24],
+        select:  [22],
+        impact:  [28],
+        toggle:  [18, 28, 26],
+        pause:   [30, 32, 16],
+        start:   [24, 34, 42],
+        stop:    [28, 38, 28, 42, 48],
+        success: [22, 36, 46],
+        prompt:  [26, 48, 26, 48, 38],
+        warning: [42, 55, 42],
+        idle:    [36, 65, 36, 65, 48],
+        error:   [52, 55, 52, 55, 64]
+      };
+      const HAPTIC_PRIORITY = {
+        tap: 1, nav: 1, select: 1, impact: 1, toggle: 2,
+        pause: 3, start: 3, stop: 4, success: 4,
+        prompt: 5, warning: 5, idle: 5, error: 6
+      };
+      let hapticLastAt = 0;
+      let hapticLastPri = 0;
+      let hapticIosLabel = null;
+
+      function hapticIsIOS() {
+        return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      function hapticSupported() {
+        return typeof navigator.vibrate === 'function' || hapticIsIOS();
+      }
+
+      function hapticIosTick() {
+        try {
+          if (!hapticIosLabel) {
+            hapticIosLabel = document.createElement('label');
+            hapticIosLabel.setAttribute('aria-hidden', 'true');
+            hapticIosLabel.setAttribute('data-haptic-ios', '1');
+            hapticIosLabel.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+            const inp = document.createElement('input');
+            inp.type = 'checkbox';
+            inp.setAttribute('switch', '');
+            inp.tabIndex = -1;
+            hapticIosLabel.appendChild(inp);
+            document.body.appendChild(hapticIosLabel);
+          }
+          hapticIosLabel.click();
+        } catch (e) {}
+      }
+
+      function classifyElementHaptic(el) {
+        if (!el || !el.matches) return 'tap';
+        if (el.matches('.offline-pill, .switch-btn, [role="switch"]')) return 'toggle';
+        if (el.matches('.bottom-nav-btn, .nav-btn, .lb-seg-btn')) return 'nav';
+        if (el.matches('.cal-cell, .week-bar-col, .mini-stat-card')) return 'select';
+        if (el.matches('.btn-danger, .row-icon-btn.danger, .btn-reset-subtle')) return 'warning';
+        if (el.matches('.btn-primary, .auth-cta-btn, .auth-google-btn, .spotify-connect-btn')) return 'impact';
+        return 'tap';
+      }
+
+      function haptic(type) {
+        try {
+          if (!state || !state.settings || !state.settings.hapticsEnabled) return;
+          const pattern = HAPTIC_PATTERNS[type] || HAPTIC_PATTERNS.tap;
+          const pri = HAPTIC_PRIORITY[type] || 1;
+          const now = Date.now();
+          // Allow rapid taps (45ms debounce) while letting higher-priority semantic haptics override immediately
+          const cooldown = pri <= 1 ? 45 : 130;
+          if (now - hapticLastAt < cooldown && pri <= hapticLastPri) return;
+          hapticLastAt = now;
+          hapticLastPri = pri;
+          if (typeof navigator.vibrate === 'function') {
+            // Cancel any in-flight lower-priority pulse so the new envelope feels crisp and immediate
+            if (pri > 1) navigator.vibrate(0);
+            navigator.vibrate(pattern);
+          } else if (hapticIsIOS()) {
+            // iOS Safari has no Vibration API; the switch-checkbox trick only works inside tap/click handlers
+            let offset = 0;
+            pattern.forEach(function (ms, i) {
+              if (i % 2 === 0) {
+                if (offset === 0) hapticIosTick(); else setTimeout(hapticIosTick, offset);
+              }
+              offset += ms;
+            });
+          }
+        } catch (e) {}
+      }
+
+      /* =====================================================================
          4. SOUND ENGINE (100% OFFLINE WEB AUDIO SYNTHESIS)
          ===================================================================== */
       let audioCtx = null;
 
       function playChime(type) {
+        haptic(type === 'start' ? 'start' : type === 'stop' ? 'stop' : type === 'idle' ? 'idle' : type === 'confirm' ? 'prompt' : 'tap');
         if (!state.settings.soundEnabled) return;
         try {
           const AudioCtor = window.AudioContext || window.webkitAudioContext;
@@ -4699,20 +4844,27 @@
           uid: null,
           email: null,
           displayName: null,
+          createdAtMs: null,
           ready: false,
           syncing: false,
           lastSyncedAt: null,
           authMode: 'login',
-          pendingGuestSessions: []
+          pendingGuestSessions: [],
+          sessionsHydrated: false,
+          firestoreSessions: {},
+          lastPublishedLbSig: ''
         },
         leaderboard: {
           period: 'today',
           entries: [],
+          rawDocs: [],
+          totalRegistered: 0,
           allEntriesCount: 0,
           myRank: null,
           myScoreMs: 0,
           requestSeq: 0,
           loading: false,
+          subscribed: false,
           error: null
         },
         queue: { upserts: {}, deletes: {}, settingsDirty: false },
@@ -4746,6 +4898,7 @@
         }
         if (typeof raw.offlineMode === 'boolean') s.offlineMode = raw.offlineMode;
         if (typeof raw.soundEnabled === 'boolean') s.soundEnabled = raw.soundEnabled;
+        if (typeof raw.hapticsEnabled === 'boolean') s.hapticsEnabled = raw.hapticsEnabled;
         return s;
       }
 
@@ -4832,73 +4985,60 @@
         return t;
       }
 
-      function migrateLegacyGuestDataIfNeeded() {
+      function clearLegacyLocalStorageData() {
         try {
-          const guestKeys = getActiveKeys(null);
-          if (!window.localStorage.getItem(guestKeys.SESSIONS) && window.localStorage.getItem(LEGACY_KEYS.SESSIONS)) {
-            window.localStorage.setItem(guestKeys.SESSIONS, window.localStorage.getItem(LEGACY_KEYS.SESSIONS));
+          const toRemove = [];
+          for (let i = 0; i < window.localStorage.length; i++) {
+            const k = window.localStorage.key(i);
+            if (k && (k.indexOf('stc_') === 0)) {
+              toRemove.push(k);
+            }
           }
-          if (!window.localStorage.getItem(guestKeys.SETTINGS) && window.localStorage.getItem(LEGACY_KEYS.SETTINGS)) {
-            window.localStorage.setItem(guestKeys.SETTINGS, window.localStorage.getItem(LEGACY_KEYS.SETTINGS));
-          }
-          if (!window.localStorage.getItem(guestKeys.TIMER) && window.localStorage.getItem(LEGACY_KEYS.TIMER)) {
-            window.localStorage.setItem(guestKeys.TIMER, window.localStorage.getItem(LEGACY_KEYS.TIMER));
-          }
+          toRemove.forEach(function (k) {
+            try { window.localStorage.removeItem(k); } catch (e) {}
+          });
         } catch (err) {}
       }
 
       function persistExpiredSessions() {
-        const keys = getActiveKeys();
-        safeWriteJSON(keys.EXPIRED, state.expiredSessionIds);
+        // Local storage disabled: kept in memory only
       }
 
-      function loadAllState(uidOverride) {
-        migrateLegacyGuestDataIfNeeded();
-        const keys = getActiveKeys(uidOverride !== undefined ? uidOverride : state.cloud.uid);
-        const rawSessions = safeReadJSON(keys.SESSIONS, []);
-        state.sessions = Array.isArray(rawSessions)
-          ? rawSessions.map(sanitizeSessionRecord).filter(Boolean)
-          : [];
-        sortSessionsDesc();
-
-        state.settings = sanitizeSettings(safeReadJSON(keys.SETTINGS, DEFAULT_SETTINGS));
-        const rawExpired = safeReadJSON(keys.EXPIRED, {});
-        state.expiredSessionIds = rawExpired && typeof rawExpired === 'object' ? rawExpired : {};
-        state.timer = sanitizeTimer(safeReadJSON(keys.TIMER, DEFAULT_TIMER), state.expiredSessionIds);
-        const rawQ = safeReadJSON(keys.QUEUE, { upserts: {}, deletes: {}, settingsDirty: false });
-        state.queue = {
-          upserts: rawQ && rawQ.upserts && typeof rawQ.upserts === 'object' ? rawQ.upserts : {},
-          deletes: rawQ && rawQ.deletes && typeof rawQ.deletes === 'object' ? rawQ.deletes : {},
-          settingsDirty: Boolean(rawQ && rawQ.settingsDirty)
-        };
+      function loadAllState() {
+        // Local storage disabled: Firebase Firestore is the sole persistent store
+        clearLegacyLocalStorageData();
+        state.sessions = [];
+        state.settings = cloneObj(DEFAULT_SETTINGS);
+        state.expiredSessionIds = {};
+        state.timer = cloneObj(DEFAULT_TIMER);
+        state.queue = { upserts: {}, deletes: {}, settingsDirty: false };
         state.lastVisibleActivityMs = Date.now();
-        loadSpotifyTokensForNamespace(keys.SPOTIFY);
+        state.spotify.tokens = null;
+        state.spotify.status = 'disconnected';
+        state.spotify.track = null;
+        state.spotify.progressMs = 0;
+        state.spotify.durationMs = 0;
       }
 
       function persistQueue() {
-        const keys = getActiveKeys();
-        safeWriteJSON(keys.QUEUE, state.queue);
+        // Local storage disabled: queue stays in memory until flushed to Firebase
       }
 
       function persistSessions() {
+        // Local storage disabled: sort in-memory list only; Firebase holds persistent sessions
         sortSessionsDesc();
-        const keys = getActiveKeys();
-        safeWriteJSON(keys.SESSIONS, state.sessions);
       }
 
       function persistSettings(markDirty) {
-        const keys = getActiveKeys();
-        safeWriteJSON(keys.SETTINGS, state.settings);
+        // Local storage disabled: sync settings directly to Firebase
         if (markDirty !== false && state.cloud.uid) {
           state.queue.settingsDirty = true;
-          persistQueue();
           scheduleCloudFlush();
         }
       }
 
       function persistTimer() {
-        const keys = getActiveKeys();
-        safeWriteJSON(keys.TIMER, state.timer);
+        // Local storage disabled: active timer stays in memory until confirmed/stopped to Firebase
       }
 
       function queueSessionUpserts(sessionList) {
@@ -5288,6 +5428,7 @@
         state.timer.status = 'paused';
         persistTimer();
         renderTimerUI();
+        haptic('pause');
       }
 
       function stopAndSaveTimer() {
@@ -5793,6 +5934,9 @@
         if (idleInp) idleInp.value = state.settings.idleThresholdMinutes;
         document.getElementById('setOfflineToggle').setAttribute('aria-checked', String(state.settings.offlineMode));
         document.getElementById('setSoundToggle').setAttribute('aria-checked', String(state.settings.soundEnabled));
+        document.getElementById('setHapticToggle').setAttribute('aria-checked', String(state.settings.hapticsEnabled));
+        const hapticHintEl = document.getElementById('setHapticHint');
+        if (hapticHintEl && !hapticSupported()) hapticHintEl.textContent = 'Not supported by this browser/device (works on most Android phones).';
 
         const totalAllMs = state.sessions.reduce(function (acc, s) { return acc + s.durationMs; }, 0);
         document.getElementById('storageSummaryText').textContent =
@@ -6067,13 +6211,19 @@
         reader.readAsText(file);
       }
 
-      function executeImportMerge() {
+      async function executeImportMerge() {
         if (!state.pendingImportData) return;
+        if (!state.cloud.uid || !fbDb) {
+          closeModal('importModal');
+          showToast('Please sign in first to import JSON backup into Firebase.', 'error');
+          openAuthModal('login', false);
+          return;
+        }
         const incoming = state.pendingImportData.sessions;
         const existingIds = new Set(state.sessions.map(function (s) { return s.id; }));
         const existingKeys = new Set(state.sessions.map(function (s) { return s.startMs + '_' + s.endMs; }));
 
-        let added = 0;
+        const newlyAdded = [];
         let skipped = 0;
 
         incoming.forEach(function (s) {
@@ -6082,42 +6232,64 @@
             skipped++;
             return;
           }
-          state.sessions.push(s);
+          const stamped = Object.assign({}, s, { updatedAt: Date.now() });
+          state.sessions.push(stamped);
+          newlyAdded.push(stamped);
           existingIds.add(s.id);
           existingKeys.add(sig);
-          added++;
         });
 
         persistSessions();
-        queueSessionUpserts(state.sessions);
         state.pendingImportData = null;
         closeModal('importModal');
         renderAll();
-        showToast('Merged ' + added + ' new sessions (' + skipped + ' duplicates skipped).', 'success');
+
+        if (newlyAdded.length > 0) {
+          queueSessionUpserts(newlyAdded);
+          const ok = await flushCloudQueue(true);
+          if (ok) {
+            showToast('Imported ' + newlyAdded.length + ' session(s) to Firebase (' + skipped + ' duplicates skipped).', 'success');
+          } else {
+            showToast('Could not upload imported sessions to Firebase. Check your internet connection.', 'error');
+          }
+        } else {
+          showToast('All ' + skipped + ' session(s) already exist in Firebase.', 'info');
+        }
       }
 
-      function executeImportReplace() {
+      async function executeImportReplace() {
         if (!state.pendingImportData) return;
         if (!document.getElementById('confirmReplaceCheck').checked) return;
+        if (!state.cloud.uid || !fbDb) {
+          closeModal('importModal');
+          showToast('Please sign in first to import JSON backup into Firebase.', 'error');
+          openAuthModal('login', false);
+          return;
+        }
 
         const prevIds = state.sessions.map(function (s) { return s.id; });
-        state.sessions = state.pendingImportData.sessions.slice();
+        const now = Date.now();
+        state.sessions = state.pendingImportData.sessions.map(function (s) {
+          return Object.assign({}, s, { updatedAt: now });
+        });
         const nextIdSet = new Set(state.sessions.map(function (s) { return s.id; }));
         prevIds.forEach(function (id) { if (!nextIdSet.has(id)) queueSessionDelete(id); });
         if (state.pendingImportData.settings) {
           state.settings = state.pendingImportData.settings;
           persistSettings();
         }
-        if (state.pendingImportData.timer) {
-          state.timer = state.pendingImportData.timer;
-          persistTimer();
-        }
         persistSessions();
         queueSessionUpserts(state.sessions);
         state.pendingImportData = null;
         closeModal('importModal');
         renderAll();
-        showToast('All data replaced from backup.', 'success');
+
+        const ok = await flushCloudQueue(true);
+        if (ok) {
+          showToast('Firebase data replaced from JSON backup (' + state.sessions.length + ' sessions).', 'success');
+        } else {
+          showToast('Could not upload replacement backup to Firebase. Check your internet connection.', 'error');
+        }
       }
 
       /* =====================================================================
@@ -6157,12 +6329,30 @@
         openModal('confirmModal');
       }
 
+      /* India (Delhi) time, 12-hour format, independent of the device time zone */
+      const INDIA_CLOCK_FMT = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true
+      });
+      function updateIndiaClock() {
+        const el = document.getElementById('heroClock');
+        if (!el) return;
+        let txt;
+        try { txt = INDIA_CLOCK_FMT.format(new Date()) + ' IST'; } catch (e) { return; }
+        if (el.textContent !== txt) el.textContent = txt;
+      }
+      function startIndiaClock() {
+        updateIndiaClock();
+        setInterval(updateIndiaClock, 1000);
+      }
+
       function showToast(message, type) {
         const container = document.getElementById('toastContainer');
         const el = document.createElement('div');
         el.className = 'toast' + (type ? ' ' + type : '');
         el.textContent = message;
         container.appendChild(el);
+        if (type === 'error') haptic('error');
+        else if (type === 'success') haptic('success');
         setTimeout(function () {
           el.style.opacity = '0';
           el.style.transform = 'translateY(-6px)';
@@ -6283,6 +6473,20 @@
             renderAll();
           }
 
+          // Asia/Kolkata midnight rollover for synchronized Today / This Week leaderboard
+          const currentISTKey = getISTDateKey(now);
+          if (state.lastLeaderboardISTKey && currentISTKey !== state.lastLeaderboardISTKey) {
+            state.lastLeaderboardISTKey = currentISTKey;
+            if (state.cloud.uid && state.cloud.sessionsHydrated && navigator.onLine) {
+              publishLeaderboardScore(null, true);
+            }
+            if (state.leaderboard.subscribed) {
+              recomputeLeaderboardFromFirestore();
+            }
+          } else if (!state.lastLeaderboardISTKey) {
+            state.lastLeaderboardISTKey = currentISTKey;
+          }
+
           if (state.timer.status !== 'idle') {
             // Strict 6-hour expiration check runs continuously (whether running or paused)
             if (checkStrictSixHourExpiration(now)) {
@@ -6361,6 +6565,12 @@
           fbDb = window.firebase.firestore();
           state.cloud.ready = true;
           fbAuth.onAuthStateChanged(handleAuthStateChanged);
+          // Completes a Google sign-in that used the redirect fallback
+          fbAuth.getRedirectResult().then(function (res) {
+            if (res && res.user) showToast('Signed in with Google.', 'success');
+          }).catch(function (err) {
+            if (err && err.code && err.code !== 'auth/no-auth-event') showToast(friendlyAuthError(err), 'error');
+          });
           renderCloudUI();
           return true;
         } catch (err) {
@@ -6382,7 +6592,17 @@
           state.cloud.uid = null;
           state.cloud.email = null;
           state.cloud.displayName = null;
+          state.cloud.createdAtMs = null;
+          state.cloud.sessionsHydrated = false;
+          state.cloud.firestoreSessions = Object.create(null);
+          state.cloud.lastPublishedLbSig = '';
           state.cloud.lastSyncedAt = null;
+          state.leaderboard.rawDocs = [];
+          state.leaderboard.entries = [];
+          state.leaderboard.totalRegistered = 0;
+          state.leaderboard.myRank = null;
+          state.leaderboard.myScoreMs = 0;
+          state.leaderboard.subscribed = false;
           try {
             window.localStorage.removeItem(GATE_KEYS.LAST_UID);
             window.localStorage.removeItem(GATE_KEYS.LAST_EMAIL);
@@ -6395,25 +6615,25 @@
             openAuthModal('login', true);
           } else {
             renderCloudUI();
+            if (state.activeView === 'leaderboard') renderLeaderboardUI();
           }
           return;
         }
 
-        // Check if guest has unsaved local sessions before switching namespace
-        const guestKeys = getActiveKeys(null);
-        const rawGuest = safeReadJSON(guestKeys.SESSIONS, []);
-        const guestSessions = Array.isArray(rawGuest)
-          ? rawGuest.map(sanitizeSessionRecord).filter(Boolean)
-          : [];
+        const guestSessions = [];
 
+        const parsedCreatedAt = user.metadata && user.metadata.creationTime
+          ? Date.parse(user.metadata.creationTime)
+          : NaN;
         state.cloud.uid = user.uid;
         state.cloud.email = user.email || 'Signed-in user';
         state.cloud.displayName = user.displayName || '';
-        try {
-          window.localStorage.setItem(GATE_KEYS.LAST_UID, user.uid);
-          window.localStorage.setItem(GATE_KEYS.LAST_EMAIL, state.cloud.email);
-          window.localStorage.setItem(GATE_KEYS.LAST_NAME, state.cloud.displayName);
-        } catch (e) {}
+        state.cloud.createdAtMs = Number.isFinite(parsedCreatedAt) ? Math.round(parsedCreatedAt) : Date.now();
+        state.cloud.sessionsHydrated = false;
+        state.cloud.firestoreSessions = Object.create(null);
+        state.cloud.lastPublishedLbSig = '';
+        state.leaderboard.subscribed = false;
+
         closeAuthGateAndEnterApp(false);
         loadAllState(user.uid);
         renderAll();
@@ -6443,10 +6663,11 @@
 
         const userRef = fbDb.collection('users').doc(uid);
 
-        // 1. Real-time Sessions Listener
+        // 1. Real-time Sessions Listener (Single Source of Truth for Leaderboard Publishing)
         const unsubSessions = userRef.collection('sessions').onSnapshot(function (snapshot) {
           let changed = false;
           const localById = Object.create(null);
+          const remoteCanonical = Object.create(null);
           state.sessions.forEach(function (s) { localById[s.id] = s; });
 
           snapshot.forEach(function (doc) {
@@ -6454,6 +6675,13 @@
             if (!data) return;
             const id = doc.id;
             const remoteUpdated = Number(data.updatedAt) || 0;
+
+            if (data.deleted !== true) {
+              const canonicalClean = sanitizeSessionRecord(Object.assign({}, data, { id: id }));
+              if (canonicalClean) {
+                remoteCanonical[id] = canonicalClean;
+              }
+            }
 
             // Respect newer local pending delete
             if (state.queue.deletes[id] && state.queue.deletes[id] >= remoteUpdated) {
@@ -6487,11 +6715,23 @@
             }
           });
 
+          state.cloud.firestoreSessions = remoteCanonical;
+          const isServerSnapshot = !(snapshot.metadata && snapshot.metadata.fromCache);
+          if (isServerSnapshot || !navigator.onLine) {
+            state.cloud.sessionsHydrated = true;
+          }
+
           if (changed) {
             state.sessions = Object.keys(localById).map(function (k) { return localById[k]; });
             persistSessions();
             renderAll();
           }
+
+          // Re-publish canonical leaderboard totals strictly from Firebase sessions once hydrated
+          if (state.cloud.sessionsHydrated && navigator.onLine) {
+            publishLeaderboardScore(null, false);
+          }
+
           state.cloud.lastSyncedAt = Date.now();
           renderCloudUI();
         }, function () {
@@ -6542,15 +6782,33 @@
                 scope: d.scope || '',
                 updatedAt: remoteUpdated
               };
-              const keys = getActiveKeys(uid);
-              safeWriteJSON(keys.SPOTIFY, state.spotify.tokens);
+              // Local storage disabled: Spotify tokens kept in memory + Firebase
               startSpotifyPolling();
               renderSpotifyCard();
             }
           }
         }, function () {});
 
-        fbUnsubs.push(unsubSessions, unsubSettings, unsubSpotify);
+        // 4. Real-time Synchronized Leaderboard Listener (Firebase Single Source of Truth)
+        const unsubLeaderboard = fbDb.collection('leaderboard').onSnapshot(function (snapshot) {
+          const docs = [];
+          snapshot.forEach(function (doc) {
+            const d = doc.data();
+            if (!d) return;
+            docs.push(Object.assign({}, d, { id: doc.id }));
+          });
+          state.leaderboard.rawDocs = docs;
+          state.leaderboard.subscribed = true;
+          state.leaderboard.loading = false;
+          state.leaderboard.error = null;
+          recomputeLeaderboardFromFirestore();
+        }, function () {
+          state.leaderboard.loading = false;
+          state.leaderboard.error = 'Could not sync leaderboard — check connection or Firestore rules.';
+          if (state.activeView === 'leaderboard') renderLeaderboardUI();
+        });
+
+        fbUnsubs.push(unsubSessions, unsubSettings, unsubSpotify, unsubLeaderboard);
       }
 
       function scheduleCloudFlush() {
@@ -6608,56 +6866,89 @@
 
         try {
           const userRef = fbDb.collection('users').doc(state.cloud.uid);
-          const batch = fbDb.batch();
-          let ops = 0;
+          const operations = [];
 
           upsertIds.forEach(function (id) {
             const s = state.queue.upserts[id];
             if (!s) return;
-            batch.set(userRef.collection('sessions').doc(id), {
-              id: s.id,
-              dateKey: s.dateKey,
-              startMs: s.startMs,
-              endMs: s.endMs,
-              durationMs: s.durationMs,
-              note: s.note || '',
-              updatedAt: s.updatedAt || Date.now(),
-              deleted: false
-            }, { merge: true });
-            ops++;
+            operations.push({
+              type: 'upsert',
+              id: id,
+              ref: userRef.collection('sessions').doc(id),
+              data: {
+                id: s.id,
+                dateKey: s.dateKey,
+                startMs: s.startMs,
+                endMs: s.endMs,
+                durationMs: s.durationMs,
+                note: s.note || '',
+                updatedAt: s.updatedAt || Date.now(),
+                deleted: false
+              }
+            });
           });
 
           deleteIds.forEach(function (id) {
             const ts = state.queue.deletes[id] || Date.now();
-            batch.set(userRef.collection('sessions').doc(id), {
+            operations.push({
+              type: 'delete',
               id: id,
-              deleted: true,
-              deletedAt: ts,
-              updatedAt: ts
-            }, { merge: true });
-            ops++;
+              ref: userRef.collection('sessions').doc(id),
+              data: {
+                id: id,
+                deleted: true,
+                deletedAt: ts,
+                updatedAt: ts
+              }
+            });
           });
 
           if (needSettings) {
-            batch.set(userRef.collection('meta').doc('settings'), {
-              dailyGoalMinutes: state.settings.dailyGoalMinutes,
-              idleThresholdMinutes: state.settings.idleThresholdMinutes,
-              confirmIntervalMinutes: state.settings.confirmIntervalMinutes || 120,
-              updatedAt: Date.now()
-            }, { merge: true });
-            ops++;
+            operations.push({
+              type: 'settings',
+              ref: userRef.collection('meta').doc('settings'),
+              data: {
+                dailyGoalMinutes: state.settings.dailyGoalMinutes,
+                idleThresholdMinutes: state.settings.idleThresholdMinutes,
+                confirmIntervalMinutes: state.settings.confirmIntervalMinutes || 120,
+                updatedAt: Date.now()
+              }
+            });
           }
 
-          if (ops > 0) {
+          const CHUNK_SIZE = 400;
+          for (let start = 0; start < operations.length; start += CHUNK_SIZE) {
+            const chunk = operations.slice(start, start + CHUNK_SIZE);
+            const batch = fbDb.batch();
+            chunk.forEach(function (op) {
+              batch.set(op.ref, op.data, { merge: true });
+            });
             await batch.commit();
-            upsertIds.forEach(function (id) { delete state.queue.upserts[id]; });
-            deleteIds.forEach(function (id) { delete state.queue.deletes[id]; });
-            if (needSettings) state.queue.settingsDirty = false;
+            chunk.forEach(function (op) {
+              if (op.type === 'upsert') {
+                const committed = state.queue.upserts[op.id];
+                if (committed) {
+                  const cleanCommitted = sanitizeSessionRecord(committed);
+                  if (cleanCommitted) state.cloud.firestoreSessions[op.id] = cleanCommitted;
+                }
+                delete state.queue.upserts[op.id];
+              } else if (op.type === 'delete') {
+                delete state.cloud.firestoreSessions[op.id];
+                delete state.queue.deletes[op.id];
+              } else if (op.type === 'settings') {
+                state.queue.settingsDirty = false;
+              }
+            });
+          }
+
+          if (operations.length > 0) {
             persistQueue();
             markCommittedCheckpointsSynced();
           }
 
-          await publishLeaderboardScore();
+          if (state.cloud.sessionsHydrated) {
+            await publishLeaderboardScore(null, operations.length > 0);
+          }
           state.cloud.lastSyncedAt = Date.now();
           if (!silent) showToast('Cloud sync complete!', 'success');
           return true;
@@ -6753,9 +7044,6 @@
       }
 
       function closeAuthGateAndEnterApp(markGuest) {
-        if (markGuest) {
-          try { window.localStorage.setItem(GATE_KEYS.GUEST_OK, '1'); } catch (e) {}
-        }
         const modal = document.getElementById('authModal');
         modal.classList.remove('landing-gate');
         closeModal('authModal');
@@ -6769,6 +7057,11 @@
         if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Incorrect email or password.';
         if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a moment and try again.';
         if (code === 'auth/network-request-failed') return 'No internet connection. Try again when online.';
+        if (code === 'auth/popup-blocked') return 'Your browser blocked the Google sign-in window. Allow pop-ups and try again.';
+        if (code === 'auth/account-exists-with-different-credential') return 'An account with this email already exists with a different sign-in method. Sign in with your email and password instead.';
+        if (code === 'auth/unauthorized-domain') return 'This website is not authorized for sign-in. Add it in Firebase Console \u2192 Authentication \u2192 Settings \u2192 Authorized domains.';
+        if (code === 'auth/operation-not-allowed') return 'Google sign-in is not enabled yet. Enable it in Firebase Console \u2192 Authentication \u2192 Sign-in method.';
+        if (code === 'auth/user-disabled') return 'This account has been disabled.';
         return (err && err.message) ? err.message : 'Authentication failed.';
       }
 
@@ -6832,8 +7125,7 @@
           if (cred && cred.user) {
             await cred.user.updateProfile({ displayName: fullName });
             state.cloud.displayName = fullName;
-            try { window.localStorage.setItem(GATE_KEYS.LAST_NAME, fullName); } catch (e) {}
-            await publishLeaderboardScore(fullName);
+            await publishLeaderboardScore(fullName, true);
             renderCloudUI();
           }
           document.getElementById('signupPassword').value = '';
@@ -6844,6 +7136,65 @@
         } finally {
           btn.disabled = false;
           btn.textContent = 'SIGN UP';
+        }
+      }
+
+      async function handleGoogleAuth(mode) {
+        const isSignup = mode === 'signup';
+        const errEl = document.getElementById(isSignup ? 'signupFormError' : 'signinFormError');
+        function showErr(msg) { errEl.textContent = msg; errEl.classList.add('visible'); }
+        errEl.classList.remove('visible');
+
+        const ok = await initFirebaseIfPossible();
+        if (!ok || !fbAuth) {
+          showErr('Cannot connect to Firebase. Check your internet connection.');
+          return;
+        }
+
+        const btns = [document.getElementById('btnGoogleSignin'), document.getElementById('btnGoogleSignup')];
+        function setBusy(busy) {
+          btns.forEach(function (b) {
+            if (!b) return;
+            b.disabled = busy;
+            const label = b.querySelector('.auth-google-label');
+            if (label) {
+              label.textContent = busy
+                ? 'Opening Google...'
+                : (b.id === 'btnGoogleSignup' ? 'Sign up with Google' : 'Continue with Google');
+            }
+          });
+        }
+
+        const provider = new window.firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        setBusy(true);
+        try {
+          const result = await fbAuth.signInWithPopup(provider);
+          const isNew = Boolean(result && result.additionalUserInfo && result.additionalUserInfo.isNewUser);
+          closeModal('authModal');
+          if (isNew) {
+            try { await publishLeaderboardScore(); } catch (e) {}
+            const firstName = ((result.user && result.user.displayName) || '').split(' ')[0];
+            showToast('Account created! Welcome' + (firstName ? ', ' + firstName : '') + '.', 'success');
+          } else {
+            showToast('Welcome back! Signed in with Google.', 'success');
+          }
+        } catch (err) {
+          const code = err && err.code ? err.code : '';
+          if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+            // The user closed the Google window: nothing to report
+          } else if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+            try {
+              await fbAuth.signInWithRedirect(provider);
+              return;
+            } catch (err2) {
+              showErr(friendlyAuthError(err2));
+            }
+          } else {
+            showErr(friendlyAuthError(err));
+          }
+        } finally {
+          setBusy(false);
         }
       }
 
@@ -6885,65 +7236,255 @@
       }
 
       /* =====================================================================
-         15C. LEADERBOARD ENGINE (TOP 100 • USES SIGN-UP FULL NAME)
+         15C. LEADERBOARD ENGINE (ASIA/KOLKATA • FIREBASE SINGLE SOURCE • TOP 100)
          ===================================================================== */
-      function computeUserTodayAndWeekMs(requireSyncedOnly) {
-        // Strictly sum CONFIRMED sessions only (never unconfirmed live timer ms).
-        // When signed in and publishing to the cloud leaderboard, exclude unsynced queued upserts.
-        const now = Date.now();
-        const todayKey = getLocalDateKey(now);
-        const mondayDate = getMondayOfWeekDate(now);
-        const weekKey = getLocalDateKey(mondayDate);
-        const weekKeys = Object.create(null);
-        for (let i = 0; i < 7; i++) {
-          const d = new Date(mondayDate.getFullYear(), mondayDate.getMonth(), mondayDate.getDate() + i);
-          weekKeys[getLocalDateKey(d)] = true;
+      const IST_OFFSET_MS = 330 * 60 * 1000; // Asia/Kolkata is fixed UTC+05:30 (no DST)
+
+      function getISTDateKey(ms) {
+        const shifted = new Date(Number(ms) + IST_OFFSET_MS);
+        return shifted.getUTCFullYear() + '-' +
+          pad2(shifted.getUTCMonth() + 1) + '-' +
+          pad2(shifted.getUTCDate());
+      }
+
+      function getISTWeekInfo(nowMs) {
+        const now = typeof nowMs === 'number' ? nowMs : Date.now();
+        const shifted = new Date(now + IST_OFFSET_MS);
+        const y = shifted.getUTCFullYear();
+        const m = shifted.getUTCMonth();
+        const d = shifted.getUTCDate();
+        const todayStartMs = Date.UTC(y, m, d, 0, 0, 0, 0) - IST_OFFSET_MS;
+        const todayEndMs = todayStartMs + 86400000;
+        const todayKey = y + '-' + pad2(m + 1) + '-' + pad2(d);
+
+        // Monday = 0 ... Sunday = 6 in Asia/Kolkata
+        const dow = shifted.getUTCDay();
+        const mondayOffset = (dow + 6) % 7;
+        const weekStartMs = todayStartMs - (mondayOffset * 86400000);
+        const weekEndMs = weekStartMs + (7 * 86400000);
+        const weekKey = getISTDateKey(weekStartMs);
+        const weekEndKey = getISTDateKey(weekEndMs - 1);
+
+        return {
+          todayKey: todayKey,
+          todayStartMs: todayStartMs,
+          todayEndMs: todayEndMs,
+          weekKey: weekKey,
+          weekEndKey: weekEndKey,
+          weekStartMs: weekStartMs,
+          weekEndMs: weekEndMs
+        };
+      }
+
+      function formatLeaderboardDuration(ms) {
+        const cleanMs = Number.isFinite(Number(ms)) ? Math.max(0, Math.floor(Number(ms))) : 0;
+        if (cleanMs < 1000) return '0h 0m';
+        return formatDurationHuman(cleanMs);
+      }
+
+      function computeCanonicalStatsFromSessions(sessionsMap, nowMs) {
+        const ist = getISTWeekInfo(nowMs);
+        const intervals = [];
+
+        if (sessionsMap && typeof sessionsMap === 'object') {
+          Object.keys(sessionsMap).forEach(function (id) {
+            const s = sessionsMap[id];
+            if (!s || s.deleted === true) return;
+            const startMs = Number(s.startMs);
+            const endMs = Number(s.endMs);
+            if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs <= startMs) return;
+            const dur = endMs - startMs;
+            if (dur < 1000 || dur > 86400000) return;
+            // Only keep intervals that intersect the current IST week or today
+            if (endMs <= ist.weekStartMs || startMs >= ist.weekEndMs) return;
+            intervals.push([Math.round(startMs), Math.round(endMs)]);
+          });
         }
 
-        const pendingUpserts = (state.queue && state.queue.upserts) ? state.queue.upserts : {};
+        // Sort and merge overlapping/duplicate intervals so no study time is ever double-counted
+        intervals.sort(function (a, b) {
+          return a[0] !== b[0] ? a[0] - b[0] : b[1] - a[1];
+        });
+
+        const merged = [];
+        for (let i = 0; i < intervals.length; i++) {
+          const cur = intervals[i];
+          if (merged.length === 0 || cur[0] > merged[merged.length - 1][1]) {
+            merged.push([cur[0], cur[1]]);
+          } else if (cur[1] > merged[merged.length - 1][1]) {
+            merged[merged.length - 1][1] = cur[1];
+          }
+        }
+
         let todayMs = 0;
         let weekMs = 0;
+        for (let i = 0; i < merged.length; i++) {
+          const sMs = merged[i][0];
+          const eMs = merged[i][1];
 
+          const tStart = Math.max(sMs, ist.todayStartMs);
+          const tEnd = Math.min(eMs, ist.todayEndMs);
+          if (tEnd > tStart) todayMs += (tEnd - tStart);
+
+          const wStart = Math.max(sMs, ist.weekStartMs);
+          const wEnd = Math.min(eMs, ist.weekEndMs);
+          if (wEnd > wStart) weekMs += (wEnd - wStart);
+        }
+
+        todayMs = Math.max(0, Math.min(86400000, Math.round(todayMs)));
+        weekMs = Math.max(0, Math.min(604800000, Math.round(weekMs)));
+        return {
+          todayKey: ist.todayKey,
+          todayMs: todayMs,
+          weekKey: ist.weekKey,
+          weekMs: weekMs
+        };
+      }
+
+      function computeUserTodayAndWeekMs(requireSyncedOnly) {
+        if (state.cloud.uid && state.cloud.sessionsHydrated) {
+          return computeCanonicalStatsFromSessions(state.cloud.firestoreSessions, Date.now());
+        }
+        const map = Object.create(null);
+        const pendingUpserts = (state.queue && state.queue.upserts) ? state.queue.upserts : {};
         for (let i = 0; i < state.sessions.length; i++) {
           const s = state.sessions[i];
-          if (!s || !Number.isFinite(s.durationMs) || s.durationMs <= 0) continue;
+          if (!s || !s.id) continue;
           if (requireSyncedOnly && state.cloud.uid && Object.prototype.hasOwnProperty.call(pendingUpserts, s.id)) {
             continue;
           }
-          if (s.dateKey === todayKey) todayMs += s.durationMs;
-          if (weekKeys[s.dateKey]) weekMs += s.durationMs;
+          map[s.id] = s;
         }
-
-        // Clamp strictly to firestore.rules anti-cheat bounds (24h / 168h)
-        todayMs = Math.max(0, Math.min(86400000, Math.round(todayMs)));
-        weekMs = Math.max(0, Math.min(604800000, Math.round(weekMs)));
-        return { todayKey: todayKey, todayMs: todayMs, weekKey: weekKey, weekMs: weekMs };
+        return computeCanonicalStatsFromSessions(map, Date.now());
       }
 
       function getCurrentLeaderboardName(explicitName) {
         const raw = (explicitName || state.cloud.displayName || '').trim();
         if (raw) return raw.slice(0, 60);
         if (state.cloud.email) return state.cloud.email.split('@')[0].slice(0, 40);
-        return 'You';
+        return 'Scholar';
       }
 
-      async function publishLeaderboardScore(explicitName) {
+      async function publishLeaderboardScore(explicitName, force) {
         if (!state.cloud.uid || !fbDb || !navigator.onLine) return false;
+        if (!state.cloud.sessionsHydrated && !force) return false;
+
         try {
-          const stats = computeUserTodayAndWeekMs(true);
+          const stats = computeCanonicalStatsFromSessions(state.cloud.firestoreSessions, Date.now());
           const displayName = getCurrentLeaderboardName(explicitName);
-          await fbDb.collection('leaderboard').doc(state.cloud.uid).set({
+          const createdAtMs = Number.isFinite(Number(state.cloud.createdAtMs))
+            ? Math.round(Number(state.cloud.createdAtMs))
+            : Date.now();
+
+          const sig = [
+            state.cloud.uid,
+            displayName,
+            stats.todayKey,
+            stats.todayMs,
+            stats.weekKey,
+            stats.weekMs
+          ].join('|');
+
+          if (!force && sig === state.cloud.lastPublishedLbSig) {
+            return true;
+          }
+
+          const fullPayload = {
             uid: state.cloud.uid,
             name: displayName,
             todayKey: stats.todayKey,
             todayMs: stats.todayMs,
             weekKey: stats.weekKey,
             weekMs: stats.weekMs,
+            createdAt: createdAtMs,
             updatedAt: Date.now()
-          }, { merge: true });
+          };
+
+          const docRef = fbDb.collection('leaderboard').doc(state.cloud.uid);
+          try {
+            // Full overwrite (no merge) prevents stray legacy fields from failing firestore.rules hasOnly()
+            await docRef.set(fullPayload);
+          } catch (writeErr) {
+            // Backward-compatibility fallback if older firestore.rules without createdAt is still live
+            if (writeErr && (writeErr.code === 'permission-denied' || String(writeErr.message || '').indexOf('permission') !== -1)) {
+              const legacyPayload = {
+                uid: fullPayload.uid,
+                name: fullPayload.name,
+                todayKey: fullPayload.todayKey,
+                todayMs: fullPayload.todayMs,
+                weekKey: fullPayload.weekKey,
+                weekMs: fullPayload.weekMs,
+                updatedAt: fullPayload.updatedAt
+              };
+              await docRef.set(legacyPayload);
+            } else {
+              throw writeErr;
+            }
+          }
+
+          state.cloud.lastPublishedLbSig = sig;
           return true;
         } catch (err) {
           return false;
+        }
+      }
+
+      function recomputeLeaderboardFromFirestore() {
+        const period = state.leaderboard.period;
+        const ist = getISTWeekInfo(Date.now());
+        const byUid = Object.create(null);
+        const rawDocs = Array.isArray(state.leaderboard.rawDocs) ? state.leaderboard.rawDocs : [];
+
+        // Build deduplicated list strictly from Firebase leaderboard records (NEVER override from localStorage)
+        for (let i = 0; i < rawDocs.length; i++) {
+          const d = rawDocs[i];
+          if (!d) continue;
+          const uid = String(d.id || d.uid || '').trim();
+          if (!uid || Object.prototype.hasOwnProperty.call(byUid, uid)) continue;
+
+          let ms = 0;
+          if (period === 'today') {
+            ms = d.todayKey === ist.todayKey
+              ? Math.min(86400000, Math.max(0, Math.round(Number(d.todayMs) || 0)))
+              : 0;
+          } else {
+            ms = d.weekKey === ist.weekKey
+              ? Math.min(604800000, Math.max(0, Math.round(Number(d.weekMs) || 0)))
+              : 0;
+          }
+
+          const createdAt = Number.isFinite(Number(d.createdAt)) && Number(d.createdAt) > 0
+            ? Math.round(Number(d.createdAt))
+            : Number.MAX_SAFE_INTEGER;
+
+          byUid[uid] = {
+            uid: uid,
+            name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar',
+            ms: ms,
+            createdAt: createdAt,
+            isMe: Boolean(state.cloud.uid && uid === state.cloud.uid)
+          };
+        }
+
+        // Deterministic ranking: 1) highest valid study time, 2) earliest registration date, 3) unique uid ASCII order
+        const list = Object.keys(byUid).map(function (k) { return byUid[k]; });
+        list.sort(function (a, b) {
+          if (b.ms !== a.ms) return b.ms - a.ms;
+          if (a.createdAt !== b.createdAt) return a.createdAt - b.createdAt;
+          if (a.uid < b.uid) return -1;
+          if (a.uid > b.uid) return 1;
+          return 0;
+        });
+
+        const myIdx = list.findIndex(function (e) { return e.isMe; });
+        state.leaderboard.totalRegistered = list.length;
+        state.leaderboard.allEntriesCount = list.length;
+        state.leaderboard.myRank = myIdx >= 0 ? (myIdx + 1) : null;
+        state.leaderboard.myScoreMs = myIdx >= 0 ? list[myIdx].ms : 0;
+        state.leaderboard.entries = list.slice(0, 100);
+
+        if (state.activeView === 'leaderboard') {
+          renderLeaderboardUI();
         }
       }
 
@@ -6963,99 +7504,84 @@
           if (reqSeq !== state.leaderboard.requestSeq) return;
         }
 
-        const stats = computeUserTodayAndWeekMs(Boolean(state.cloud.uid));
-        const myMs = period === 'week' ? stats.weekMs : stats.todayMs;
-
         if (!state.cloud.uid || !fbDb || !navigator.onLine) {
-          state.leaderboard.entries = myMs > 0 ? [{
-            uid: state.cloud.uid || 'local',
-            name: getCurrentLeaderboardName(),
-            ms: myMs,
-            isMe: true
-          }] : [];
-          state.leaderboard.myRank = myMs > 0 ? 1 : null;
-          state.leaderboard.myScoreMs = myMs;
+          state.leaderboard.entries = [];
+          state.leaderboard.totalRegistered = 0;
+          state.leaderboard.myRank = null;
+          state.leaderboard.myScoreMs = 0;
           state.leaderboard.loading = false;
           state.leaderboard.error = !state.cloud.uid
             ? 'Sign in with your account to see the live Top 100 leaderboard.'
-            : 'Offline — showing your confirmed study time until back online.';
+            : 'Offline — connect to the internet to view synchronized Firebase rankings.';
           renderLeaderboardUI();
           return;
         }
 
-        state.leaderboard.loading = true;
-        state.leaderboard.error = null;
-        renderLeaderboardUI();
+        // If already subscribed to live Firebase snapshot, re-render immediately while refreshing server state
+        if (state.leaderboard.subscribed && state.leaderboard.rawDocs.length > 0) {
+          state.leaderboard.error = null;
+          recomputeLeaderboardFromFirestore();
+        } else {
+          state.leaderboard.loading = true;
+          state.leaderboard.error = null;
+          renderLeaderboardUI();
+        }
 
         try {
-          await publishLeaderboardScore();
+          if (getPendingQueueCount() > 0) {
+            await flushCloudQueue(true);
+            if (reqSeq !== state.leaderboard.requestSeq) return;
+          }
+
+          // Hydrate sessions directly from Firestore server if listener has not hydrated yet
+          if (!state.cloud.sessionsHydrated) {
+            let sessSnap;
+            try {
+              sessSnap = await fbDb.collection('users').doc(state.cloud.uid).collection('sessions').get({ source: 'server' });
+            } catch (e) {
+              sessSnap = await fbDb.collection('users').doc(state.cloud.uid).collection('sessions').get();
+            }
+            if (reqSeq !== state.leaderboard.requestSeq) return;
+            const remoteCanonical = Object.create(null);
+            sessSnap.forEach(function (doc) {
+              const data = doc.data();
+              if (!data || data.deleted === true) return;
+              const clean = sanitizeSessionRecord(Object.assign({}, data, { id: doc.id }));
+              if (clean) remoteCanonical[doc.id] = clean;
+            });
+            state.cloud.firestoreSessions = remoteCanonical;
+            state.cloud.sessionsHydrated = true;
+          }
+
+          await publishLeaderboardScore(null, false);
           if (reqSeq !== state.leaderboard.requestSeq) return;
 
-          const orderField = period === 'today' ? 'todayMs' : 'weekMs';
+          // Fetch authoritative server snapshot of all registered leaderboard records
           let snap;
           try {
-            snap = await fbDb.collection('leaderboard').orderBy(orderField, 'desc').limit(100).get();
-          } catch (orderErr) {
-            // Graceful fallback if Firestore index is missing
-            snap = await fbDb.collection('leaderboard').limit(200).get();
+            snap = await fbDb.collection('leaderboard').get({ source: 'server' });
+          } catch (serverErr) {
+            snap = await fbDb.collection('leaderboard').get();
           }
           if (reqSeq !== state.leaderboard.requestSeq) return;
 
-          const list = [];
-          let foundMe = false;
-
+          const docs = [];
           snap.forEach(function (doc) {
             const d = doc.data();
             if (!d) return;
-            const isMe = doc.id === state.cloud.uid;
-            let ms = 0;
-            if (period === 'today') {
-              ms = d.todayKey === stats.todayKey ? Math.min(86400000, Math.max(0, Number(d.todayMs) || 0)) : 0;
-            } else {
-              ms = d.weekKey === stats.weekKey ? Math.min(604800000, Math.max(0, Number(d.weekMs) || 0)) : 0;
-            }
-            if (isMe) {
-              ms = myMs;
-              foundMe = true;
-            }
-            if (ms > 0 || isMe) {
-              list.push({
-                uid: doc.id,
-                name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar',
-                ms: ms,
-                isMe: isMe
-              });
-            }
+            docs.push(Object.assign({}, d, { id: doc.id }));
           });
 
-          if (!foundMe) {
-            list.push({
-              uid: state.cloud.uid,
-              name: getCurrentLeaderboardName(),
-              ms: myMs,
-              isMe: true
-            });
-          }
-
-          list.sort(function (a, b) {
-            if (b.ms !== a.ms) return b.ms - a.ms;
-            return a.name.localeCompare(b.name);
-          });
-
-          const myIdx = list.findIndex(function (e) { return e.isMe; });
-          state.leaderboard.myRank = myIdx >= 0 ? (myIdx + 1) : null;
-          state.leaderboard.myScoreMs = myMs;
-          state.leaderboard.entries = list.slice(0, 100);
+          state.leaderboard.rawDocs = docs;
           state.leaderboard.error = null;
+          state.leaderboard.loading = false;
+          recomputeLeaderboardFromFirestore();
         } catch (err) {
           if (reqSeq !== state.leaderboard.requestSeq) return;
+          state.leaderboard.loading = false;
           state.leaderboard.error = 'Could not load leaderboard — check connection or Firestore rules.';
           if (!silent) showToast('Could not load leaderboard: check internet or Firestore rules.', 'error');
-        } finally {
-          if (reqSeq === state.leaderboard.requestSeq) {
-            state.leaderboard.loading = false;
-            renderLeaderboardUI();
-          }
+          renderLeaderboardUI();
         }
       }
 
@@ -7081,25 +7607,36 @@
         }
 
         const entries = state.leaderboard.entries || [];
+        const totalReg = state.leaderboard.totalRegistered || entries.length;
+        const shownCount = entries.length;
+
         subEl.textContent = state.leaderboard.error
           ? state.leaderboard.error
-          : 'Top 100 confirmed & synced (' + entries.length + ' / 100 active)';
+          : 'Top 100 registered users (' + shownCount + (totalReg > shownCount ? ' of ' + totalReg : '') + ' shown) • Asia/Kolkata';
 
         if (rankBar && rankLeft && rankRight) {
-          if (state.cloud.uid || state.leaderboard.myScoreMs > 0) {
+          if (state.cloud.uid && !state.leaderboard.error) {
             rankBar.style.display = 'flex';
             rankLeft.textContent = state.leaderboard.myRank
               ? ('Your Rank: #' + state.leaderboard.myRank)
-              : 'Your Rank: Unranked';
+              : 'Your Rank: Syncing...';
             const pendingLiveMs = getPendingElapsedMs();
             const pendingHint = pendingLiveMs >= 60000 ? (' • ' + formatDurationHuman(pendingLiveMs) + ' pending') : '';
-            rankRight.textContent = 'Confirmed & Synced: ' + formatDurationHuman(state.leaderboard.myScoreMs || 0) + pendingHint;
+            rankRight.textContent = 'Synced: ' + formatLeaderboardDuration(state.leaderboard.myScoreMs || 0) + pendingHint;
           } else {
             rankBar.style.display = 'none';
           }
         }
 
-        // Top 3 Podium (always renders #2 left, #1 center, #3 right; empty spots show Open)
+        if (entries.length === 0) {
+          podiumEl.innerHTML = '';
+          listEl.innerHTML = '<div class="empty-state"><p>' +
+            escapeHtml(state.leaderboard.error || 'No registered users found yet.') +
+            '</p></div>';
+          return;
+        }
+
+        // Top 3 Podium (renders #2 left, #1 center, #3 right for registered users; never generates fake users)
         const slots = [
           { rank: 2, item: entries[1] || null },
           { rank: 1, item: entries[0] || null },
@@ -7108,10 +7645,10 @@
 
         podiumEl.innerHTML = '<div class="lb-podium">' + slots.map(function (slot) {
           if (!slot.item) {
-            return '<div class="podium-slot rank-' + slot.rank + ' is-open">' +
+            return '<div class="podium-slot rank-' + slot.rank + ' is-open" aria-hidden="true">' +
               '<div class="podium-avatar">&mdash;</div>' +
-              '<div class="podium-name">Open #' + slot.rank + '</div>' +
-              '<div class="podium-dur">0m</div>' +
+              '<div class="podium-name">&mdash;</div>' +
+              '<div class="podium-dur">&mdash;</div>' +
               '<div class="podium-block">' + slot.rank + '</div>' +
             '</div>';
           }
@@ -7120,37 +7657,26 @@
           return '<div class="podium-slot rank-' + slot.rank + (slot.item.isMe ? ' is-me' : '') + '">' +
             '<div class="podium-avatar">' + initial + '</div>' +
             '<div class="podium-name" title="' + labelName + '">' + labelName + '</div>' +
-            '<div class="podium-dur">' + formatDurationHuman(slot.item.ms) + '</div>' +
+            '<div class="podium-dur">' + formatLeaderboardDuration(slot.item.ms) + '</div>' +
             '<div class="podium-block">' + slot.rank + '</div>' +
           '</div>';
         }).join('') + '</div>';
 
-        // Scrollable Ranks #4 to #100 (real signed-up users first, open rank slots up to 100)
+        // Scrollable Ranks #4 to #100 (all registered users up to Rank #100, including 0h 0m users; zero fake rows)
         const rows = [];
-        for (let rank = 4; rank <= 100; rank++) {
-          const entry = entries[rank - 1] || null;
-          if (entry) {
-            const youTag = entry.isMe ? '<span class="lb-you-tag">You</span>' : '';
-            rows.push(
-              '<div class="lb-row' + (entry.isMe ? ' is-me' : '') + '">' +
-                '<div class="lb-row-left">' +
-                  '<span class="lb-rank">' + rank + '</span>' +
-                  '<span class="lb-name">' + escapeHtml(entry.name) + youTag + '</span>' +
-                '</div>' +
-                '<span class="lb-dur">' + formatDurationHuman(entry.ms) + '</span>' +
-              '</div>'
-            );
-          } else {
-            rows.push(
-              '<div class="lb-row is-open">' +
-                '<div class="lb-row-left">' +
-                  '<span class="lb-rank">' + rank + '</span>' +
-                  '<span class="lb-name">Open rank #' + rank + '</span>' +
-                '</div>' +
-                '<span class="lb-dur">0m</span>' +
-              '</div>'
-            );
-          }
+        for (let idx = 3; idx < entries.length && idx < 100; idx++) {
+          const rank = idx + 1;
+          const entry = entries[idx];
+          const youTag = entry.isMe ? '<span class="lb-you-tag">You</span>' : '';
+          rows.push(
+            '<div class="lb-row' + (entry.isMe ? ' is-me' : '') + '">' +
+              '<div class="lb-row-left">' +
+                '<span class="lb-rank">' + rank + '</span>' +
+                '<span class="lb-name">' + escapeHtml(entry.name) + youTag + '</span>' +
+              '</div>' +
+              '<span class="lb-dur">' + formatLeaderboardDuration(entry.ms) + '</span>' +
+            '</div>'
+          );
         }
         listEl.innerHTML = rows.join('');
       }
@@ -7166,9 +7692,6 @@
           });
         });
 
-        document.getElementById('mobileSettingsBtn').addEventListener('click', function () {
-          switchView('settings');
-        });
         document.getElementById('heroCalendarJumpBtn').addEventListener('click', function () {
           switchView('calendar');
         });
@@ -7300,6 +7823,39 @@
           showToast('Sound notifications ' + (state.settings.soundEnabled ? 'enabled' : 'muted') + '.', 'info');
         });
 
+        // Haptic feedback: toggle + instant zero-latency press/selection feedback
+        document.getElementById('setHapticToggle').addEventListener('click', function () {
+          state.settings.hapticsEnabled = !state.settings.hapticsEnabled;
+          persistSettings();
+          renderSettingsView();
+          hapticLastAt = 0;
+          hapticLastPri = 0;
+          haptic('toggle');
+          showToast('Haptic feedback ' + (state.settings.hapticsEnabled ? 'enabled' : 'off') + '.', 'info');
+        });
+        const HAPTIC_SELECTOR = 'button, .btn, .nav-btn, .bottom-nav-btn, .cal-cell, .week-bar-col, .mini-stat-card, [role="button"], [role="switch"], [data-view]';
+        document.addEventListener('pointerdown', function (ev) {
+          if (typeof navigator.vibrate !== 'function') return;
+          if (ev.button && ev.button !== 0) return;
+          const el = ev.target && ev.target.closest ? ev.target.closest(HAPTIC_SELECTOR) : null;
+          if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+          haptic(classifyElementHaptic(el));
+        }, true);
+        document.addEventListener('click', function (ev) {
+          // On Vibration API devices, pointerdown already fired for touch/mouse; only fire on keyboard (detail === 0) or iOS
+          if (typeof navigator.vibrate === 'function' && ev.detail !== 0) return;
+          const el = ev.target && ev.target.closest ? ev.target.closest(HAPTIC_SELECTOR) : null;
+          if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+          haptic(classifyElementHaptic(el));
+        }, true);
+        document.addEventListener('change', function (ev) {
+          const el = ev.target;
+          if (!el || (el.closest && el.closest('[data-haptic-ios]'))) return;
+          if (el.tagName === 'SELECT' || (el.tagName === 'INPUT' && (el.type === 'checkbox' || el.type === 'radio'))) {
+            haptic('toggle');
+          }
+        }, true);
+
         // Firebase Cloud Account & Sync Events
         document.getElementById('heroCloudBadge').addEventListener('click', function () {
           if (state.cloud.uid) {
@@ -7331,6 +7887,8 @@
         document.getElementById('signinForm').addEventListener('submit', handleSigninSubmit);
         document.getElementById('signupForm').addEventListener('submit', handleSignupSubmit);
         document.getElementById('btnForgotPassword').addEventListener('click', handleForgotPassword);
+        document.getElementById('btnGoogleSignin').addEventListener('click', function () { handleGoogleAuth('login'); });
+        document.getElementById('btnGoogleSignup').addEventListener('click', function () { handleGoogleAuth('signup'); });
         document.getElementById('btnCloudSyncNow').addEventListener('click', function () { flushCloudQueue(false); });
         document.getElementById('btnCloudLogout').addEventListener('click', handleCloudLogout);
 
@@ -7546,8 +8104,6 @@
         const keys = getActiveKeys();
         if (tokens) {
           safeWriteJSON(keys.SPOTIFY, tokens);
-        } else {
-          try { window.localStorage.removeItem(keys.SPOTIFY); } catch (e) {}
         }
         if (syncCloud !== false && state.cloud.uid && fbDb && navigator.onLine) {
           const ref = fbDb.collection('users').doc(state.cloud.uid).collection('integrations').doc('spotify');
@@ -7969,34 +8525,15 @@
          17. BOOTSTRAP
          ===================================================================== */
       function init() {
-        let cachedUid = null;
-        let guestOk = false;
-        try {
-          cachedUid = window.localStorage.getItem(GATE_KEYS.LAST_UID);
-          guestOk = window.localStorage.getItem(GATE_KEYS.GUEST_OK) === '1';
-          if (cachedUid) {
-            state.cloud.uid = cachedUid;
-            state.cloud.email = window.localStorage.getItem(GATE_KEYS.LAST_EMAIL) || '';
-            state.cloud.displayName = window.localStorage.getItem(GATE_KEYS.LAST_NAME) || '';
-          }
-        } catch (e) {}
-
-        loadAllState(cachedUid || null);
+        startIndiaClock();
+        clearLegacyLocalStorageData();
+        loadAllState();
         bindEvents();
         renderAll();
         startTickLoop();
 
-        // Check strict 6-hour expiration IMMEDIATELY on boot/reopen before restoring active UI
-        const expiredOnBoot = checkStrictSixHourExpiration(Date.now());
-        if (!expiredOnBoot && state.timer.status !== 'idle') {
-          checkPeriodicConfirmationDue(Date.now());
-          if (state.timer.promptVisible) {
-            openConfirmStudyModal();
-          }
-        } else if (!expiredOnBoot && !cachedUid && !guestOk) {
-          // New visitor: show full-page Login / Create Account screen first
-          openAuthModal('login', true);
-        }
+        // New visitor: show full-page Login / Create Account screen until Firebase auth resolves
+        openAuthModal('login', true);
 
         initFirebaseIfPossible();
         handleSpotifyOAuthCallbackIfPresent().then(function () {

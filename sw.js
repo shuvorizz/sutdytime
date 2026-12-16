@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-time-counter-v13';
+const CACHE_NAME = 'study-time-counter-v23';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -35,8 +35,27 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  // Only cache same-origin app shell files; never intercept Firebase/Firestore or Spotify API calls
   if (url.origin !== self.location.origin) return;
+
+  // Network-first for HTML/navigation so leaderboard & auth updates load immediately
+  if (event.request.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname === '/') {
+    event.respondWith(
+      fetch(event.request).then(function (response) {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(event.request, clone);
+          });
+        }
+        return response;
+      }).catch(function () {
+        return caches.match(event.request).then(function (cached) {
+          return cached || caches.match('./index.html');
+        });
+      })
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then(function (cached) {
@@ -49,9 +68,6 @@ self.addEventListener('fetch', function (event) {
         }
         return response;
       }).catch(function () {
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
         return cached;
       });
       return cached || networkFetch;
