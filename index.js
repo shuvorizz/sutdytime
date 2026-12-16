@@ -3,7 +3,7 @@ const admin = require('firebase-admin');
 const { onDocumentWritten } = require('firebase-functions/v2/firestore');
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const logger = require('firebase-functions/logger');
-const { LIMITS, evaluateSessions, utcMsToDateKey } = require('./anti-cheat-backend');
+const { LIMITS, evaluateSessions, msToCanonicalDateKey } = require('./anti-cheat-backend');
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -24,7 +24,7 @@ async function resolveName(uid) {
 }
 
 async function logServerFlags(uid, result, nowMs) {
-  const day = utcMsToDateKey(nowMs);
+  const day = msToCanonicalDateKey(nowMs);
   const flags = [];
   if (result.rejected > 0) flags.push({ code: 'SERVER_REJECTED_SESSIONS', reason: result.rejected + ' session(s) failed server validation and were not counted.' });
   if (result.overlapped > 0) flags.push({ code: 'SERVER_OVERLAP_REMOVED', reason: 'Overlapping session time was removed (' + result.overlapped + ' session(s)).' });
@@ -51,8 +51,10 @@ async function recompute(uid, opts) {
   const result = evaluateSessions(snap.docs.map(function (d) { return d.data(); }), startedAt);
 
   const ref = db.doc('leaderboard/' + uid);
-  let name = null;
-  if (opts && opts.refreshName) name = await resolveName(uid);
+  const preSnap = await ref.get();
+  const preData = preSnap.exists ? preSnap.data() : {};
+  const needsName = (opts && opts.refreshName) || !preData.name || preData.name === 'Scholar';
+  const name = needsName ? await resolveName(uid) : preData.name;
 
   await db.runTransaction(async function (t) {
     const cur = await t.get(ref);
@@ -84,14 +86,20 @@ exports.onSessionWritten = onDocumentWritten(
   }
 );
 
-// The client can only ask for a refresh (e.g. after sign-up or a name change). Scores never come from the client.
+// The client can only ask for a refresh (e.g. after sign-up, name change, or day rollover). Scores never come from the client.
 exports.refreshLeaderboard = onCall({ region: REGION }, async function (request) {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const uid = request.auth.uid;
   const ref = db.doc('leaderboard/' + uid);
   const cur = await ref.get();
-  const last = cur.exists ? Number(cur.data().lastCallAt) || 0 : 0;
-  if (Date.now() - last < CALL_COOLDOWN_MS) return { ok: true, throttled: true };
+  const curData = cur.exists ? cur.data() : {};
+  const last = Number(curData.lastCallAt) || 0;
+  const todayKey = msToCanonicalDateKey(Date.now());
+  const isStaleOrUnnamed = !cur.exists || curData.todayKey !== todayKey || !curData.name || curData.name === 'Scholar';
+
+  if (!isStaleOrUnnamed && Date.now() - last < CALL_COOLDOWN_MS) {
+    return { ok: true, throttled: true };
+  }
   await ref.set({ lastCallAt: Date.now() }, { merge: true });
   await recompute(uid, { refreshName: true });
   return { ok: true };
