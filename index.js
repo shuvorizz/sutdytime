@@ -11,7 +11,7 @@ const db = admin.firestore();
 // IMPORTANT: use the same region as your Firestore database location
 // (Firebase Console -> Firestore Database -> Data tab). FUNCTIONS_REGION in index.html must match too.
 const REGION = 'us-central1';
-const CALL_COOLDOWN_MS = 10 * 1000;
+const CALL_COOLDOWN_MS = 3 * 1000;
 
 async function resolveName(uid) {
   try {
@@ -51,8 +51,12 @@ async function recompute(uid, opts) {
   const result = evaluateSessions(snap.docs.map(function (d) { return d.data(); }), startedAt);
 
   const ref = db.doc('leaderboard/' + uid);
-  let name = null;
-  if (opts && opts.refreshName) name = await resolveName(uid);
+  const existing = await ref.get();
+  const existingName = existing.exists ? (existing.data().name || '') : '';
+  let name = existingName;
+  if ((opts && opts.refreshName) || !name || name === 'Scholar') {
+    name = await resolveName(uid);
+  }
 
   await db.runTransaction(async function (t) {
     const cur = await t.get(ref);
@@ -68,6 +72,7 @@ async function recompute(uid, opts) {
       weekMs: result.weekMs,
       rejected: result.rejected,
       computedAtMs: startedAt,
+      lastCallAt: (opts && opts.fromCall) ? startedAt : (curData.lastCallAt || 0),
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
   });
@@ -80,7 +85,7 @@ async function recompute(uid, opts) {
 exports.onSessionWritten = onDocumentWritten(
   { document: 'users/{uid}/sessions/{sessionId}', region: REGION },
   async function (event) {
-    await recompute(event.params.uid, { refreshName: false });
+    await recompute(event.params.uid, { refreshName: false, fromCall: false });
   }
 );
 
@@ -91,8 +96,15 @@ exports.refreshLeaderboard = onCall({ region: REGION }, async function (request)
   const ref = db.doc('leaderboard/' + uid);
   const cur = await ref.get();
   const last = cur.exists ? Number(cur.data().lastCallAt) || 0 : 0;
-  if (Date.now() - last < CALL_COOLDOWN_MS) return { ok: true, throttled: true };
-  await ref.set({ lastCallAt: Date.now() }, { merge: true });
-  await recompute(uid, { refreshName: true });
-  return { ok: true };
+  if (Date.now() - last < CALL_COOLDOWN_MS) {
+    return { ok: true, throttled: true };
+  }
+  const result = await recompute(uid, { refreshName: true, fromCall: true });
+  return {
+    ok: true,
+    todayKey: result.todayKey,
+    todayMs: result.todayMs,
+    weekKey: result.weekKey,
+    weekMs: result.weekMs
+  };
 });

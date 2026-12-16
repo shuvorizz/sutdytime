@@ -6435,6 +6435,8 @@
         }
         if (viewName === 'leaderboard') {
           loadLeaderboardData(false);
+        } else {
+          detachLeaderboardListener();
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -6625,6 +6627,7 @@
       function detachFirestoreListeners() {
         fbUnsubs.forEach(function (u) { try { u(); } catch (e) {} });
         fbUnsubs = [];
+        detachLeaderboardListener();
       }
 
       function handleAuthStateChanged(user) {
@@ -6699,6 +6702,7 @@
         // 1. Real-time Sessions Listener
         const unsubSessions = userRef.collection('sessions').onSnapshot(function (snapshot) {
           let changed = false;
+          const remoteIds = Object.create(null);
           const localById = Object.create(null);
           state.sessions.forEach(function (s) { localById[s.id] = s; });
 
@@ -6706,6 +6710,7 @@
             const data = doc.data();
             if (!data) return;
             const id = doc.id;
+            remoteIds[id] = true;
             const remoteUpdated = Number(data.updatedAt) || 0;
 
             // Respect newer local pending delete
@@ -6744,6 +6749,24 @@
             state.sessions = Object.keys(localById).map(function (k) { return localById[k]; });
             persistSessions();
             renderAll();
+          }
+          if (!snapshot.metadata.fromCache) {
+            const missingLocal = [];
+            state.sessions.forEach(function (s) {
+              if (
+                s && s.id &&
+                !remoteIds[s.id] &&
+                !state.queue.deletes[s.id] &&
+                !state.queue.upserts[s.id] &&
+                s.durationMs >= 1000 &&
+                s.durationMs <= SESSION_MAX_DURATION_MS
+              ) {
+                missingLocal.push(s);
+              }
+            });
+            if (missingLocal.length > 0) {
+              queueSessionUpserts(missingLocal);
+            }
           }
           state.cloud.lastSyncedAt = Date.now();
           renderCloudUI();
@@ -6903,10 +6926,62 @@
           }
 
           if (ops > 0) {
-            await batch.commit();
-            upsertIds.forEach(function (id) { delete state.queue.upserts[id]; });
-            deleteIds.forEach(function (id) { delete state.queue.deletes[id]; });
-            if (needSettings) state.queue.settingsDirty = false;
+            try {
+              await batch.commit();
+              upsertIds.forEach(function (id) { delete state.queue.upserts[id]; });
+              deleteIds.forEach(function (id) { delete state.queue.deletes[id]; });
+              if (needSettings) state.queue.settingsDirty = false;
+            } catch (batchErr) {
+              // Fallback: write documents individually so one invalid session cannot stall the entire sync queue
+              for (let i = 0; i < upsertIds.length; i++) {
+                const id = upsertIds[i];
+                const s = state.queue.upserts[id];
+                if (!s || s.integrityStatus === 'INVALID' || s.durationMs > SESSION_MAX_DURATION_MS) {
+                  delete state.queue.upserts[id];
+                  continue;
+                }
+                try {
+                  await userRef.collection('sessions').doc(id).set({
+                    id: s.id,
+                    dateKey: s.dateKey,
+                    startMs: s.startMs,
+                    endMs: s.endMs,
+                    durationMs: s.durationMs,
+                    note: s.note || '',
+                    integrityStatus: s.integrityStatus || 'VERIFIED',
+                    updatedAt: s.updatedAt || Date.now(),
+                    deleted: false
+                  }, { merge: true });
+                  delete state.queue.upserts[id];
+                } catch (e) {
+                  if (e && e.code === 'permission-denied') delete state.queue.upserts[id];
+                }
+              }
+              for (let i = 0; i < deleteIds.length; i++) {
+                const id = deleteIds[i];
+                const ts = state.queue.deletes[id] || Date.now();
+                try {
+                  await userRef.collection('sessions').doc(id).set({
+                    id: id,
+                    deleted: true,
+                    deletedAt: ts,
+                    updatedAt: ts
+                  }, { merge: true });
+                  delete state.queue.deletes[id];
+                } catch (e) {}
+              }
+              if (needSettings) {
+                try {
+                  await userRef.collection('meta').doc('settings').set({
+                    dailyGoalMinutes: state.settings.dailyGoalMinutes,
+                    idleThresholdMinutes: state.settings.idleThresholdMinutes,
+                    confirmIntervalMinutes: state.settings.confirmIntervalMinutes || 120,
+                    updatedAt: Date.now()
+                  }, { merge: true });
+                  state.queue.settingsDirty = false;
+                } catch (e) {}
+              }
+            }
             persistQueue();
             markCommittedCheckpointsSynced();
           }
@@ -7259,6 +7334,67 @@
         }
       }
 
+      let lbUnsub = null;
+      const LB_IST_OFFSET_MS = 330 * 60 * 1000;
+
+      function getLeaderboardIstKeys(nowMs) {
+        const todayKey = new Date(nowMs + LB_IST_OFFSET_MS).toISOString().slice(0, 10);
+        const utcMs = Date.parse(todayKey + 'T00:00:00Z');
+        const back = (new Date(utcMs).getUTCDay() + 6) % 7;
+        const weekKey = new Date(utcMs - back * 86400000).toISOString().slice(0, 10);
+        return { todayKey: todayKey, weekKey: weekKey };
+      }
+
+      function detachLeaderboardListener() {
+        if (lbUnsub) {
+          try { lbUnsub(); } catch (e) {}
+          lbUnsub = null;
+        }
+      }
+
+      function applyLeaderboardSnapshot(snap, period) {
+        const istKeys = getLeaderboardIstKeys(Date.now());
+        const list = [];
+
+        snap.forEach(function (doc) {
+          const d = doc.data();
+          if (!d) return;
+          const isMe = doc.id === state.cloud.uid;
+          let ms = 0;
+          if (period === 'today') {
+            ms = d.todayKey === istKeys.todayKey
+              ? Math.min(DAILY_STUDY_CAP_MS, Math.max(0, Number(d.todayMs) || 0))
+              : 0;
+          } else {
+            ms = d.weekKey === istKeys.weekKey
+              ? Math.min(7 * DAILY_STUDY_CAP_MS, Math.max(0, Number(d.weekMs) || 0))
+              : 0;
+          }
+          // Server-authoritative score only (never override with local unsynced device state)
+          if (ms > 0) {
+            list.push({
+              uid: doc.id,
+              name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar',
+              ms: ms,
+              isMe: isMe
+            });
+          }
+        });
+
+        list.sort(function (a, b) {
+          if (b.ms !== a.ms) return b.ms - a.ms;
+          return a.name.localeCompare(b.name);
+        });
+
+        const myIdx = list.findIndex(function (e) { return e.isMe; });
+        state.leaderboard.myRank = myIdx >= 0 ? (myIdx + 1) : null;
+        state.leaderboard.myScoreMs = myIdx >= 0 ? list[myIdx].ms : 0;
+        state.leaderboard.entries = list.slice(0, 100);
+        state.leaderboard.error = null;
+        state.leaderboard.loading = false;
+        renderLeaderboardUI();
+      }
+
       async function loadLeaderboardData(silent) {
         const reqSeq = ++state.leaderboard.requestSeq;
         const period = state.leaderboard.period;
@@ -7269,28 +7405,22 @@
         document.getElementById('btnLbToday').setAttribute('aria-selected', String(period === 'today'));
         document.getElementById('btnLbWeek').setAttribute('aria-selected', String(period === 'week'));
 
+        detachLeaderboardListener();
+
         // Lazy-init Firebase if user has cached UID and opens Leaderboard early
         if (state.cloud.uid && !fbDb && navigator.onLine) {
           await initFirebaseIfPossible();
           if (reqSeq !== state.leaderboard.requestSeq) return;
         }
 
-        const stats = computeUserTodayAndWeekMs(Boolean(state.cloud.uid));
-        const myMs = period === 'week' ? stats.weekMs : stats.todayMs;
-
         if (!state.cloud.uid || !fbDb || !navigator.onLine) {
-          state.leaderboard.entries = myMs > 0 ? [{
-            uid: state.cloud.uid || 'local',
-            name: getCurrentLeaderboardName(),
-            ms: myMs,
-            isMe: true
-          }] : [];
-          state.leaderboard.myRank = myMs > 0 ? 1 : null;
-          state.leaderboard.myScoreMs = myMs;
+          state.leaderboard.entries = [];
+          state.leaderboard.myRank = null;
+          state.leaderboard.myScoreMs = 0;
           state.leaderboard.loading = false;
           state.leaderboard.error = !state.cloud.uid
             ? 'Sign in with your account to see the live Top 100 leaderboard.'
-            : 'Offline — showing your confirmed study time until back online.';
+            : 'Offline — live leaderboard will load when back online.';
           renderLeaderboardUI();
           return;
         }
@@ -7300,74 +7430,54 @@
         renderLeaderboardUI();
 
         try {
-          await publishLeaderboardScore();
-          if (reqSeq !== state.leaderboard.requestSeq) return;
+          // 1. Upload any pending local sessions first
+          if (getPendingQueueCount() > 0) {
+            await flushCloudQueue(true);
+            if (reqSeq !== state.leaderboard.requestSeq) return;
+          }
 
+          // 2. Ask server Cloud Function to recompute fresh leaderboard totals
+          const refreshed = await publishLeaderboardScore();
+          if (reqSeq !== state.leaderboard.requestSeq) return;
+          if (!refreshed && !silent) {
+            showToast('Server refresh failed — check Cloud Functions deployment/region.', 'error');
+          }
+
+          // 3. Live onSnapshot filtered by current IST day/week so stale users cannot push ranks 4-100 out
+          const istKeys = getLeaderboardIstKeys(Date.now());
+          const keyField = period === 'today' ? 'todayKey' : 'weekKey';
+          const keyVal = period === 'today' ? istKeys.todayKey : istKeys.weekKey;
           const orderField = period === 'today' ? 'todayMs' : 'weekMs';
-          let snap;
-          try {
-            snap = await fbDb.collection('leaderboard').orderBy(orderField, 'desc').limit(100).get();
-          } catch (orderErr) {
-            // Graceful fallback if Firestore index is missing
-            snap = await fbDb.collection('leaderboard').limit(200).get();
-          }
-          if (reqSeq !== state.leaderboard.requestSeq) return;
 
-          const list = [];
-          let foundMe = false;
-
-          snap.forEach(function (doc) {
-            const d = doc.data();
-            if (!d) return;
-            const isMe = doc.id === state.cloud.uid;
-            let ms = 0;
-            if (period === 'today') {
-              ms = d.todayKey === stats.todayKey ? Math.min(DAILY_STUDY_CAP_MS, Math.max(0, Number(d.todayMs) || 0)) : 0;
-            } else {
-              ms = d.weekKey === stats.weekKey ? Math.min(7 * DAILY_STUDY_CAP_MS, Math.max(0, Number(d.weekMs) || 0)) : 0;
-            }
-            if (isMe) {
-              ms = myMs;
-              foundMe = true;
-            }
-            if (ms > 0 || isMe) {
-              list.push({
-                uid: doc.id,
-                name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar',
-                ms: ms,
-                isMe: isMe
-              });
-            }
-          });
-
-          if (!foundMe) {
-            list.push({
-              uid: state.cloud.uid,
-              name: getCurrentLeaderboardName(),
-              ms: myMs,
-              isMe: true
+          lbUnsub = fbDb.collection('leaderboard')
+            .where(keyField, '==', keyVal)
+            .orderBy(orderField, 'desc')
+            .limit(100)
+            .onSnapshot(function (snap) {
+              if (reqSeq !== state.leaderboard.requestSeq) return;
+              applyLeaderboardSnapshot(snap, period);
+            }, function () {
+              if (reqSeq !== state.leaderboard.requestSeq) return;
+              // Fallback without composite index (still live and filtered to current day/week)
+              detachLeaderboardListener();
+              lbUnsub = fbDb.collection('leaderboard')
+                .where(keyField, '==', keyVal)
+                .limit(500)
+                .onSnapshot(function (snap) {
+                  if (reqSeq !== state.leaderboard.requestSeq) return;
+                  applyLeaderboardSnapshot(snap, period);
+                }, function () {
+                  if (reqSeq !== state.leaderboard.requestSeq) return;
+                  state.leaderboard.error = 'Could not load leaderboard — check connection or Firestore rules.';
+                  state.leaderboard.loading = false;
+                  renderLeaderboardUI();
+                });
             });
-          }
-
-          list.sort(function (a, b) {
-            if (b.ms !== a.ms) return b.ms - a.ms;
-            return a.name.localeCompare(b.name);
-          });
-
-          const myIdx = list.findIndex(function (e) { return e.isMe; });
-          state.leaderboard.myRank = myIdx >= 0 ? (myIdx + 1) : null;
-          state.leaderboard.myScoreMs = myMs;
-          state.leaderboard.entries = list.slice(0, 100);
-          state.leaderboard.error = null;
         } catch (err) {
           if (reqSeq !== state.leaderboard.requestSeq) return;
           state.leaderboard.error = 'Could not load leaderboard — check connection or Firestore rules.';
-          if (!silent) showToast('Could not load leaderboard: check internet or Firestore rules.', 'error');
-        } finally {
-          if (reqSeq === state.leaderboard.requestSeq) {
-            state.leaderboard.loading = false;
-            renderLeaderboardUI();
-          }
+          state.leaderboard.loading = false;
+          renderLeaderboardUI();
         }
       }
 

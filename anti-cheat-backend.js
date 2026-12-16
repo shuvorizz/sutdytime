@@ -5,6 +5,7 @@
  */
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
+const IST_OFFSET_MS = 330 * 60 * 1000; // Asia/Kolkata (UTC+05:30)
 
 const LIMITS = Object.freeze({
   DAILY_CAP_MS: 10 * HOUR,        // at most 10 hours count per day (dateKey)
@@ -18,6 +19,7 @@ const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function dateKeyToUtcMs(key) { return Date.parse(key + 'T00:00:00Z'); }
 function utcMsToDateKey(ms) { return new Date(ms).toISOString().slice(0, 10); }
+function istMsToDateKey(ms) { return new Date(ms + IST_OFFSET_MS).toISOString().slice(0, 10); }
 function mondayKey(key) {
   const ms = dateKeyToUtcMs(key);
   const back = (new Date(ms).getUTCDay() + 6) % 7; // Monday = 0
@@ -42,7 +44,7 @@ function isValidSession(s, nowMs) {
 
 /**
  * sessions: array of Firestore session document data.
- * Returns authoritative totals. The client's `integrityStatus` is ignored.
+ * Returns authoritative IST daily/weekly totals. The client's `integrityStatus` is ignored.
  */
 function evaluateSessions(sessions, nowMs) {
   const valid = [];
@@ -52,7 +54,7 @@ function evaluateSessions(sessions, nowMs) {
     if (isValidSession(s, nowMs)) valid.push(s); else rejected++;
   });
 
-  // Overlap = double counting. Sort by absolute time and remove the overlapping portion.
+  // Overlap = double counting. Sort by absolute time, remove overlap, and bucket strictly by IST day boundaries.
   valid.sort(function (a, b) { return a.startMs - b.startMs || a.endMs - b.endMs; });
   const perDay = Object.create(null);
   let cursor = -Infinity;
@@ -63,7 +65,16 @@ function evaluateSessions(sessions, nowMs) {
     const eff = s.endMs - effStart;
     if (eff < s.durationMs) overlapped++;
     if (eff <= 0) return;
-    perDay[s.dateKey] = (perDay[s.dateKey] || 0) + eff;
+
+    let istCursor = effStart + IST_OFFSET_MS;
+    const istEnd = s.endMs + IST_OFFSET_MS;
+    while (istCursor < istEnd) {
+      const nextIstMid = (Math.floor(istCursor / DAY) + 1) * DAY;
+      const segEnd = Math.min(istEnd, nextIstMid);
+      const dk = utcMsToDateKey(istCursor);
+      perDay[dk] = (perDay[dk] || 0) + (segEnd - istCursor);
+      istCursor = segEnd;
+    }
   });
 
   // Daily 10-hour cap
@@ -74,11 +85,13 @@ function evaluateSessions(sessions, nowMs) {
     if (perDay[k] > LIMITS.DAILY_CAP_MS) capHitDays.push(k);
   });
 
-  const keys = Object.keys(days).sort();
-  const todayKey = keys.length ? keys[keys.length - 1] : utcMsToDateKey(nowMs);
+  // Always anchor todayKey & weekKey to actual current IST date
+  const todayKey = istMsToDateKey(nowMs);
   const weekKey = mondayKey(todayKey);
   let weekMs = 0;
-  keys.forEach(function (k) { if (mondayKey(k) === weekKey) weekMs += days[k]; });
+  Object.keys(days).forEach(function (k) {
+    if (mondayKey(k) === weekKey) weekMs += days[k];
+  });
 
   return {
     todayKey: todayKey,
@@ -91,4 +104,4 @@ function evaluateSessions(sessions, nowMs) {
   };
 }
 
-module.exports = { LIMITS, evaluateSessions, isValidSession, mondayKey, utcMsToDateKey };
+module.exports = { LIMITS, evaluateSessions, isValidSession, mondayKey, utcMsToDateKey, istMsToDateKey };
