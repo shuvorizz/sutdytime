@@ -447,35 +447,6 @@
       color: var(--text-primary);
     }
 
-    .hero-title-group { flex: 1; }
-
-    .hero-clock {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      font-variant-numeric: tabular-nums;
-      color: #fff;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.38), rgba(96, 165, 250, 0.26));
-      border: 1px solid rgba(192, 132, 252, 0.7);
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    .hero-clock::before {
-      content: '';
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #c084fc;
-      box-shadow: 0 0 10px #c084fc;
-    }
-
     .status-badges {
       display: flex;
       flex-wrap: wrap;
@@ -670,7 +641,7 @@
       display: none;
     }
 
-    /* Previous Days Cards (Yesterday / 2 Days Ago) */
+    /* Previous Days Cards (Kal / Parso) */
     .prev-days-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1465,10 +1436,6 @@
       overflow: hidden;
     }
 
-    .auth-backdrop.landing-gate .auth-close-btn {
-      display: none;
-    }
-
     .auth-close-btn {
       position: absolute;
       top: 14px;
@@ -1493,8 +1460,36 @@
       border-color: var(--purple-400);
     }
 
+    .auth-net-pill {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 13, 34, 0.78);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+    }
 
+    .auth-net-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
 
+    .auth-net-pill.is-offline .auth-net-dot {
+      background: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+    }
 
     /* Form Panels (Left = Sign In, Right = Create Account) */
     .auth-panel-form {
@@ -1716,41 +1711,6 @@
 
     .auth-cta-btn:disabled {
       opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .auth-social-divider {
-      margin: 14px 0 12px;
-    }
-
-    .auth-google-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 46px;
-      padding: 11px 18px;
-      border-radius: var(--radius-pill);
-      background: #ffffff;
-      color: #1f1f1f;
-      font-size: 0.9rem;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-      transition: transform 280ms var(--ease-smooth), filter 280ms var(--ease-smooth);
-    }
-
-    .auth-google-btn:hover:not(:disabled) {
-      filter: brightness(0.95);
-    }
-
-    .auth-google-btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .auth-google-btn:disabled {
-      opacity: 0.6;
       cursor: not-allowed;
     }
 
@@ -3376,13 +3336,6 @@
 
       .hero-prompt {
         font-size: 0.95rem;
-        line-height: 1.2;
-      }
-
-      .hero-clock {
-        font-size: 0.9rem;
-        padding: 5px 10px;
-        gap: 6px;
       }
 
       .status-badges {
@@ -3542,6 +3495,7 @@
           </div>
           <div class="brand-text">
             <div class="brand-title">Study Time <span class="accent">Counter</span></div>
+            <div class="brand-sub">Study &bull; Focus &bull; Achieve</div>
           </div>
         </div>
 
@@ -3550,6 +3504,9 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
             <span class="offline-pill-label">Offline<br>Study</span>
             <span class="toggle-track"></span>
+          </button>
+          <button class="icon-square-btn" id="mobileSettingsBtn" type="button" aria-label="Open Settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
         </div>
       </header>
@@ -3564,8 +3521,7 @@
               <div class="hero-top">
                 <div class="hero-title-group">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                  <span class="hero-prompt">How much did you study today?</span>
-                  <span class="hero-clock" id="heroClock" title="India (Delhi) time" aria-label="Current time in India">--:-- -- IST</span>
+                  <span class="hero-prompt">Aaj kitna padha?</span>
                 </div>
                 <button class="row-icon-btn" id="heroCalendarJumpBtn" type="button" title="Jump to Calendar" aria-label="Open Calendar">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -3699,7 +3655,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                 </div>
                 <div>
-                  <div class="mini-label">Yesterday</div>
+                  <div class="mini-label">Kal (Yesterday)</div>
                   <div class="mini-value" id="valYesterday">0m</div>
                 </div>
               </button>
@@ -3709,7 +3665,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                 </div>
                 <div>
-                  <div class="mini-label">2 Days Ago</div>
+                  <div class="mini-label">Parso (2 Days Ago)</div>
                   <div class="mini-value" id="valDayBefore">0m</div>
                 </div>
               </button>
@@ -3723,7 +3679,7 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                   </div>
                   <div>
-                    <div class="weekly-kicker">This Week's Total</div>
+                    <div class="weekly-kicker">Is hafte ka total</div>
                     <div class="weekly-total" id="valWeeklyTotal">0m</div>
                   </div>
                 </div>
@@ -3862,7 +3818,7 @@
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <div class="lb-header">
               <h2 class="lb-title">Leaderboard</h2>
-              <p class="lb-sub" id="lbSubText">Top 100 — scroll to view</p>
+              <p class="lb-sub" id="lbSubText">Top 100, scroll karke dekho</p>
             </div>
             <button class="btn btn-secondary btn-sm" id="btnRefreshLeaderboard" type="button">Refresh</button>
           </div>
@@ -3959,16 +3915,6 @@
                 <p>Play subtle offline chimes on start, stop, and idle pause</p>
               </div>
               <button class="switch-btn" id="setSoundToggle" role="switch" aria-checked="true" type="button" aria-label="Toggle Sound Notifications">
-                <span class="toggle-track" style="display:block;"></span>
-              </button>
-            </div>
-
-            <div class="setting-row">
-              <div class="setting-info">
-                <h4>Haptic Feedback</h4>
-                <p id="setHapticHint">Subtle vibration on taps, timer start/pause/stop, confirmations and errors</p>
-              </div>
-              <button class="switch-btn" id="setHapticToggle" role="switch" aria-checked="true" type="button" aria-label="Toggle Haptic Feedback">
                 <span class="toggle-track" style="display:block;"></span>
               </button>
             </div>
@@ -4105,11 +4051,11 @@
     </nav>
   </div>
 
-  <!-- MODAL 1: IDLE DETECTION ("Count this time?") -->
+  <!-- MODAL 1: IDLE DETECTION ("Ye time count karna hai?") -->
   <div class="modal-backdrop" id="idleModal" role="dialog" aria-modal="true" aria-labelledby="idleModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="idleModalTitle">Count this time?</div>
+        <div class="modal-title" id="idleModalTitle">Ye time count karna hai?</div>
       </div>
       <div class="modal-body">
         <p style="font-size:0.86rem;color:var(--text-secondary);">
@@ -4340,6 +4286,10 @@
         <span id="authCloseLabel">Continue Offline</span>
       </button>
 
+      <div class="auth-net-pill" id="authNetPill">
+        <span class="auth-net-dot"></span>
+        <span id="authNetText">Online</span>
+      </div>
 
       <!-- Mobile Brand Header (shown only on phones < 720px) -->
       <div class="auth-mobile-brand">
@@ -4388,9 +4338,6 @@
           <button class="auth-cta-btn" id="btnSigninSubmit" type="submit">SIGN IN</button>
         </form>
 
-        <div class="auth-or-line auth-social-divider">OR</div>
-        <button class="auth-google-btn" id="btnGoogleSignin" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="auth-google-label">Continue with Google</span></button>
-
         <div class="auth-mobile-switch">
           <div class="auth-or-line">OR</div>
           <button class="auth-ghost-btn" data-switch-auth="signup" type="button" style="width:100%;">CREATE ACCOUNT</button>
@@ -4434,9 +4381,6 @@
 
           <button class="auth-cta-btn" id="btnSignupSubmit" type="submit">SIGN UP</button>
         </form>
-
-        <div class="auth-or-line auth-social-divider">OR</div>
-        <button class="auth-google-btn" id="btnGoogleSignup" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="auth-google-label">Sign up with Google</span></button>
 
         <div class="auth-mobile-switch">
           <div class="auth-or-line">OR</div>
@@ -4504,7 +4448,6 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="./firebase-config.js"></script>
-  <script src="./anti-cheat.js"></script>
   <script>
     (function () {
       'use strict';
@@ -4523,8 +4466,6 @@
       }
 
       const SESSION_MAX_DURATION_MS = 6 * 60 * 60 * 1000; // Strict immutable 6-hour maximum deadline
-      const DAILY_STUDY_CAP_MS = 10 * 60 * 60 * 1000;     // Maximum of 10 study hours per day count on the leaderboard (the server enforces the same limit)
-      const FUNCTIONS_REGION = 'us-central1';            // Must match REGION in functions/index.js
       const REPEAT_CONFIRM_INTERVAL_MS = 60 * 60 * 1000;  // 60-minute repeat confirmation checkpoints
 
       function getActiveKeys(uid) {
@@ -4544,8 +4485,7 @@
         idleThresholdMinutes: 5,      // Legacy field kept for backward compatibility
         confirmIntervalMinutes: 120,  // Default 120m first checkpoint (60 / 90 / 120 selectable)
         offlineMode: false,
-        soundEnabled: true,
-        hapticsEnabled: true
+        soundEnabled: true
       };
 
       const DEFAULT_TIMER = {
@@ -4697,104 +4637,11 @@
       }
 
       /* =====================================================================
-         3B. PREMIUM HAPTIC ENGINE (Crisp multi-pulse envelopes on Android; switch ticks on iOS)
-         ===================================================================== */
-      const HAPTIC_PATTERNS = {
-        tap:     [18],
-        nav:     [24],
-        select:  [22],
-        impact:  [28],
-        toggle:  [18, 28, 26],
-        pause:   [30, 32, 16],
-        start:   [24, 34, 42],
-        stop:    [28, 38, 28, 42, 48],
-        success: [22, 36, 46],
-        prompt:  [26, 48, 26, 48, 38],
-        warning: [42, 55, 42],
-        idle:    [36, 65, 36, 65, 48],
-        error:   [52, 55, 52, 55, 64]
-      };
-      const HAPTIC_PRIORITY = {
-        tap: 1, nav: 1, select: 1, impact: 1, toggle: 2,
-        pause: 3, start: 3, stop: 4, success: 4,
-        prompt: 5, warning: 5, idle: 5, error: 6
-      };
-      let hapticLastAt = 0;
-      let hapticLastPri = 0;
-      let hapticIosLabel = null;
-
-      function hapticIsIOS() {
-        return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      }
-
-      function hapticSupported() {
-        return typeof navigator.vibrate === 'function' || hapticIsIOS();
-      }
-
-      function hapticIosTick() {
-        try {
-          if (!hapticIosLabel) {
-            hapticIosLabel = document.createElement('label');
-            hapticIosLabel.setAttribute('aria-hidden', 'true');
-            hapticIosLabel.setAttribute('data-haptic-ios', '1');
-            hapticIosLabel.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;';
-            const inp = document.createElement('input');
-            inp.type = 'checkbox';
-            inp.setAttribute('switch', '');
-            inp.tabIndex = -1;
-            hapticIosLabel.appendChild(inp);
-            document.body.appendChild(hapticIosLabel);
-          }
-          hapticIosLabel.click();
-        } catch (e) {}
-      }
-
-      function classifyElementHaptic(el) {
-        if (!el || !el.matches) return 'tap';
-        if (el.matches('.offline-pill, .switch-btn, [role="switch"]')) return 'toggle';
-        if (el.matches('.bottom-nav-btn, .nav-btn, .lb-seg-btn')) return 'nav';
-        if (el.matches('.cal-cell, .week-bar-col, .mini-stat-card')) return 'select';
-        if (el.matches('.btn-danger, .row-icon-btn.danger, .btn-reset-subtle')) return 'warning';
-        if (el.matches('.btn-primary, .auth-cta-btn, .auth-google-btn, .spotify-connect-btn')) return 'impact';
-        return 'tap';
-      }
-
-      function haptic(type) {
-        try {
-          if (!state || !state.settings || !state.settings.hapticsEnabled) return;
-          const pattern = HAPTIC_PATTERNS[type] || HAPTIC_PATTERNS.tap;
-          const pri = HAPTIC_PRIORITY[type] || 1;
-          const now = Date.now();
-          // Allow rapid taps (45ms debounce) while letting higher-priority semantic haptics override immediately
-          const cooldown = pri <= 1 ? 45 : 130;
-          if (now - hapticLastAt < cooldown && pri <= hapticLastPri) return;
-          hapticLastAt = now;
-          hapticLastPri = pri;
-          if (typeof navigator.vibrate === 'function') {
-            // Cancel any in-flight lower-priority pulse so the new envelope feels crisp and immediate
-            if (pri > 1) navigator.vibrate(0);
-            navigator.vibrate(pattern);
-          } else if (hapticIsIOS()) {
-            // iOS Safari has no Vibration API; the switch-checkbox trick only works inside tap/click handlers
-            let offset = 0;
-            pattern.forEach(function (ms, i) {
-              if (i % 2 === 0) {
-                if (offset === 0) hapticIosTick(); else setTimeout(hapticIosTick, offset);
-              }
-              offset += ms;
-            });
-          }
-        } catch (e) {}
-      }
-
-      /* =====================================================================
          4. SOUND ENGINE (100% OFFLINE WEB AUDIO SYNTHESIS)
          ===================================================================== */
       let audioCtx = null;
 
       function playChime(type) {
-        haptic(type === 'start' ? 'start' : type === 'stop' ? 'stop' : type === 'idle' ? 'idle' : type === 'confirm' ? 'prompt' : 'tap');
         if (!state.settings.soundEnabled) return;
         try {
           const AudioCtor = window.AudioContext || window.webkitAudioContext;
@@ -4899,7 +4746,6 @@
         }
         if (typeof raw.offlineMode === 'boolean') s.offlineMode = raw.offlineMode;
         if (typeof raw.soundEnabled === 'boolean') s.soundEnabled = raw.soundEnabled;
-        if (typeof raw.hapticsEnabled === 'boolean') s.hapticsEnabled = raw.hapticsEnabled;
         return s;
       }
 
@@ -5230,10 +5076,6 @@
         // Reset active session state; discard all unconfirmed pending time without syncing
         state.timer = cloneObj(DEFAULT_TIMER);
         persistTimer();
-        if (window.StudyAntiCheat) {
-          window.StudyAntiCheat.releaseTabLease();
-          window.StudyAntiCheat.registerActiveDeviceSession(null);
-        }
         exitFocusFullscreen();
         closeModal('confirmStudyModal');
         closeModal('idleModal');
@@ -5331,33 +5173,7 @@
           const endMs = now;
           const startMs = Math.max(state.timer.originalStartMs || 0, endMs - pendingMs);
           const idPrefix = state.timer.sessionId + '_chk_' + seq;
-          let acResult = { allowed: true, status: 'VERIFIED' };
-          if (window.StudyAntiCheat) {
-            const integ = window.StudyAntiCheat.verifySessionIntegrity(state.timer, state.cloud.uid || 'guest');
-            if (!integ.valid) {
-              showToast('Session integrity error: ' + (integ.reasons[0] || 'Invalid session.'), 'error');
-              return;
-            }
-            acResult = window.StudyAntiCheat.validateCheckpointSubmission({
-              uid: state.cloud.uid || null,
-              sessionId: state.timer.sessionId,
-              checkpointSeq: seq,
-              startMs: startMs,
-              endMs: endMs,
-              nowMs: now,
-              expectedSegmentPrefix: idPrefix
-            });
-            if (!acResult.allowed) {
-              showToast('Checkpoint blocked (' + acResult.status + '): ' + acResult.reason, 'error');
-              return;
-            }
-          }
-          const segments = splitSessionByMidnight(startMs, endMs, 'Confirmed checkpoint #' + seq, idPrefix)
-            .map(function (seg) {
-              seg.integrityStatus = acResult.status || 'VERIFIED';
-              if (acResult.idempotencyKey) seg.idempotencyKey = acResult.idempotencyKey;
-              return seg;
-            });
+          const segments = splitSessionByMidnight(startMs, endMs, 'Confirmed checkpoint #' + seq, idPrefix);
 
           if (segments.length > 0) {
             upsertLocalSessionsIdempotent(segments);
@@ -5439,13 +5255,6 @@
 
         if (state.timer.status === 'idle') {
           const newSessionId = 'sess_' + now.toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-          if (window.StudyAntiCheat) {
-            const lease = window.StudyAntiCheat.acquireTabLease(newSessionId);
-            if (!lease.acquired) {
-              showToast('Another browser tab already has an active study session for this account.', 'error');
-              return;
-            }
-          }
           state.timer = cloneObj(DEFAULT_TIMER);
           state.timer.sessionId = newSessionId;
           state.timer.status = 'running';
@@ -5455,11 +5264,6 @@
           state.timer.segmentStartMs = now;
           state.timer.lastConfirmedWallMs = now;
           state.timer.nextPromptElapsedMs = getFirstConfirmIntervalMs();
-          if (window.StudyAntiCheat) {
-            window.StudyAntiCheat.createSessionSeal(state.timer, state.cloud.uid || 'guest');
-            window.StudyAntiCheat.resetClockAnchors(now);
-            window.StudyAntiCheat.registerActiveDeviceSession(newSessionId);
-          }
         } else if (state.timer.status === 'paused') {
           // Resuming from manual pause preserves originalStartMs and immutable absoluteExpirationMs
           state.timer.status = 'running';
@@ -5484,7 +5288,6 @@
         state.timer.status = 'paused';
         persistTimer();
         renderTimerUI();
-        haptic('pause');
       }
 
       function stopAndSaveTimer() {
@@ -5513,28 +5316,7 @@
             const endMs = now;
             const startMs = Math.max(state.timer.originalStartMs || 0, endMs - remainingPendingMs);
             const idPrefix = (state.timer.sessionId || generateId()) + '_final';
-            let acFinal = { allowed: true, status: 'VERIFIED' };
-            if (window.StudyAntiCheat) {
-              acFinal = window.StudyAntiCheat.validateCheckpointSubmission({
-                uid: state.cloud.uid || null,
-                sessionId: state.timer.sessionId,
-                checkpointSeq: 'final',
-                startMs: startMs,
-                endMs: endMs,
-                nowMs: now,
-                expectedSegmentPrefix: idPrefix
-              });
-            }
-            const segments = acFinal.allowed
-              ? splitSessionByMidnight(startMs, endMs, '', idPrefix).map(function (seg) {
-                  seg.integrityStatus = acFinal.status || 'VERIFIED';
-                  if (acFinal.idempotencyKey) seg.idempotencyKey = acFinal.idempotencyKey;
-                  return seg;
-                })
-              : [];
-            if (!acFinal.allowed) {
-              showToast('Final segment rejected (' + acFinal.status + '): ' + acFinal.reason, 'error');
-            }
+            const segments = splitSessionByMidnight(startMs, endMs, '', idPrefix);
             if (segments.length > 0) {
               upsertLocalSessionsIdempotent(segments);
               queueSessionUpserts(segments);
@@ -5553,10 +5335,6 @@
 
           state.timer = cloneObj(DEFAULT_TIMER);
           persistTimer();
-          if (window.StudyAntiCheat) {
-            window.StudyAntiCheat.releaseTabLease();
-            window.StudyAntiCheat.registerActiveDeviceSession(null);
-          }
           exitFocusFullscreen();
           closeModal('confirmStudyModal');
           closeModal('idleModal');
@@ -6015,9 +5793,6 @@
         if (idleInp) idleInp.value = state.settings.idleThresholdMinutes;
         document.getElementById('setOfflineToggle').setAttribute('aria-checked', String(state.settings.offlineMode));
         document.getElementById('setSoundToggle').setAttribute('aria-checked', String(state.settings.soundEnabled));
-        document.getElementById('setHapticToggle').setAttribute('aria-checked', String(state.settings.hapticsEnabled));
-        const hapticHintEl = document.getElementById('setHapticHint');
-        if (hapticHintEl && !hapticSupported()) hapticHintEl.textContent = 'Not supported by this browser/device (works on most Android phones).';
 
         const totalAllMs = state.sessions.reduce(function (acc, s) { return acc + s.durationMs; }, 0);
         document.getElementById('storageSummaryText').textContent =
@@ -6382,30 +6157,12 @@
         openModal('confirmModal');
       }
 
-      /* India (Delhi) time, 12-hour format, independent of the device time zone */
-      const INDIA_CLOCK_FMT = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true
-      });
-      function updateIndiaClock() {
-        const el = document.getElementById('heroClock');
-        if (!el) return;
-        let txt;
-        try { txt = INDIA_CLOCK_FMT.format(new Date()) + ' IST'; } catch (e) { return; }
-        if (el.textContent !== txt) el.textContent = txt;
-      }
-      function startIndiaClock() {
-        updateIndiaClock();
-        setInterval(updateIndiaClock, 1000);
-      }
-
       function showToast(message, type) {
         const container = document.getElementById('toastContainer');
         const el = document.createElement('div');
         el.className = 'toast' + (type ? ' ' + type : '');
         el.textContent = message;
         container.appendChild(el);
-        if (type === 'error') haptic('error');
-        else if (type === 'success') haptic('success');
         setTimeout(function () {
           el.style.opacity = '0';
           el.style.transform = 'translateY(-6px)';
@@ -6435,8 +6192,6 @@
         }
         if (viewName === 'leaderboard') {
           loadLeaderboardData(false);
-        } else {
-          detachLeaderboardListener();
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -6534,7 +6289,6 @@
               return;
             }
             if (state.timer.status === 'running') {
-              if (window.StudyAntiCheat) window.StudyAntiCheat.checkClockIntegrity(now);
               checkPeriodicConfirmationDue(now);
               if (state.timer.status === 'running') {
                 updateRunningTickUI(now);
@@ -6552,7 +6306,6 @@
       const FIREBASE_SDK_BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
       let fbAuth = null;
       let fbDb = null;
-      let fbFunctions = null;
       let fbUnsubs = [];
       let flushTimerId = null;
 
@@ -6600,22 +6353,14 @@
           await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-app-compat.js');
           await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-auth-compat.js');
           await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-firestore-compat.js');
-          await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-functions-compat.js');
           if (!window.firebase) return false;
           if (!window.firebase.apps.length) {
             window.firebase.initializeApp(cfg);
           }
           fbAuth = window.firebase.auth();
           fbDb = window.firebase.firestore();
-          fbFunctions = window.firebase.app().functions(FUNCTIONS_REGION);
           state.cloud.ready = true;
           fbAuth.onAuthStateChanged(handleAuthStateChanged);
-          // Completes a Google sign-in that used the redirect fallback
-          fbAuth.getRedirectResult().then(function (res) {
-            if (res && res.user) showToast('Signed in with Google.', 'success');
-          }).catch(function (err) {
-            if (err && err.code && err.code !== 'auth/no-auth-event') showToast(friendlyAuthError(err), 'error');
-          });
           renderCloudUI();
           return true;
         } catch (err) {
@@ -6627,7 +6372,6 @@
       function detachFirestoreListeners() {
         fbUnsubs.forEach(function (u) { try { u(); } catch (e) {} });
         fbUnsubs = [];
-        detachLeaderboardListener();
       }
 
       function handleAuthStateChanged(user) {
@@ -6702,7 +6446,6 @@
         // 1. Real-time Sessions Listener
         const unsubSessions = userRef.collection('sessions').onSnapshot(function (snapshot) {
           let changed = false;
-          const remoteIds = Object.create(null);
           const localById = Object.create(null);
           state.sessions.forEach(function (s) { localById[s.id] = s; });
 
@@ -6710,7 +6453,6 @@
             const data = doc.data();
             if (!data) return;
             const id = doc.id;
-            remoteIds[id] = true;
             const remoteUpdated = Number(data.updatedAt) || 0;
 
             // Respect newer local pending delete
@@ -6749,24 +6491,6 @@
             state.sessions = Object.keys(localById).map(function (k) { return localById[k]; });
             persistSessions();
             renderAll();
-          }
-          if (!snapshot.metadata.fromCache) {
-            const missingLocal = [];
-            state.sessions.forEach(function (s) {
-              if (
-                s && s.id &&
-                !remoteIds[s.id] &&
-                !state.queue.deletes[s.id] &&
-                !state.queue.upserts[s.id] &&
-                s.durationMs >= 1000 &&
-                s.durationMs <= SESSION_MAX_DURATION_MS
-              ) {
-                missingLocal.push(s);
-              }
-            });
-            if (missingLocal.length > 0) {
-              queueSessionUpserts(missingLocal);
-            }
           }
           state.cloud.lastSyncedAt = Date.now();
           renderCloudUI();
@@ -6889,7 +6613,7 @@
 
           upsertIds.forEach(function (id) {
             const s = state.queue.upserts[id];
-            if (!s || s.integrityStatus === 'INVALID') return;
+            if (!s) return;
             batch.set(userRef.collection('sessions').doc(id), {
               id: s.id,
               dateKey: s.dateKey,
@@ -6897,7 +6621,6 @@
               endMs: s.endMs,
               durationMs: s.durationMs,
               note: s.note || '',
-              integrityStatus: s.integrityStatus || 'VERIFIED',
               updatedAt: s.updatedAt || Date.now(),
               deleted: false
             }, { merge: true });
@@ -6926,62 +6649,10 @@
           }
 
           if (ops > 0) {
-            try {
-              await batch.commit();
-              upsertIds.forEach(function (id) { delete state.queue.upserts[id]; });
-              deleteIds.forEach(function (id) { delete state.queue.deletes[id]; });
-              if (needSettings) state.queue.settingsDirty = false;
-            } catch (batchErr) {
-              // Fallback: write documents individually so one invalid session cannot stall the entire sync queue
-              for (let i = 0; i < upsertIds.length; i++) {
-                const id = upsertIds[i];
-                const s = state.queue.upserts[id];
-                if (!s || s.integrityStatus === 'INVALID' || s.durationMs > SESSION_MAX_DURATION_MS) {
-                  delete state.queue.upserts[id];
-                  continue;
-                }
-                try {
-                  await userRef.collection('sessions').doc(id).set({
-                    id: s.id,
-                    dateKey: s.dateKey,
-                    startMs: s.startMs,
-                    endMs: s.endMs,
-                    durationMs: s.durationMs,
-                    note: s.note || '',
-                    integrityStatus: s.integrityStatus || 'VERIFIED',
-                    updatedAt: s.updatedAt || Date.now(),
-                    deleted: false
-                  }, { merge: true });
-                  delete state.queue.upserts[id];
-                } catch (e) {
-                  if (e && e.code === 'permission-denied') delete state.queue.upserts[id];
-                }
-              }
-              for (let i = 0; i < deleteIds.length; i++) {
-                const id = deleteIds[i];
-                const ts = state.queue.deletes[id] || Date.now();
-                try {
-                  await userRef.collection('sessions').doc(id).set({
-                    id: id,
-                    deleted: true,
-                    deletedAt: ts,
-                    updatedAt: ts
-                  }, { merge: true });
-                  delete state.queue.deletes[id];
-                } catch (e) {}
-              }
-              if (needSettings) {
-                try {
-                  await userRef.collection('meta').doc('settings').set({
-                    dailyGoalMinutes: state.settings.dailyGoalMinutes,
-                    idleThresholdMinutes: state.settings.idleThresholdMinutes,
-                    confirmIntervalMinutes: state.settings.confirmIntervalMinutes || 120,
-                    updatedAt: Date.now()
-                  }, { merge: true });
-                  state.queue.settingsDirty = false;
-                } catch (e) {}
-              }
-            }
+            await batch.commit();
+            upsertIds.forEach(function (id) { delete state.queue.upserts[id]; });
+            deleteIds.forEach(function (id) { delete state.queue.deletes[id]; });
+            if (needSettings) state.queue.settingsDirty = false;
             persistQueue();
             markCommittedCheckpointsSynced();
           }
@@ -7098,11 +6769,6 @@
         if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Incorrect email or password.';
         if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a moment and try again.';
         if (code === 'auth/network-request-failed') return 'No internet connection. Try again when online.';
-        if (code === 'auth/popup-blocked') return 'Your browser blocked the Google sign-in window. Allow pop-ups and try again.';
-        if (code === 'auth/account-exists-with-different-credential') return 'An account with this email already exists with a different sign-in method. Sign in with your email and password instead.';
-        if (code === 'auth/unauthorized-domain') return 'This website is not authorized for sign-in. Add it in Firebase Console \u2192 Authentication \u2192 Settings \u2192 Authorized domains.';
-        if (code === 'auth/operation-not-allowed') return 'Google sign-in is not enabled yet. Enable it in Firebase Console \u2192 Authentication \u2192 Sign-in method.';
-        if (code === 'auth/user-disabled') return 'This account has been disabled.';
         return (err && err.message) ? err.message : 'Authentication failed.';
       }
 
@@ -7181,65 +6847,6 @@
         }
       }
 
-      async function handleGoogleAuth(mode) {
-        const isSignup = mode === 'signup';
-        const errEl = document.getElementById(isSignup ? 'signupFormError' : 'signinFormError');
-        function showErr(msg) { errEl.textContent = msg; errEl.classList.add('visible'); }
-        errEl.classList.remove('visible');
-
-        const ok = await initFirebaseIfPossible();
-        if (!ok || !fbAuth) {
-          showErr('Cannot connect to Firebase. Check your internet connection.');
-          return;
-        }
-
-        const btns = [document.getElementById('btnGoogleSignin'), document.getElementById('btnGoogleSignup')];
-        function setBusy(busy) {
-          btns.forEach(function (b) {
-            if (!b) return;
-            b.disabled = busy;
-            const label = b.querySelector('.auth-google-label');
-            if (label) {
-              label.textContent = busy
-                ? 'Opening Google...'
-                : (b.id === 'btnGoogleSignup' ? 'Sign up with Google' : 'Continue with Google');
-            }
-          });
-        }
-
-        const provider = new window.firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        setBusy(true);
-        try {
-          const result = await fbAuth.signInWithPopup(provider);
-          const isNew = Boolean(result && result.additionalUserInfo && result.additionalUserInfo.isNewUser);
-          closeModal('authModal');
-          if (isNew) {
-            try { await publishLeaderboardScore(); } catch (e) {}
-            const firstName = ((result.user && result.user.displayName) || '').split(' ')[0];
-            showToast('Account created! Welcome' + (firstName ? ', ' + firstName : '') + '.', 'success');
-          } else {
-            showToast('Welcome back! Signed in with Google.', 'success');
-          }
-        } catch (err) {
-          const code = err && err.code ? err.code : '';
-          if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-            // The user closed the Google window: nothing to report
-          } else if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-            try {
-              await fbAuth.signInWithRedirect(provider);
-              return;
-            } catch (err2) {
-              showErr(friendlyAuthError(err2));
-            }
-          } else {
-            showErr(friendlyAuthError(err));
-          }
-        } finally {
-          setBusy(false);
-        }
-      }
-
       async function handleForgotPassword() {
         const errEl = document.getElementById('signinFormError');
         errEl.classList.remove('visible');
@@ -7294,24 +6901,22 @@
         }
 
         const pendingUpserts = (state.queue && state.queue.upserts) ? state.queue.upserts : {};
-        const perDay = Object.create(null);
+        let todayMs = 0;
+        let weekMs = 0;
+
         for (let i = 0; i < state.sessions.length; i++) {
           const s = state.sessions[i];
           if (!s || !Number.isFinite(s.durationMs) || s.durationMs <= 0) continue;
           if (requireSyncedOnly && state.cloud.uid && Object.prototype.hasOwnProperty.call(pendingUpserts, s.id)) {
             continue;
           }
-          perDay[s.dateKey] = (perDay[s.dateKey] || 0) + s.durationMs;
+          if (s.dateKey === todayKey) todayMs += s.durationMs;
+          if (weekKeys[s.dateKey]) weekMs += s.durationMs;
         }
 
-        // Daily 10-hour cap: no single day counts for more than DAILY_STUDY_CAP_MS
-        let todayMs = Math.min(DAILY_STUDY_CAP_MS, perDay[todayKey] || 0);
-        let weekMs = 0;
-        Object.keys(weekKeys).forEach(function (k) {
-          weekMs += Math.min(DAILY_STUDY_CAP_MS, perDay[k] || 0);
-        });
-        todayMs = Math.max(0, Math.round(todayMs));
-        weekMs = Math.max(0, Math.round(weekMs));
+        // Clamp strictly to firestore.rules anti-cheat bounds (24h / 168h)
+        todayMs = Math.max(0, Math.min(86400000, Math.round(todayMs)));
+        weekMs = Math.max(0, Math.min(604800000, Math.round(weekMs)));
         return { todayKey: todayKey, todayMs: todayMs, weekKey: weekKey, weekMs: weekMs };
       }
 
@@ -7323,76 +6928,23 @@
       }
 
       async function publishLeaderboardScore(explicitName) {
-        // The leaderboard is now calculated by the SERVER (Cloud Function). The client cannot write scores directly;
-        // it only asks the server to refresh (for example, so a new name appears after sign-up).
-        if (!state.cloud.uid || !fbFunctions || !navigator.onLine) return false;
+        if (!state.cloud.uid || !fbDb || !navigator.onLine) return false;
         try {
-          await fbFunctions.httpsCallable('refreshLeaderboard')();
+          const stats = computeUserTodayAndWeekMs(true);
+          const displayName = getCurrentLeaderboardName(explicitName);
+          await fbDb.collection('leaderboard').doc(state.cloud.uid).set({
+            uid: state.cloud.uid,
+            name: displayName,
+            todayKey: stats.todayKey,
+            todayMs: stats.todayMs,
+            weekKey: stats.weekKey,
+            weekMs: stats.weekMs,
+            updatedAt: Date.now()
+          }, { merge: true });
           return true;
         } catch (err) {
           return false;
         }
-      }
-
-      let lbUnsub = null;
-      const LB_IST_OFFSET_MS = 330 * 60 * 1000;
-
-      function getLeaderboardIstKeys(nowMs) {
-        const todayKey = new Date(nowMs + LB_IST_OFFSET_MS).toISOString().slice(0, 10);
-        const utcMs = Date.parse(todayKey + 'T00:00:00Z');
-        const back = (new Date(utcMs).getUTCDay() + 6) % 7;
-        const weekKey = new Date(utcMs - back * 86400000).toISOString().slice(0, 10);
-        return { todayKey: todayKey, weekKey: weekKey };
-      }
-
-      function detachLeaderboardListener() {
-        if (lbUnsub) {
-          try { lbUnsub(); } catch (e) {}
-          lbUnsub = null;
-        }
-      }
-
-      function applyLeaderboardSnapshot(snap, period) {
-        const istKeys = getLeaderboardIstKeys(Date.now());
-        const list = [];
-
-        snap.forEach(function (doc) {
-          const d = doc.data();
-          if (!d) return;
-          const isMe = doc.id === state.cloud.uid;
-          let ms = 0;
-          if (period === 'today') {
-            ms = d.todayKey === istKeys.todayKey
-              ? Math.min(DAILY_STUDY_CAP_MS, Math.max(0, Number(d.todayMs) || 0))
-              : 0;
-          } else {
-            ms = d.weekKey === istKeys.weekKey
-              ? Math.min(7 * DAILY_STUDY_CAP_MS, Math.max(0, Number(d.weekMs) || 0))
-              : 0;
-          }
-          // Server-authoritative score only (never override with local unsynced device state)
-          if (ms > 0) {
-            list.push({
-              uid: doc.id,
-              name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar',
-              ms: ms,
-              isMe: isMe
-            });
-          }
-        });
-
-        list.sort(function (a, b) {
-          if (b.ms !== a.ms) return b.ms - a.ms;
-          return a.name.localeCompare(b.name);
-        });
-
-        const myIdx = list.findIndex(function (e) { return e.isMe; });
-        state.leaderboard.myRank = myIdx >= 0 ? (myIdx + 1) : null;
-        state.leaderboard.myScoreMs = myIdx >= 0 ? list[myIdx].ms : 0;
-        state.leaderboard.entries = list.slice(0, 100);
-        state.leaderboard.error = null;
-        state.leaderboard.loading = false;
-        renderLeaderboardUI();
       }
 
       async function loadLeaderboardData(silent) {
@@ -7405,22 +6957,28 @@
         document.getElementById('btnLbToday').setAttribute('aria-selected', String(period === 'today'));
         document.getElementById('btnLbWeek').setAttribute('aria-selected', String(period === 'week'));
 
-        detachLeaderboardListener();
-
         // Lazy-init Firebase if user has cached UID and opens Leaderboard early
         if (state.cloud.uid && !fbDb && navigator.onLine) {
           await initFirebaseIfPossible();
           if (reqSeq !== state.leaderboard.requestSeq) return;
         }
 
+        const stats = computeUserTodayAndWeekMs(Boolean(state.cloud.uid));
+        const myMs = period === 'week' ? stats.weekMs : stats.todayMs;
+
         if (!state.cloud.uid || !fbDb || !navigator.onLine) {
-          state.leaderboard.entries = [];
-          state.leaderboard.myRank = null;
-          state.leaderboard.myScoreMs = 0;
+          state.leaderboard.entries = myMs > 0 ? [{
+            uid: state.cloud.uid || 'local',
+            name: getCurrentLeaderboardName(),
+            ms: myMs,
+            isMe: true
+          }] : [];
+          state.leaderboard.myRank = myMs > 0 ? 1 : null;
+          state.leaderboard.myScoreMs = myMs;
           state.leaderboard.loading = false;
           state.leaderboard.error = !state.cloud.uid
             ? 'Sign in with your account to see the live Top 100 leaderboard.'
-            : 'Offline — live leaderboard will load when back online.';
+            : 'Offline — showing your confirmed study time until back online.';
           renderLeaderboardUI();
           return;
         }
@@ -7430,54 +6988,74 @@
         renderLeaderboardUI();
 
         try {
-          // 1. Upload any pending local sessions first
-          if (getPendingQueueCount() > 0) {
-            await flushCloudQueue(true);
-            if (reqSeq !== state.leaderboard.requestSeq) return;
-          }
-
-          // 2. Ask server Cloud Function to recompute fresh leaderboard totals
-          const refreshed = await publishLeaderboardScore();
+          await publishLeaderboardScore();
           if (reqSeq !== state.leaderboard.requestSeq) return;
-          if (!refreshed && !silent) {
-            showToast('Server refresh failed — check Cloud Functions deployment/region.', 'error');
+
+          const orderField = period === 'today' ? 'todayMs' : 'weekMs';
+          let snap;
+          try {
+            snap = await fbDb.collection('leaderboard').orderBy(orderField, 'desc').limit(100).get();
+          } catch (orderErr) {
+            // Graceful fallback if Firestore index is missing
+            snap = await fbDb.collection('leaderboard').limit(200).get();
+          }
+          if (reqSeq !== state.leaderboard.requestSeq) return;
+
+          const list = [];
+          let foundMe = false;
+
+          snap.forEach(function (doc) {
+            const d = doc.data();
+            if (!d) return;
+            const isMe = doc.id === state.cloud.uid;
+            let ms = 0;
+            if (period === 'today') {
+              ms = d.todayKey === stats.todayKey ? Math.min(86400000, Math.max(0, Number(d.todayMs) || 0)) : 0;
+            } else {
+              ms = d.weekKey === stats.weekKey ? Math.min(604800000, Math.max(0, Number(d.weekMs) || 0)) : 0;
+            }
+            if (isMe) {
+              ms = myMs;
+              foundMe = true;
+            }
+            if (ms > 0 || isMe) {
+              list.push({
+                uid: doc.id,
+                name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar',
+                ms: ms,
+                isMe: isMe
+              });
+            }
+          });
+
+          if (!foundMe) {
+            list.push({
+              uid: state.cloud.uid,
+              name: getCurrentLeaderboardName(),
+              ms: myMs,
+              isMe: true
+            });
           }
 
-          // 3. Live onSnapshot filtered by current IST day/week so stale users cannot push ranks 4-100 out
-          const istKeys = getLeaderboardIstKeys(Date.now());
-          const keyField = period === 'today' ? 'todayKey' : 'weekKey';
-          const keyVal = period === 'today' ? istKeys.todayKey : istKeys.weekKey;
-          const orderField = period === 'today' ? 'todayMs' : 'weekMs';
+          list.sort(function (a, b) {
+            if (b.ms !== a.ms) return b.ms - a.ms;
+            return a.name.localeCompare(b.name);
+          });
 
-          lbUnsub = fbDb.collection('leaderboard')
-            .where(keyField, '==', keyVal)
-            .orderBy(orderField, 'desc')
-            .limit(100)
-            .onSnapshot(function (snap) {
-              if (reqSeq !== state.leaderboard.requestSeq) return;
-              applyLeaderboardSnapshot(snap, period);
-            }, function () {
-              if (reqSeq !== state.leaderboard.requestSeq) return;
-              // Fallback without composite index (still live and filtered to current day/week)
-              detachLeaderboardListener();
-              lbUnsub = fbDb.collection('leaderboard')
-                .where(keyField, '==', keyVal)
-                .limit(500)
-                .onSnapshot(function (snap) {
-                  if (reqSeq !== state.leaderboard.requestSeq) return;
-                  applyLeaderboardSnapshot(snap, period);
-                }, function () {
-                  if (reqSeq !== state.leaderboard.requestSeq) return;
-                  state.leaderboard.error = 'Could not load leaderboard — check connection or Firestore rules.';
-                  state.leaderboard.loading = false;
-                  renderLeaderboardUI();
-                });
-            });
+          const myIdx = list.findIndex(function (e) { return e.isMe; });
+          state.leaderboard.myRank = myIdx >= 0 ? (myIdx + 1) : null;
+          state.leaderboard.myScoreMs = myMs;
+          state.leaderboard.entries = list.slice(0, 100);
+          state.leaderboard.error = null;
         } catch (err) {
           if (reqSeq !== state.leaderboard.requestSeq) return;
           state.leaderboard.error = 'Could not load leaderboard — check connection or Firestore rules.';
-          state.leaderboard.loading = false;
-          renderLeaderboardUI();
+          if (!silent) showToast('Could not load leaderboard: check internet or Firestore rules.', 'error');
+        } finally {
+          if (reqSeq === state.leaderboard.requestSeq) {
+            state.leaderboard.loading = false;
+            renderLeaderboardUI();
+          }
         }
       }
 
@@ -7588,6 +7166,9 @@
           });
         });
 
+        document.getElementById('mobileSettingsBtn').addEventListener('click', function () {
+          switchView('settings');
+        });
         document.getElementById('heroCalendarJumpBtn').addEventListener('click', function () {
           switchView('calendar');
         });
@@ -7719,39 +7300,6 @@
           showToast('Sound notifications ' + (state.settings.soundEnabled ? 'enabled' : 'muted') + '.', 'info');
         });
 
-        // Haptic feedback: toggle + instant zero-latency press/selection feedback
-        document.getElementById('setHapticToggle').addEventListener('click', function () {
-          state.settings.hapticsEnabled = !state.settings.hapticsEnabled;
-          persistSettings();
-          renderSettingsView();
-          hapticLastAt = 0;
-          hapticLastPri = 0;
-          haptic('toggle');
-          showToast('Haptic feedback ' + (state.settings.hapticsEnabled ? 'enabled' : 'off') + '.', 'info');
-        });
-        const HAPTIC_SELECTOR = 'button, .btn, .nav-btn, .bottom-nav-btn, .cal-cell, .week-bar-col, .mini-stat-card, [role="button"], [role="switch"], [data-view]';
-        document.addEventListener('pointerdown', function (ev) {
-          if (typeof navigator.vibrate !== 'function') return;
-          if (ev.button && ev.button !== 0) return;
-          const el = ev.target && ev.target.closest ? ev.target.closest(HAPTIC_SELECTOR) : null;
-          if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
-          haptic(classifyElementHaptic(el));
-        }, true);
-        document.addEventListener('click', function (ev) {
-          // On Vibration API devices, pointerdown already fired for touch/mouse; only fire on keyboard (detail === 0) or iOS
-          if (typeof navigator.vibrate === 'function' && ev.detail !== 0) return;
-          const el = ev.target && ev.target.closest ? ev.target.closest(HAPTIC_SELECTOR) : null;
-          if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
-          haptic(classifyElementHaptic(el));
-        }, true);
-        document.addEventListener('change', function (ev) {
-          const el = ev.target;
-          if (!el || (el.closest && el.closest('[data-haptic-ios]'))) return;
-          if (el.tagName === 'SELECT' || (el.tagName === 'INPUT' && (el.type === 'checkbox' || el.type === 'radio'))) {
-            haptic('toggle');
-          }
-        }, true);
-
         // Firebase Cloud Account & Sync Events
         document.getElementById('heroCloudBadge').addEventListener('click', function () {
           if (state.cloud.uid) {
@@ -7783,8 +7331,6 @@
         document.getElementById('signinForm').addEventListener('submit', handleSigninSubmit);
         document.getElementById('signupForm').addEventListener('submit', handleSignupSubmit);
         document.getElementById('btnForgotPassword').addEventListener('click', handleForgotPassword);
-        document.getElementById('btnGoogleSignin').addEventListener('click', function () { handleGoogleAuth('login'); });
-        document.getElementById('btnGoogleSignup').addEventListener('click', function () { handleGoogleAuth('signup'); });
         document.getElementById('btnCloudSyncNow').addEventListener('click', function () { flushCloudQueue(false); });
         document.getElementById('btnCloudLogout').addEventListener('click', handleCloudLogout);
 
@@ -8423,7 +7969,6 @@
          17. BOOTSTRAP
          ===================================================================== */
       function init() {
-        startIndiaClock();
         let cachedUid = null;
         let guestOk = false;
         try {
@@ -8437,32 +7982,6 @@
         } catch (e) {}
 
         loadAllState(cachedUid || null);
-        if (window.StudyAntiCheat) {
-          window.StudyAntiCheat.init({
-            getUid: function () { return state.cloud.uid; },
-            getExpiredMap: function () { return state.expiredSessionIds; },
-            getSessions: function () { return state.sessions; },
-            getTimer: function () { return state.timer; },
-            getDb: function () { return fbDb; },
-            onRemoteSessionSync: function () {
-              loadAllState(state.cloud.uid);
-              renderAll();
-            },
-            onSessionRevoked: function () {
-              state.timer = cloneObj(DEFAULT_TIMER);
-              persistTimer();
-              renderAll();
-              showToast('This device session was revoked from account security.', 'error');
-            }
-          });
-          if (state.timer.status !== 'idle') {
-            const bootInteg = window.StudyAntiCheat.verifySessionIntegrity(state.timer, state.cloud.uid || 'guest');
-            if (!bootInteg.valid) {
-              state.timer = cloneObj(DEFAULT_TIMER);
-              persistTimer();
-            }
-          }
-        }
         bindEvents();
         renderAll();
         startTickLoop();
