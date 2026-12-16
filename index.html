@@ -1743,6 +1743,41 @@
       cursor: not-allowed;
     }
 
+    .auth-social-divider {
+      margin: 14px 0 12px;
+    }
+
+    .auth-google-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: #1f1f1f;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 280ms var(--ease-smooth), filter 280ms var(--ease-smooth);
+    }
+
+    .auth-google-btn:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    .auth-google-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .auth-google-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .auth-ghost-btn {
       padding: 11px 28px;
       border-radius: var(--radius-pill);
@@ -4381,6 +4416,9 @@
           <button class="auth-cta-btn" id="btnSigninSubmit" type="submit">SIGN IN</button>
         </form>
 
+        <div class="auth-or-line auth-social-divider">OR</div>
+        <button class="auth-google-btn" id="btnGoogleSignin" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="auth-google-label">Continue with Google</span></button>
+
         <div class="auth-mobile-switch">
           <div class="auth-or-line">OR</div>
           <button class="auth-ghost-btn" data-switch-auth="signup" type="button" style="width:100%;">CREATE ACCOUNT</button>
@@ -4424,6 +4462,9 @@
 
           <button class="auth-cta-btn" id="btnSignupSubmit" type="submit">SIGN UP</button>
         </form>
+
+        <div class="auth-or-line auth-social-divider">OR</div>
+        <button class="auth-google-btn" id="btnGoogleSignup" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="auth-google-label">Sign up with Google</span></button>
 
         <div class="auth-mobile-switch">
           <div class="auth-or-line">OR</div>
@@ -4743,7 +4784,7 @@
         if (el.matches('.bottom-nav-btn, .nav-btn, .lb-seg-btn')) return 'nav';
         if (el.matches('.cal-cell, .week-bar-col, .mini-stat-card')) return 'select';
         if (el.matches('.btn-danger, .row-icon-btn.danger, .btn-reset-subtle')) return 'warning';
-        if (el.matches('.btn-primary, .auth-cta-btn, .spotify-connect-btn')) return 'impact';
+        if (el.matches('.btn-primary, .auth-cta-btn, .auth-google-btn, .spotify-connect-btn')) return 'impact';
         return 'tap';
       }
 
@@ -6595,6 +6636,12 @@
           fbFunctions = window.firebase.app().functions(FUNCTIONS_REGION);
           state.cloud.ready = true;
           fbAuth.onAuthStateChanged(handleAuthStateChanged);
+          // Completes a Google sign-in that used the redirect fallback
+          fbAuth.getRedirectResult().then(function (res) {
+            if (res && res.user) showToast('Signed in with Google.', 'success');
+          }).catch(function (err) {
+            if (err && err.code && err.code !== 'auth/no-auth-event') showToast(friendlyAuthError(err), 'error');
+          });
           renderCloudUI();
           return true;
         } catch (err) {
@@ -7004,6 +7051,11 @@
         if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Incorrect email or password.';
         if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a moment and try again.';
         if (code === 'auth/network-request-failed') return 'No internet connection. Try again when online.';
+        if (code === 'auth/popup-blocked') return 'Your browser blocked the Google sign-in window. Allow pop-ups and try again.';
+        if (code === 'auth/account-exists-with-different-credential') return 'An account with this email already exists with a different sign-in method. Sign in with your email and password instead.';
+        if (code === 'auth/unauthorized-domain') return 'This website is not authorized for sign-in. Add it in Firebase Console \u2192 Authentication \u2192 Settings \u2192 Authorized domains.';
+        if (code === 'auth/operation-not-allowed') return 'Google sign-in is not enabled yet. Enable it in Firebase Console \u2192 Authentication \u2192 Sign-in method.';
+        if (code === 'auth/user-disabled') return 'This account has been disabled.';
         return (err && err.message) ? err.message : 'Authentication failed.';
       }
 
@@ -7079,6 +7131,65 @@
         } finally {
           btn.disabled = false;
           btn.textContent = 'SIGN UP';
+        }
+      }
+
+      async function handleGoogleAuth(mode) {
+        const isSignup = mode === 'signup';
+        const errEl = document.getElementById(isSignup ? 'signupFormError' : 'signinFormError');
+        function showErr(msg) { errEl.textContent = msg; errEl.classList.add('visible'); }
+        errEl.classList.remove('visible');
+
+        const ok = await initFirebaseIfPossible();
+        if (!ok || !fbAuth) {
+          showErr('Cannot connect to Firebase. Check your internet connection.');
+          return;
+        }
+
+        const btns = [document.getElementById('btnGoogleSignin'), document.getElementById('btnGoogleSignup')];
+        function setBusy(busy) {
+          btns.forEach(function (b) {
+            if (!b) return;
+            b.disabled = busy;
+            const label = b.querySelector('.auth-google-label');
+            if (label) {
+              label.textContent = busy
+                ? 'Opening Google...'
+                : (b.id === 'btnGoogleSignup' ? 'Sign up with Google' : 'Continue with Google');
+            }
+          });
+        }
+
+        const provider = new window.firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        setBusy(true);
+        try {
+          const result = await fbAuth.signInWithPopup(provider);
+          const isNew = Boolean(result && result.additionalUserInfo && result.additionalUserInfo.isNewUser);
+          closeModal('authModal');
+          if (isNew) {
+            try { await publishLeaderboardScore(); } catch (e) {}
+            const firstName = ((result.user && result.user.displayName) || '').split(' ')[0];
+            showToast('Account created! Welcome' + (firstName ? ', ' + firstName : '') + '.', 'success');
+          } else {
+            showToast('Welcome back! Signed in with Google.', 'success');
+          }
+        } catch (err) {
+          const code = err && err.code ? err.code : '';
+          if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+            // The user closed the Google window: nothing to report
+          } else if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+            try {
+              await fbAuth.signInWithRedirect(provider);
+              return;
+            } catch (err2) {
+              showErr(friendlyAuthError(err2));
+            }
+          } else {
+            showErr(friendlyAuthError(err));
+          }
+        } finally {
+          setBusy(false);
         }
       }
 
@@ -7590,6 +7701,8 @@
         document.getElementById('signinForm').addEventListener('submit', handleSigninSubmit);
         document.getElementById('signupForm').addEventListener('submit', handleSignupSubmit);
         document.getElementById('btnForgotPassword').addEventListener('click', handleForgotPassword);
+        document.getElementById('btnGoogleSignin').addEventListener('click', function () { handleGoogleAuth('login'); });
+        document.getElementById('btnGoogleSignup').addEventListener('click', function () { handleGoogleAuth('signup'); });
         document.getElementById('btnCloudSyncNow').addEventListener('click', function () { flushCloudQueue(false); });
         document.getElementById('btnCloudLogout').addEventListener('click', handleCloudLogout);
 
