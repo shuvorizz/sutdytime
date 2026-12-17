@@ -7489,7 +7489,7 @@
         const myIdx = list.findIndex(function (e) { return e.isMe; });
         state.leaderboard.totalRegistered = list.length;
         state.leaderboard.allEntriesCount = list.length;
-        state.leaderboard.myRank = myIdx >= 0 ? (myIdx + 1) : null;
+        state.leaderboard.myRank = (myIdx >= 0 && list[myIdx].ms > 0) ? (myIdx + 1) : null;
         state.leaderboard.myScoreMs = myIdx >= 0 ? list[myIdx].ms : 0;
         state.leaderboard.entries = list.slice(0, 100);
 
@@ -7629,7 +7629,7 @@
             rankBar.style.display = 'flex';
             rankLeft.textContent = state.leaderboard.myRank
               ? ('Your Rank: #' + state.leaderboard.myRank)
-              : 'Your Rank: Syncing...';
+              : ((state.leaderboard.myScoreMs || 0) <= 0 ? 'Your Rank: —' : 'Your Rank: Syncing...');
             const pendingLiveMs = getPendingElapsedMs();
             const pendingHint = pendingLiveMs >= 60000 ? (' • ' + formatDurationHuman(pendingLiveMs) + ' pending') : '';
             rankRight.textContent = 'Synced: ' + formatLeaderboardDuration(state.leaderboard.myScoreMs || 0) + pendingHint;
@@ -7646,11 +7646,15 @@
           return;
         }
 
-        // Top 3 Podium (renders #2 left, #1 center, #3 right for registered users; never generates fake users)
+        // Only users with valid study time (> 0ms) occupy Top 3 podium slots; 0h 0m users go straight to the list below
+        const activeEntries = entries.filter(function (e) { return e.ms > 0; });
+        const zeroEntries = entries.filter(function (e) { return e.ms <= 0; });
+
+        // Top 3 Podium (#2 left, #1 center, #3 right; empty when no user has study time > 0)
         const slots = [
-          { rank: 2, item: entries[1] || null },
-          { rank: 1, item: entries[0] || null },
-          { rank: 3, item: entries[2] || null }
+          { rank: 2, item: activeEntries[1] || null },
+          { rank: 1, item: activeEntries[0] || null },
+          { rank: 3, item: activeEntries[2] || null }
         ];
 
         podiumEl.innerHTML = '<div class="lb-podium">' + slots.map(function (slot) {
@@ -7672,16 +7676,30 @@
           '</div>';
         }).join('') + '</div>';
 
-        // Scrollable Ranks #4 to #100 (all registered users up to Rank #100, including 0h 0m users; zero fake rows)
+        // Scrollable list: remaining active users (#4 to #100), then all 0h 0m users at the bottom with '—' rank
         const rows = [];
-        for (let idx = 3; idx < entries.length && idx < 100; idx++) {
+        for (let idx = 3; idx < activeEntries.length && idx < 100; idx++) {
           const rank = idx + 1;
-          const entry = entries[idx];
+          const entry = activeEntries[idx];
           const youTag = entry.isMe ? '<span class="lb-you-tag">You</span>' : '';
           rows.push(
             '<div class="lb-row' + (entry.isMe ? ' is-me' : '') + '">' +
               '<div class="lb-row-left">' +
                 '<span class="lb-rank">' + rank + '</span>' +
+                '<span class="lb-name">' + escapeHtml(entry.name) + youTag + '</span>' +
+              '</div>' +
+              '<span class="lb-dur">' + formatLeaderboardDuration(entry.ms) + '</span>' +
+            '</div>'
+          );
+        }
+        const remainingSlots = Math.max(0, 100 - activeEntries.length);
+        for (let j = 0; j < zeroEntries.length && j < remainingSlots; j++) {
+          const entry = zeroEntries[j];
+          const youTag = entry.isMe ? '<span class="lb-you-tag">You</span>' : '';
+          rows.push(
+            '<div class="lb-row' + (entry.isMe ? ' is-me' : '') + '">' +
+              '<div class="lb-row-left">' +
+                '<span class="lb-rank">&mdash;</span>' +
                 '<span class="lb-name">' + escapeHtml(entry.name) + youTag + '</span>' +
               '</div>' +
               '<span class="lb-dur">' + formatLeaderboardDuration(entry.ms) + '</span>' +
