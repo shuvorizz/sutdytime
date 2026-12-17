@@ -5640,6 +5640,7 @@
         },
         presence: {
           byUid: {},
+          shuffleOrder: {},
           subscribed: false,
           lastBeatSentAt: 0,
           lastUiRefreshAt: 0
@@ -8959,6 +8960,7 @@
       }
 
       async function loadPeoplesData(silent) {
+        state.presence.shuffleOrder = Object.create(null);
         if (state.cloud.uid && !fbDb && navigator.onLine) {
           await initFirebaseIfPossible();
         }
@@ -9065,10 +9067,16 @@
           };
         });
 
-        // Online users first, then alphabetical by name
+        // Studying users first, Offline below — randomized order on every open/refresh (no A-Z)
+        if (!state.presence.shuffleOrder) state.presence.shuffleOrder = Object.create(null);
+        people.forEach(function (u) {
+          if (typeof state.presence.shuffleOrder[u.uid] !== 'number') {
+            state.presence.shuffleOrder[u.uid] = Math.random();
+          }
+        });
         people.sort(function (a, b) {
           if (a.isOnline !== b.isOnline) return a.isOnline ? -1 : 1;
-          return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+          return state.presence.shuffleOrder[a.uid] - state.presence.shuffleOrder[b.uid];
         });
 
         const onlineCount = people.filter(function (u) { return u.isOnline; }).length;
