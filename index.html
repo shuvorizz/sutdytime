@@ -4006,6 +4006,151 @@
       color: #ffffff;
       transform: scale(1.1);
     }
+
+    /* =========================================================================
+       PROFILE PHOTO CIRCLE (HEADER, SIDEBAR, SETTINGS, PEOPLES & LEADERBOARD)
+       ========================================================================= */
+    .header-profile-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.72), rgba(59, 130, 246, 0.62));
+      border: 1.5px solid rgba(216, 180, 254, 0.62);
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      transition: transform 200ms var(--spring-bounce), border-color 200ms ease, box-shadow 220ms ease;
+    }
+
+    .header-profile-btn:hover {
+      border-color: rgba(243, 232, 255, 0.9);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.48);
+    }
+
+    .header-profile-btn:active {
+      transform: scale(0.9);
+    }
+
+    .header-profile-btn img,
+    .sidebar-profile-avatar img,
+    .settings-profile-avatar img,
+    .people-avatar img,
+    .podium-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .sidebar-profile-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 200ms var(--spring), background-color 200ms ease, border-color 200ms ease;
+    }
+
+    .sidebar-profile-btn:hover {
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(216, 180, 254, 0.4);
+    }
+
+    .sidebar-profile-btn:active {
+      transform: scale(0.97);
+    }
+
+    .sidebar-profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.72), rgba(59, 130, 246, 0.62));
+      border: 1.5px solid rgba(216, 180, 254, 0.55);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .sidebar-profile-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sidebar-profile-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-profile-sub {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .settings-profile-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      flex-wrap: wrap;
+    }
+
+    .settings-profile-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.72), rgba(59, 130, 246, 0.62));
+      border: 1.5px solid rgba(216, 180, 254, 0.55);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .people-avatar.has-photo,
+    .podium-avatar.has-photo {
+      padding: 0;
+      overflow: visible;
+    }
+
+    .people-avatar.has-photo img,
+    .podium-avatar.has-photo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .podium-avatar.has-photo {
+      overflow: hidden;
+    }
   </style>
 </head>
 <body>
@@ -4036,17 +4181,17 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
           Home
         </button>
-        <button class="nav-btn" data-view="calendar" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          Calendar
+        <button class="nav-btn" data-view="peoples" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Peoples
         </button>
         <button class="nav-btn" data-view="leaderboard" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           Leaderboard
         </button>
-        <button class="nav-btn" data-view="peoples" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Peoples
+        <button class="nav-btn" data-view="calendar" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Calendar
         </button>
         <button class="nav-btn" data-view="settings" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -4055,12 +4200,12 @@
       </nav>
 
       <div class="sidebar-footer">
-        <button class="offline-pill" id="desktopOfflineToggle" type="button" aria-pressed="false" style="width:100%;justify-content:space-between;padding:10px 12px;">
-          <span style="display:flex;align-items:center;gap:8px;">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-            <span class="offline-pill-label">Offline Study</span>
+        <button class="sidebar-profile-btn" id="sidebarProfileBtn" type="button" title="Profile &amp; Settings">
+          <span class="sidebar-profile-avatar" id="sidebarProfileAvatar">S</span>
+          <span class="sidebar-profile-meta">
+            <div class="sidebar-profile-name" id="sidebarProfileName">Guest</div>
+            <div class="sidebar-profile-sub">Profile &amp; Sync</div>
           </span>
-          <span class="toggle-track"></span>
         </button>
 
         <div class="sidebar-stat-box">
@@ -4088,10 +4233,8 @@
         </div>
 
         <div class="header-actions">
-          <button class="offline-pill" id="mobileOfflineToggle" type="button" aria-pressed="false" title="Toggle Offline Study Mode">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-            <span class="offline-pill-label">Offline<br>Study</span>
-            <span class="toggle-track"></span>
+          <button class="header-profile-btn" id="headerProfileBtn" type="button" aria-label="Open profile and settings" title="Profile &amp; Settings">
+            <span id="headerProfileAvatar">S</span>
           </button>
         </div>
       </header>
@@ -4454,7 +4597,7 @@
           </div>
 
           <div class="peoples-summary-bar" id="peoplesSummaryBar">
-            <span class="peoples-stat-chip is-online-chip" id="peoplesOnlineChip">0 Online</span>
+            <span class="peoples-stat-chip is-online-chip" id="peoplesOnlineChip">0 Studying</span>
             <span class="peoples-stat-chip" id="peoplesTotalChip">0 Registered</span>
             <span class="peoples-stat-chip is-owl-chip" id="peoplesOwlChip" style="display:none;">&#129417; Night Owl Hours (12 AM &ndash; 6 AM IST)</span>
           </div>
@@ -4581,15 +4724,30 @@
 
               <!-- Logged-in state -->
               <div id="cloudLoggedInBox" style="display:none;">
-                <div class="account-box">
-                  <div>
+                <div class="settings-profile-row">
+                  <div class="settings-profile-avatar" id="settingsProfileAvatar">S</div>
+                  <div style="flex:1;min-width:140px;">
                     <div class="account-email" id="cloudUserEmail">user@example.com</div>
                     <div class="account-meta" id="cloudSyncMeta">Synced with Firestore</div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
+                      <button class="btn btn-secondary btn-sm" id="btnUploadPhoto" type="button">Upload Photo</button>
+                      <button class="btn btn-secondary btn-sm" id="btnRemovePhoto" type="button" style="display:none;color:#fca5a5;">Remove</button>
+                      <input type="file" id="profilePhotoInput" accept="image/*" style="display:none;">
+                    </div>
                   </div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button class="btn btn-primary btn-sm" id="btnCloudSyncNow" type="button">Sync Now</button>
+                  <button class="btn btn-secondary btn-sm" id="btnOpenChangeName" type="button">Change Name</button>
                   <button class="btn btn-secondary btn-sm" id="btnCloudLogout" type="button" style="color:#fca5a5;">Logout</button>
+                </div>
+                <div id="changeNameBox" style="display:none;margin-top:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);">
+                  <label for="changeNameInput" style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px;">Display Name (Leaderboard &amp; Peoples)</label>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <input type="text" id="changeNameInput" maxlength="60" placeholder="Enter your name" autocomplete="name" style="flex:1;min-width:160px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(15,17,26,0.72);color:#fff;font-size:13.5px;outline:none;" />
+                    <button class="btn btn-primary btn-sm" id="btnSaveDisplayName" type="button">Save</button>
+                    <button class="btn btn-secondary btn-sm" id="btnCancelChangeName" type="button">Cancel</button>
+                  </div>
                 </div>
               </div>
               <!-- Spotify Integration Row -->
@@ -4666,9 +4824,9 @@
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.64 2.46a1 1 0 0 0-1.28 0l-9 7.5A1 1 0 0 0 3 11.73h1V20a2 2 0 0 0 2 2h4.25a.75.75 0 0 0 .75-.75V16a1 1 0 0 1 1-1h0a1 1 0 0 1 1 1v5.25c0 .41.34.75.75.75H18a2 2 0 0 0 2-2v-8.27h1a1 1 0 0 0 .64-1.77l-9-7.5z"/></svg>
       </button>
 
-      <button class="bottom-nav-btn" data-view="calendar" type="button" aria-label="Calendar">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zm15 9v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8h20z"/></svg>
+      <button class="bottom-nav-btn" data-view="peoples" type="button" aria-label="Peoples">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM2 19.5C2 16.46 5.13 14 9 14s7 2.46 7 5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 19.5zm15.2-5.15c2.78.42 4.8 2.45 4.8 5.15a1.5 1.5 0 0 1-1.5 1.5h-2.9a3.1 3.1 0 0 0 .4-1.5c0-2.06-.82-3.88-2.18-5.15.45-.03.92-.05 1.38 0z"/></svg>
       </button>
 
       <button class="bottom-nav-btn" data-view="leaderboard" type="button" aria-label="Leaderboard">
@@ -4676,9 +4834,9 @@
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1h1.5a3.5 3.5 0 0 1 0 7h-1.84a7.01 7.01 0 0 1-5.66 4.92V19h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.08A7.01 7.01 0 0 1 5.34 11H3.5a3.5 3.5 0 0 1 0-7H5V3zm0 3H3.5a1.5 1.5 0 0 0 0 3H5V6zm14 0v3h1.5a1.5 1.5 0 0 0 0-3H19z"/></svg>
       </button>
 
-      <button class="bottom-nav-btn" data-view="peoples" type="button" aria-label="Peoples">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM2 19.5C2 16.46 5.13 14 9 14s7 2.46 7 5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 19.5zm15.2-5.15c2.78.42 4.8 2.45 4.8 5.15a1.5 1.5 0 0 1-1.5 1.5h-2.9a3.1 3.1 0 0 0 .4-1.5c0-2.06-.82-3.88-2.18-5.15.45-.03.92-.05 1.38 0z"/></svg>
+      <button class="bottom-nav-btn" data-view="calendar" type="button" aria-label="Calendar">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zm15 9v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8h20z"/></svg>
       </button>
 
       <button class="bottom-nav-btn" data-view="settings" type="button" aria-label="Settings">
@@ -5427,6 +5585,8 @@
           uid: null,
           email: null,
           displayName: null,
+          photoData: '',
+          googlePhotoURL: '',
           createdAtMs: null,
           ready: false,
           syncing: false,
@@ -5457,6 +5617,10 @@
           subscribed: false,
           lastBeatSentAt: 0,
           lastUiRefreshAt: 0
+        },
+        profiles: {
+          byUid: {},
+          subscribed: false
         },
         queue: { upserts: {}, deletes: {}, settingsDirty: false },
         spotify: {
@@ -6200,10 +6364,11 @@
         const idleBadge = document.getElementById('idleModeBadge');
 
         [mobileBtn, desktopBtn].forEach(function (btn) {
+          if (!btn) return;
           btn.classList.toggle('on', isOn);
           btn.setAttribute('aria-pressed', String(isOn));
         });
-        settingsSwitch.setAttribute('aria-checked', String(isOn));
+        if (settingsSwitch) settingsSwitch.setAttribute('aria-checked', String(isOn));
 
         const checkMins = state.settings.confirmIntervalMinutes || 120;
         if (isOn) {
@@ -7078,7 +7243,7 @@
         }, 3200);
       }
 
-      const TAB_ORDER = ['home', 'calendar', 'leaderboard', 'peoples', 'settings'];
+      const TAB_ORDER = ['home', 'peoples', 'leaderboard', 'calendar', 'settings'];
 
       function switchView(viewName) {
         const prevIdx = Math.max(0, TAB_ORDER.indexOf(state.activeView));
@@ -7327,6 +7492,8 @@
           state.cloud.uid = null;
           state.cloud.email = null;
           state.cloud.displayName = null;
+          state.cloud.photoData = '';
+          state.cloud.googlePhotoURL = '';
           state.cloud.createdAtMs = null;
           state.cloud.sessionsHydrated = false;
           state.cloud.firestoreSessions = Object.create(null);
@@ -7340,6 +7507,8 @@
           state.leaderboard.subscribed = false;
           state.presence.byUid = Object.create(null);
           state.presence.subscribed = false;
+          state.profiles.byUid = Object.create(null);
+          state.profiles.subscribed = false;
           try {
             window.localStorage.removeItem(GATE_KEYS.LAST_UID);
             window.localStorage.removeItem(GATE_KEYS.LAST_EMAIL);
@@ -7372,6 +7541,8 @@
         state.cloud.uid = user.uid;
         state.cloud.email = user.email || 'Signed-in user';
         state.cloud.displayName = user.displayName || '';
+        state.cloud.googlePhotoURL = (typeof user.photoURL === 'string' && user.photoURL.startsWith('https://')) ? user.photoURL : '';
+        state.cloud.photoData = '';
         state.cloud.createdAtMs = Number.isFinite(parsedCreatedAt) ? Math.round(parsedCreatedAt) : Date.now();
         state.cloud.sessionsHydrated = false;
         state.cloud.firestoreSessions = Object.create(null);
@@ -7569,7 +7740,28 @@
           if (state.activeView === 'peoples') renderPeoplesUI();
         });
 
-        fbUnsubs.push(unsubSessions, unsubSettings, unsubSpotify, unsubLeaderboard, unsubPresence);
+        // 6. Real-time Profile Photos Listener (Spark-plan Firestore, compressed data URL)
+        const unsubProfiles = fbDb.collection('profiles').onSnapshot(function (snapshot) {
+          const pMap = Object.create(null);
+          snapshot.forEach(function (doc) {
+            const d = doc.data();
+            if (d && typeof d.photoData === 'string') {
+              pMap[doc.id] = d.photoData;
+            }
+          });
+          state.profiles.byUid = pMap;
+          state.profiles.subscribed = true;
+          if (state.cloud.uid) {
+            state.cloud.photoData = pMap[state.cloud.uid] || '';
+          }
+          renderProfileAvatars();
+          if (state.activeView === 'peoples') renderPeoplesUI();
+          if (state.activeView === 'leaderboard') renderLeaderboardUI();
+        }, function () {
+          state.profiles.subscribed = false;
+        });
+
+        fbUnsubs.push(unsubSessions, unsubSettings, unsubSpotify, unsubLeaderboard, unsubPresence, unsubProfiles);
         syncMyPresence(state.timer.status === 'running', true);
       }
 
@@ -7776,6 +7968,7 @@
           heroBadge.className = 'badge';
           heroBadge.textContent = 'Guest (Local)';
         }
+        if (typeof renderProfileAvatars === 'function') renderProfileAvatars();
       }
 
       function setAuthModalMode(mode) {
@@ -8122,6 +8315,197 @@
         return computeCanonicalStatsFromSessions(map, Date.now());
       }
 
+      async function handleSaveDisplayName() {
+        if (!fbAuth || !fbAuth.currentUser || !state.cloud.uid) {
+          showToast('Please sign in first.', 'error');
+          return;
+        }
+        const input = document.getElementById('changeNameInput');
+        const saveBtn = document.getElementById('btnSaveDisplayName');
+        const box = document.getElementById('changeNameBox');
+        const newName = ((input && input.value) || '').trim().slice(0, 60);
+        if (!newName) {
+          showToast('Please enter a valid name.', 'error');
+          if (input) input.focus();
+          return;
+        }
+        if (saveBtn) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'Saving...';
+        }
+        try {
+          if (typeof fbAuth.currentUser.updateProfile === 'function') {
+            await fbAuth.currentUser.updateProfile({ displayName: newName });
+          }
+          state.cloud.displayName = newName;
+
+          // Optimistically update in-memory leaderboard & presence caches
+          if (Array.isArray(state.leaderboard.rawDocs)) {
+            for (let i = 0; i < state.leaderboard.rawDocs.length; i++) {
+              const d = state.leaderboard.rawDocs[i];
+              if (d && String(d.id || d.uid || '') === state.cloud.uid) {
+                d.name = newName;
+              }
+            }
+          }
+          if (state.presence && state.presence.byUid && state.presence.byUid[state.cloud.uid]) {
+            state.presence.byUid[state.cloud.uid].name = newName;
+          }
+
+          await publishLeaderboardScore(newName, true);
+          await syncMyPresence(state.timer.status === 'running', true);
+
+          if (box) box.style.display = 'none';
+          renderCloudUI();
+          if (typeof renderLeaderboardUI === 'function') renderLeaderboardUI();
+          if (typeof renderPeoplesUI === 'function') renderPeoplesUI();
+          if (typeof haptic === 'function') haptic('success');
+          showToast('Name updated to ' + newName + '!', 'success');
+        } catch (err) {
+          console.error('Display name update failed:', err);
+          showToast('Could not update name. Please try again.', 'error');
+        } finally {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Save';
+          }
+        }
+      }
+
+      function getUserInitial(name) {
+        const clean = String(name || '').trim();
+        return clean ? clean.charAt(0).toUpperCase() : 'S';
+      }
+
+      function getSafePhotoUrl(url) {
+        if (typeof url !== 'string') return '';
+        const t = url.trim();
+        if (t.startsWith('data:image/jpeg;base64,') || t.startsWith('data:image/png;base64,') || t.startsWith('data:image/webp;base64,')) {
+          return t;
+        }
+        if (t.startsWith('https://')) return t;
+        return '';
+      }
+
+      function getPhotoForUid(uid, isMe) {
+        const pMap = (state.profiles && state.profiles.byUid) ? state.profiles.byUid : {};
+        if (uid && pMap[uid]) {
+          const safe = getSafePhotoUrl(pMap[uid]);
+          if (safe) return safe;
+        }
+        if (isMe) {
+          return getSafePhotoUrl(state.cloud.photoData || state.cloud.googlePhotoURL || '');
+        }
+        return '';
+      }
+
+      function renderAvatarInto(el, photoUrl, name) {
+        if (!el) return;
+        const safe = getSafePhotoUrl(photoUrl);
+        if (safe) {
+          el.innerHTML = '<img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(getUserInitial(name)) + '" loading="lazy">';
+        } else {
+          el.textContent = getUserInitial(name);
+        }
+      }
+
+      function renderProfileAvatars() {
+        const name = state.cloud.uid ? getCurrentLeaderboardName() : 'Guest';
+        const myPhoto = state.cloud.uid ? getPhotoForUid(state.cloud.uid, true) : '';
+        renderAvatarInto(document.getElementById('headerProfileAvatar'), myPhoto, name);
+        renderAvatarInto(document.getElementById('sidebarProfileAvatar'), myPhoto, name);
+        renderAvatarInto(document.getElementById('settingsProfileAvatar'), myPhoto, name);
+        const sbName = document.getElementById('sidebarProfileName');
+        if (sbName) sbName.textContent = name;
+        const rmBtn = document.getElementById('btnRemovePhoto');
+        if (rmBtn) {
+          rmBtn.style.display = (state.cloud.uid && state.cloud.photoData) ? 'inline-flex' : 'none';
+        }
+      }
+
+      function compressImageFileToDataURL(file, size, quality) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onerror = function () { reject(new Error('Could not read file.')); };
+          reader.onload = function () {
+            const img = new Image();
+            img.onerror = function () { reject(new Error('Invalid image file.')); };
+            img.onload = function () {
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              let dataUrl = canvas.toDataURL('image/jpeg', quality);
+              if (dataUrl.length > 140000) {
+                dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+              }
+              resolve(dataUrl);
+            };
+            img.src = String(reader.result);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleProfilePhotoSelected(e) {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        if (!state.cloud.uid || !fbDb) {
+          showToast('Please sign in first to upload a photo.', 'error');
+          return;
+        }
+        if (!file.type || !file.type.startsWith('image/')) {
+          showToast('Please select a valid image file.', 'error');
+          return;
+        }
+        const upBtn = document.getElementById('btnUploadPhoto');
+        if (upBtn) { upBtn.disabled = true; upBtn.textContent = 'Uploading...'; }
+        try {
+          const dataUrl = await compressImageFileToDataURL(file, 160, 0.78);
+          await fbDb.collection('profiles').doc(state.cloud.uid).set({
+            uid: state.cloud.uid,
+            photoData: dataUrl,
+            updatedAt: Date.now()
+          });
+          state.cloud.photoData = dataUrl;
+          state.profiles.byUid[state.cloud.uid] = dataUrl;
+          renderProfileAvatars();
+          if (typeof renderPeoplesUI === 'function') renderPeoplesUI();
+          if (typeof renderLeaderboardUI === 'function') renderLeaderboardUI();
+          if (typeof haptic === 'function') haptic('success');
+          showToast('Profile photo updated!', 'success');
+        } catch (err) {
+          console.error('Photo upload failed:', err);
+          showToast('Could not upload photo. Make sure updated Firestore rules are published.', 'error');
+        } finally {
+          if (upBtn) { upBtn.disabled = false; upBtn.textContent = 'Upload Photo'; }
+        }
+      }
+
+      async function handleRemoveProfilePhoto() {
+        if (!state.cloud.uid || !fbDb) return;
+        const rmBtn = document.getElementById('btnRemovePhoto');
+        if (rmBtn) { rmBtn.disabled = true; rmBtn.textContent = 'Removing...'; }
+        try {
+          await fbDb.collection('profiles').doc(state.cloud.uid).delete();
+          state.cloud.photoData = '';
+          delete state.profiles.byUid[state.cloud.uid];
+          renderProfileAvatars();
+          if (typeof renderPeoplesUI === 'function') renderPeoplesUI();
+          if (typeof renderLeaderboardUI === 'function') renderLeaderboardUI();
+          showToast('Profile photo removed.', 'info');
+        } catch (err) {
+          showToast('Could not remove photo.', 'error');
+        } finally {
+          if (rmBtn) { rmBtn.disabled = false; rmBtn.textContent = 'Remove'; }
+        }
+      }
+
       function getCurrentLeaderboardName(explicitName) {
         const raw = (explicitName || state.cloud.displayName || '').trim();
         if (raw) return raw.slice(0, 60);
@@ -8421,9 +8805,13 @@
             '</div>';
           }
           const initial = escapeHtml((slot.item.name || 'S').charAt(0).toUpperCase());
+          const photoUrl = getPhotoForUid(slot.item.uid, slot.item.isMe);
+          const avatarInner = photoUrl
+            ? '<img src="' + escapeHtml(photoUrl) + '" alt="' + initial + '" loading="lazy">'
+            : initial;
           const labelName = escapeHtml(slot.item.name) + (slot.item.isMe ? ' (You)' : '');
           return '<div class="podium-slot rank-' + slot.rank + (slot.item.isMe ? ' is-me' : '') + '">' +
-            '<div class="podium-avatar">' + initial + '</div>' +
+            '<div class="podium-avatar' + (photoUrl ? ' has-photo' : '') + '">' + avatarInner + '</div>' +
             '<div class="podium-name" title="' + labelName + '">' + labelName + '</div>' +
             '<div class="podium-dur">' + formatLeaderboardDuration(slot.item.ms) + '</div>' +
             '<div class="podium-block">' + slot.rank + '</div>' +
@@ -8550,7 +8938,7 @@
 
         if (!state.cloud.uid || !fbDb) {
           if (subEl) subEl.textContent = 'Sign in to view all registered users live';
-          if (onlineChip) onlineChip.textContent = '0 Online';
+          if (onlineChip) onlineChip.textContent = '0 Studying';
           if (totalChip) totalChip.textContent = '0 Registered';
           listEl.innerHTML = '<div class="empty-state"><p>Sign in with your account to see all Firebase users and who is studying right now.</p></div>';
           return;
@@ -8612,7 +9000,7 @@
         });
 
         const onlineCount = people.filter(function (u) { return u.isOnline; }).length;
-        if (onlineChip) onlineChip.textContent = onlineCount + ' Online';
+        if (onlineChip) onlineChip.textContent = onlineCount + ' Studying';
         if (totalChip) totalChip.textContent = people.length + ' Registered';
         if (subEl) {
           subEl.textContent = onlineCount > 0
@@ -8633,13 +9021,17 @@
             ? '<span class="night-owl-badge" title="Studying between 12:00 AM and 6:00 AM IST">&#129417; Night Owl</span>'
             : '';
           const presPill = u.isOnline
-            ? '<span class="presence-pill is-online">Online</span>'
+            ? '<span class="presence-pill is-online">Studying</span>'
             : '<span class="presence-pill is-offline">Offline</span>';
           const animCls = idx < 12 ? ' anim-in' : '';
           const animStyle = idx < 12 ? ' style="animation-delay:' + (idx * 28) + 'ms"' : '';
+          const uPhoto = getPhotoForUid(u.uid, u.isMe);
+          const uAvatarInner = uPhoto
+            ? '<img src="' + escapeHtml(uPhoto) + '" alt="' + initial + '" loading="lazy">'
+            : initial;
           return '<div class="people-row' + (u.isOnline ? ' is-online' : '') + (u.isMe ? ' is-me' : '') + animCls + '"' + animStyle + '>' +
             '<div class="people-left">' +
-              '<div class="people-avatar">' + initial + '<span class="people-status-dot" aria-hidden="true"></span></div>' +
+              '<div class="people-avatar' + (uPhoto ? ' has-photo' : '') + '">' + uAvatarInner + '<span class="people-status-dot" aria-hidden="true"></span></div>' +
               '<div class="people-meta">' +
                 '<div class="people-name">' + escapeHtml(u.name) + youTag + '</div>' +
                 '<div class="people-sub">' + statusLabel + '</div>' +
@@ -8668,10 +9060,27 @@
           switchView('sessions');
         });
 
-        // Offline Mode Toggles
-        document.getElementById('mobileOfflineToggle').addEventListener('click', toggleOfflineMode);
-        document.getElementById('desktopOfflineToggle').addEventListener('click', toggleOfflineMode);
-        document.getElementById('setOfflineToggle').addEventListener('click', toggleOfflineMode);
+        // Profile Circle Buttons (Header & Sidebar -> Settings) + Offline Mode Toggle
+        const hpBtn = document.getElementById('headerProfileBtn');
+        if (hpBtn) hpBtn.addEventListener('click', function () { switchView('settings'); });
+        const spBtn = document.getElementById('sidebarProfileBtn');
+        if (spBtn) spBtn.addEventListener('click', function () { switchView('settings'); });
+        const btnUploadPhoto = document.getElementById('btnUploadPhoto');
+        const profilePhotoInput = document.getElementById('profilePhotoInput');
+        const btnRemovePhoto = document.getElementById('btnRemovePhoto');
+        if (btnUploadPhoto && profilePhotoInput) {
+          btnUploadPhoto.addEventListener('click', function () { profilePhotoInput.click(); });
+          profilePhotoInput.addEventListener('change', handleProfilePhotoSelected);
+        }
+        if (btnRemovePhoto) {
+          btnRemovePhoto.addEventListener('click', handleRemoveProfilePhoto);
+        }
+        const mOff = document.getElementById('mobileOfflineToggle');
+        if (mOff) mOff.addEventListener('click', toggleOfflineMode);
+        const dOff = document.getElementById('desktopOfflineToggle');
+        if (dOff) dOff.addEventListener('click', toggleOfflineMode);
+        const sOff = document.getElementById('setOfflineToggle');
+        if (sOff) sOff.addEventListener('click', toggleOfflineMode);
 
         // Timer Controls
         document.getElementById('btnStartResume').addEventListener('click', startOrResumeTimer);
@@ -8874,6 +9283,42 @@
         document.getElementById('btnGoogleSignup').addEventListener('click', function () { handleGoogleAuth('signup'); });
         document.getElementById('btnCloudSyncNow').addEventListener('click', function () { flushCloudQueue(false); });
         document.getElementById('btnCloudLogout').addEventListener('click', handleCloudLogout);
+        const btnOpenChangeName = document.getElementById('btnOpenChangeName');
+        const btnCancelChangeName = document.getElementById('btnCancelChangeName');
+        const btnSaveDisplayName = document.getElementById('btnSaveDisplayName');
+        const changeNameInput = document.getElementById('changeNameInput');
+        if (btnOpenChangeName) {
+          btnOpenChangeName.addEventListener('click', function () {
+            const box = document.getElementById('changeNameBox');
+            if (!box) return;
+            const willOpen = box.style.display === 'none' || !box.style.display;
+            box.style.display = willOpen ? 'block' : 'none';
+            if (willOpen && changeNameInput) {
+              changeNameInput.value = getCurrentLeaderboardName();
+              setTimeout(function () { changeNameInput.focus(); changeNameInput.select(); }, 30);
+            }
+          });
+        }
+        if (btnCancelChangeName) {
+          btnCancelChangeName.addEventListener('click', function () {
+            const box = document.getElementById('changeNameBox');
+            if (box) box.style.display = 'none';
+          });
+        }
+        if (btnSaveDisplayName) {
+          btnSaveDisplayName.addEventListener('click', handleSaveDisplayName);
+        }
+        if (changeNameInput) {
+          changeNameInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleSaveDisplayName();
+            } else if (e.key === 'Escape') {
+              const box = document.getElementById('changeNameBox');
+              if (box) box.style.display = 'none';
+            }
+          });
+        }
 
         document.getElementById('btnMergeGuestYes').addEventListener('click', function () {
           const list = state.cloud.pendingGuestSessions || [];

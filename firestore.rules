@@ -33,5 +33,16 @@ service cloud.firestore {
         && request.resource.data.startedAt is number
         && request.resource.data.lastBeatAt is number;
     }
+    match /profiles/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'photoData', 'updatedAt'])
+        && request.resource.data.photoData is string
+        && request.resource.data.photoData.size() <= 150000
+        && request.resource.data.updatedAt is number;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
   }
 }
