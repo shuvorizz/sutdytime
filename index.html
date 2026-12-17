@@ -6948,7 +6948,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           subscribed: false,
           lastBeatSentAt: 0,
           lastUiRefreshAt: 0,
-          myLastStudiedAtMs: 0
+          myLastStudiedAtMs: 0,
+          prevLastStudiedAtMs: 0,
+          serverClockOffsetMs: 0,
+          lastClockSyncAt: 0,
+          pendingOfflineSync: false,
+          writeSeq: 0,
+          cachedIdToken: '',
+          cachedIdTokenAt: 0,
+          lastKeepaliveAt: 0
         },
         profiles: {
           byUid: {},
@@ -7412,7 +7420,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         state.timer = cloneObj(DEFAULT_TIMER);
         persistTimer();
         releaseWakeLock();
-        syncMyPresence(false, true, true);
+        syncMyPresence(false, true, true, { isExplicitStopOrPause: true });
         exitFocusFullscreen();
         closeModal('confirmStudyModal');
         closeModal('idleModal');
@@ -7591,6 +7599,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (state.timer.status !== 'idle' && checkStrictSixHourExpiration(now)) return;
 
         if (state.timer.status === 'idle') {
+          state.presence.prevLastStudiedAtMs = Number(state.presence.myLastStudiedAtMs) || 0;
           const newSessionId = 'sess_' + now.toString(36) + '_' + Math.random().toString(36).slice(2, 8);
           state.timer = cloneObj(DEFAULT_TIMER);
           state.timer.sessionId = newSessionId;
@@ -7616,7 +7625,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         playChime('start');
         renderTimerUI();
         renderDashboardStats();
-        syncMyPresence(true, true);
+        refreshCachedPresenceToken(false);
+        syncServerClockOffset(false);
+        syncMyPresence(true, true, false, { isExplicitStopOrPause: true });
       }
 
       function pauseTimer() {
@@ -7631,10 +7642,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         releaseWakeLock();
         renderTimerUI();
         haptic('pause');
-        syncMyPresence(false, true);
+        syncMyPresence(false, true, false, { isExplicitStopOrPause: true });
       }
 
-      function autoPauseOnBackground() {
+      function autoPauseOnBackground(fromUnload) {
         if (!state.settings || state.settings.autoPauseOnBack === false) return false;
         if (state.timer.status !== 'running') return false;
         const now = Date.now();
@@ -7646,7 +7657,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         persistTimer();
         releaseWakeLock();
         renderTimerUI();
-        syncMyPresence(false, true);
+        syncMyPresence(false, true, false, { isExplicitStopOrPause: true });
+        if (fromUnload) {
+          sendPresenceKeepaliveOffline(getPresenceNowMs());
+        }
         return true;
       }
 
@@ -7666,6 +7680,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
             releaseWakeLock();
+            state.presence.myLastStudiedAtMs = state.presence.prevLastStudiedAtMs || 0;
+            state.presence.prevLastStudiedAtMs = 0;
+            syncMyPresence(false, true, true, { isExplicitStopOrPause: true });
             exitFocusFullscreen();
             closeModal('confirmStudyModal');
             showToast('Session under 1 second was not saved.', 'info');
@@ -7697,7 +7714,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           state.timer = cloneObj(DEFAULT_TIMER);
           persistTimer();
           releaseWakeLock();
-          syncMyPresence(false, true);
+          state.presence.prevLastStudiedAtMs = 0;
+          syncMyPresence(false, true, false, { isExplicitStopOrPause: true });
           exitFocusFullscreen();
           closeModal('confirmStudyModal');
           closeModal('idleModal');
@@ -7719,10 +7737,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           message: 'This will discard pending unconfirmed time (' + pending + ') and reset the active timer to 00:00:00.' + extraMsg,
           okLabel: 'Discard & Reset',
           onConfirm: function () {
+            const hadConfirmed = (state.timer.confirmedMs || 0) > 0;
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
             releaseWakeLock();
-            syncMyPresence(false, true, true);
+            if (!hadConfirmed) {
+              state.presence.myLastStudiedAtMs = state.presence.prevLastStudiedAtMs || 0;
+            }
+            state.presence.prevLastStudiedAtMs = 0;
+            syncMyPresence(false, true, true, { isExplicitStopOrPause: true });
             exitFocusFullscreen();
             closeModal('confirmStudyModal');
             closeModal('idleModal');
@@ -7759,10 +7782,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           persistTimer();
           showToast('Timer auto-paused because you left the app.', 'info');
         }
-        // 3. Re-acquire Screen Wake Lock if still studying
+        // 3. Re-acquire Screen Wake Lock & immediately refresh presence if still studying
         if (state.timer.status === 'running') {
           checkPeriodicConfirmationDue(now);
           requestWakeLock(true);
+          syncServerClockOffset(false);
+          refreshCachedPresenceToken(false);
+          syncMyPresence(true, true, false);
         } else {
           renderWakeLockBadge();
         }
@@ -9116,7 +9142,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               if (state.timer.status === 'running') {
                 updateRunningTickUI(now);
                 if (state.cloud.uid && navigator.onLine && (now - (state.presence.lastBeatSentAt || 0)) >= 40000) {
-                  syncMyPresence(true, false);
+                  refreshCachedPresenceToken(false);
+                  syncMyPresence(true, false, false);
                 }
               }
             }
@@ -9236,7 +9263,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           state.leaderboard.subscribed = false;
           state.presence.byUid = Object.create(null);
           state.presence.subscribed = false;
+          state.presence.lastBeatSentAt = 0;
           state.presence.myLastStudiedAtMs = 0;
+          state.presence.prevLastStudiedAtMs = 0;
+          state.presence.pendingOfflineSync = false;
+          state.presence.writeSeq = 0;
+          state.presence.cachedIdToken = '';
+          state.presence.cachedIdTokenAt = 0;
+          state.presence.lastKeepaliveAt = 0;
           state.profiles.byUid = Object.create(null);
           state.profiles.streakByUid = Object.create(null);
           state.profiles.subscribed = false;
@@ -9377,11 +9411,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           // Re-publish canonical leaderboard totals strictly from Firebase sessions once hydrated
           if (state.cloud.sessionsHydrated && navigator.onLine) {
             publishLeaderboardScore(null, false);
-            if (state.timer.status !== 'running') {
+            if (state.timer.status !== 'running' && !state.presence.pendingOfflineSync) {
               const existingP = state.presence.byUid[uid];
-              const activeElsewhere = Boolean(existingP && existingP.isStudying === true && (Date.now() - (Number(existingP.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
+              const pNow = getPresenceNowMs();
+              const activeElsewhere = Boolean(existingP && existingP.isStudying === true && (pNow - (Number(existingP.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
               if (!activeElsewhere) {
-                syncMyPresence(false, true, true);
+                syncMyPresence(false, true, true, { skipIfStudyingElsewhere: true });
               }
             }
           }
@@ -9456,6 +9491,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             if (!d) return;
             map[doc.id] = Object.assign({}, d, { id: doc.id });
           });
+          if (state.cloud.uid && state.presence.pendingOfflineSync && state.presence.byUid[state.cloud.uid]) {
+            map[state.cloud.uid] = state.presence.byUid[state.cloud.uid];
+          }
           state.presence.byUid = map;
           state.presence.subscribed = true;
           if (state.activeView === 'peoples') renderPeoplesUI();
@@ -9492,6 +9530,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
 
         fbUnsubs.push(unsubSessions, unsubSettings, unsubLeaderboard, unsubPresence, unsubProfiles);
+        refreshCachedPresenceToken(false);
+        syncServerClockOffset(false);
         if (state.timer.status === 'running') {
           syncMyPresence(true, true, false);
         }
@@ -9992,7 +10032,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       async function handleCloudLogout() {
         if (!fbAuth) return;
         try {
-          await syncMyPresence(false, true, state.timer.status !== 'running');
+          const runningHere = state.timer.status === 'running';
+          await syncMyPresence(false, true, !runningHere, {
+            isExplicitStopOrPause: runningHere,
+            skipIfStudyingElsewhere: !runningHere
+          });
           if (getPendingQueueCount() > 0 && navigator.onLine) {
             await flushCloudQueue(true);
           }
@@ -10164,7 +10208,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           }
 
           await publishLeaderboardScore(newName, true);
-          await syncMyPresence(state.timer.status === 'running', true, state.timer.status !== 'running');
+          await syncMyPresence(state.timer.status === 'running', true, state.timer.status !== 'running', {
+            skipIfStudyingElsewhere: state.timer.status !== 'running'
+          });
 
           if (box) box.style.display = 'none';
           renderCloudUI();
@@ -10728,6 +10774,92 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         hour12: true
       });
 
+      function getPresenceNowMs() {
+        return Date.now() + (Number(state.presence.serverClockOffsetMs) || 0);
+      }
+
+      async function syncServerClockOffset(force) {
+        if (!navigator.onLine) return state.presence.serverClockOffsetMs || 0;
+        if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return 0;
+        const nowLocal = Date.now();
+        if (!force && state.presence.lastClockSyncAt && (nowLocal - state.presence.lastClockSyncAt) < 10 * 60 * 1000) {
+          return state.presence.serverClockOffsetMs || 0;
+        }
+        state.presence.lastClockSyncAt = nowLocal;
+        try {
+          const t0 = Date.now();
+          const res = await fetch('./index.html?clk=' + t0, { method: 'HEAD', cache: 'no-store' });
+          const t1 = Date.now();
+          const dateHdr = res && res.headers ? res.headers.get('Date') : null;
+          if (!dateHdr) return state.presence.serverClockOffsetMs || 0;
+          const serverMs = Date.parse(dateHdr);
+          if (!Number.isFinite(serverMs)) return state.presence.serverClockOffsetMs || 0;
+          const estNow = serverMs + (t1 - t0) / 2;
+          const offset = Math.round(estNow - t1);
+          state.presence.serverClockOffsetMs = Math.abs(offset) > 5000 ? offset : 0;
+          return state.presence.serverClockOffsetMs;
+        } catch (e) {
+          return state.presence.serverClockOffsetMs || 0;
+        }
+      }
+
+      async function refreshCachedPresenceToken(force) {
+        if (!fbAuth || !fbAuth.currentUser || !navigator.onLine) return '';
+        const nowLocal = Date.now();
+        if (!force && state.presence.cachedIdToken && (nowLocal - (state.presence.cachedIdTokenAt || 0)) < 45 * 60 * 1000) {
+          return state.presence.cachedIdToken;
+        }
+        try {
+          const tok = await fbAuth.currentUser.getIdToken(false);
+          if (tok) {
+            state.presence.cachedIdToken = tok;
+            state.presence.cachedIdTokenAt = nowLocal;
+          }
+          return tok || '';
+        } catch (e) {
+          return state.presence.cachedIdToken || '';
+        }
+      }
+
+      function sendPresenceKeepaliveOffline(lastBeatMs) {
+        try {
+          const cfg = getFirebaseConfig();
+          const token = state.presence.cachedIdToken;
+          if (!cfg || !cfg.projectId || !state.cloud.uid || !token || !navigator.onLine) return false;
+          const nowLocal = Date.now();
+          if ((nowLocal - (state.presence.lastKeepaliveAt || 0)) < 1500) return false;
+          state.presence.lastKeepaliveAt = nowLocal;
+
+          const safeName = (getCurrentLeaderboardName() || 'Scholar').slice(0, 80);
+          const beatVal = (lastBeatMs !== undefined && lastBeatMs !== null && Number.isFinite(Number(lastBeatMs)))
+            ? Math.max(0, Math.round(Number(lastBeatMs)))
+            : Math.max(0, Math.round(getPresenceNowMs()));
+          const url = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(cfg.projectId) +
+            '/databases/(default)/documents/presence/' + encodeURIComponent(state.cloud.uid);
+
+          fetch(url, {
+            method: 'PATCH',
+            keepalive: true,
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + token
+            },
+            body: JSON.stringify({
+              fields: {
+                uid: { stringValue: String(state.cloud.uid) },
+                name: { stringValue: safeName },
+                isStudying: { booleanValue: false },
+                startedAt: { integerValue: '0' },
+                lastBeatAt: { integerValue: String(beatVal) }
+              }
+            })
+          }).catch(function () {});
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
       function getMyLatestSessionEndMs() {
         let maxEnd = 0;
         const arr = Array.isArray(state.sessions) ? state.sessions : [];
@@ -10737,7 +10869,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const e = Number(s.endMs);
           if (Number.isFinite(e) && e > maxEnd) maxEnd = e;
         }
-        return maxEnd > 0 ? Math.round(maxEnd) : 0;
+        return maxEnd > 0 ? Math.max(0, Math.round(maxEnd + (Number(state.presence.serverClockOffsetMs) || 0))) : 0;
       }
 
       function getMyLastStudiedAtMs() {
@@ -10786,47 +10918,120 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         return { text: datePart + ', ' + timeStr, title: fullTitle };
       }
 
-      async function syncMyPresence(isStudying, force, preserveLastBeat) {
-        const now = Date.now();
-        if (!state.cloud.uid || !fbDb || !navigator.onLine) return false;
-        if (!force && (now - (state.presence.lastBeatSentAt || 0)) < 25000) return false;
-        state.presence.lastBeatSentAt = now;
+      async function syncMyPresence(isStudying, force, preserveLastBeat, options) {
+        const opts = options || {};
+        const nowLocal = Date.now();
+        const nowMs = getPresenceNowMs();
+        if (!state.cloud.uid) return false;
+        if (!force && (nowLocal - (state.presence.lastBeatSentAt || 0)) < 25000) return false;
+
+        const myName = (getCurrentLeaderboardName() || 'Scholar').slice(0, 80);
+        const mySeq = ++state.presence.writeSeq;
+
+        // Offline handling: record explicit state locally and flush once reconnected
+        if (!fbDb || !navigator.onLine) {
+          if (isStudying) {
+            state.presence.myLastStudiedAtMs = nowMs;
+            state.presence.pendingOfflineSync = true;
+            state.presence.byUid[state.cloud.uid] = {
+              id: state.cloud.uid,
+              uid: state.cloud.uid,
+              name: myName,
+              isStudying: true,
+              startedAt: Math.round((state.timer.originalStartMs || nowLocal) + (Number(state.presence.serverClockOffsetMs) || 0)),
+              lastBeatAt: Math.max(0, Math.round(nowMs))
+            };
+          } else if (opts.isExplicitStopOrPause || force) {
+            if (!preserveLastBeat) {
+              state.presence.myLastStudiedAtMs = nowMs;
+            }
+            const offlineBeat = preserveLastBeat ? getMyLastStudiedAtMs() : nowMs;
+            if (opts.isExplicitStopOrPause) {
+              state.presence.pendingOfflineSync = true;
+              state.presence.byUid[state.cloud.uid] = {
+                id: state.cloud.uid,
+                uid: state.cloud.uid,
+                name: myName,
+                isStudying: false,
+                startedAt: 0,
+                lastBeatAt: Math.max(0, Math.round(offlineBeat))
+              };
+            }
+          }
+          if (state.activeView === 'peoples') renderPeoplesUI();
+          return false;
+        }
+
+        state.presence.lastBeatSentAt = nowLocal;
         try {
-          const myName = getCurrentLeaderboardName();
-          let lastBeatAtVal = now;
+          let lastBeatAtVal = Math.max(0, Math.round(nowMs));
           if (!isStudying && preserveLastBeat) {
             let existing = state.presence.byUid[state.cloud.uid];
-            if (!existing && !state.presence.subscribed) {
+            if (!existing && (!state.presence.subscribed || opts.skipIfStudyingElsewhere)) {
               try {
-                const snap = await fbDb.collection('presence').doc(state.cloud.uid).get();
+                const snap = await fbDb.collection('presence').doc(state.cloud.uid).get({ source: 'server' }).catch(function () {
+                  return fbDb.collection('presence').doc(state.cloud.uid).get();
+                });
                 if (snap && snap.exists) {
                   existing = Object.assign({}, snap.data(), { id: snap.id });
-                  state.presence.byUid[state.cloud.uid] = existing;
+                  if (mySeq === state.presence.writeSeq) {
+                    state.presence.byUid[state.cloud.uid] = existing;
+                  }
                 }
               } catch (e) {}
             }
+            // Abort if a newer Start/Pause/Stop happened while fetching existing presence
+            if (mySeq !== state.presence.writeSeq) return false;
+
+            const existingIsFreshStudying = Boolean(
+              existing && existing.isStudying === true && (nowMs - (Number(existing.lastBeatAt) || 0)) < PRESENCE_STALE_MS
+            );
+            if (opts.skipIfStudyingElsewhere && existingIsFreshStudying) {
+              if (existing.name === myName) return true;
+              const nameOnlyPayload = {
+                uid: state.cloud.uid,
+                name: myName,
+                isStudying: true,
+                startedAt: Math.max(0, Math.round(Number(existing.startedAt) || nowMs)),
+                lastBeatAt: Math.max(0, Math.round(Number(existing.lastBeatAt) || nowMs))
+              };
+              state.presence.byUid[state.cloud.uid] = Object.assign({}, nameOnlyPayload, { id: state.cloud.uid });
+              if (state.activeView === 'peoples') renderPeoplesUI();
+              await fbDb.collection('presence').doc(state.cloud.uid).set(nameOnlyPayload);
+              return true;
+            }
+
             const myLatestEnd = getMyLastStudiedAtMs();
-            const prevBeat = (existing && Number.isFinite(Number(existing.lastBeatAt))) ? Math.round(Number(existing.lastBeatAt)) : 0;
+            const prevBeat = (existing && Number.isFinite(Number(existing.lastBeatAt))) ? Math.max(0, Math.round(Number(existing.lastBeatAt))) : 0;
             lastBeatAtVal = state.cloud.sessionsHydrated ? myLatestEnd : (myLatestEnd > 0 ? Math.max(myLatestEnd, prevBeat) : prevBeat);
-            if (existing && existing.isStudying === false && existing.name === myName && Number(existing.lastBeatAt) === lastBeatAtVal) {
+            if (!state.presence.pendingOfflineSync && existing && existing.isStudying === false && existing.name === myName && Number(existing.lastBeatAt) === lastBeatAtVal) {
               return true;
             }
           } else {
-            state.presence.myLastStudiedAtMs = now;
+            state.presence.myLastStudiedAtMs = nowMs;
           }
 
           const payload = {
             uid: state.cloud.uid,
             name: myName,
             isStudying: Boolean(isStudying),
-            startedAt: isStudying ? (state.timer.originalStartMs || now) : 0,
-            lastBeatAt: lastBeatAtVal
+            startedAt: isStudying ? Math.max(0, Math.round((state.timer.originalStartMs || nowLocal) + (Number(state.presence.serverClockOffsetMs) || 0))) : 0,
+            lastBeatAt: Math.max(0, Math.round(lastBeatAtVal))
           };
+          if (opts.isExplicitStopOrPause || isStudying) {
+            state.presence.pendingOfflineSync = true;
+          }
           state.presence.byUid[state.cloud.uid] = Object.assign({}, payload, { id: state.cloud.uid });
           if (state.activeView === 'peoples') renderPeoplesUI();
           await fbDb.collection('presence').doc(state.cloud.uid).set(payload);
+          if (mySeq === state.presence.writeSeq) {
+            state.presence.pendingOfflineSync = false;
+          }
           return true;
         } catch (err) {
+          if (mySeq === state.presence.writeSeq && (opts.isExplicitStopOrPause || isStudying)) {
+            state.presence.pendingOfflineSync = true;
+          }
           return false;
         }
       }
@@ -10839,6 +11044,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         renderPeoplesUI();
         if (!state.cloud.uid || !fbDb || !navigator.onLine) return;
         try {
+          syncServerClockOffset(false);
           const [lbSnap, presSnap] = await Promise.all([
             fbDb.collection('leaderboard').get({ source: 'server' }).catch(function () { return fbDb.collection('leaderboard').get(); }),
             fbDb.collection('presence').get({ source: 'server' }).catch(function () { return fbDb.collection('presence').get().catch(function () { return null; }); })
@@ -10857,6 +11063,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               const d = doc.data();
               if (d) map[doc.id] = Object.assign({}, d, { id: doc.id });
             });
+            if (state.cloud.uid && state.presence.pendingOfflineSync && state.presence.byUid[state.cloud.uid]) {
+              map[state.cloud.uid] = state.presence.byUid[state.cloud.uid];
+            }
             state.presence.byUid = map;
             state.presence.subscribed = true;
           }
@@ -10874,8 +11083,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const owlChip = document.getElementById('peoplesOwlChip');
         if (!listEl) return;
 
-        const now = Date.now();
-        state.presence.lastUiRefreshAt = now;
+        const now = getPresenceNowMs();
+        state.presence.lastUiRefreshAt = Date.now();
         const nightOwlNow = isISTNightOwlWindow(now);
         if (owlChip) owlChip.style.display = nightOwlNow ? 'inline-flex' : 'none';
 
@@ -10922,9 +11131,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const people = Object.keys(byUid).map(function (uid) {
           const p = presMap[uid];
           const isMe = Boolean(state.cloud.uid && uid === state.cloud.uid);
+          const remoteIsOnline = Boolean(p && p.isStudying === true && (now - (Number(p.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
           const isOnline = isMe
-            ? (state.timer.status === 'running')
-            : Boolean(p && p.isStudying === true && (now - (Number(p.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
+            ? (state.timer.status === 'running' || (!state.presence.pendingOfflineSync && remoteIsOnline))
+            : remoteIsOnline;
           const isNightOwl = isOnline && nightOwlNow;
           return {
             uid: uid,
@@ -11516,8 +11726,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
 
         window.addEventListener('online', function () {
+          syncServerClockOffset(true).catch(function () {});
           initFirebaseIfPossible().then(function (ok) {
-            if (ok && state.cloud.uid) flushCloudQueue(true);
+            if (ok && state.cloud.uid) {
+              flushCloudQueue(true);
+              refreshCachedPresenceToken(false);
+              if (state.timer.status === 'running') {
+                syncMyPresence(true, true, false);
+              } else if (state.presence.pendingOfflineSync) {
+                syncMyPresence(false, true, true, { isExplicitStopOrPause: true });
+              } else {
+                syncMyPresence(false, true, true, { skipIfStudyingElsewhere: true });
+              }
+            }
           });
           renderCloudUI();
         });
@@ -11739,18 +11960,29 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         window.addEventListener('pagehide', function () {
           releaseWakeLock();
           if (state.timer.status === 'running' && state.settings.autoPauseOnBack !== false) {
-            autoPauseOnBackground();
+            autoPauseOnBackground(true);
           } else if (state.timer.status !== 'idle') {
             persistTimer();
+            if (state.presence.pendingOfflineSync) {
+              sendPresenceKeepaliveOffline(getMyLastStudiedAtMs());
+            }
+          } else if (state.presence.pendingOfflineSync) {
+            sendPresenceKeepaliveOffline(getMyLastStudiedAtMs());
           }
         });
         window.addEventListener('beforeunload', function () {
           releaseWakeLock();
           if (state.timer.status === 'running' && state.settings.autoPauseOnBack !== false) {
-            autoPauseOnBackground();
+            autoPauseOnBackground(true);
           } else if (state.timer.status !== 'idle') {
             persistTimer();
-            syncMyPresence(false, true, true);
+            if (state.presence.pendingOfflineSync) {
+              sendPresenceKeepaliveOffline(getMyLastStudiedAtMs());
+            } else if (state.timer.status !== 'running') {
+              syncMyPresence(false, true, true, { skipIfStudyingElsewhere: true });
+            }
+          } else if (state.presence.pendingOfflineSync) {
+            sendPresenceKeepaliveOffline(getMyLastStudiedAtMs());
           }
         });
       }
@@ -11766,6 +11998,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         bindEvents();
         renderAll();
         startTickLoop();
+        syncServerClockOffset(false);
 
         initFirebaseIfPossible().then(function (ok) {
           if (!ok && !state.cloud.uid && !state.cloud.guestEntered) {
