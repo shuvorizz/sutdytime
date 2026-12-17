@@ -4,8 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="metaThemeColor" content="#000000">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('sct_theme_pref_v1');
+        if (t !== 'light' && t !== 'dark' && t !== 'system') t = 'system';
+        document.documentElement.setAttribute('data-theme', t);
+        var isLight = t === 'light' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+        var m = document.getElementById('metaThemeColor');
+        if (m) m.setAttribute('content', isLight ? '#f2f2f7' : '#000000');
+      } catch (e) {}
+    })();
+  </script>
   <meta name="description" content="Offline-first Study Time Counter & Productivity Dashboard with Firebase Sync">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1476,7 +1487,7 @@
       color: var(--text-primary);
       font-size: 0.88rem;
       min-height: 40px;
-      color-scheme: dark;
+      color-scheme: inherit;
     }
 
     .input-field:focus {
@@ -4787,7 +4798,22 @@
   --purple-400:var(--cyan); --purple-500:var(--accent); --purple-600:var(--accent); --purple-700:var(--accent);
   --radius-sm:10px; --radius-md:14px; --radius-lg:24px;
 }
-@media (prefers-color-scheme:light){:root{
+:root[data-theme="dark"]{ color-scheme:dark; }
+:root[data-theme="light"]{
+  color-scheme:light;
+  --w:0,0,0; --hl:255,255,255; --surf:255,255,255; --ac:0,122,255;
+  --bg-base:#f2f2f7; --bg-elevated:#fff; --bg-card:rgba(255,255,255,.6); --bg-card-solid:#fff; --bg-card-hover:rgba(255,255,255,.8);
+  --text-primary:#1c1c1e; --text-secondary:rgba(60,60,67,.68); --text-muted:rgba(60,60,67,.42);
+  --accent:#007aff; --accent-hi:#2b8dff; --accent-soft:rgba(var(--ac),.12); --accent-ink:#0062cc; --cyan:#32ade6;
+  --ok:#34c759; --warn:#ff9500; --bad:#ff3b30;
+  --glass-bg:rgba(255,255,255,.55); --glass-bg-strong:rgba(255,255,255,.72); --bar-bg:rgba(250,250,252,.68); --sheet-bg:rgba(250,250,252,.82);
+  --glass-edge:rgba(255,255,255,.75); --border-subtle:rgba(0,0,0,.08); --spec:.9;
+  --hero-a:rgba(255,255,255,.78); --hero-b:rgba(255,255,255,.5); --seg-pill:rgba(255,255,255,.96);
+  --ambient:radial-gradient(70vmax 50vmax at 8% -8%,rgba(var(--ac),.16),transparent 62%),radial-gradient(55vmax 45vmax at 105% 18%,rgba(191,90,242,.1),transparent 60%),radial-gradient(60vmax 40vmax at 40% 112%,rgba(52,199,89,.08),transparent 62%);
+  --shadow-card:0 8px 30px rgba(20,20,50,.09); --shadow-glow:0 24px 60px rgba(20,20,50,.16);
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  color-scheme:light;
   --w:0,0,0; --hl:255,255,255; --surf:255,255,255; --ac:0,122,255;
   --bg-base:#f2f2f7; --bg-elevated:#fff; --bg-card:rgba(255,255,255,.6); --bg-card-solid:#fff; --bg-card-hover:rgba(255,255,255,.8);
   --text-primary:#1c1c1e; --text-secondary:rgba(60,60,67,.68); --text-muted:rgba(60,60,67,.42);
@@ -5014,10 +5040,13 @@ body .timer-ring-track,body .progress-track,body .week-bar-track,body .streak-pr
 body .timer-ring-track{background:none}
 body .input-field,body input[type=text],body input[type=email],body input[type=password],body input[type=number],body input[type=date],body input[type=time],body select,body textarea{background:rgba(var(--w),.07);color:var(--text-primary)}
 body ::placeholder{color:var(--text-muted)}
+html[data-theme="light"] body .sk-line,html[data-theme="light"] body .sk-circle{background:linear-gradient(100deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.05) 70%) 0 0/220% 100%}
+html[data-theme="light"] body .card-hero.is-running .timer-ring-progress{filter:drop-shadow(0 0 6px rgba(var(--ac),.35))}
+html[data-theme="light"] body .toast.success{color:#1f8a3d}html[data-theme="light"] body .toast.error{color:#d70015}
 @media (prefers-color-scheme:light){
-  body .sk-line,body .sk-circle{background:linear-gradient(100deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.05) 70%) 0 0/220% 100%}
-  body .card-hero.is-running .timer-ring-progress{filter:drop-shadow(0 0 6px rgba(var(--ac),.35))}
-  body .toast.success{color:#1f8a3d}body .toast.error{color:#d70015}
+  html:not([data-theme="dark"]) body .sk-line,html:not([data-theme="dark"]) body .sk-circle{background:linear-gradient(100deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.05) 70%) 0 0/220% 100%}
+  html:not([data-theme="dark"]) body .card-hero.is-running .timer-ring-progress{filter:drop-shadow(0 0 6px rgba(var(--ac),.35))}
+  html:not([data-theme="dark"]) body .toast.success{color:#1f8a3d}html:not([data-theme="dark"]) body .toast.error{color:#d70015}
 }
 @supports not (backdrop-filter:blur(1px)) or (not (-webkit-backdrop-filter:blur(1px))){
   body .card,body .modal-card,body .bottom-nav,body .sidebar{background:var(--bg-card-solid)}
@@ -5037,42 +5066,133 @@ body .auth-brand-cap svg path[stroke],body .brand-icon svg path[stroke]{fill:non
 body .presence-pill{padding:5px 12px;font-weight:600;letter-spacing:-.01em;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 body .presence-pill.is-online{background:rgba(48,209,88,.18);border:.5px solid rgba(48,209,88,.4);box-shadow:none;color:#63e686}
 body .presence-pill.is-offline{color:var(--text-muted)}
-@media (prefers-color-scheme:light){body .presence-pill.is-online{background:rgba(52,199,89,.16);border-color:rgba(36,138,61,.35);color:#1b7a36}}
+html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89,.16);border-color:rgba(36,138,61,.35);color:#1b7a36}
+@media (prefers-color-scheme:light){html:not([data-theme="dark"]) body .presence-pill.is-online{background:rgba(52,199,89,.16);border-color:rgba(36,138,61,.35);color:#1b7a36}}
 /* ===== end Apple design layer ===== */
   
-    /* ===== PFP Lightbox (Click to Enlarge in Peoples Tab) ===== */
+    /* ===== Smooth Theme Transition ===== */
+    html.theme-transitioning body,
+    html.theme-transitioning .card,
+    html.theme-transitioning .sidebar,
+    html.theme-transitioning .top-header,
+    html.theme-transitioning .bottom-nav,
+    html.theme-transitioning .mini-stat-card,
+    html.theme-transitioning .streak-card,
+    html.theme-transitioning .modal-card {
+      transition: background 320ms cubic-bezier(0.32, 0.72, 0, 1),
+                  background-color 320ms cubic-bezier(0.32, 0.72, 0, 1),
+                  color 280ms cubic-bezier(0.32, 0.72, 0, 1),
+                  border-color 280ms cubic-bezier(0.32, 0.72, 0, 1),
+                  box-shadow 320ms cubic-bezier(0.32, 0.72, 0, 1) !important;
+    }
+
+    /* ===== Theme 3-Way Segmented Control (Settings) ===== */
+    .theme-setting-row {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .theme-segment {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(var(--w), 0.08);
+      border: 0.5px solid var(--glass-edge);
+      min-width: 224px;
+      flex-shrink: 0;
+      --theme-idx: 0;
+    }
+    .theme-segment-pill {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      height: calc(100% - 6px);
+      border-radius: 9px;
+      background: var(--seg-pill);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(var(--hl), 0.5);
+      transform: translate3d(calc(var(--theme-idx, 0) * 100%), 0, 0);
+      transition: transform 340ms var(--spring-bounce);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .theme-seg-btn {
+      position: relative;
+      z-index: 1;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: color 220ms var(--ease-liquid), transform 180ms var(--spring-bounce);
+      white-space: nowrap;
+    }
+    .theme-seg-btn:active {
+      transform: scale(0.93);
+    }
+    .theme-seg-btn.active {
+      color: var(--text-primary);
+    }
+
+    /* ===== PFP Lightbox (Fluid Spring Open & Close Animation) ===== */
     .people-row {
       cursor: pointer;
     }
     .people-avatar {
       cursor: pointer;
-      transition: transform 180ms var(--spring-bounce);
+      transition: transform 220ms var(--spring-bounce), box-shadow 220ms ease;
+    }
+    .people-row:hover .people-avatar {
+      transform: scale(1.06);
     }
     .people-row:active .people-avatar {
-      transform: scale(0.92);
+      transform: scale(0.9);
     }
     .pfp-lightbox {
       position: fixed;
       inset: 0;
       z-index: 160;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
       background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      backdrop-filter: blur(0px) saturate(100%);
+      -webkit-backdrop-filter: blur(0px) saturate(100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 260ms cubic-bezier(0.32, 0.72, 0, 1),
+                  visibility 260ms cubic-bezier(0.32, 0.72, 0, 1),
+                  backdrop-filter 300ms cubic-bezier(0.32, 0.72, 0, 1),
+                  -webkit-backdrop-filter 300ms cubic-bezier(0.32, 0.72, 0, 1);
     }
     .pfp-lightbox.open {
-      display: flex;
-      animation: backdropFade 200ms var(--ease-liquid) both;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
     }
     .pfp-lightbox-card {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      animation: modalSpringIn 280ms var(--spring-bounce) both;
+      gap: 16px;
+      transform: translate3d(0, 26px, 0) scale(0.76);
+      opacity: 0;
+      transition: transform 380ms cubic-bezier(0.34, 1.38, 0.64, 1),
+                  opacity 240ms cubic-bezier(0.32, 0.72, 0, 1);
+      will-change: transform, opacity;
+    }
+    .pfp-lightbox.open .pfp-lightbox-card {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
     }
     .pfp-lightbox-ring {
       width: min(76vw, 290px);
@@ -5081,12 +5201,24 @@ body .presence-pill.is-offline{color:var(--text-muted)}
       overflow: hidden;
       display: grid;
       place-items: center;
-      background: linear-gradient(145deg, rgba(94, 92, 230, 0.75), rgba(10, 132, 255, 0.65));
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+      background: linear-gradient(145deg, rgba(94, 92, 230, 0.78), rgba(10, 132, 255, 0.68));
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 0 0 rgba(var(--ac), 0.35);
       font-size: clamp(4.5rem, 22vw, 7rem);
       font-weight: 700;
       color: #ffffff;
+      transform: scale(0.88);
+      transition: transform 420ms cubic-bezier(0.34, 1.42, 0.64, 1),
+                  box-shadow 420ms ease;
+      will-change: transform;
+    }
+    .pfp-lightbox.open .pfp-lightbox-ring {
+      transform: scale(1);
+      animation: pfpRingPulse 2.8s ease-in-out 360ms infinite alternate;
+    }
+    @keyframes pfpRingPulse {
+      0%   { box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 0 0 rgba(var(--ac), 0.22); }
+      100% { box-shadow: 0 32px 84px rgba(0, 0, 0, 0.78), 0 0 36px 4px rgba(var(--ac), 0.34); }
     }
     .pfp-lightbox-ring img {
       width: 100%;
@@ -5095,22 +5227,51 @@ body .presence-pill.is-offline{color:var(--text-muted)}
       display: block;
     }
     .pfp-lightbox-name {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: #f5f5f7;
       letter-spacing: -0.02em;
       text-align: center;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 70ms,
+                  opacity 260ms ease 70ms;
+    }
+    .pfp-lightbox.open .pfp-lightbox-name {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
     .pfp-lightbox-close {
-      padding: 8px 20px;
+      padding: 9px 24px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
-      border: 0.5px solid rgba(255, 255, 255, 0.24);
+      border: 0.5px solid rgba(255, 255, 255, 0.28);
       color: #ffffff;
       font-size: 0.86rem;
       font-weight: 600;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 110ms,
+                  opacity 260ms ease 110ms,
+                  background-color 180ms ease;
+    }
+    .pfp-lightbox.open .pfp-lightbox-close {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .pfp-lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .pfp-lightbox-close:active {
+      transform: scale(0.92);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pfp-lightbox, .pfp-lightbox-card, .pfp-lightbox-ring, .pfp-lightbox-name, .pfp-lightbox-close, .theme-segment-pill {
+        transition: none !important;
+        animation: none !important;
+      }
     }
   </style>
 </head>
@@ -5614,6 +5775,19 @@ body .presence-pill.is-offline{color:var(--text-muted)}
               <button class="switch-btn" id="setHapticToggle" role="switch" aria-checked="true" type="button" aria-label="Toggle Haptic Feedback">
                 <span class="toggle-track" style="display:block;"></span>
               </button>
+            </div>
+
+            <div class="setting-row theme-setting-row">
+              <div class="setting-info">
+                <h4>Appearance</h4>
+                <p id="setThemeHint">Switch between System Default, Light, or Dark mode</p>
+              </div>
+              <div class="theme-segment" id="themeSegment" role="radiogroup" aria-label="Appearance theme">
+                <span class="theme-segment-pill" aria-hidden="true"></span>
+                <button class="theme-seg-btn active" type="button" role="radio" aria-checked="true" data-theme-opt="system">System</button>
+                <button class="theme-seg-btn" type="button" role="radio" aria-checked="false" data-theme-opt="light">Light</button>
+                <button class="theme-seg-btn" type="button" role="radio" aria-checked="false" data-theme-opt="dark">Dark</button>
+              </div>
             </div>
           </div>
 
@@ -10057,6 +10231,81 @@ body .presence-pill.is-offline{color:var(--text-muted)}
          16. EVENT BINDINGS (SINGLE INIT, ZERO DUPLICATE LISTENERS)
          ===================================================================== */
       function bindEvents() {
+
+        // Theme Mode Manager (System Default / Light / Dark)
+        const THEME_PREF_KEY = 'sct_theme_pref_v1';
+        const THEME_ORDER = ['system', 'light', 'dark'];
+
+        function getSavedThemeMode() {
+          try {
+            const v = window.localStorage.getItem(THEME_PREF_KEY);
+            return THEME_ORDER.includes(v) ? v : 'system';
+          } catch (e) {
+            return 'system';
+          }
+        }
+
+        function updateThemeMetaColor(mode) {
+          const isLight = mode === 'light' ||
+            (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+          const meta = document.getElementById('metaThemeColor');
+          if (meta) meta.setAttribute('content', isLight ? '#f2f2f7' : '#000000');
+        }
+
+        function renderThemeSegmentUI(mode) {
+          const seg = document.getElementById('themeSegment');
+          if (!seg) return;
+          const idx = Math.max(0, THEME_ORDER.indexOf(mode));
+          seg.style.setProperty('--theme-idx', String(idx));
+          seg.querySelectorAll('[data-theme-opt]').forEach(function (btn) {
+            const active = btn.getAttribute('data-theme-opt') === mode;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-checked', String(active));
+          });
+        }
+
+        function applyThemeMode(mode, animate) {
+          const validMode = THEME_ORDER.includes(mode) ? mode : 'system';
+          if (animate) {
+            document.documentElement.classList.add('theme-transitioning');
+            setTimeout(function () {
+              document.documentElement.classList.remove('theme-transitioning');
+            }, 360);
+          }
+          document.documentElement.setAttribute('data-theme', validMode);
+          try { window.localStorage.setItem(THEME_PREF_KEY, validMode); } catch (e) {}
+          updateThemeMetaColor(validMode);
+          renderThemeSegmentUI(validMode);
+        }
+
+        // Apply saved theme immediately on bind
+        applyThemeMode(getSavedThemeMode(), false);
+
+        const themeSegEl = document.getElementById('themeSegment');
+        if (themeSegEl) {
+          themeSegEl.addEventListener('click', function (e) {
+            const btn = e.target.closest('[data-theme-opt]');
+            if (!btn) return;
+            const mode = btn.getAttribute('data-theme-opt');
+            applyThemeMode(mode, true);
+            if (typeof haptic === 'function') haptic('toggle');
+            const labels = { system: 'System Default', light: 'Light Mode', dark: 'Dark Mode' };
+            showToast('Theme: ' + (labels[mode] || mode), 'info');
+          });
+        }
+
+        if (window.matchMedia) {
+          const mqLight = window.matchMedia('(prefers-color-scheme: light)');
+          const onSystemThemeChange = function () {
+            if (getSavedThemeMode() === 'system') updateThemeMetaColor('system');
+          };
+          if (typeof mqLight.addEventListener === 'function') {
+            mqLight.addEventListener('change', onSystemThemeChange);
+          } else if (typeof mqLight.addListener === 'function') {
+            mqLight.addListener(onSystemThemeChange);
+          }
+        }
+
         // PFP Lightbox (Peoples tab: click any person or avatar to enlarge photo)
         function openPfpLightbox(uid, name, isMe) {
           const modal = document.getElementById('pfpLightbox');
