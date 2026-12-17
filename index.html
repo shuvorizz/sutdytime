@@ -5139,6 +5139,68 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       color: var(--text-primary);
     }
 
+
+    /* ===== Google Account Link / Connected Pill (Account & Cloud Sync) ===== */
+    .google-link-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-google-connect {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      background: rgba(var(--w), 0.1);
+      border: 0.5px solid var(--glass-edge);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(var(--hl), var(--spec)), 0 3px 10px rgba(0, 0, 0, 0.12);
+      transition: transform 200ms var(--spring-bounce), background-color 200ms ease, opacity 200ms ease;
+    }
+    .btn-google-connect:hover:not(:disabled) {
+      background: rgba(var(--w), 0.16);
+    }
+    .btn-google-connect:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+    .btn-google-connect:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .google-connected-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      background: rgba(48, 209, 88, 0.14);
+      border: 0.5px solid rgba(48, 209, 88, 0.36);
+      color: #63e686;
+      font-size: 0.82rem;
+      font-weight: 600;
+      user-select: none;
+    }
+    html[data-theme="light"] .google-connected-pill {
+      background: rgba(52, 199, 89, 0.14);
+      border-color: rgba(36, 138, 61, 0.34);
+      color: #1b7a36;
+    }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]) .google-connected-pill {
+        background: rgba(52, 199, 89, 0.14);
+        border-color: rgba(36, 138, 61, 0.34);
+        color: #1b7a36;
+      }
+    }
+
     /* ===== PFP Lightbox (Fluid Spring Open & Close Animation) ===== */
     .people-row {
       cursor: pointer;
@@ -5831,6 +5893,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                   <button class="btn btn-primary btn-sm" id="btnCloudSyncNow" type="button">Sync Now</button>
                   <button class="btn btn-secondary btn-sm" id="btnOpenChangeName" type="button">Change Name</button>
                   <button class="btn btn-secondary btn-sm" id="btnCloudLogout" type="button" style="color:#fca5a5;">Logout</button>
+                </div>
+                <div class="google-link-row" id="googleLinkRow">
+                  <button class="btn-google-connect" id="btnConnectGoogle" type="button" style="display:none;">
+                    <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    <span id="btnConnectGoogleLabel">Connect to Google</span>
+                  </button>
+                  <span class="google-connected-pill" id="googleConnectedBadge" style="display:none;">
+                    <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    <span>Connected</span>
+                  </span>
                 </div>
                 <div id="changeNameBox" style="display:none;margin-top:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);">
                   <label for="changeNameInput" style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px;">Display Name (Leaderboard &amp; Peoples)</label>
@@ -6673,6 +6745,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           displayName: null,
           photoData: '',
           googlePhotoURL: '',
+          googleLinked: false,
           currentStreakDays: 0,
           lastPublishedStreak: null,
           createdAtMs: null,
@@ -8645,6 +8718,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           state.cloud.displayName = null;
           state.cloud.photoData = '';
           state.cloud.googlePhotoURL = '';
+          state.cloud.googleLinked = false;
           state.cloud.currentStreakDays = 0;
           state.cloud.lastPublishedStreak = null;
           state.cloud.createdAtMs = null;
@@ -8696,6 +8770,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         state.cloud.email = user.email || 'Signed-in user';
         state.cloud.displayName = user.displayName || '';
         state.cloud.googlePhotoURL = (typeof user.photoURL === 'string' && user.photoURL.startsWith('https://')) ? user.photoURL : '';
+        state.cloud.googleLinked = Array.isArray(user.providerData) && user.providerData.some(function (p) { return p && p.providerId === 'google.com'; });
         state.cloud.photoData = '';
         state.cloud.createdAtMs = Number.isFinite(parsedCreatedAt) ? Math.round(parsedCreatedAt) : Date.now();
         state.cloud.sessionsHydrated = false;
@@ -9100,6 +9175,18 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           heroBadge.className = 'badge';
           heroBadge.textContent = 'Guest (Local)';
         }
+        const btnConnectGoogle = document.getElementById('btnConnectGoogle');
+        const googleConnectedBadge = document.getElementById('googleConnectedBadge');
+        if (btnConnectGoogle && googleConnectedBadge) {
+          if (state.cloud.uid) {
+            const linked = Boolean(state.cloud.googleLinked);
+            btnConnectGoogle.style.display = linked ? 'none' : 'inline-flex';
+            googleConnectedBadge.style.display = linked ? 'inline-flex' : 'none';
+          } else {
+            btnConnectGoogle.style.display = 'none';
+            googleConnectedBadge.style.display = 'none';
+          }
+        }
         if (typeof renderProfileAvatars === 'function') renderProfileAvatars();
       }
 
@@ -9283,6 +9370,64 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           }
         } finally {
           setBusy(false);
+        }
+      }
+
+
+      async function handleConnectGoogleAccount() {
+        if (!fbAuth || !fbAuth.currentUser || !state.cloud.uid) {
+          showToast('Please sign in first.', 'error');
+          return;
+        }
+        if (state.cloud.googleLinked) {
+          showToast('Google account is already connected.', 'info');
+          return;
+        }
+        if (!navigator.onLine) {
+          showToast('Connect to the internet to link Google.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('btnConnectGoogle');
+        const lbl = document.getElementById('btnConnectGoogleLabel');
+        if (btn) btn.disabled = true;
+        if (lbl) lbl.textContent = 'Connecting...';
+
+        const provider = new window.firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        try {
+          const res = await fbAuth.currentUser.linkWithPopup(provider);
+          const u = (res && res.user) || fbAuth.currentUser;
+          state.cloud.googleLinked = true;
+          if (u && typeof u.photoURL === 'string' && u.photoURL.startsWith('https://')) {
+            state.cloud.googlePhotoURL = u.photoURL;
+          }
+          renderCloudUI();
+          if (typeof haptic === 'function') haptic('success');
+          showToast('Google account connected!', 'success');
+        } catch (err) {
+          const code = err && err.code ? err.code : '';
+          if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+            // User closed popup
+          } else if (code === 'auth/provider-already-linked') {
+            state.cloud.googleLinked = true;
+            renderCloudUI();
+            showToast('Google account is already connected.', 'info');
+          } else if (code === 'auth/credential-already-in-use' || code === 'auth/email-already-in-use') {
+            showToast('This Google account is already linked to another account.', 'error');
+          } else if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+            try {
+              await fbAuth.currentUser.linkWithRedirect(provider);
+              return;
+            } catch (err2) {
+              showToast(friendlyAuthError(err2), 'error');
+            }
+          } else {
+            showToast(friendlyAuthError(err), 'error');
+          }
+        } finally {
+          if (btn) btn.disabled = false;
+          if (lbl) lbl.textContent = 'Connect to Google';
         }
       }
 
@@ -10231,6 +10376,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
          16. EVENT BINDINGS (SINGLE INIT, ZERO DUPLICATE LISTENERS)
          ===================================================================== */
       function bindEvents() {
+
+        const connectGoogleBtn = document.getElementById('btnConnectGoogle');
+        if (connectGoogleBtn) {
+          connectGoogleBtn.addEventListener('click', handleConnectGoogleAccount);
+        }
 
         // Theme Mode Manager (System Default / Light / Dark)
         const THEME_PREF_KEY = 'sct_theme_pref_v1';
