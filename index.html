@@ -3628,10 +3628,6 @@
       line-height: 1.3;
     }
 
-    .people-last-sep {
-      opacity: 0.6;
-    }
-
     .people-last-time {
       color: var(--text-secondary);
       font-weight: 500;
@@ -5787,6 +5783,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                   Today's Sessions
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;">
+                  <button class="btn btn-secondary btn-sm" id="btnHomeAddSession" type="button">+ Add</button>
                   <button class="link-btn" id="btnViewAllSessions" type="button">View All &rarr;</button>
                 </div>
               </div>
@@ -5821,7 +5818,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <div class="cal-grid" id="fullCalGrid"></div>
 
           <div class="cal-footer">
-            <span>Click any day to inspect or edit sessions</span>
+            <span>Click any day to inspect, edit, or add sessions</span>
             <div class="cal-legend">
               <span class="legend-item"><span class="legend-dot" style="background:rgba(109,40,217,0.45)"></span>&lt;1h</span>
               <span class="legend-item"><span class="legend-dot" style="background:rgba(124,58,237,0.65)"></span>1-2h</span>
@@ -5905,6 +5902,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               All Study Sessions
             </div>
+            <button class="btn btn-primary btn-sm" id="btnAddMissedSession" type="button">+ Add Missed Session</button>
           </div>
 
           <div class="filter-bar">
@@ -6259,16 +6257,17 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <div class="session-list" id="dayDetailList"></div>
       </div>
       <div class="modal-actions">
+        <button class="btn btn-primary btn-sm" id="btnDayDetailAdd" type="button">+ Add Session for This Day</button>
         <button class="btn btn-secondary btn-sm" data-close-modal="dayDetailModal" type="button">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: EDIT SESSION MODAL -->
+  <!-- MODAL 3: ADD / EDIT SESSION MODAL -->
   <div class="modal-backdrop" id="sessionEditorModal" role="dialog" aria-modal="true" aria-labelledby="sessionEditorTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="sessionEditorTitle">Edit Study Session</div>
+        <div class="modal-title" id="sessionEditorTitle">Add Study Session</div>
         <button class="row-icon-btn" data-close-modal="sessionEditorModal" type="button" aria-label="Close">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -8241,7 +8240,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const container = document.getElementById('homeTodaySessions');
 
         if (list.length === 0) {
-          container.innerHTML = '<div class="empty-state"><p>No completed sessions recorded today yet.</p></div>';
+          container.innerHTML = '<div class="empty-state"><p>No completed sessions recorded today yet.</p><button class="btn btn-secondary btn-sm" id="btnEmptyAddToday" type="button">+ Add Missed Session</button></div>';
           return;
         }
         container.innerHTML = list.slice(0, 6).map(function (s) {
@@ -8260,7 +8259,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         if (filtered.length === 0) {
           container.innerHTML = '<div class="empty-state"><p>' +
-            (filterDate ? 'No sessions found on ' + formatReadableDate(filterDate) + '.' : 'No study sessions recorded yet. Start the timer to record a session.') +
+            (filterDate ? 'No sessions found on ' + formatReadableDate(filterDate) + '.' : 'No study sessions recorded yet. Start the timer or add a missed session.') +
             '</p></div>';
           return;
         }
@@ -8337,11 +8336,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         openModal('dayDetailModal');
       }
 
-      function openSessionEditor(sessionId) {
-        if (!sessionId) return;
-        const s = state.sessions.find(function (item) { return item.id === sessionId; });
-        if (!s) return;
-
+      function openSessionEditor(sessionId, defaultDateKey) {
         const errEl = document.getElementById('sessionFormError');
         errEl.textContent = '';
         errEl.classList.remove('visible');
@@ -8353,20 +8348,34 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const crossCheck = document.getElementById('editCrossMidnight');
         const noteInput = document.getElementById('editNote');
 
-        document.getElementById('sessionEditorTitle').textContent = 'Edit Study Session';
-        idInput.value = s.id;
-        dateInput.value = s.dateKey;
-        startInput.value = formatTime24Input(s.startMs);
-        // Handle 24:00 end time gracefully
-        const endDateKey = getLocalDateKey(s.endMs);
-        if (endDateKey !== s.dateKey && s.endMs === getNextLocalMidnightMs(s.startMs)) {
-          endInput.value = '00:00';
-          crossCheck.checked = true;
+        if (sessionId) {
+          const s = state.sessions.find(function (item) { return item.id === sessionId; });
+          if (!s) return;
+          document.getElementById('sessionEditorTitle').textContent = 'Edit Study Session';
+          idInput.value = s.id;
+          dateInput.value = s.dateKey;
+          startInput.value = formatTime24Input(s.startMs);
+          // Handle 24:00 end time gracefully
+          const endDateKey = getLocalDateKey(s.endMs);
+          if (endDateKey !== s.dateKey && s.endMs === getNextLocalMidnightMs(s.startMs)) {
+            endInput.value = '00:00';
+            crossCheck.checked = true;
+          } else {
+            endInput.value = formatTime24Input(s.endMs);
+            crossCheck.checked = endDateKey !== s.dateKey;
+          }
+          noteInput.value = s.note || '';
         } else {
-          endInput.value = formatTime24Input(s.endMs);
-          crossCheck.checked = endDateKey !== s.dateKey;
+          document.getElementById('sessionEditorTitle').textContent = 'Add Missed Session';
+          idInput.value = '';
+          dateInput.value = defaultDateKey || getLocalDateKey(Date.now());
+          const now = new Date();
+          const oneHrAgo = new Date(now.getTime() - 60 * 60 * 1000);
+          startInput.value = formatTime24Input(oneHrAgo.getTime());
+          endInput.value = formatTime24Input(now.getTime());
+          crossCheck.checked = false;
+          noteInput.value = '';
         }
-        noteInput.value = s.note || '';
 
         updateEditorDurationPreview();
         openModal('sessionEditorModal');
@@ -8419,10 +8428,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         errEl.classList.remove('visible');
 
         const editId = document.getElementById('editSessionId').value.trim();
-        if (!editId || !state.sessions.some(function (s) { return s.id === editId; })) {
-          showErr('Adding manual sessions is disabled. Use the timer to record study sessions.');
-          return;
-        }
         const note = document.getElementById('editNote').value.trim().slice(0, 80);
         const ts = computeEditorTimestamps();
 
@@ -8452,15 +8457,20 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return;
         }
 
-        // Remove original and insert updated segment(s)
-        state.sessions = state.sessions.filter(function (s) { return s.id !== editId; });
-        if (newSegments.length === 1) {
-          newSegments[0].id = editId;
+        if (editId) {
+          // Remove original and insert updated segment(s)
+          state.sessions = state.sessions.filter(function (s) { return s.id !== editId; });
+          if (newSegments.length === 1) {
+            newSegments[0].id = editId;
+          } else {
+            queueSessionDelete(editId);
+          }
+          state.sessions.push.apply(state.sessions, newSegments);
+          showToast('Session updated.', 'success');
         } else {
-          queueSessionDelete(editId);
+          state.sessions.push.apply(state.sessions, newSegments);
+          showToast(newSegments.length > 1 ? 'Session added and split across midnight.' : 'Session added.', 'success');
         }
-        state.sessions.push.apply(state.sessions, newSegments);
-        showToast('Session updated.', 'success');
 
         persistSessions();
         queueSessionUpserts(newSegments);
@@ -10965,8 +10975,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const statusLabel = u.isOnline
             ? 'Studying now'
             : (lastStudied && lastStudied.text
-              ? 'Not studying <span class="people-last-sep" aria-hidden="true">&bull;</span> <span class="people-last-time" title="' + escapeHtml(lastStudied.title) + '">' + escapeHtml(lastStudied.text) + '</span>'
-              : 'Not studying');
+              ? '<span class="people-last-time" title="' + escapeHtml(lastStudied.title) + '">' + escapeHtml(lastStudied.text) + '</span>'
+              : '');
           const owlBadge = u.isNightOwl
             ? '<span class="night-owl-badge" title="Studying between 12:00 AM and 6:00 AM IST">&#129417; Night Owl</span>'
             : '';
@@ -10987,7 +10997,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                   '<div class="people-name">' + escapeHtml(u.name) + youTag + '</div>' +
                   (u.streakDays > 0 ? '<span class="people-streak-badge" title="' + u.streakDays + (u.streakDays === 1 ? ' day' : ' days') + ' study streak">&#128293; ' + u.streakDays + '</span>' : '') +
                 '</div>' +
-                '<div class="people-sub">' + statusLabel + '</div>' +
+                (statusLabel ? '<div class="people-sub">' + statusLabel + '</div>' : '') +
               '</div>' +
             '</div>' +
             '<div class="people-badges">' + owlBadge + presPill + '</div>' +
@@ -11341,7 +11351,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           showToast('Daily study goal saved.', 'success');
         });
 
-        // Session Editor Form (edit existing sessions only)
+        // Add Session Buttons
+        document.getElementById('btnHomeAddSession').addEventListener('click', function () {
+          openSessionEditor(null, getLocalDateKey(Date.now()));
+        });
+        document.getElementById('btnAddMissedSession').addEventListener('click', function () {
+          const filterVal = document.getElementById('sessionFilterDate').value;
+          openSessionEditor(null, filterVal || getLocalDateKey(Date.now()));
+        });
+        document.getElementById('btnDayDetailAdd').addEventListener('click', function () {
+          openSessionEditor(null, state.selectedDayKey || getLocalDateKey(Date.now()));
+        });
+
+        // Session Editor Form
         ['editDate', 'editStartTime', 'editEndTime', 'editCrossMidnight'].forEach(function (id) {
           document.getElementById(id).addEventListener('change', updateEditorDurationPreview);
           document.getElementById(id).addEventListener('input', updateEditorDurationPreview);
@@ -11670,6 +11692,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             return;
           }
 
+          if (e.target.id === 'btnEmptyAddToday') {
+            openSessionEditor(null, getLocalDateKey(Date.now()));
+            return;
+          }
+
           const dayBtn = e.target.closest('[data-open-day]');
           if (dayBtn) {
             openDayDetailModal(dayBtn.getAttribute('data-open-day'));
@@ -11678,7 +11705,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           const editBtn = e.target.closest('[data-edit-session]');
           if (editBtn) {
-            openSessionEditor(editBtn.getAttribute('data-edit-session'));
+            openSessionEditor(editBtn.getAttribute('data-edit-session'), null);
             return;
           }
 
