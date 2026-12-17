@@ -5335,6 +5335,60 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         animation: none !important;
       }
     }
+
+    /* ===== iOS Shared-Element FLIP Morph & Expand System (60-120fps GPU) ===== */
+    .ios-morph-ghost {
+      position: fixed;
+      inset: 0;
+      z-index: 145;
+      pointer-events: none;
+      will-change: clip-path, opacity, transform;
+      background: var(--bg-base);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.45);
+    }
+
+    .view-section.is-morph-entering {
+      animation: iosViewContentFade 420ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+      will-change: transform, opacity;
+    }
+
+    @keyframes iosViewContentFade {
+      0%   { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.975); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Disable default keyframe when FLIP engine drives modal open/close */
+    .modal-backdrop.is-flip-animating {
+      animation: none !important;
+      transition: opacity 380ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .modal-backdrop.is-flip-animating .modal-card,
+    .modal-backdrop.is-flip-animating .auth-shell {
+      animation: none !important;
+      will-change: transform, opacity, border-radius;
+      transform-origin: center center;
+    }
+    .modal-backdrop.is-flip-closing {
+      pointer-events: none;
+    }
+
+    /* PFP Lightbox FLIP override */
+    .pfp-lightbox.is-flip-animating .pfp-lightbox-ring {
+      animation: none !important;
+      will-change: transform, opacity;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ios-morph-ghost { display: none !important; }
+      .view-section.is-morph-entering { animation: none !important; }
+      .modal-backdrop.is-flip-animating,
+      .modal-backdrop.is-flip-animating .modal-card,
+      .modal-backdrop.is-flip-animating .auth-shell {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -5953,7 +6007,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             </div>
           </div>
         </div>
-      </section>
 
       <footer class="creator-credit" aria-label="Creator credit">
         <span>Made by <span class="creator-name">Shuv</span></span>
@@ -5963,6 +6016,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
       </footer>
+      </section>
     </main>
 
     <!-- Mobile Bottom Navigation (iOS Liquid Glass Floating Pill) -->
@@ -8366,14 +8420,208 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       /* =====================================================================
          13. MODALS, TOASTS & NAVIGATION HELPERS
          ===================================================================== */
-      function openModal(id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('open');
+      /* =====================================================================
+         13A. iOS SHARED-ELEMENT FLIP MORPH & EXPAND ENGINE
+         ===================================================================== */
+      const MORPH_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+      const MORPH_DURATION_MS = 420;
+      const modalMorphOrigins = Object.create(null);
+      let lastMorphTriggerEl = null;
+      let lastMorphTriggerTs = 0;
+
+      function prefersReducedMotion() {
+        return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      }
+
+      function captureMorphTrigger(target) {
+        if (!target || typeof target.closest !== 'function') return;
+        const el = target.closest(
+          '.people-avatar, .people-row, .mini-stat-card, .streak-card, .streak-pill, ' +
+          '.cal-cell, .week-bar-col, .session-row, .goal-pill-btn, .header-profile-btn, ' +
+          '.sidebar-profile-btn, .nav-btn, .bottom-nav-btn, .row-icon-btn, .btn, button'
+        );
+        if (el) {
+          lastMorphTriggerEl = el;
+          lastMorphTriggerTs = Date.now();
+        }
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        captureMorphTrigger(e.target);
+      }, true);
+      document.addEventListener('click', function (e) {
+        if (Date.now() - lastMorphTriggerTs > 150) captureMorphTrigger(e.target);
+      }, true);
+
+      function getRecentTriggerEl(explicitEl) {
+        if (explicitEl && typeof explicitEl.getBoundingClientRect === 'function') return explicitEl;
+        if (lastMorphTriggerEl && (Date.now() - lastMorphTriggerTs) < 650 && document.body.contains(lastMorphTriggerEl)) {
+          return lastMorphTriggerEl;
+        }
+        return null;
+      }
+
+      function getLiveRect(el, fallbackRect) {
+        if (el && document.body.contains(el)) {
+          const r = el.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) return r;
+        }
+        return fallbackRect || null;
+      }
+
+      function runFullScreenViewMorph(triggerEl) {
+        if (prefersReducedMotion() || !triggerEl) return;
+        const rect = triggerEl.getBoundingClientRect();
+        if (!rect || rect.width <= 0 || rect.height <= 0) return;
+
+        const vw = Math.max(window.innerWidth, 1);
+        const vh = Math.max(window.innerHeight, 1);
+        const cs = window.getComputedStyle(triggerEl);
+        const radius = cs.borderRadius && cs.borderRadius !== '0px' ? cs.borderRadius : '18px';
+        const bg = (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent')
+          ? cs.backgroundColor
+          : '';
+
+        const ghost = document.createElement('div');
+        ghost.className = 'ios-morph-ghost';
+        if (bg) ghost.style.backgroundColor = bg;
+
+        const top = Math.max(0, rect.top);
+        const right = Math.max(0, vw - rect.right);
+        const bottom = Math.max(0, vh - rect.bottom);
+        const left = Math.max(0, rect.left);
+
+        ghost.style.clipPath = 'inset(' + top + 'px ' + right + 'px ' + bottom + 'px ' + left + 'px round ' + radius + ')';
+        ghost.style.opacity = '0.92';
+        document.body.appendChild(ghost);
+
+        // Force frame commit then morph to full screen (100vw x 100vh, border-radius: 0)
+        void ghost.offsetWidth;
+        requestAnimationFrame(function () {
+          ghost.style.transition =
+            'clip-path ' + MORPH_DURATION_MS + 'ms ' + MORPH_EASE + ', ' +
+            'opacity ' + Math.round(MORPH_DURATION_MS * 0.85) + 'ms ' + MORPH_EASE;
+          ghost.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
+          ghost.style.opacity = '0';
+        });
+
+        setTimeout(function () {
+          if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        }, MORPH_DURATION_MS + 60);
+      }
+
+      function openModal(id, explicitTrigger) {
+        const backdrop = document.getElementById(id);
+        if (!backdrop) return;
+        const card = backdrop.querySelector('.modal-card, .auth-shell');
+        const triggerEl = getRecentTriggerEl(explicitTrigger);
+
+        backdrop.classList.remove('is-flip-closing');
+        backdrop.classList.add('open');
+
+        if (!card || !triggerEl || prefersReducedMotion()) {
+          backdrop.classList.remove('is-flip-animating');
+          return;
+        }
+
+        const triggerRect = triggerEl.getBoundingClientRect();
+        if (!triggerRect || triggerRect.width <= 0 || triggerRect.height <= 0) return;
+
+        const triggerCS = window.getComputedStyle(triggerEl);
+        const targetCS = window.getComputedStyle(card);
+        const targetRect = card.getBoundingClientRect();
+        if (!targetRect || targetRect.width <= 0 || targetRect.height <= 0) return;
+
+        modalMorphOrigins[id] = {
+          el: triggerEl,
+          rect: triggerRect,
+          radius: triggerCS.borderRadius || '18px',
+          targetRadius: targetCS.borderRadius || '26px'
+        };
+
+        const dx = (triggerRect.left + triggerRect.width / 2) - (targetRect.left + targetRect.width / 2);
+        const dy = (triggerRect.top + triggerRect.height / 2) - (targetRect.top + targetRect.height / 2);
+        const sx = Math.max(0.14, Math.min(1.4, triggerRect.width / targetRect.width));
+        const sy = Math.max(0.14, Math.min(1.4, triggerRect.height / targetRect.height));
+
+        backdrop.classList.add('is-flip-animating');
+        backdrop.style.opacity = '0';
+        card.style.transition = 'none';
+        card.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0) scale(' + sx.toFixed(4) + ', ' + sy.toFixed(4) + ')';
+        card.style.opacity = '0.25';
+        card.style.borderRadius = modalMorphOrigins[id].radius;
+
+        void card.offsetWidth;
+        requestAnimationFrame(function () {
+          backdrop.style.opacity = '1';
+          card.style.transition =
+            'transform ' + MORPH_DURATION_MS + 'ms ' + MORPH_EASE + ', ' +
+            'opacity ' + Math.round(MORPH_DURATION_MS * 0.65) + 'ms ' + MORPH_EASE + ', ' +
+            'border-radius ' + MORPH_DURATION_MS + 'ms ' + MORPH_EASE;
+          card.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+          card.style.opacity = '1';
+          card.style.borderRadius = modalMorphOrigins[id].targetRadius;
+        });
+
+        setTimeout(function () {
+          if (!backdrop.classList.contains('is-flip-closing')) {
+            card.style.transition = '';
+            card.style.transform = '';
+            card.style.opacity = '';
+            card.style.borderRadius = '';
+            backdrop.style.opacity = '';
+            backdrop.classList.remove('is-flip-animating');
+          }
+        }, MORPH_DURATION_MS + 40);
       }
 
       function closeModal(id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('open');
+        const backdrop = document.getElementById(id);
+        if (!backdrop || !backdrop.classList.contains('open')) return;
+        const card = backdrop.querySelector('.modal-card, .auth-shell');
+        const origin = modalMorphOrigins[id];
+
+        if (!card || !origin || prefersReducedMotion()) {
+          backdrop.classList.remove('open', 'is-flip-animating', 'is-flip-closing');
+          delete modalMorphOrigins[id];
+          return;
+        }
+
+        const backRect = getLiveRect(origin.el, origin.rect);
+        const curRect = card.getBoundingClientRect();
+        if (!backRect || !curRect || curRect.width <= 0 || curRect.height <= 0) {
+          backdrop.classList.remove('open', 'is-flip-animating', 'is-flip-closing');
+          delete modalMorphOrigins[id];
+          return;
+        }
+
+        const dx = (backRect.left + backRect.width / 2) - (curRect.left + curRect.width / 2);
+        const dy = (backRect.top + backRect.height / 2) - (curRect.top + curRect.height / 2);
+        const sx = Math.max(0.14, Math.min(1.4, backRect.width / curRect.width));
+        const sy = Math.max(0.14, Math.min(1.4, backRect.height / curRect.height));
+
+        backdrop.classList.add('is-flip-animating', 'is-flip-closing');
+        card.style.transition =
+          'transform ' + (MORPH_DURATION_MS - 30) + 'ms ' + MORPH_EASE + ', ' +
+          'opacity ' + Math.round((MORPH_DURATION_MS - 30) * 0.78) + 'ms ' + MORPH_EASE + ', ' +
+          'border-radius ' + (MORPH_DURATION_MS - 30) + 'ms ' + MORPH_EASE;
+
+        requestAnimationFrame(function () {
+          backdrop.style.opacity = '0';
+          card.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0) scale(' + sx.toFixed(4) + ', ' + sy.toFixed(4) + ')';
+          card.style.opacity = '0';
+          card.style.borderRadius = origin.radius;
+        });
+
+        setTimeout(function () {
+          backdrop.classList.remove('open', 'is-flip-animating', 'is-flip-closing');
+          backdrop.style.opacity = '';
+          card.style.transition = '';
+          card.style.transform = '';
+          card.style.opacity = '';
+          card.style.borderRadius = '';
+          delete modalMorphOrigins[id];
+        }, MORPH_DURATION_MS);
       }
 
       function openConfirmModal(opts) {
@@ -8436,18 +8684,26 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
       const TAB_ORDER = ['home', 'peoples', 'leaderboard', 'calendar', 'settings'];
 
-      function switchView(viewName) {
-        const prevIdx = Math.max(0, TAB_ORDER.indexOf(state.activeView));
+      function switchView(viewName, explicitTrigger) {
+        const prevView = state.activeView;
+        const prevIdx = Math.max(0, TAB_ORDER.indexOf(prevView));
         const nextIdx = Math.max(0, TAB_ORDER.indexOf(viewName));
         const dirClass = nextIdx > prevIdx ? 'dir-right' : (nextIdx < prevIdx ? 'dir-left' : '');
+        const triggerEl = prevView !== viewName ? getRecentTriggerEl(explicitTrigger) : null;
+        if (triggerEl) runFullScreenViewMorph(triggerEl);
+
         state.activeView = viewName;
         document.querySelectorAll('.view-section').forEach(function (sec) {
           const isActive = sec.id === 'view-' + viewName;
-          sec.classList.remove('dir-right', 'dir-left');
+          sec.classList.remove('dir-right', 'dir-left', 'is-morph-entering');
           sec.classList.toggle('active', isActive);
-          if (isActive && dirClass) {
+          if (isActive) {
             void sec.offsetWidth;
-            sec.classList.add(dirClass);
+            if (triggerEl && !prefersReducedMotion()) {
+              sec.classList.add('is-morph-entering');
+            } else if (dirClass) {
+              sec.classList.add(dirClass);
+            }
           }
         });
         document.querySelectorAll('[data-view]').forEach(function (btn) {
@@ -10457,7 +10713,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
 
         // PFP Lightbox (Peoples tab: click any person or avatar to enlarge photo)
-        function openPfpLightbox(uid, name, isMe) {
+        let pfpMorphOrigin = null;
+
+        function openPfpLightbox(uid, name, isMe, triggerAvatarEl) {
           const modal = document.getElementById('pfpLightbox');
           const media = document.getElementById('pfpLightboxMedia');
           const nameEl = document.getElementById('pfpLightboxName');
@@ -10472,11 +10730,60 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           nameEl.textContent = name || 'Scholar';
           modal.classList.add('open');
           if (typeof haptic === 'function') haptic('select');
+
+          const srcEl = triggerAvatarEl || getRecentTriggerEl();
+          if (srcEl && !prefersReducedMotion()) {
+            const srcRect = srcEl.getBoundingClientRect();
+            const dstRect = media.getBoundingClientRect();
+            if (srcRect.width > 0 && dstRect.width > 0) {
+              pfpMorphOrigin = { el: srcEl, rect: srcRect };
+              const dx = (srcRect.left + srcRect.width / 2) - (dstRect.left + dstRect.width / 2);
+              const dy = (srcRect.top + srcRect.height / 2) - (dstRect.top + dstRect.height / 2);
+              const sc = Math.max(0.12, srcRect.width / dstRect.width);
+              modal.classList.add('is-flip-animating');
+              media.style.transition = 'none';
+              media.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0) scale(' + sc.toFixed(4) + ')';
+              void media.offsetWidth;
+              requestAnimationFrame(function () {
+                media.style.transition = 'transform ' + MORPH_DURATION_MS + 'ms ' + MORPH_EASE;
+                media.style.transform = 'translate3d(0, 0, 0) scale(1)';
+              });
+              setTimeout(function () {
+                media.style.transition = '';
+                media.style.transform = '';
+                modal.classList.remove('is-flip-animating');
+              }, MORPH_DURATION_MS + 40);
+            }
+          }
         }
 
         function closePfpLightbox() {
           const modal = document.getElementById('pfpLightbox');
-          if (modal) modal.classList.remove('open');
+          const media = document.getElementById('pfpLightboxMedia');
+          if (!modal || !modal.classList.contains('open')) return;
+
+          if (media && pfpMorphOrigin && !prefersReducedMotion()) {
+            const backRect = getLiveRect(pfpMorphOrigin.el, pfpMorphOrigin.rect);
+            const curRect = media.getBoundingClientRect();
+            if (backRect && curRect.width > 0) {
+              const dx = (backRect.left + backRect.width / 2) - (curRect.left + curRect.width / 2);
+              const dy = (backRect.top + backRect.height / 2) - (curRect.top + curRect.height / 2);
+              const sc = Math.max(0.12, backRect.width / curRect.width);
+              modal.classList.add('is-flip-animating');
+              media.style.transition = 'transform ' + (MORPH_DURATION_MS - 40) + 'ms ' + MORPH_EASE;
+              media.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0) scale(' + sc.toFixed(4) + ')';
+              modal.classList.remove('open');
+              setTimeout(function () {
+                media.style.transition = '';
+                media.style.transform = '';
+                modal.classList.remove('is-flip-animating');
+                pfpMorphOrigin = null;
+              }, MORPH_DURATION_MS);
+              return;
+            }
+          }
+          modal.classList.remove('open');
+          pfpMorphOrigin = null;
         }
 
         const peoplesListEl = document.getElementById('peoplesListContainer');
@@ -10484,10 +10791,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           peoplesListEl.addEventListener('click', function (e) {
             const target = e.target.closest('[data-open-pfp]');
             if (!target) return;
+            const avatarEl = target.querySelector('.people-avatar') || target;
             openPfpLightbox(
               target.getAttribute('data-open-pfp'),
               target.getAttribute('data-pfp-name'),
-              target.getAttribute('data-pfp-me') === '1'
+              target.getAttribute('data-pfp-me') === '1',
+              avatarEl
             );
           });
         }
