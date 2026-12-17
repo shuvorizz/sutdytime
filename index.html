@@ -5439,6 +5439,35 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         animation: none !important;
       }
     }
+
+    /* ===== Keep Screen Always On Pill ===== */
+    body .badge.awake-on {
+      background: rgba(100, 210, 255, 0.14) !important;
+      border: 0.5px solid rgba(100, 210, 255, 0.36) !important;
+      color: #7ad7ff !important;
+      font-weight: 600;
+    }
+    body .badge.awake-on::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #64d2ff;
+      box-shadow: 0 0 6px rgba(100, 210, 255, 0.75);
+      flex-shrink: 0;
+    }
+    html[data-theme="light"] body .badge.awake-on {
+      background: rgba(0, 122, 255, 0.12) !important;
+      border-color: rgba(0, 122, 255, 0.34) !important;
+      color: #0062cc !important;
+    }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]) body .badge.awake-on {
+        background: rgba(0, 122, 255, 0.12) !important;
+        border-color: rgba(0, 122, 255, 0.34) !important;
+        color: #0062cc !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -5548,6 +5577,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               <div class="status-badges">
                 <span class="badge" id="timerStateBadge"><span class="badge-dot"></span><span id="timerStateText">Ready</span></span>
                 <span class="badge idle-on" id="idleModeBadge">Check-in: 120m</span>
+                <span class="badge awake-on" id="screenAwakeBadge" style="display:none;" title="Screen stays awake while studying">Screen On</span>
                 <button class="badge pending-warn" id="pendingConfirmBadge" type="button" style="display:none;" title="Click to confirm and sync pending study time">Pending Confirmation</button>
                 <button class="badge" id="heroCloudBadge" type="button" style="cursor:pointer;">Guest (Local)</button>
               </div>
@@ -5741,7 +5771,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                   Today's Sessions
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;">
-                  <button class="btn btn-secondary btn-sm" id="btnHomeAddSession" type="button">+ Add</button>
                   <button class="link-btn" id="btnViewAllSessions" type="button">View All &rarr;</button>
                 </div>
               </div>
@@ -5776,7 +5805,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <div class="cal-grid" id="fullCalGrid"></div>
 
           <div class="cal-footer">
-            <span>Click any day to inspect, edit, or add sessions</span>
+            <span>Click any day to inspect or edit sessions</span>
             <div class="cal-legend">
               <span class="legend-item"><span class="legend-dot" style="background:rgba(109,40,217,0.45)"></span>&lt;1h</span>
               <span class="legend-item"><span class="legend-dot" style="background:rgba(124,58,237,0.65)"></span>1-2h</span>
@@ -5860,7 +5889,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               All Study Sessions
             </div>
-            <button class="btn btn-primary btn-sm" id="btnAddMissedSession" type="button">+ Add Missed Session</button>
           </div>
 
           <div class="filter-bar">
@@ -5915,8 +5943,28 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
             <div class="setting-row">
               <div class="setting-info">
+                <h4>Auto-Pause on App Back / Exit</h4>
+                <p>Pauses timer automatically when you leave the app, switch tabs, or press Back</p>
+              </div>
+              <button class="switch-btn" id="setAutoPauseToggle" role="switch" aria-checked="true" type="button" aria-label="Toggle Auto-Pause on App Back">
+                <span class="toggle-track" style="display:block;"></span>
+              </button>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <h4>Keep Screen Always On</h4>
+                <p id="setKeepAwakeHint">Prevents screen from dimming or sleeping while the timer is running</p>
+              </div>
+              <button class="switch-btn" id="setKeepAwakeToggle" role="switch" aria-checked="true" type="button" aria-label="Toggle Keep Screen Always On">
+                <span class="toggle-track" style="display:block;"></span>
+              </button>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
                 <h4>Offline Study Mode</h4>
-                <p>Continuous study focus badge (timer never auto-pauses on tab or screen lock)</p>
+                <p>Shows offline focus badge (check-in reminders stay active)</p>
               </div>
               <button class="switch-btn" id="setOfflineToggle" role="switch" aria-checked="false" type="button" aria-label="Toggle Offline Study Mode">
                 <span class="toggle-track" style="display:block;"></span>
@@ -6195,17 +6243,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <div class="session-list" id="dayDetailList"></div>
       </div>
       <div class="modal-actions">
-        <button class="btn btn-primary btn-sm" id="btnDayDetailAdd" type="button">+ Add Session for This Day</button>
         <button class="btn btn-secondary btn-sm" data-close-modal="dayDetailModal" type="button">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: ADD / EDIT SESSION MODAL -->
+  <!-- MODAL 3: EDIT SESSION MODAL -->
   <div class="modal-backdrop" id="sessionEditorModal" role="dialog" aria-modal="true" aria-labelledby="sessionEditorTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="sessionEditorTitle">Add Study Session</div>
+        <div class="modal-title" id="sessionEditorTitle">Edit Study Session</div>
         <button class="row-icon-btn" data-close-modal="sessionEditorModal" type="button" aria-label="Close">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -6544,6 +6591,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         idleThresholdMinutes: 5,      // Legacy field kept for backward compatibility
         confirmIntervalMinutes: 120,  // Default 120m first checkpoint (60 / 90 / 120 selectable)
         offlineMode: false,
+        autoPauseOnBack: true,
+        keepScreenAwake: true,
         soundEnabled: true,
         hapticsEnabled: true
       };
@@ -6565,6 +6614,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         dismissedCount: 0,
         checkpointSeq: 0,
         confirmedCheckpoints: [],     // [{ id, seq, startMs, endMs, durationMs, sessionIds, syncStatus }]
+        pausedReason: null,           // null | 'background'
         idleStartMs: null
       };
 
@@ -6910,6 +6960,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           s.confirmIntervalMinutes = ci;
         }
         if (typeof raw.offlineMode === 'boolean') s.offlineMode = raw.offlineMode;
+        if (typeof raw.autoPauseOnBack === 'boolean') s.autoPauseOnBack = raw.autoPauseOnBack;
+        if (typeof raw.keepScreenAwake === 'boolean') s.keepScreenAwake = raw.keepScreenAwake;
         if (typeof raw.soundEnabled === 'boolean') s.soundEnabled = raw.soundEnabled;
         if (typeof raw.hapticsEnabled === 'boolean') s.hapticsEnabled = raw.hapticsEnabled;
         return s;
@@ -6986,6 +7038,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         t.dismissedCount = Number.isFinite(Number(raw.dismissedCount)) ? Math.max(0, Math.round(Number(raw.dismissedCount))) : 0;
         t.checkpointSeq = Number.isFinite(Number(raw.checkpointSeq)) ? Math.max(0, Math.round(Number(raw.checkpointSeq))) : 0;
         t.confirmedCheckpoints = Array.isArray(raw.confirmedCheckpoints) ? raw.confirmedCheckpoints.slice(0, 64) : [];
+        t.pausedReason = raw.pausedReason === 'background' ? 'background' : null;
         t.idleStartMs = null;
 
         // Consistency guard
@@ -7240,6 +7293,82 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           }
         } catch (err) {}
       }
+      /* Screen Wake Lock (Keep Screen Always On while studying) */
+      let wakeLockSentinel = null;
+      let wakeLockRequestInFlight = false;
+      let wakeLockLastAttemptMs = 0;
+
+      function isWakeLockSupported() {
+        return typeof navigator !== 'undefined' &&
+          'wakeLock' in navigator &&
+          Boolean(navigator.wakeLock) &&
+          typeof navigator.wakeLock.request === 'function';
+      }
+
+      function shouldHoldWakeLock() {
+        return Boolean(
+          state.settings &&
+          state.settings.keepScreenAwake !== false &&
+          state.timer &&
+          state.timer.status === 'running' &&
+          document.visibilityState === 'visible'
+        );
+      }
+
+      function renderWakeLockBadge() {
+        const el = document.getElementById('screenAwakeBadge');
+        if (!el) return;
+        const active = Boolean(wakeLockSentinel && !wakeLockSentinel.released && shouldHoldWakeLock());
+        el.style.display = active ? 'inline-flex' : 'none';
+      }
+
+      async function requestWakeLock(force) {
+        if (!isWakeLockSupported() || !shouldHoldWakeLock()) {
+          renderWakeLockBadge();
+          return false;
+        }
+        if (wakeLockSentinel && !wakeLockSentinel.released) {
+          renderWakeLockBadge();
+          return true;
+        }
+        if (wakeLockRequestInFlight) return false;
+        const now = Date.now();
+        if (!force && (now - wakeLockLastAttemptMs) < 1500) return false;
+        wakeLockLastAttemptMs = now;
+        wakeLockRequestInFlight = true;
+        try {
+          const sentinel = await navigator.wakeLock.request('screen');
+          if (!shouldHoldWakeLock()) {
+            try { await sentinel.release(); } catch (e) {}
+            wakeLockSentinel = null;
+            renderWakeLockBadge();
+            return false;
+          }
+          wakeLockSentinel = sentinel;
+          sentinel.addEventListener('release', function () {
+            if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
+            renderWakeLockBadge();
+          });
+          renderWakeLockBadge();
+          return true;
+        } catch (err) {
+          wakeLockSentinel = null;
+          renderWakeLockBadge();
+          return false;
+        } finally {
+          wakeLockRequestInFlight = false;
+        }
+      }
+
+      async function releaseWakeLock() {
+        const sentinel = wakeLockSentinel;
+        wakeLockSentinel = null;
+        renderWakeLockBadge();
+        if (sentinel && !sentinel.released) {
+          try { await sentinel.release(); } catch (e) {}
+        }
+      }
+
 
       function checkStrictSixHourExpiration(nowMs) {
         const now = typeof nowMs === 'number' ? nowMs : Date.now();
@@ -7266,6 +7395,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         // Reset active session state; discard all unconfirmed pending time without syncing
         state.timer = cloneObj(DEFAULT_TIMER);
         persistTimer();
+        releaseWakeLock();
         syncMyPresence(false, true);
         exitFocusFullscreen();
         closeModal('confirmStudyModal');
@@ -7456,14 +7586,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           state.timer.lastConfirmedWallMs = now;
           state.timer.nextPromptElapsedMs = getFirstConfirmIntervalMs();
         } else if (state.timer.status === 'paused') {
-          // Resuming from manual pause preserves originalStartMs and immutable absoluteExpirationMs
+          // Resuming from pause preserves originalStartMs and immutable absoluteExpirationMs
           state.timer.status = 'running';
           state.timer.segmentStartMs = now;
+          state.timer.pausedReason = null;
           state.timer.idleStartMs = null;
         }
 
         state.lastVisibleActivityMs = now;
         persistTimer();
+        requestWakeLock(true);
         enterFocusFullscreen();
         playChime('start');
         renderTimerUI();
@@ -7478,10 +7610,28 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         state.timer.accumulatedMs = getCurrentElapsedMs(now);
         state.timer.segmentStartMs = null;
         state.timer.status = 'paused';
+        state.timer.pausedReason = null;
         persistTimer();
+        releaseWakeLock();
         renderTimerUI();
         haptic('pause');
         syncMyPresence(false, true);
+      }
+
+      function autoPauseOnBackground() {
+        if (!state.settings || state.settings.autoPauseOnBack === false) return false;
+        if (state.timer.status !== 'running') return false;
+        const now = Date.now();
+        if (checkStrictSixHourExpiration(now)) return false;
+        state.timer.accumulatedMs = getCurrentElapsedMs(now);
+        state.timer.segmentStartMs = null;
+        state.timer.status = 'paused';
+        state.timer.pausedReason = 'background';
+        persistTimer();
+        releaseWakeLock();
+        renderTimerUI();
+        syncMyPresence(false, true);
+        return true;
       }
 
       function stopAndSaveTimer() {
@@ -7499,6 +7649,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           if (elapsedMs < 1000 && alreadyConfirmedMs === 0) {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
+            releaseWakeLock();
             exitFocusFullscreen();
             closeModal('confirmStudyModal');
             showToast('Session under 1 second was not saved.', 'info');
@@ -7529,6 +7680,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           state.timer = cloneObj(DEFAULT_TIMER);
           persistTimer();
+          releaseWakeLock();
           syncMyPresence(false, true);
           exitFocusFullscreen();
           closeModal('confirmStudyModal');
@@ -7553,6 +7705,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           onConfirm: function () {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
+            releaseWakeLock();
             syncMyPresence(false, true);
             exitFocusFullscreen();
             closeModal('confirmStudyModal');
@@ -7572,6 +7725,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (now - state.lastActivityEventMs < 500) return;
         state.lastActivityEventMs = now;
         state.lastVisibleActivityMs = now;
+        if (shouldHoldWakeLock() && (!wakeLockSentinel || wakeLockSentinel.released)) {
+          requestWakeLock(false);
+        }
       }
 
       function handleAppResumeFromBackground() {
@@ -7581,8 +7737,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (checkStrictSixHourExpiration(now)) {
           return;
         }
-        // 2. Check if a confirmation checkpoint became overdue while suspended/locked
-        checkPeriodicConfirmationDue(now);
+        // 2. Notify once if timer auto-paused while leaving the app
+        if (state.timer.status === 'paused' && state.timer.pausedReason === 'background') {
+          state.timer.pausedReason = null;
+          persistTimer();
+          showToast('Timer auto-paused because you left the app.', 'info');
+        }
+        // 3. Re-acquire Screen Wake Lock if still studying
+        if (state.timer.status === 'running') {
+          checkPeriodicConfirmationDue(now);
+          requestWakeLock(true);
+        } else {
+          renderWakeLockBadge();
+        }
         renderTimerUI();
         renderDashboardStats();
         if (state.timer.promptVisible) {
@@ -7593,9 +7760,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       function handleVisibilityChange() {
         if (document.visibilityState === 'visible') {
           handleAppResumeFromBackground();
-        } else if (state.timer.status !== 'idle') {
-          // Persist latest timestamps when going to background / locking phone
-          persistTimer();
+        } else {
+          releaseWakeLock();
+          if (state.timer.status === 'running' && state.settings.autoPauseOnBack !== false) {
+            autoPauseOnBackground();
+          } else if (state.timer.status !== 'idle') {
+            persistTimer();
+          }
         }
       }
 
@@ -7783,6 +7954,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         updateTimerRingVisual(elapsed);
         renderSmartSessionTelemetry(now);
+        renderWakeLockBadge();
       }
 
       // ===== Study Streak (overlap-merged, synced Firestore sessions, IST-consistent) =====
@@ -8052,7 +8224,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const container = document.getElementById('homeTodaySessions');
 
         if (list.length === 0) {
-          container.innerHTML = '<div class="empty-state"><p>No completed sessions recorded today yet.</p><button class="btn btn-secondary btn-sm" id="btnEmptyAddToday" type="button">+ Add Missed Session</button></div>';
+          container.innerHTML = '<div class="empty-state"><p>No completed sessions recorded today yet.</p></div>';
           return;
         }
         container.innerHTML = list.slice(0, 6).map(function (s) {
@@ -8071,7 +8243,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         if (filtered.length === 0) {
           container.innerHTML = '<div class="empty-state"><p>' +
-            (filterDate ? 'No sessions found on ' + formatReadableDate(filterDate) + '.' : 'No study sessions recorded yet. Start the timer or add a missed session.') +
+            (filterDate ? 'No sessions found on ' + formatReadableDate(filterDate) + '.' : 'No study sessions recorded yet. Start the timer to record a session.') +
             '</p></div>';
           return;
         }
@@ -8108,6 +8280,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (ciSel) ciSel.value = String(state.settings.confirmIntervalMinutes || 120);
         const idleInp = document.getElementById('setIdleMinutes');
         if (idleInp) idleInp.value = state.settings.idleThresholdMinutes;
+        const apToggle = document.getElementById('setAutoPauseToggle');
+        if (apToggle) apToggle.setAttribute('aria-checked', String(state.settings.autoPauseOnBack !== false));
+        const kwToggle = document.getElementById('setKeepAwakeToggle');
+        if (kwToggle) kwToggle.setAttribute('aria-checked', String(state.settings.keepScreenAwake !== false));
+        const kwHint = document.getElementById('setKeepAwakeHint');
+        if (kwHint && !isWakeLockSupported()) {
+          kwHint.textContent = 'Not supported in this browser (works on Chrome Android & Safari iOS 16.4+ over HTTPS).';
+        }
         document.getElementById('setOfflineToggle').setAttribute('aria-checked', String(state.settings.offlineMode));
         document.getElementById('setSoundToggle').setAttribute('aria-checked', String(state.settings.soundEnabled));
         document.getElementById('setHapticToggle').setAttribute('aria-checked', String(state.settings.hapticsEnabled));
@@ -8140,7 +8320,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         openModal('dayDetailModal');
       }
 
-      function openSessionEditor(sessionId, defaultDateKey) {
+      function openSessionEditor(sessionId) {
+        if (!sessionId) return;
+        const s = state.sessions.find(function (item) { return item.id === sessionId; });
+        if (!s) return;
+
         const errEl = document.getElementById('sessionFormError');
         errEl.textContent = '';
         errEl.classList.remove('visible');
@@ -8152,34 +8336,20 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const crossCheck = document.getElementById('editCrossMidnight');
         const noteInput = document.getElementById('editNote');
 
-        if (sessionId) {
-          const s = state.sessions.find(function (item) { return item.id === sessionId; });
-          if (!s) return;
-          document.getElementById('sessionEditorTitle').textContent = 'Edit Study Session';
-          idInput.value = s.id;
-          dateInput.value = s.dateKey;
-          startInput.value = formatTime24Input(s.startMs);
-          // Handle 24:00 end time gracefully
-          const endDateKey = getLocalDateKey(s.endMs);
-          if (endDateKey !== s.dateKey && s.endMs === getNextLocalMidnightMs(s.startMs)) {
-            endInput.value = '00:00';
-            crossCheck.checked = true;
-          } else {
-            endInput.value = formatTime24Input(s.endMs);
-            crossCheck.checked = endDateKey !== s.dateKey;
-          }
-          noteInput.value = s.note || '';
+        document.getElementById('sessionEditorTitle').textContent = 'Edit Study Session';
+        idInput.value = s.id;
+        dateInput.value = s.dateKey;
+        startInput.value = formatTime24Input(s.startMs);
+        // Handle 24:00 end time gracefully
+        const endDateKey = getLocalDateKey(s.endMs);
+        if (endDateKey !== s.dateKey && s.endMs === getNextLocalMidnightMs(s.startMs)) {
+          endInput.value = '00:00';
+          crossCheck.checked = true;
         } else {
-          document.getElementById('sessionEditorTitle').textContent = 'Add Missed Session';
-          idInput.value = '';
-          dateInput.value = defaultDateKey || getLocalDateKey(Date.now());
-          const now = new Date();
-          const oneHrAgo = new Date(now.getTime() - 60 * 60 * 1000);
-          startInput.value = formatTime24Input(oneHrAgo.getTime());
-          endInput.value = formatTime24Input(now.getTime());
-          crossCheck.checked = false;
-          noteInput.value = '';
+          endInput.value = formatTime24Input(s.endMs);
+          crossCheck.checked = endDateKey !== s.dateKey;
         }
+        noteInput.value = s.note || '';
 
         updateEditorDurationPreview();
         openModal('sessionEditorModal');
@@ -8232,6 +8402,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         errEl.classList.remove('visible');
 
         const editId = document.getElementById('editSessionId').value.trim();
+        if (!editId || !state.sessions.some(function (s) { return s.id === editId; })) {
+          showErr('Adding manual sessions is disabled. Use the timer to record study sessions.');
+          return;
+        }
         const note = document.getElementById('editNote').value.trim().slice(0, 80);
         const ts = computeEditorTimestamps();
 
@@ -8261,20 +8435,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return;
         }
 
-        if (editId) {
-          // Remove original and insert updated segment(s)
-          state.sessions = state.sessions.filter(function (s) { return s.id !== editId; });
-          if (newSegments.length === 1) {
-            newSegments[0].id = editId;
-          } else {
-            queueSessionDelete(editId);
-          }
-          state.sessions.push.apply(state.sessions, newSegments);
-          showToast('Session updated.', 'success');
+        // Remove original and insert updated segment(s)
+        state.sessions = state.sessions.filter(function (s) { return s.id !== editId; });
+        if (newSegments.length === 1) {
+          newSegments[0].id = editId;
         } else {
-          state.sessions.push.apply(state.sessions, newSegments);
-          showToast(newSegments.length > 1 ? 'Session added and split across midnight.' : 'Session added.', 'success');
+          queueSessionDelete(editId);
         }
+        state.sessions.push.apply(state.sessions, newSegments);
+        showToast('Session updated.', 'success');
 
         persistSessions();
         queueSessionUpserts(newSegments);
@@ -9204,6 +9373,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             state.settings.idleThresholdMinutes = Math.round(idle);
             changed = true;
           }
+          if (typeof d.autoPauseOnBack === 'boolean' && d.autoPauseOnBack !== state.settings.autoPauseOnBack) {
+            state.settings.autoPauseOnBack = d.autoPauseOnBack;
+            changed = true;
+          }
+          if (typeof d.keepScreenAwake === 'boolean' && d.keepScreenAwake !== state.settings.keepScreenAwake) {
+            state.settings.keepScreenAwake = d.keepScreenAwake;
+            changed = true;
+            if (state.settings.keepScreenAwake) {
+              requestWakeLock(true);
+            } else {
+              releaseWakeLock();
+            }
+          }
           if (changed) {
             persistSettings(false);
             renderAll();
@@ -9378,6 +9560,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 dailyGoalMinutes: state.settings.dailyGoalMinutes,
                 idleThresholdMinutes: state.settings.idleThresholdMinutes,
                 confirmIntervalMinutes: state.settings.confirmIntervalMinutes || 120,
+                autoPauseOnBack: state.settings.autoPauseOnBack !== false,
+                keepScreenAwake: state.settings.keepScreenAwake !== false,
                 updatedAt: Date.now()
               }
             });
@@ -10906,6 +11090,36 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (dOff) dOff.addEventListener('click', toggleOfflineMode);
         const sOff = document.getElementById('setOfflineToggle');
         if (sOff) sOff.addEventListener('click', toggleOfflineMode);
+        const sAutoPause = document.getElementById('setAutoPauseToggle');
+        if (sAutoPause) {
+          sAutoPause.addEventListener('click', function () {
+            state.settings.autoPauseOnBack = !(state.settings.autoPauseOnBack !== false);
+            persistSettings();
+            renderSettingsView();
+            showToast('Auto-pause on leave ' + (state.settings.autoPauseOnBack ? 'enabled' : 'disabled') + '.', 'info');
+          });
+        }
+        const sKeepAwake = document.getElementById('setKeepAwakeToggle');
+        if (sKeepAwake) {
+          sKeepAwake.addEventListener('click', async function () {
+            state.settings.keepScreenAwake = !(state.settings.keepScreenAwake !== false);
+            persistSettings();
+            renderSettingsView();
+            if (state.settings.keepScreenAwake) {
+              if (!isWakeLockSupported()) {
+                showToast('Keep Screen On is not supported by this browser.', 'error');
+              } else if (state.timer.status === 'running') {
+                const ok = await requestWakeLock(true);
+                showToast(ok ? 'Screen will stay always on while studying.' : 'Could not activate Wake Lock (check battery saver).', ok ? 'success' : 'info');
+              } else {
+                showToast('Screen will stay always on when timer starts.', 'info');
+              }
+            } else {
+              await releaseWakeLock();
+              showToast('Keep Screen Always On disabled.', 'info');
+            }
+          });
+        }
 
         // Timer Controls
         document.getElementById('btnStartResume').addEventListener('click', startOrResumeTimer);
@@ -11001,19 +11215,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           showToast('Daily study goal saved.', 'success');
         });
 
-        // Add Session Buttons
-        document.getElementById('btnHomeAddSession').addEventListener('click', function () {
-          openSessionEditor(null, getLocalDateKey(Date.now()));
-        });
-        document.getElementById('btnAddMissedSession').addEventListener('click', function () {
-          const filterVal = document.getElementById('sessionFilterDate').value;
-          openSessionEditor(null, filterVal || getLocalDateKey(Date.now()));
-        });
-        document.getElementById('btnDayDetailAdd').addEventListener('click', function () {
-          openSessionEditor(null, state.selectedDayKey || getLocalDateKey(Date.now()));
-        });
-
-        // Session Editor Form
+        // Session Editor Form (edit existing sessions only)
         ['editDate', 'editStartTime', 'editEndTime', 'editCrossMidnight'].forEach(function (id) {
           document.getElementById(id).addEventListener('change', updateEditorDurationPreview);
           document.getElementById(id).addEventListener('input', updateEditorDurationPreview);
@@ -11309,6 +11511,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               persistSessions();
               persistSettings();
               persistTimer();
+              releaseWakeLock();
               showToast('All data cleared.', 'info');
               renderAll();
             }
@@ -11341,11 +11544,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             return;
           }
 
-          if (e.target.id === 'btnEmptyAddToday') {
-            openSessionEditor(null, getLocalDateKey(Date.now()));
-            return;
-          }
-
           const dayBtn = e.target.closest('[data-open-day]');
           if (dayBtn) {
             openDayDetailModal(dayBtn.getAttribute('data-open-day'));
@@ -11354,7 +11552,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           const editBtn = e.target.closest('[data-edit-session]');
           if (editBtn) {
-            openSessionEditor(editBtn.getAttribute('data-edit-session'), null);
+            openSessionEditor(editBtn.getAttribute('data-edit-session'));
             return;
           }
 
@@ -11384,10 +11582,20 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         window.addEventListener('focus', handleAppResumeFromBackground);
         window.addEventListener('pageshow', handleAppResumeFromBackground);
 
-        // Save timer state & clear live presence before tab unload
-        window.addEventListener('pagehide', function () { if (state.timer.status !== 'idle') persistTimer(); });
+        // Auto-pause, release Wake Lock & save timer before leaving/unloading tab
+        window.addEventListener('pagehide', function () {
+          releaseWakeLock();
+          if (state.timer.status === 'running' && state.settings.autoPauseOnBack !== false) {
+            autoPauseOnBackground();
+          } else if (state.timer.status !== 'idle') {
+            persistTimer();
+          }
+        });
         window.addEventListener('beforeunload', function () {
-          if (state.timer.status !== 'idle') {
+          releaseWakeLock();
+          if (state.timer.status === 'running' && state.settings.autoPauseOnBack !== false) {
+            autoPauseOnBackground();
+          } else if (state.timer.status !== 'idle') {
             persistTimer();
             syncMyPresence(false, true);
           }
