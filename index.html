@@ -4151,6 +4151,30 @@
     .podium-avatar.has-photo {
       overflow: hidden;
     }
+
+    .people-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .people-streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(255, 146, 43, 0.24), rgba(234, 88, 12, 0.16));
+      border: 1px solid rgba(253, 186, 116, 0.48);
+      box-shadow: 0 0 10px rgba(251, 146, 60, 0.2);
+      color: #fed7aa;
+      font-size: 0.69rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      line-height: 1.35;
+    }
   </style>
 </head>
 <body>
@@ -5587,6 +5611,8 @@
           displayName: null,
           photoData: '',
           googlePhotoURL: '',
+          currentStreakDays: 0,
+          lastPublishedStreak: null,
           createdAtMs: null,
           ready: false,
           syncing: false,
@@ -5620,6 +5646,7 @@
         },
         profiles: {
           byUid: {},
+          streakByUid: {},
           subscribed: false
         },
         queue: { upserts: {}, deletes: {}, settingsDirty: false },
@@ -6607,6 +6634,9 @@
           '</div>';
         }
         document.getElementById('streakDots').innerHTML = dots;
+        if (typeof syncMyStreakToProfile === 'function') {
+          syncMyStreakToProfile(info.current, false);
+        }
         return info;
       }
 
@@ -7494,6 +7524,8 @@
           state.cloud.displayName = null;
           state.cloud.photoData = '';
           state.cloud.googlePhotoURL = '';
+          state.cloud.currentStreakDays = 0;
+          state.cloud.lastPublishedStreak = null;
           state.cloud.createdAtMs = null;
           state.cloud.sessionsHydrated = false;
           state.cloud.firestoreSessions = Object.create(null);
@@ -7508,6 +7540,7 @@
           state.presence.byUid = Object.create(null);
           state.presence.subscribed = false;
           state.profiles.byUid = Object.create(null);
+          state.profiles.streakByUid = Object.create(null);
           state.profiles.subscribed = false;
           try {
             window.localStorage.removeItem(GATE_KEYS.LAST_UID);
@@ -7743,13 +7776,19 @@
         // 6. Real-time Profile Photos Listener (Spark-plan Firestore, compressed data URL)
         const unsubProfiles = fbDb.collection('profiles').onSnapshot(function (snapshot) {
           const pMap = Object.create(null);
+          const sMap = Object.create(null);
           snapshot.forEach(function (doc) {
             const d = doc.data();
-            if (d && typeof d.photoData === 'string') {
+            if (!d) return;
+            if (typeof d.photoData === 'string' && d.photoData) {
               pMap[doc.id] = d.photoData;
+            }
+            if (Number.isFinite(Number(d.streakDays)) && Number(d.streakDays) >= 0) {
+              sMap[doc.id] = Math.round(Number(d.streakDays));
             }
           });
           state.profiles.byUid = pMap;
+          state.profiles.streakByUid = sMap;
           state.profiles.subscribed = true;
           if (state.cloud.uid) {
             state.cloud.photoData = pMap[state.cloud.uid] || '';
@@ -8409,6 +8448,30 @@
         }
       }
 
+      async function syncMyStreakToProfile(streakDays, force) {
+        const cleanStreak = Math.max(0, Math.min(3650, Math.round(Number(streakDays) || 0)));
+        state.cloud.currentStreakDays = cleanStreak;
+        if (state.cloud.uid) {
+          if (!state.profiles.streakByUid) state.profiles.streakByUid = Object.create(null);
+          state.profiles.streakByUid[state.cloud.uid] = cleanStreak;
+        }
+        if (!state.cloud.uid || !fbDb || !navigator.onLine || !state.cloud.sessionsHydrated) return false;
+        if (!force && state.cloud.lastPublishedStreak === cleanStreak) return true;
+        try {
+          const payload = {
+            uid: state.cloud.uid,
+            streakDays: cleanStreak,
+            updatedAt: Date.now()
+          };
+          if (state.cloud.photoData) payload.photoData = state.cloud.photoData;
+          await fbDb.collection('profiles').doc(state.cloud.uid).set(payload, { merge: true });
+          state.cloud.lastPublishedStreak = cleanStreak;
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
       function renderProfileAvatars() {
         const name = state.cloud.uid ? getCurrentLeaderboardName() : 'Guest';
         const myPhoto = state.cloud.uid ? getPhotoForUid(state.cloud.uid, true) : '';
@@ -8470,8 +8533,9 @@
           await fbDb.collection('profiles').doc(state.cloud.uid).set({
             uid: state.cloud.uid,
             photoData: dataUrl,
+            streakDays: Math.max(0, Math.round(Number(state.cloud.currentStreakDays) || 0)),
             updatedAt: Date.now()
-          });
+          }, { merge: true });
           state.cloud.photoData = dataUrl;
           state.profiles.byUid[state.cloud.uid] = dataUrl;
           renderProfileAvatars();
@@ -8492,7 +8556,12 @@
         const rmBtn = document.getElementById('btnRemovePhoto');
         if (rmBtn) { rmBtn.disabled = true; rmBtn.textContent = 'Removing...'; }
         try {
-          await fbDb.collection('profiles').doc(state.cloud.uid).delete();
+          await fbDb.collection('profiles').doc(state.cloud.uid).set({
+            uid: state.cloud.uid,
+            photoData: '',
+            streakDays: Math.max(0, Math.round(Number(state.cloud.currentStreakDays) || 0)),
+            updatedAt: Date.now()
+          }, { merge: true });
           state.cloud.photoData = '';
           delete state.profiles.byUid[state.cloud.uid];
           renderProfileAvatars();
@@ -8989,6 +9058,9 @@
             isMe: isMe,
             isOnline: isOnline,
             isNightOwl: isNightOwl,
+            streakDays: isMe
+              ? Math.max(0, Math.round(Number(state.cloud.currentStreakDays) || 0))
+              : Math.max(0, Math.round(Number((state.profiles && state.profiles.streakByUid && state.profiles.streakByUid[uid]) || 0))),
             startedAt: isMe ? (state.timer.originalStartMs || 0) : (p ? (Number(p.startedAt) || 0) : 0)
           };
         });
@@ -9033,7 +9105,10 @@
             '<div class="people-left">' +
               '<div class="people-avatar' + (uPhoto ? ' has-photo' : '') + '">' + uAvatarInner + '<span class="people-status-dot" aria-hidden="true"></span></div>' +
               '<div class="people-meta">' +
-                '<div class="people-name">' + escapeHtml(u.name) + youTag + '</div>' +
+                '<div class="people-name-row">' +
+                  '<div class="people-name">' + escapeHtml(u.name) + youTag + '</div>' +
+                  (u.streakDays > 0 ? '<span class="people-streak-badge" title="' + u.streakDays + (u.streakDays === 1 ? ' day' : ' days') + ' study streak">&#128293; ' + u.streakDays + '</span>' : '') +
+                '</div>' +
                 '<div class="people-sub">' + statusLabel + '</div>' +
               '</div>' +
             '</div>' +

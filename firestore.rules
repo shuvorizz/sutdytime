@@ -38,9 +38,9 @@ service cloud.firestore {
       allow write: if request.auth != null
         && request.auth.uid == uid
         && request.resource.data.uid == uid
-        && request.resource.data.keys().hasOnly(['uid', 'photoData', 'updatedAt'])
-        && request.resource.data.photoData is string
-        && request.resource.data.photoData.size() <= 150000
+        && request.resource.data.keys().hasOnly(['uid', 'photoData', 'streakDays', 'updatedAt'])
+        && (!('photoData' in request.resource.data) || (request.resource.data.photoData is string && request.resource.data.photoData.size() <= 150000))
+        && (!('streakDays' in request.resource.data) || (request.resource.data.streakDays is number && request.resource.data.streakDays >= 0 && request.resource.data.streakDays <= 3650))
         && request.resource.data.updatedAt is number;
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
