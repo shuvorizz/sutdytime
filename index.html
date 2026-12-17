@@ -5536,6 +5536,19 @@ body .auth-brand-cap svg path[stroke],body .brand-icon svg path[stroke]{fill:non
                 <span class="toggle-track" style="display:block;"></span>
               </button>
             </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <h4>Study Reminders (Hourly)</h4>
+                <p id="setNotifHint">Random Hinglish reminders every 1h (12 AM–6 AM special night mode)</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                <button class="btn btn-secondary btn-sm" id="btnTestNotif" type="button">Test</button>
+                <button class="switch-btn" id="setNotifToggle" role="switch" aria-checked="false" type="button" aria-label="Toggle Study Notifications">
+                  <span class="toggle-track" style="display:block;"></span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- Cloud Account Sync, Backup, Restore & Danger Zone -->
@@ -6061,6 +6074,27 @@ body .auth-brand-cap svg path[stroke],body .brand-icon svg path[stroke]{fill:non
         <div class="idle-actions-grid">
           <button class="btn btn-primary" id="btnMergeGuestYes" type="button">Merge Into Account</button>
           <button class="btn btn-secondary" id="btnMergeGuestNo" type="button">Keep Separate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- MODAL 9: ALLOW NOTIFICATIONS POPUP -->
+  <div class="modal-backdrop" id="notifPermissionModal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+    <div class="modal-card confirm-study-card" style="max-width:390px;text-align:center;">
+      <div class="modal-body" style="align-items:center;gap:14px;">
+        <div style="width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:1.75rem;">
+          &#128276;
+        </div>
+        <div>
+          <h3 class="modal-title" id="notifModalTitle" style="font-size:1.22rem;margin-bottom:6px;">Allow Notifications</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.48;">
+            Har 1 ghante baad ek quick study reminder milega — aur 12 AM se 6 AM tak special Night Owl alerts &#129417;
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:4px;">
+          <button class="btn btn-primary" id="btnAllowNotifPopup" type="button" style="width:100%;min-height:46px;">Allow Notifications</button>
+          <button class="btn btn-secondary" id="btnLaterNotifPopup" type="button" style="width:100%;min-height:42px;">Not Now</button>
         </div>
       </div>
     </div>
@@ -8460,6 +8494,12 @@ body .auth-brand-cap svg path[stroke],body .brand-icon svg path[stroke]{fill:non
 
         attachFirestoreListeners(user.uid);
         flushCloudQueue(true);
+        if (signupPopupPending) {
+          signupPopupPending = false;
+        } else {
+          scheduleNotifPopupAfterAuth(false);
+        }
+        registerWebPushTokenIfConfigured();
       }
 
       function attachFirestoreListeners(uid) {
@@ -8953,8 +8993,10 @@ body .auth-brand-cap svg path[stroke],body .brand-icon svg path[stroke]{fill:non
             renderCloudUI();
           }
           document.getElementById('signupPassword').value = '';
+          signupPopupPending = true;
           closeModal('authModal');
           showToast('Account created! Welcome, ' + fullName + '.', 'success');
+          scheduleNotifPopupAfterAuth(true);
         } catch (err) {
           showErr(friendlyAuthError(err));
         } finally {
@@ -8997,9 +9039,11 @@ body .auth-brand-cap svg path[stroke],body .brand-icon svg path[stroke]{fill:non
           const isNew = Boolean(result && result.additionalUserInfo && result.additionalUserInfo.isNewUser);
           closeModal('authModal');
           if (isNew) {
+            signupPopupPending = true;
             try { await publishLeaderboardScore(); } catch (e) {}
             const firstName = ((result.user && result.user.displayName) || '').split(' ')[0];
             showToast('Account created! Welcome' + (firstName ? ', ' + firstName : '') + '.', 'success');
+            scheduleNotifPopupAfterAuth(true);
           } else {
             showToast('Welcome back! Signed in with Google.', 'success');
           }
@@ -10492,6 +10536,309 @@ body .auth-brand-cap svg path[stroke],body .brand-icon svg path[stroke]{fill:non
 
 
       /* =====================================================================
+         16B. HOURLY RANDOM STUDY NOTIFICATIONS + ALLOW POPUP (IST AWARE)
+         ===================================================================== */
+      const DAY_STUDY_NOTIFS = [
+        // 📚 Normal Notifications
+        "Padh le bhai, paper hai 🥀",
+        "Thoda padh le, future thank you bolega.",
+        "Phone kam, kitab zyada.",
+        "10 minute aur scroll? Ya 10 minute study?",
+        "Attendance nahi, consistency matter karti hai.",
+        "Aaj ka target complete kar.",
+        "Break khatam, comeback shuru.",
+        // 💀 Savage / Funny
+        "Tera syllabus tujhe miss kar raha hai.",
+        "Instagram se marks nahi milenge bhai.",
+        "Calculator bhi thak gaya, ab tu padh.",
+        "Board wale sympathy marks nahi dete 😭",
+        "Maa ko result dikhana hai ya excuses?",
+        "Dost padh rahe hain, tu kya kar raha hai?",
+        "90% chahiye ya sirf sapne dekhne hain?",
+        // 🥀 Emotional / Reality Check
+        "Ek din ki mehnat, ek din ka result nahi hota.",
+        "Future wala tu, present wale tujh par depend hai.",
+        "Bas aaj haar mat maan.",
+        "Marks sab kuch nahi, par effort zaroor matter karta hai.",
+        "Kal regret karne se achha aaj padh le."
+      ];
+
+      const NIGHT_STUDY_NOTIFS = [
+        "12 baj gaye, ab toh padh le bhai 🥀",
+        "So mat, syllabus abhi zinda hai.",
+        "Raat jawaan hai, chapters adhure hain.",
+        "2 AM ho gaye, topper banne ka time hai.",
+        "Neend baad mein, boards pehle.",
+        "Sab so rahe hain, tu padh le legend.",
+        "5 AM hone wala hai, kuch toh padh le 😭"
+      ];
+
+      const NOTIF_PREF_KEY = 'stc_notif_pref_v1';
+      let notifIntervalId = null;
+      let notifOldUserTimerId = null;
+      let notifSessionDismissed = false;
+      let lastNotifIdxDay = -1;
+      let lastNotifIdxNight = -1;
+      let signupPopupPending = false;
+
+      function getNotifPref() {
+        try {
+          const raw = window.localStorage.getItem(NOTIF_PREF_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { enabled: true, lastSentAt: 0 };
+      }
+
+      function saveNotifPref(pref) {
+        try {
+          window.localStorage.setItem(NOTIF_PREF_KEY, JSON.stringify(pref));
+        } catch (e) {}
+      }
+
+      function isNotificationsSupported() {
+        return typeof window !== 'undefined' && 'Notification' in window;
+      }
+
+      function pickRandomStudyNotifMessage(nowMs) {
+        const isNight = isISTNightOwlWindow(nowMs);
+        const pool = isNight ? NIGHT_STUDY_NOTIFS : DAY_STUDY_NOTIFS;
+        const lastIdx = isNight ? lastNotifIdxNight : lastNotifIdxDay;
+        let idx = Math.floor(Math.random() * pool.length);
+        if (pool.length > 1 && idx === lastIdx) {
+          idx = (idx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
+        }
+        if (isNight) lastNotifIdxNight = idx;
+        else lastNotifIdxDay = idx;
+        return pool[idx];
+      }
+
+      async function showStudyNotification(customBody) {
+        if (!isNotificationsSupported()) return false;
+        if (Notification.permission !== 'granted') return false;
+        const body = customBody || pickRandomStudyNotifMessage(Date.now());
+        const opts = {
+          body: body,
+          icon: './icon-192.png',
+          badge: './icon-192.png',
+          tag: 'study-hourly-reminder',
+          renotify: true,
+          vibrate: [100, 50, 100]
+        };
+        try {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg && typeof reg.showNotification === 'function') {
+              await reg.showNotification('Study Time Counter', opts);
+              return true;
+            }
+          }
+          new Notification('Study Time Counter', opts);
+          return true;
+        } catch (e) {
+          try {
+            new Notification('Study Time Counter', opts);
+            return true;
+          } catch (err) {
+            return false;
+          }
+        }
+      }
+
+      async function registerWebPushTokenIfConfigured() {
+        try {
+          const vapidKey = (window.STUDY_COUNTER_VAPID_KEY || '').trim();
+          if (!vapidKey || !state.cloud.uid || !fbDb || !navigator.onLine) return false;
+          if (!isNotificationsSupported() || Notification.permission !== 'granted') return false;
+          await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-messaging-compat.js');
+          if (!window.firebase || typeof window.firebase.messaging !== 'function') return false;
+          const swReg = ('serviceWorker' in navigator)
+            ? await navigator.serviceWorker.register('./sw.js', { scope: './' })
+            : undefined;
+          const messaging = window.firebase.messaging();
+          const token = await messaging.getToken({ vapidKey: vapidKey, serviceWorkerRegistration: swReg });
+          if (token) {
+            await fbDb.collection('pushTokens').doc(state.cloud.uid).set({
+              uid: state.cloud.uid,
+              token: token,
+              enabled: getNotifPref().enabled !== false,
+              updatedAt: Date.now()
+            }, { merge: true });
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      async function syncNotifEnabledToCloud(enabled) {
+        if (!state.cloud.uid || !fbDb || !navigator.onLine) return;
+        try {
+          const vapidKey = (window.STUDY_COUNTER_VAPID_KEY || '').trim();
+          if (!vapidKey) return;
+          await fbDb.collection('pushTokens').doc(state.cloud.uid).set({
+            uid: state.cloud.uid,
+            enabled: Boolean(enabled),
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (e) {}
+      }
+
+      function renderNotifSettingsUI() {
+        const sw = document.getElementById('setNotifToggle');
+        const hint = document.getElementById('setNotifHint');
+        const testBtn = document.getElementById('btnTestNotif');
+        if (!sw) return;
+        if (!isNotificationsSupported()) {
+          sw.setAttribute('aria-checked', 'false');
+          sw.disabled = true;
+          if (testBtn) testBtn.disabled = true;
+          if (hint) hint.textContent = 'Notifications are not supported in this browser.';
+          return;
+        }
+        const perm = Notification.permission;
+        const pref = getNotifPref();
+        const isOn = perm === 'granted' && pref.enabled !== false;
+        sw.setAttribute('aria-checked', String(isOn));
+        if (hint) {
+          if (perm === 'denied') {
+            hint.textContent = 'Blocked in browser settings. Enable notifications in Chrome site settings.';
+          } else if (isOn) {
+            hint.textContent = 'Active • Random reminder every 1h (12 AM–6 AM special night pool)';
+          } else {
+            hint.textContent = 'Random Hinglish reminders every 1h (12 AM–6 AM special night mode)';
+          }
+        }
+      }
+
+      function startHourlyStudyNotificationLoop() {
+        if (notifIntervalId) clearInterval(notifIntervalId);
+        const HOUR_MS = 60 * 60 * 1000;
+        notifIntervalId = setInterval(function () {
+          if (!isNotificationsSupported() || Notification.permission !== 'granted') return;
+          const pref = getNotifPref();
+          if (pref.enabled === false) return;
+          const now = Date.now();
+          if (!pref.lastSentAt || (now - pref.lastSentAt) >= HOUR_MS) {
+            pref.lastSentAt = now;
+            saveNotifPref(pref);
+            showStudyNotification();
+          }
+        }, 60 * 1000);
+      }
+
+      async function requestAndEnableNotifications(fromPopup) {
+        if (!isNotificationsSupported()) {
+          showToast('Notifications not supported on this browser.', 'error');
+          return;
+        }
+        try {
+          const result = await Notification.requestPermission();
+          if (result === 'granted') {
+            const pref = getNotifPref();
+            pref.enabled = true;
+            pref.lastSentAt = Date.now();
+            saveNotifPref(pref);
+            closeModal('notifPermissionModal');
+            renderNotifSettingsUI();
+            startHourlyStudyNotificationLoop();
+            await registerWebPushTokenIfConfigured();
+            showToast('Notifications enabled! Har 1h baad reminder aayega.', 'success');
+            if (fromPopup) {
+              setTimeout(function () {
+                showStudyNotification(pickRandomStudyNotifMessage(Date.now()));
+              }, 800);
+            }
+          } else if (result === 'denied') {
+            closeModal('notifPermissionModal');
+            renderNotifSettingsUI();
+            showToast('Notifications blocked. Chrome Settings se Allow kar sakte ho.', 'info');
+          }
+        } catch (err) {
+          closeModal('notifPermissionModal');
+          renderNotifSettingsUI();
+        }
+      }
+
+      function openNotifPermissionPopup() {
+        if (!isNotificationsSupported()) return;
+        if (Notification.permission !== 'default') return;
+        if (notifSessionDismissed) return;
+        openModal('notifPermissionModal');
+      }
+
+      function scheduleNotifPopupAfterAuth(isNewUser) {
+        if (!isNotificationsSupported() || Notification.permission !== 'default') return;
+        if (notifOldUserTimerId) {
+          clearTimeout(notifOldUserTimerId);
+          notifOldUserTimerId = null;
+        }
+        if (isNewUser) {
+          // New user: right after sign up, immediately show Allow Notification popup
+          setTimeout(openNotifPermissionPopup, 250);
+        } else {
+          // Old user: 3 seconds after app opens
+          notifOldUserTimerId = setTimeout(openNotifPermissionPopup, 3000);
+        }
+      }
+
+      function bindNotifEvents() {
+        const allowBtn = document.getElementById('btnAllowNotifPopup');
+        const laterBtn = document.getElementById('btnLaterNotifPopup');
+        const toggleBtn = document.getElementById('setNotifToggle');
+        const testBtn = document.getElementById('btnTestNotif');
+
+        if (allowBtn) {
+          allowBtn.addEventListener('click', function () {
+            requestAndEnableNotifications(true);
+          });
+        }
+        if (laterBtn) {
+          laterBtn.addEventListener('click', function () {
+            notifSessionDismissed = true;
+            closeModal('notifPermissionModal');
+          });
+        }
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', async function () {
+            if (!isNotificationsSupported()) return;
+            if (Notification.permission === 'default') {
+              await requestAndEnableNotifications(false);
+              return;
+            }
+            if (Notification.permission === 'denied') {
+              showToast('Notifications blocked in Chrome settings.', 'error');
+              return;
+            }
+            const pref = getNotifPref();
+            pref.enabled = pref.enabled === false ? true : false;
+            saveNotifPref(pref);
+            syncNotifEnabledToCloud(pref.enabled);
+            if (pref.enabled) {
+              registerWebPushTokenIfConfigured();
+              startHourlyStudyNotificationLoop();
+            }
+            renderNotifSettingsUI();
+            showToast('Study reminders ' + (pref.enabled ? 'ON' : 'OFF') + '.', 'info');
+          });
+        }
+        if (testBtn) {
+          testBtn.addEventListener('click', async function () {
+            if (!isNotificationsSupported()) return;
+            if (Notification.permission !== 'granted') {
+              await requestAndEnableNotifications(false);
+              if (Notification.permission !== 'granted') return;
+            }
+            const msg = pickRandomStudyNotifMessage(Date.now());
+            const ok = await showStudyNotification(msg);
+            showToast(ok ? 'Test notification bhej diya!' : 'Notification send nahi ho paya.', ok ? 'success' : 'error');
+          });
+        }
+        renderNotifSettingsUI();
+        if (isNotificationsSupported() && Notification.permission === 'granted') {
+          startHourlyStudyNotificationLoop();
+        }
+      }
+
+      /* =====================================================================
          17. BOOTSTRAP
          ===================================================================== */
       function init() {
@@ -10499,6 +10846,7 @@ body .auth-brand-cap svg path[stroke],body .brand-icon svg path[stroke]{fill:non
         clearLegacyLocalStorageData();
         loadAllState();
         bindEvents();
+        bindNotifEvents();
         renderAll();
         startTickLoop();
 

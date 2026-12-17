@@ -44,5 +44,8 @@ service cloud.firestore {
         && request.resource.data.updatedAt is number;
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
+    match /pushTokens/{uid} {
+      allow read, write, delete: if request.auth != null && request.auth.uid == uid;
+    }
   }
 }

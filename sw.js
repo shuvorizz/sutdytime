@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-time-counter-v39';
+const CACHE_NAME = 'study-time-counter-v40';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -71,6 +71,45 @@ self.addEventListener('fetch', function (event) {
         return cached;
       });
       return cached || networkFetch;
+    })
+  );
+});
+
+/* =========================================================================
+   WEB PUSH & NOTIFICATION CLICK HANDLERS (works even when app is closed)
+   ========================================================================= */
+self.addEventListener('push', function (event) {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (e) {
+    payload = { body: event.data ? event.data.text() : '' };
+  }
+  const notif = payload.notification || payload;
+  const title = notif.title || 'Study Time Counter';
+  const body = notif.body || 'Padh le bhai, paper hai 🥀';
+  const options = {
+    body: body,
+    icon: notif.icon || './icon-192.png',
+    badge: notif.badge || './icon-192.png',
+    tag: notif.tag || 'study-hourly-reminder',
+    renotify: true,
+    vibrate: [120, 60, 120],
+    data: { url: (notif.data && notif.data.url) || './' }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || './';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+      for (let i = 0; i < clientList.length; i++) {
+        const client = clientList[i];
+        if ('focus' in client) return client.focus();
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
     })
   );
 });
