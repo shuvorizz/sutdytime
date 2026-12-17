@@ -3459,6 +3459,215 @@
       }
     }
 
+
+    /* =========================================================================
+       OPTIMIZED 60FPS LIQUID GLASS ANIMATION SYSTEM (GPU transform/opacity only)
+       ========================================================================= */
+    :root {
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-bounce: cubic-bezier(0.34, 1.38, 0.64, 1);
+      --ease-liquid: cubic-bezier(0.2, 0.9, 0.25, 1);
+    }
+
+    /* 1. Sliding Bottom Nav Liquid Pill + Stretch Physics */
+    .bottom-nav-capsule {
+      transition: transform 420ms var(--spring-bounce);
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    .bottom-nav-capsule.is-gliding {
+      animation: navCapsuleStretch 360ms var(--ease-liquid);
+    }
+
+    @keyframes navCapsuleStretch {
+      0%   { scale: 1 1; }
+      38%  { scale: 1.18 0.9; }
+      72%  { scale: 0.97 1.04; }
+      100% { scale: 1 1; }
+    }
+
+    .bottom-nav-btn {
+      transition: transform 240ms var(--spring-bounce), color 220ms var(--ease-liquid), opacity 220ms var(--ease-liquid);
+    }
+
+    .bottom-nav-btn:active {
+      transform: scale(0.84);
+    }
+
+    .bottom-nav-btn.active .icon-filled {
+      animation: navIconPop 340ms var(--spring-bounce);
+    }
+
+    @keyframes navIconPop {
+      0%   { transform: scale(0.76); opacity: 0.7; }
+      60%  { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Desktop Sidebar Active Glide */
+    .nav-btn {
+      transition: transform 240ms var(--spring), background-color 220ms var(--ease-liquid), color 220ms var(--ease-liquid);
+    }
+    .nav-btn:hover { transform: translate3d(4px, 0, 0); }
+    .nav-btn:active { transform: scale(0.96); }
+    .nav-btn.active { transform: translate3d(3px, 0, 0); }
+
+    /* 2. Directional GPU View Transitions */
+    .view-section.active {
+      animation: viewLiquidIn 320ms var(--spring) both;
+      will-change: transform, opacity;
+    }
+
+    .view-section.active.dir-right {
+      animation: viewSlideFromRight 320ms var(--spring) both;
+    }
+
+    .view-section.active.dir-left {
+      animation: viewSlideFromLeft 320ms var(--spring) both;
+    }
+
+    @keyframes viewSlideFromRight {
+      from { opacity: 0; transform: translate3d(18px, 0, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes viewSlideFromLeft {
+      from { opacity: 0; transform: translate3d(-18px, 0, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* 3. Staggered Card Entrance on Active View */
+    .view-section.active > .card,
+    .view-section.active > .mini-stat-grid > .mini-stat-card,
+    .view-section.active > .home-grid > .card {
+      animation: cardFloatIn 360ms var(--spring) both;
+    }
+    .view-section.active > *:nth-child(2) { animation-delay: 40ms; }
+    .view-section.active > *:nth-child(3) { animation-delay: 80ms; }
+    .view-section.active > *:nth-child(4) { animation-delay: 115ms; }
+
+    @keyframes cardFloatIn {
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.985); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* 4. Leaderboard Segment Pill Spring + Podium Rise + Row Micro-Stagger */
+    .lb-segment-pill {
+      transition: transform 380ms var(--spring-bounce);
+      will-change: transform;
+    }
+
+    .lb-seg-btn {
+      transition: transform 220ms var(--spring-bounce), color 220ms var(--ease-liquid);
+    }
+
+    .lb-seg-btn:active {
+      transform: scale(0.94);
+    }
+
+    .podium-slot {
+      animation: podiumRise 420ms var(--spring-bounce) both;
+      will-change: transform, opacity;
+    }
+    .podium-slot.rank-1 { animation-delay: 20ms; }
+    .podium-slot.rank-2 { animation-delay: 85ms; }
+    .podium-slot.rank-3 { animation-delay: 140ms; }
+
+    @keyframes podiumRise {
+      from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.92); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .lb-row {
+      transition: transform 220ms var(--spring), background-color 200ms var(--ease-liquid), border-color 200ms var(--ease-liquid);
+      contain: layout style;
+    }
+
+    .lb-row.anim-in {
+      animation: rowSlideIn 300ms var(--spring) both;
+    }
+
+    .lb-row:active {
+      transform: scale(0.985);
+    }
+
+    @keyframes rowSlideIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* 5. Buttons, Toggles & Calendar Micro-Interactions */
+    .btn {
+      transition: transform 200ms var(--spring-bounce), opacity 180ms var(--ease-liquid), background-color 180ms var(--ease-liquid);
+      will-change: transform;
+    }
+    .btn:active {
+      transform: scale(0.94);
+    }
+
+    .toggle-switch {
+      transition: transform 200ms var(--spring-bounce), background-color 240ms var(--ease-liquid);
+    }
+    .toggle-switch:active {
+      transform: scale(0.93);
+    }
+
+    .cal-cell {
+      transition: transform 220ms var(--spring-bounce), background-color 200ms var(--ease-liquid);
+      contain: layout style;
+    }
+
+    .session-row {
+      transition: transform 220ms var(--spring), background-color 200ms var(--ease-liquid);
+      contain: layout style;
+    }
+    .session-row:active {
+      transform: scale(0.985);
+    }
+
+    /* 6. Modals & Toasts Spring Pop */
+    .modal-backdrop.open {
+      animation: backdropFade 220ms var(--ease-liquid) both;
+    }
+    .modal-backdrop.open .modal-card,
+    .modal-backdrop.open .auth-shell {
+      animation: modalSpringIn 340ms var(--spring-bounce) both;
+      will-change: transform, opacity;
+    }
+
+    @keyframes modalSpringIn {
+      from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.92); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .toast {
+      animation: toastSlideIn 320ms var(--spring-bounce) both;
+      will-change: transform, opacity;
+    }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.94); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bottom-nav-capsule.is-gliding,
+      .bottom-nav-btn.active .icon-filled,
+      .view-section.active,
+      .view-section.active.dir-right,
+      .view-section.active.dir-left,
+      .view-section.active > .card,
+      .podium-slot,
+      .lb-row.anim-in,
+      .modal-backdrop.open,
+      .modal-backdrop.open .modal-card,
+      .modal-backdrop.open .auth-shell,
+      .toast {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -6365,9 +6574,16 @@
       function switchView(viewName) {
         const prevIdx = Math.max(0, TAB_ORDER.indexOf(state.activeView));
         const nextIdx = Math.max(0, TAB_ORDER.indexOf(viewName));
+        const dirClass = nextIdx > prevIdx ? 'dir-right' : (nextIdx < prevIdx ? 'dir-left' : '');
         state.activeView = viewName;
         document.querySelectorAll('.view-section').forEach(function (sec) {
-          sec.classList.toggle('active', sec.id === 'view-' + viewName);
+          const isActive = sec.id === 'view-' + viewName;
+          sec.classList.remove('dir-right', 'dir-left');
+          sec.classList.toggle('active', isActive);
+          if (isActive && dirClass) {
+            void sec.offsetWidth;
+            sec.classList.add(dirClass);
+          }
         });
         document.querySelectorAll('[data-view]').forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
@@ -6376,6 +6592,11 @@
         const capEl = document.getElementById('bottomNavCapsule');
         if (navEl && capEl) {
           navEl.style.setProperty('--active-idx', String(nextIdx));
+          if (nextIdx !== prevIdx) {
+            capEl.classList.remove('is-gliding');
+            void capEl.offsetWidth;
+            capEl.classList.add('is-gliding');
+          }
         }
         if (viewName === 'leaderboard') {
           loadLeaderboardData(false);
@@ -7677,8 +7898,10 @@
           const rank = idx + 1;
           const entry = activeEntries[idx];
           const youTag = entry.isMe ? '<span class="lb-you-tag">You</span>' : '';
+          const animCls = rows.length < 10 ? ' anim-in' : '';
+          const animStyle = rows.length < 10 ? ' style="animation-delay:' + (rows.length * 32) + 'ms"' : '';
           rows.push(
-            '<div class="lb-row' + (entry.isMe ? ' is-me' : '') + '">' +
+            '<div class="lb-row' + (entry.isMe ? ' is-me' : '') + animCls + '"' + animStyle + '>' +
               '<div class="lb-row-left">' +
                 '<span class="lb-rank">' + rank + '</span>' +
                 '<span class="lb-name">' + escapeHtml(entry.name) + youTag + '</span>' +
@@ -7691,8 +7914,10 @@
         for (let j = 0; j < zeroEntries.length && j < remainingSlots; j++) {
           const entry = zeroEntries[j];
           const youTag = entry.isMe ? '<span class="lb-you-tag">You</span>' : '';
+          const animCls = rows.length < 10 ? ' anim-in' : '';
+          const animStyle = rows.length < 10 ? ' style="animation-delay:' + (rows.length * 32) + 'ms"' : '';
           rows.push(
-            '<div class="lb-row' + (entry.isMe ? ' is-me' : '') + '">' +
+            '<div class="lb-row' + (entry.isMe ? ' is-me' : '') + animCls + '"' + animStyle + '>' +
               '<div class="lb-row-left">' +
                 '<span class="lb-rank">&mdash;</span>' +
                 '<span class="lb-name">' + escapeHtml(entry.name) + youTag + '</span>' +
