@@ -670,46 +670,117 @@
       display: none;
     }
 
-    /* ===== Study Streak ===== */
+    /* ===== Aesthetic Liquid Glass Study Streak ===== */
     .today-live-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
     .streak-pill {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 12px;
-      border-radius: var(--radius-pill); background: rgba(255, 154, 61, 0.14);
-      border: 1px solid rgba(255, 154, 61, 0.55); color: #ffb36b; font-size: 0.82rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(255, 146, 43, 0.2), rgba(245, 158, 11, 0.08));
+      border: 1px solid rgba(255, 179, 107, 0.45);
+      box-shadow: 0 4px 16px rgba(255, 146, 43, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #ffd19c; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.01em;
       font-variant-numeric: tabular-nums;
-    }
-    .streak-pill { cursor: pointer; transition: transform 220ms var(--spring-bounce), box-shadow 240ms var(--ease-liquid), opacity 220ms ease; }
-    .streak-pill:active { transform: scale(0.92); }
-    .streak-pill.is-zero { opacity: 0.55; filter: grayscale(0.7); }
-    .streak-pill.is-secured { box-shadow: 0 0 16px rgba(255, 154, 61, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-    .streak-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px;
-      border-radius: 20px; background: linear-gradient(90deg, rgba(255,154,61,0.14), rgba(60,40,140,0.25));
-      border: 1px solid rgba(255, 154, 61, 0.45);
       cursor: pointer;
-      transition: transform 220ms var(--spring), border-color 220ms var(--ease-liquid), box-shadow 240ms var(--ease-liquid);
+      transition: transform 220ms var(--spring-bounce), box-shadow 240ms var(--ease-liquid), opacity 220ms ease;
+    }
+    .streak-pill:hover { transform: translateY(-1px); border-color: rgba(255, 198, 128, 0.72); }
+    .streak-pill:active { transform: scale(0.92); }
+    .streak-pill.is-zero { opacity: 0.58; filter: grayscale(0.65); }
+    .streak-pill.is-secured {
+      background: linear-gradient(135deg, rgba(255, 138, 36, 0.32), rgba(234, 88, 12, 0.18));
+      border-color: rgba(253, 186, 116, 0.75);
+      box-shadow: 0 0 22px rgba(255, 146, 43, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+      color: #fff3e0;
+    }
+    .streak-card {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 17px;
+      border-radius: 22px;
+      background:
+        radial-gradient(240px 140px at 8% 50%, rgba(255, 146, 43, 0.24), transparent 72%),
+        linear-gradient(135deg, rgba(255, 154, 61, 0.12) 0%, rgba(88, 28, 135, 0.22) 56%, rgba(18, 15, 36, 0.72) 100%);
+      border: 1px solid rgba(255, 179, 107, 0.36);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      cursor: pointer;
+      transition: transform 240ms var(--spring), border-color 240ms var(--ease-liquid), box-shadow 260ms var(--ease-liquid);
+    }
+    .streak-card::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 224, 178, 0.08) 50%, transparent 75%);
+    }
+    .streak-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(253, 186, 116, 0.62);
+      box-shadow: 0 18px 38px rgba(255, 138, 36, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
     .streak-card:active { transform: scale(0.985); }
-    .streak-card.is-active { box-shadow: 0 10px 28px rgba(255, 154, 61, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
-    .streak-card.is-active .streak-card-main svg { animation: streakFlamePulse 2.4s ease-in-out infinite; transform-origin: center bottom; }
-    .streak-dots i.on { box-shadow: 0 0 8px rgba(255, 154, 61, 0.6); }
-    .streak-progress-wrap { margin-top: 6px; width: 100%; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
-    .streak-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff9a3d, #fbbf24); transform-origin: left center; transform: scaleX(0); transition: transform 380ms var(--spring); }
+    .streak-card.is-active {
+      border-color: rgba(253, 186, 116, 0.56);
+      box-shadow: 0 14px 36px rgba(255, 138, 36, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+    .streak-flame-orb {
+      width: 46px; height: 46px; border-radius: 15px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 65%, rgba(255, 154, 61, 0.34), rgba(234, 88, 12, 0.12) 70%);
+      border: 1px solid rgba(253, 186, 116, 0.42);
+      box-shadow: 0 6px 18px rgba(255, 138, 36, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .streak-card.is-active .streak-flame-orb svg { animation: streakFlamePulse 2.3s ease-in-out infinite; transform-origin: center bottom; }
+    .streak-card-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; position: relative; z-index: 1; }
+    .streak-card-copy { min-width: 0; flex: 1; }
+    .streak-card-title {
+      font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff7ed 0%, #fed7aa 65%, #fbbf24 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      line-height: 1.2;
+    }
+    .streak-card-sub { font-size: 0.74rem; color: var(--text-secondary); margin-top: 2px; }
+    .streak-progress-wrap {
+      margin-top: 7px; width: 100%; max-width: 190px; height: 5px;
+      border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .streak-progress-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #fb923c 0%, #fbbf24 55%, #fde68a 100%);
+      box-shadow: 0 0 10px rgba(251, 146, 60, 0.65);
+      transform-origin: left center; transform: scaleX(0);
+      transition: transform 380ms var(--spring);
+    }
+    .streak-dots { display: flex; align-items: center; gap: 5px; flex-shrink: 0; position: relative; z-index: 1; }
+    .streak-dot-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .streak-dot-lbl { font-size: 0.58rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; line-height: 1; }
+    .streak-dot-col.is-today .streak-dot-lbl { color: #fdba74; }
+    .streak-dots i {
+      width: 11px; height: 11px; border-radius: 50%; display: block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-sizing: border-box;
+      transition: transform 240ms var(--spring-bounce), background-color 220ms ease;
+    }
+    .streak-dots i.on {
+      background: linear-gradient(135deg, #fde047, #f97316);
+      border-color: rgba(255, 237, 213, 0.65);
+      box-shadow: 0 0 10px rgba(251, 146, 60, 0.7);
+    }
+    .streak-dots i.today { border: 1.5px dashed #fb923c; background: rgba(251, 146, 60, 0.12); }
+    .streak-dots i.today.on { border: 1px solid rgba(255, 247, 237, 0.8); background: linear-gradient(135deg, #fde047, #f97316); }
     @keyframes streakFlamePulse {
       0%, 100% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.09) translateY(-1px); }
+      50% { transform: scale(1.1) translateY(-1.5px); }
+    }
+    @media (max-width: 420px) {
+      .streak-card { flex-direction: column; align-items: stretch; gap: 11px; }
+      .streak-dots { justify-content: space-between; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+      .streak-progress-wrap { max-width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .streak-card.is-active .streak-card-main svg { animation: none !important; }
+      .streak-card.is-active .streak-flame-orb svg { animation: none !important; }
     }
-    .streak-card-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .streak-card-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
-    .streak-card-sub { font-size: 0.75rem; color: var(--text-secondary); }
-    .streak-dots { display: flex; gap: 5px; flex-shrink: 0; }
-    .streak-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.14); box-sizing: border-box; }
-    .streak-dots i.on { background: #ff9a3d; }
-    .streak-dots i.today { border: 1px dashed #ff9a3d; background: transparent; }
-    .streak-dots i.today.on { border: 0; background: #ff9a3d; }
     .week-bar-col.streak-day .week-bar-day::before {
       content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 3px; vertical-align: -1px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4.5 6 6.5 6 12a6 6 0 0 1-12 0c0-2.5 1-4 2.5-5.5.2 2 1 3 2 3.2C11 8 10.5 5 12 2z' fill='%23ff9a3d'/%3E%3C/svg%3E") center/contain no-repeat;
@@ -3713,6 +3784,228 @@
         transition: none !important;
       }
     }
+
+    /* =========================================================================
+       PEOPLES TAB (LIVE STUDYING PRESENCE • ONLINE / OFFLINE / NIGHT OWL)
+       ========================================================================= */
+    .peoples-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .peoples-summary-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .peoples-stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .peoples-stat-chip.is-online-chip {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.36);
+      color: #6ee7b7;
+    }
+
+    .peoples-stat-chip.is-owl-chip {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(168, 85, 247, 0.2));
+      border-color: rgba(192, 132, 252, 0.45);
+      color: #e9d5ff;
+    }
+
+    .peoples-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .people-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 220ms var(--spring), background-color 200ms var(--ease-liquid), border-color 200ms var(--ease-liquid);
+      contain: layout style;
+    }
+
+    .people-row.is-online {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(30, 27, 65, 0.5));
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .people-row.is-me {
+      border-color: rgba(192, 132, 252, 0.5);
+    }
+
+    .people-row.anim-in {
+      animation: rowSlideIn 300ms var(--spring) both;
+    }
+
+    .people-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .people-avatar {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #f8f7ff;
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.48), rgba(59, 130, 246, 0.34));
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .people-row.is-online .people-avatar {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.5), rgba(59, 130, 246, 0.4));
+      border-color: rgba(110, 231, 183, 0.65);
+    }
+
+    .people-status-dot {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #64748b;
+      border: 2px solid #0e0c1a;
+    }
+
+    .people-row.is-online .people-status-dot {
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .people-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .people-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .people-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .people-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .presence-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .presence-pill.is-online {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #6ee7b7;
+    }
+
+    .presence-pill.is-online::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 6px #34d399;
+    }
+
+    .presence-pill.is-offline {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+    }
+
+    .night-owl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(168, 85, 247, 0.28));
+      border: 1px solid rgba(196, 181, 253, 0.55);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.3);
+      color: #ede9fe;
+      font-size: 0.71rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Draggable / Slidable Bottom Nav Pill */
+    .bottom-nav {
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .bottom-nav-capsule.is-dragging {
+      transition: none !important;
+      animation: none !important;
+      scale: 1.07 0.93;
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow:
+        0 6px 22px rgba(168, 85, 247, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    }
+
+    .bottom-nav-btn.is-drag-hover {
+      color: #ffffff;
+      transform: scale(1.1);
+    }
   </style>
 </head>
 <body>
@@ -3751,9 +4044,9 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           Leaderboard
         </button>
-        <button class="nav-btn" data-view="sessions" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-          Sessions
+        <button class="nav-btn" data-view="peoples" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Peoples
         </button>
         <button class="nav-btn" data-view="settings" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -3944,11 +4237,14 @@
               </div>
             </div>
 
-            <!-- Study Streak -->
-            <div class="streak-card" id="streakCard">
-              <div class="streak-card-main"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4.5 6 6.5 6 12a6 6 0 0 1-12 0c0-2.5 1-4 2.5-5.5.2 2 1 3 2 3.2C11 8 10.5 5 12 2z" fill="#ff9a3d"/></svg>
-                <div>
-                  <div class="streak-card-title" id="streakTitle">0 Day Streak</div>
+            <!-- Study Streak (Aesthetic Liquid Glass) -->
+            <div class="streak-card" id="streakCard" role="button" tabindex="0" aria-label="View today's study streak details">
+              <div class="streak-card-main">
+                <div class="streak-flame-orb" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24"><defs><linearGradient id="streakFlameGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs><path d="M12 2c1 4.5 6 6.5 6 12a6 6 0 0 1-12 0c0-2.5 1-4 2.5-5.5.2 2 1 3 2 3.2C11 8 10.5 5 12 2z" fill="url(#streakFlameGrad)"/></svg>
+                </div>
+                <div class="streak-card-copy">
+                  <div class="streak-card-title" id="streakTitle">0 Days Streak</div>
                   <div class="streak-card-sub" id="streakSub">Best: 0 days &bull; min 1h/day</div>
                   <div class="streak-progress-wrap" aria-hidden="true"><div class="streak-progress-fill" id="streakProgressFill"></div></div>
                 </div>
@@ -4143,6 +4439,29 @@
           </div>
           <div id="lbPodiumContainer"></div>
           <div class="lb-list" id="lbListContainer"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2C: PEOPLES (ALL REGISTERED USERS + LIVE ONLINE/OFFLINE & NIGHT OWL) -->
+      <section class="view-section" id="view-peoples" aria-label="Peoples">
+        <div class="card">
+          <div class="peoples-header-row">
+            <div class="lb-header" style="margin-bottom:0;">
+              <h2 class="lb-title">Peoples</h2>
+              <p class="lb-sub" id="peoplesSubText">Live study presence &bull; Firebase</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btnRefreshPeoples" type="button">Refresh</button>
+          </div>
+
+          <div class="peoples-summary-bar" id="peoplesSummaryBar">
+            <span class="peoples-stat-chip is-online-chip" id="peoplesOnlineChip">0 Online</span>
+            <span class="peoples-stat-chip" id="peoplesTotalChip">0 Registered</span>
+            <span class="peoples-stat-chip is-owl-chip" id="peoplesOwlChip" style="display:none;">&#129417; Night Owl Hours (12 AM &ndash; 6 AM IST)</span>
+          </div>
+
+          <div class="peoples-list" id="peoplesListContainer">
+            <div class="empty-state"><p>Sign in to see everyone studying live.</p></div>
+          </div>
         </div>
       </section>
 
@@ -4357,9 +4676,9 @@
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1h1.5a3.5 3.5 0 0 1 0 7h-1.84a7.01 7.01 0 0 1-5.66 4.92V19h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.08A7.01 7.01 0 0 1 5.34 11H3.5a3.5 3.5 0 0 1 0-7H5V3zm0 3H3.5a1.5 1.5 0 0 0 0 3H5V6zm14 0v3h1.5a1.5 1.5 0 0 0 0-3H19z"/></svg>
       </button>
 
-      <button class="bottom-nav-btn" data-view="sessions" type="button" aria-label="Sessions">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5a1 1 0 1 0-2 0v5c0 .35.19.68.49.86l3.5 2.1a1 1 0 1 0 1.02-1.72L13 11.43V7z"/></svg>
+      <button class="bottom-nav-btn" data-view="peoples" type="button" aria-label="Peoples">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM2 19.5C2 16.46 5.13 14 9 14s7 2.46 7 5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 19.5zm15.2-5.15c2.78.42 4.8 2.45 4.8 5.15a1.5 1.5 0 0 1-1.5 1.5h-2.9a3.1 3.1 0 0 0 .4-1.5c0-2.06-.82-3.88-2.18-5.15.45-.03.92-.05 1.38 0z"/></svg>
       </button>
 
       <button class="bottom-nav-btn" data-view="settings" type="button" aria-label="Settings">
@@ -5133,6 +5452,12 @@
           subscribed: false,
           error: null
         },
+        presence: {
+          byUid: {},
+          subscribed: false,
+          lastBeatSentAt: 0,
+          lastUiRefreshAt: 0
+        },
         queue: { upserts: {}, deletes: {}, settingsDirty: false },
         spotify: {
           tokens: null,
@@ -5482,6 +5807,7 @@
         // Reset active session state; discard all unconfirmed pending time without syncing
         state.timer = cloneObj(DEFAULT_TIMER);
         persistTimer();
+        syncMyPresence(false, true);
         exitFocusFullscreen();
         closeModal('confirmStudyModal');
         closeModal('idleModal');
@@ -5683,6 +6009,7 @@
         playChime('start');
         renderTimerUI();
         renderDashboardStats();
+        syncMyPresence(true, true);
       }
 
       function pauseTimer() {
@@ -5695,6 +6022,7 @@
         persistTimer();
         renderTimerUI();
         haptic('pause');
+        syncMyPresence(false, true);
       }
 
       function stopAndSaveTimer() {
@@ -5742,6 +6070,7 @@
 
           state.timer = cloneObj(DEFAULT_TIMER);
           persistTimer();
+          syncMyPresence(false, true);
           exitFocusFullscreen();
           closeModal('confirmStudyModal');
           closeModal('idleModal');
@@ -5765,6 +6094,7 @@
           onConfirm: function () {
             state.timer = cloneObj(DEFAULT_TIMER);
             persistTimer();
+            syncMyPresence(false, true);
             exitFocusFullscreen();
             closeModal('confirmStudyModal');
             closeModal('idleModal');
@@ -6102,9 +6432,14 @@
         let dots = '';
         for (let i = 6; i >= 0; i--) {
           const k = shiftLocalDateKey(todayKey, -i);
+          const dObj = parseLocalDateKey(k);
+          const dayLetter = dObj ? WEEKDAY_SHORT[(dObj.getDay() + 6) % 7].charAt(0) : '';
           const dayMs = info.dayTotals[k] || 0;
           const label = formatReadableDate(k) + ' \u2022 ' + formatDurationHuman(dayMs);
-          dots += '<i title="' + escapeHtml(label) + '" class="' + (info.qualified.has(k) ? 'on' : '') + (i === 0 ? ' today' : '') + '"></i>';
+          dots += '<div class="streak-dot-col' + (i === 0 ? ' is-today' : '') + '" title="' + escapeHtml(label) + '">' +
+            '<i class="' + (info.qualified.has(k) ? 'on' : '') + (i === 0 ? ' today' : '') + '"></i>' +
+            '<span class="streak-dot-lbl">' + dayLetter + '</span>' +
+          '</div>';
         }
         document.getElementById('streakDots').innerHTML = dots;
         return info;
@@ -6743,7 +7078,7 @@
         }, 3200);
       }
 
-      const TAB_ORDER = ['home', 'calendar', 'leaderboard', 'sessions', 'settings'];
+      const TAB_ORDER = ['home', 'calendar', 'leaderboard', 'peoples', 'settings'];
 
       function switchView(viewName) {
         const prevIdx = Math.max(0, TAB_ORDER.indexOf(state.activeView));
@@ -6774,6 +7109,8 @@
         }
         if (viewName === 'leaderboard') {
           loadLeaderboardData(false);
+        } else if (viewName === 'peoples') {
+          loadPeoplesData(false);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -6888,10 +7225,16 @@
               checkPeriodicConfirmationDue(now);
               if (state.timer.status === 'running') {
                 updateRunningTickUI(now);
+                if (state.cloud.uid && navigator.onLine && (now - (state.presence.lastBeatSentAt || 0)) >= 40000) {
+                  syncMyPresence(true, false);
+                }
               }
-            } else if (state.timer.status === 'paused') {
-              renderSmartSessionTelemetry(now);
             }
+          } else if (state.timer.status === 'paused') {
+            renderSmartSessionTelemetry(now);
+          }
+          if (state.activeView === 'peoples' && (now - (state.presence.lastUiRefreshAt || 0)) >= 15000) {
+            renderPeoplesUI();
           }
         }, 1000);
       }
@@ -6995,6 +7338,8 @@
           state.leaderboard.myRank = null;
           state.leaderboard.myScoreMs = 0;
           state.leaderboard.subscribed = false;
+          state.presence.byUid = Object.create(null);
+          state.presence.subscribed = false;
           try {
             window.localStorage.removeItem(GATE_KEYS.LAST_UID);
             window.localStorage.removeItem(GATE_KEYS.LAST_EMAIL);
@@ -7201,13 +7546,31 @@
           state.leaderboard.loading = false;
           state.leaderboard.error = null;
           recomputeLeaderboardFromFirestore();
+          if (state.activeView === 'peoples') renderPeoplesUI();
         }, function () {
           state.leaderboard.loading = false;
           state.leaderboard.error = 'Could not sync leaderboard — check connection or Firestore rules.';
           if (state.activeView === 'leaderboard') renderLeaderboardUI();
         });
 
-        fbUnsubs.push(unsubSessions, unsubSettings, unsubSpotify, unsubLeaderboard);
+        // 5. Real-time Studying Presence Listener (Peoples Tab: Online / Offline / Night Owl)
+        const unsubPresence = fbDb.collection('presence').onSnapshot(function (snapshot) {
+          const map = Object.create(null);
+          snapshot.forEach(function (doc) {
+            const d = doc.data();
+            if (!d) return;
+            map[doc.id] = Object.assign({}, d, { id: doc.id });
+          });
+          state.presence.byUid = map;
+          state.presence.subscribed = true;
+          if (state.activeView === 'peoples') renderPeoplesUI();
+        }, function () {
+          state.presence.subscribed = false;
+          if (state.activeView === 'peoples') renderPeoplesUI();
+        });
+
+        fbUnsubs.push(unsubSessions, unsubSettings, unsubSpotify, unsubLeaderboard, unsubPresence);
+        syncMyPresence(state.timer.status === 'running', true);
       }
 
       function scheduleCloudFlush() {
@@ -7625,6 +7988,7 @@
       async function handleCloudLogout() {
         if (!fbAuth) return;
         try {
+          await syncMyPresence(false, true);
           if (getPendingQueueCount() > 0 && navigator.onLine) {
             await flushCloudQueue(true);
           }
@@ -8104,6 +8468,189 @@
       }
 
       /* =====================================================================
+         15D. PEOPLES ENGINE (FIREBASE USERS • LIVE ONLINE/OFFLINE • NIGHT OWL)
+         ===================================================================== */
+      const PRESENCE_STALE_MS = 120000; // 2 min freshness window (heartbeat every 40s)
+
+      function isISTNightOwlWindow(nowMs) {
+        const now = typeof nowMs === 'number' ? nowMs : Date.now();
+        const shifted = new Date(now + IST_OFFSET_MS);
+        const h = shifted.getUTCHours();
+        return h >= 0 && h < 6; // 12:00 AM to 6:00 AM Asia/Kolkata
+      }
+
+      async function syncMyPresence(isStudying, force) {
+        const now = Date.now();
+        if (!state.cloud.uid || !fbDb || !navigator.onLine) return false;
+        if (!force && (now - (state.presence.lastBeatSentAt || 0)) < 25000) return false;
+        state.presence.lastBeatSentAt = now;
+        try {
+          const payload = {
+            uid: state.cloud.uid,
+            name: getCurrentLeaderboardName(),
+            isStudying: Boolean(isStudying),
+            startedAt: isStudying ? (state.timer.originalStartMs || now) : 0,
+            lastBeatAt: now
+          };
+          state.presence.byUid[state.cloud.uid] = Object.assign({}, payload, { id: state.cloud.uid });
+          if (state.activeView === 'peoples') renderPeoplesUI();
+          await fbDb.collection('presence').doc(state.cloud.uid).set(payload);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      async function loadPeoplesData(silent) {
+        if (state.cloud.uid && !fbDb && navigator.onLine) {
+          await initFirebaseIfPossible();
+        }
+        renderPeoplesUI();
+        if (!state.cloud.uid || !fbDb || !navigator.onLine) return;
+        try {
+          const [lbSnap, presSnap] = await Promise.all([
+            fbDb.collection('leaderboard').get({ source: 'server' }).catch(function () { return fbDb.collection('leaderboard').get(); }),
+            fbDb.collection('presence').get({ source: 'server' }).catch(function () { return fbDb.collection('presence').get().catch(function () { return null; }); })
+          ]);
+          if (lbSnap) {
+            const docs = [];
+            lbSnap.forEach(function (doc) {
+              const d = doc.data();
+              if (d) docs.push(Object.assign({}, d, { id: doc.id }));
+            });
+            state.leaderboard.rawDocs = docs;
+          }
+          if (presSnap) {
+            const map = Object.create(null);
+            presSnap.forEach(function (doc) {
+              const d = doc.data();
+              if (d) map[doc.id] = Object.assign({}, d, { id: doc.id });
+            });
+            state.presence.byUid = map;
+            state.presence.subscribed = true;
+          }
+          renderPeoplesUI();
+        } catch (err) {
+          if (!silent) showToast('Could not refresh Peoples list.', 'error');
+        }
+      }
+
+      function renderPeoplesUI() {
+        const listEl = document.getElementById('peoplesListContainer');
+        const subEl = document.getElementById('peoplesSubText');
+        const onlineChip = document.getElementById('peoplesOnlineChip');
+        const totalChip = document.getElementById('peoplesTotalChip');
+        const owlChip = document.getElementById('peoplesOwlChip');
+        if (!listEl) return;
+
+        const now = Date.now();
+        state.presence.lastUiRefreshAt = now;
+        const nightOwlNow = isISTNightOwlWindow(now);
+        if (owlChip) owlChip.style.display = nightOwlNow ? 'inline-flex' : 'none';
+
+        if (!state.cloud.uid || !fbDb) {
+          if (subEl) subEl.textContent = 'Sign in to view all registered users live';
+          if (onlineChip) onlineChip.textContent = '0 Online';
+          if (totalChip) totalChip.textContent = '0 Registered';
+          listEl.innerHTML = '<div class="empty-state"><p>Sign in with your account to see all Firebase users and who is studying right now.</p></div>';
+          return;
+        }
+
+        const byUid = Object.create(null);
+        const lbDocs = Array.isArray(state.leaderboard.rawDocs) ? state.leaderboard.rawDocs : [];
+        for (let i = 0; i < lbDocs.length; i++) {
+          const d = lbDocs[i];
+          if (!d) continue;
+          const uid = String(d.id || d.uid || '').trim();
+          if (!uid) continue;
+          byUid[uid] = {
+            uid: uid,
+            name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar'
+          };
+        }
+
+        const presMap = state.presence.byUid || {};
+        Object.keys(presMap).forEach(function (uid) {
+          const p = presMap[uid];
+          if (!p) return;
+          if (!byUid[uid]) {
+            byUid[uid] = {
+              uid: uid,
+              name: (typeof p.name === 'string' && p.name.trim()) ? p.name.trim() : 'Scholar'
+            };
+          } else if (typeof p.name === 'string' && p.name.trim()) {
+            byUid[uid].name = p.name.trim();
+          }
+        });
+
+        // Always ensure signed-in user appears even before first leaderboard write
+        if (state.cloud.uid && !byUid[state.cloud.uid]) {
+          byUid[state.cloud.uid] = { uid: state.cloud.uid, name: getCurrentLeaderboardName() };
+        }
+
+        const people = Object.keys(byUid).map(function (uid) {
+          const p = presMap[uid];
+          const isMe = Boolean(state.cloud.uid && uid === state.cloud.uid);
+          const isOnline = isMe
+            ? (state.timer.status === 'running')
+            : Boolean(p && p.isStudying === true && (now - (Number(p.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
+          const isNightOwl = isOnline && nightOwlNow;
+          return {
+            uid: uid,
+            name: byUid[uid].name,
+            isMe: isMe,
+            isOnline: isOnline,
+            isNightOwl: isNightOwl,
+            startedAt: isMe ? (state.timer.originalStartMs || 0) : (p ? (Number(p.startedAt) || 0) : 0)
+          };
+        });
+
+        // Online users first, then alphabetical by name
+        people.sort(function (a, b) {
+          if (a.isOnline !== b.isOnline) return a.isOnline ? -1 : 1;
+          return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+        });
+
+        const onlineCount = people.filter(function (u) { return u.isOnline; }).length;
+        if (onlineChip) onlineChip.textContent = onlineCount + ' Online';
+        if (totalChip) totalChip.textContent = people.length + ' Registered';
+        if (subEl) {
+          subEl.textContent = onlineCount > 0
+            ? (onlineCount + (onlineCount === 1 ? ' person studying right now' : ' people studying right now') + ' • Live')
+            : 'All registered Firebase users • Live';
+        }
+
+        if (people.length === 0) {
+          listEl.innerHTML = '<div class="empty-state"><p>No registered users found in Firebase yet.</p></div>';
+          return;
+        }
+
+        listEl.innerHTML = people.map(function (u, idx) {
+          const initial = escapeHtml((u.name || 'S').charAt(0).toUpperCase());
+          const youTag = u.isMe ? '<span class="lb-you-tag">You</span>' : '';
+          const statusLabel = u.isOnline ? 'Studying now' : 'Not studying';
+          const owlBadge = u.isNightOwl
+            ? '<span class="night-owl-badge" title="Studying between 12:00 AM and 6:00 AM IST">&#129417; Night Owl</span>'
+            : '';
+          const presPill = u.isOnline
+            ? '<span class="presence-pill is-online">Online</span>'
+            : '<span class="presence-pill is-offline">Offline</span>';
+          const animCls = idx < 12 ? ' anim-in' : '';
+          const animStyle = idx < 12 ? ' style="animation-delay:' + (idx * 28) + 'ms"' : '';
+          return '<div class="people-row' + (u.isOnline ? ' is-online' : '') + (u.isMe ? ' is-me' : '') + animCls + '"' + animStyle + '>' +
+            '<div class="people-left">' +
+              '<div class="people-avatar">' + initial + '<span class="people-status-dot" aria-hidden="true"></span></div>' +
+              '<div class="people-meta">' +
+                '<div class="people-name">' + escapeHtml(u.name) + youTag + '</div>' +
+                '<div class="people-sub">' + statusLabel + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="people-badges">' + owlBadge + presPill + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* =====================================================================
          16. EVENT BINDINGS (SINGLE INIT, ZERO DUPLICATE LISTENERS)
          ===================================================================== */
       function bindEvents() {
@@ -8366,6 +8913,101 @@
         document.getElementById('btnRefreshLeaderboard').addEventListener('click', function () {
           loadLeaderboardData(false);
         });
+        const peoplesRefreshBtn = document.getElementById('btnRefreshPeoples');
+        if (peoplesRefreshBtn) {
+          peoplesRefreshBtn.addEventListener('click', function () {
+            loadPeoplesData(false);
+          });
+        }
+
+        // Draggable / Slidable Bottom Navigation Pill (touch + pointer)
+        (function bindBottomNavPillSlide() {
+          const navEl = document.getElementById('mobileBottomNav');
+          const capEl = document.getElementById('bottomNavCapsule');
+          if (!navEl || !capEl) return;
+          const navBtns = Array.prototype.slice.call(navEl.querySelectorAll('.bottom-nav-btn'));
+          const tabCount = navBtns.length;
+          if (tabCount < 2) return;
+
+          let pointerId = null;
+          let startX = 0;
+          let isDragging = false;
+          let lastHoverIdx = -1;
+          let suppressNextClick = false;
+
+          function getFloatIdxFromClientX(clientX) {
+            const rect = navEl.getBoundingClientRect();
+            const pad = 6;
+            const innerW = Math.max(1, rect.width - pad * 2);
+            const slotW = innerW / tabCount;
+            const rel = (clientX - rect.left - pad - slotW * 0.5) / slotW;
+            return Math.max(0, Math.min(tabCount - 1, rel));
+          }
+
+          function clearHoverStates() {
+            navBtns.forEach(function (b) { b.classList.remove('is-drag-hover'); });
+          }
+
+          navEl.addEventListener('pointerdown', function (e) {
+            if (e.button && e.button !== 0) return;
+            pointerId = e.pointerId;
+            startX = e.clientX;
+            isDragging = false;
+            lastHoverIdx = Math.max(0, TAB_ORDER.indexOf(state.activeView));
+          });
+
+          navEl.addEventListener('pointermove', function (e) {
+            if (pointerId === null || e.pointerId !== pointerId) return;
+            const dx = Math.abs(e.clientX - startX);
+            if (!isDragging && dx >= 8) {
+              isDragging = true;
+              try { navEl.setPointerCapture(pointerId); } catch (err) {}
+              capEl.classList.remove('is-gliding');
+              capEl.classList.add('is-dragging');
+            }
+            if (!isDragging) return;
+            const floatIdx = getFloatIdxFromClientX(e.clientX);
+            navEl.style.setProperty('--active-idx', floatIdx.toFixed(3));
+            const nearest = Math.round(floatIdx);
+            if (nearest !== lastHoverIdx) {
+              lastHoverIdx = nearest;
+              haptic('select');
+              clearHoverStates();
+              if (navBtns[nearest]) navBtns[nearest].classList.add('is-drag-hover');
+            }
+          });
+
+          function finishDrag(e) {
+            if (pointerId === null || (e && e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+            const wasDragging = isDragging;
+            const clientX = e ? e.clientX : startX;
+            try { if (navEl.hasPointerCapture(pointerId)) navEl.releasePointerCapture(pointerId); } catch (err) {}
+            pointerId = null;
+            isDragging = false;
+            capEl.classList.remove('is-dragging');
+            clearHoverStates();
+
+            if (wasDragging) {
+              suppressNextClick = true;
+              setTimeout(function () { suppressNextClick = false; }, 120);
+              const targetIdx = Math.round(getFloatIdxFromClientX(clientX));
+              const targetView = TAB_ORDER[targetIdx] || 'home';
+              navEl.style.setProperty('--active-idx', String(targetIdx));
+              if (targetView !== state.activeView) {
+                switchView(targetView);
+              }
+            }
+          }
+
+          navEl.addEventListener('pointerup', finishDrag);
+          navEl.addEventListener('pointercancel', finishDrag);
+          navEl.addEventListener('click', function (e) {
+            if (suppressNextClick) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }, true);
+        })();
 
         // Export & Import JSON
         document.getElementById('btnExportJson').addEventListener('click', exportBackupJSON);
@@ -8486,10 +9128,11 @@
         window.addEventListener('focus', handleAppResumeFromBackground);
         window.addEventListener('pageshow', handleAppResumeFromBackground);
 
-        // Save timer state safely before tab unload
+        // Save timer state & clear live presence before tab unload
         window.addEventListener('beforeunload', function () {
           if (state.timer.status !== 'idle') {
             persistTimer();
+            syncMyPresence(false, true);
           }
         });
       }
