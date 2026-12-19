@@ -5719,7 +5719,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       line-height: 1.45;
     }
 
-    /* ===== AI Study Chat View (Groq API) ===== */
+    /* ===== AI Study Chat View (Google AI Studio - Gemini Interactions API) ===== */
     .chat-config-bar {
       display: none;
       flex-direction: column;
@@ -6360,14 +6360,32 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         </div>
       </section>
 
-      <!-- VIEW 2D: AI STUDY CHAT (GROQ API) -->
+      <!-- VIEW 2D: AI STUDY CHAT (GOOGLE AI STUDIO - GEMINI INTERACTIONS API) -->
       <section class="view-section" id="view-chat" aria-label="AI Study Chat">
         <div class="card chat-card">
           <div class="chat-header-row">
             <div class="chat-title-wrap">
-              <p class="lb-sub" id="chatModelSub" style="margin:0;">Powered by ChatGPT</p>
+              <p class="lb-sub" id="chatModelSub" style="margin:0;">Powered by Gemini</p>
             </div>
-            <button class="btn btn-secondary btn-sm" id="btnChatClear" type="button">Clear</button>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="btn btn-secondary btn-sm" id="btnChatConfig" type="button">API</button>
+              <button class="btn btn-secondary btn-sm" id="btnChatClear" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="chat-config-bar" id="chatConfigBar">
+            <div class="chat-config-row">
+              <input class="input-field" id="geminiKeyInput" type="password" placeholder="Gemini API Key (AIza...) or Worker URL (https://...)" autocomplete="off" />
+              <select class="input-field" id="geminiModelSelect" style="max-width:190px;">
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+                <option value="gemini-4-neon">gemini-4-neon</option>
+                <option value="gemini-4-carbon">gemini-4-carbon</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btnSaveGeminiConfig" type="button">Save</button>
+            </div>
+            <div class="chat-config-hint">
+              Paste your <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio API key</a> or Cloudflare Worker URL. Saved only on this device.
+            </div>
           </div>
 
           <div class="chat-chips" id="chatQuickChips">
@@ -6649,7 +6667,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 75</span>
+        <span class="app-version">Version 76</span>
       </footer>
       </section>
     </main>
@@ -12760,7 +12778,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
       }
 
-      /* ===== AI Study Chatbot (Groq API — Llama 3.3 / 3.1) ===== */
+      /* ===== AI Study Chatbot (Google AI Studio — Gemini Interactions API) ===== */
       (function initStudyAIChat() {
         const form = document.getElementById('chatForm');
         const input = document.getElementById('chatInput');
@@ -12768,18 +12786,21 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const clearBtn = document.getElementById('btnChatClear');
         const configBtn = document.getElementById('btnChatConfig');
         const configBar = document.getElementById('chatConfigBar');
-        const keyInput = document.getElementById('groqKeyInput');
-        const modelSelect = document.getElementById('groqModelSelect');
-        const saveConfigBtn = document.getElementById('btnSaveGroqConfig');
+        const keyInput = document.getElementById('geminiKeyInput');
+        const modelSelect = document.getElementById('geminiModelSelect');
+        const saveConfigBtn = document.getElementById('btnSaveGeminiConfig');
         const modelSub = document.getElementById('chatModelSub');
         const msgBox = document.getElementById('chatMessages');
         const chipsBox = document.getElementById('chatQuickChips');
         if (!form || !input || !sendBtn || !msgBox) return;
 
-        const DEFAULT_GROQ_PROXY = 'https://groqapi.shuvobag76.workers.dev/';
-        const DEFAULT_MODEL = 'openai/gpt-oss-120b';
-        const LS_KEY = 'stc_groq_key_v1';
-        const LS_MODEL = 'stc_groq_model_v1';
+        const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
+        // Optional: paste your deployed Cloudflare Worker URL here (e.g. 'https://geminiapi.shuvobag76.workers.dev/')
+        // so all users can use Study AI without entering an API key.
+        const DEFAULT_GEMINI_PROXY = 'https://gemini.shuvobag76.workers.dev/';
+        const DEFAULT_MODEL = 'gemini-4-hydrogen';
+        const LS_KEY = 'stc_gemini_key_v1';
+        const LS_MODEL = 'stc_gemini_model_v1';
         const SYSTEM_PROMPT = [
           "You are Study AI, the official built-in AI assistant of the Study Time Counter app.",
           "LANGUAGE RULE (very important): NEVER write in Hindi/Devanagari script (no \u0939\u093f\u0928\u094d\u0926\u0940 letters at all). Reply in Hinglish, meaning Hindi written in English/Roman letters mixed with simple English (example: 'Aaj ka top Shuvo hai, 6h 15m'). If the user writes fully in English, reply in English. Keep names exactly as written in the data.",
@@ -12811,14 +12832,30 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         let busy = false;
 
         function getSavedKey() {
-          return DEFAULT_GROQ_PROXY;
+          try {
+            const saved = (localStorage.getItem(LS_KEY) || '').trim();
+            if (saved) return saved;
+          } catch (e) {}
+          return DEFAULT_GEMINI_PROXY;
         }
         function getSavedModel() {
+          try {
+            const saved = (localStorage.getItem(LS_MODEL) || '').trim();
+            if (saved) return saved;
+          } catch (e) {}
           return DEFAULT_MODEL;
         }
         function updateConfigUI() {
+          const curKey = getSavedKey();
+          const curModel = getSavedModel();
+          if (keyInput && document.activeElement !== keyInput) {
+            keyInput.value = (curKey && curKey !== DEFAULT_GEMINI_PROXY) ? curKey : '';
+          }
+          if (modelSelect) {
+            modelSelect.value = curModel;
+          }
           if (modelSub) {
-            modelSub.innerHTML = 'Powered by ChatGPT';
+            modelSub.textContent = 'Powered by Gemini';
           }
         }
         updateConfigUI();
@@ -12832,7 +12869,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (saveConfigBtn && keyInput && modelSelect) {
           saveConfigBtn.addEventListener('click', function () {
             const val = keyInput.value.trim();
-            const mod = modelSelect.value || 'llama-3.3-70b-versatile';
+            const mod = modelSelect.value || DEFAULT_MODEL;
             try {
               if (val) localStorage.setItem(LS_KEY, val);
               else localStorage.removeItem(LS_KEY);
@@ -12840,7 +12877,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             } catch (e) {}
             updateConfigUI();
             if (configBar) configBar.classList.remove('open');
-            showToast(val ? 'Groq API settings saved!' : 'Groq API key cleared.', 'success');
+            showToast(val ? 'Gemini API settings saved!' : 'Gemini API key cleared.', 'success');
           });
         }
 
@@ -13251,7 +13288,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             section('TODAY', build('today')) + '\n\n' + section('THIS WEEK', build('week'));
         }
 
-        /* ---------- Web access (Groq browser_search) ---------- */
+        /* ---------- Web access (Gemini google_search tool) ---------- */
         const WEB_QUESTION_RE = /date\s*-?\s*sheet|time\s*-?\s*table|exam\s*dates?|\bboards?\b|\bcbse\b|\bicse\b|\bisc\b|\bnews\b|\blatest\b|result\s*(kab|date|declare|out|aaya|aayega|20\d\d)|\bresults?\b.*\b(cbse|board|jee|neet|cuet|class)\b|admit\s*card|cut\s*-?\s*off|\bjee\b|\bneet\b|\bcuet\b|\bnda\b|\bsyllabus\b|sample\s*paper|notification|admission|scholarship|\bsearch\b|\bgoogle\b|internet|\bweb\b|20(2[6-9]|3\d)|kab\s*(hai|hoga|hogi|se|tak)|holidays?|chhutti|vacation|\blive\s*score\b|match\s*(kab|today)|\bipl\b|exchange\s*rate/i;
         let webStickyTurns = 0;
         function detectWeb(q) {
@@ -13260,23 +13297,76 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return false;
         }
 
-        async function askGroq(messages, opts) {
+        function extractGeminiText(data) {
+          if (!data || typeof data !== 'object') return '';
+          if (typeof data.output_text === 'string' && data.output_text.trim()) {
+            return data.output_text;
+          }
+          // Current Interactions API steps schema
+          if (Array.isArray(data.steps)) {
+            const parts = [];
+            for (let i = 0; i < data.steps.length; i++) {
+              const step = data.steps[i];
+              if (!step || step.type !== 'model_output') continue;
+              if (Array.isArray(step.content)) {
+                for (let j = 0; j < step.content.length; j++) {
+                  const item = step.content[j];
+                  if (item && item.type === 'text' && typeof item.text === 'string') {
+                    parts.push(item.text);
+                  }
+                }
+              } else if (typeof step.text === 'string') {
+                parts.push(step.text);
+              }
+            }
+            if (parts.length) return parts.join('\n');
+          }
+          // Legacy outputs fallback
+          if (Array.isArray(data.outputs)) {
+            const parts = [];
+            for (let i = 0; i < data.outputs.length; i++) {
+              const out = data.outputs[i];
+              if (out && out.type === 'text' && typeof out.text === 'string') {
+                parts.push(out.text);
+              }
+            }
+            if (parts.length) return parts.join('\n');
+          }
+          return '';
+        }
+
+        async function askGemini(systemInstruction, convoHistory, opts) {
           const web = !!(opts && opts.web);
           const keyOrProxy = getSavedKey();
-          let model = getSavedModel();
+          const model = getSavedModel();
           const isProxy = /^https?:\/\//i.test(keyOrProxy);
-          const url = isProxy ? keyOrProxy : 'https://api.groq.com/openai/v1/chat/completions';
+          const url = isProxy ? keyOrProxy : GEMINI_INTERACTIONS_URL;
           const headers = { 'Content-Type': 'application/json' };
-          if (!isProxy) headers['Authorization'] = 'Bearer ' + keyOrProxy;
+          if (!isProxy) headers['x-goog-api-key'] = keyOrProxy;
 
-          const body = { model: model, messages: messages, temperature: 0.6, max_tokens: 1024 };
+          let inputPayload;
+          if (convoHistory.length === 1) {
+            inputPayload = convoHistory[0].content;
+          } else {
+            inputPayload = convoHistory.map(function (m) {
+              return {
+                type: m.role === 'assistant' ? 'model_output' : 'user_input',
+                content: [{ type: 'text', text: m.content }]
+              };
+            });
+          }
+
+          const body = {
+            model: model,
+            input: inputPayload,
+            system_instruction: systemInstruction,
+            generation_config: {
+              temperature: 0.6,
+              max_output_tokens: web ? 2048 : 1024
+            }
+          };
           if (web) {
-            // Groq built-in browser search works on the GPT-OSS models
-            if (!/gpt-oss/i.test(model)) body.model = DEFAULT_MODEL;
-            body.tools = [{ type: 'browser_search' }];
-            body.tool_choice = 'required';
-            body.reasoning_effort = 'low';
-            body.max_tokens = 2048;
+            body.tools = [{ type: 'google_search' }];
           }
 
           const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -13289,12 +13379,17 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           } finally { clearTimeout(timer); }
           const data = await resp.json().catch(function () { return null; });
           if (!resp.ok) {
-            const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
+            const errMsg = (data && data.error && data.error.message)
+              ? data.error.message
+              : ((data && data.message) ? data.message : ('HTTP ' + resp.status));
             throw new Error(errMsg);
           }
-          let content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-          if (!content) throw new Error('Empty reply from Groq.');
-          // remove raw citation markers like 【2†L119-L124】 that browser search can leave behind
+          if (data && data.status === 'failed') {
+            const failMsg = (data.error && data.error.message) ? data.error.message : 'Gemini interaction failed.';
+            throw new Error(failMsg);
+          }
+          let content = extractGeminiText(data);
+          if (!content) throw new Error('Empty reply from Gemini.');
           content = String(content).replace(/\u3010[^\u3011]*\u3011/g, '').replace(/[ \t]+\n/g, '\n');
           return content;
         }
@@ -13309,7 +13404,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           if (!getSavedKey()) {
             if (configBar) configBar.classList.add('open');
             if (keyInput) keyInput.focus();
-            showToast('Add your free Groq API key first (console.groq.com/keys).', 'error');
+            showToast('Add your Gemini API key (aistudio.google.com/apikey) or Worker URL first.', 'error');
             return;
           }
 
@@ -13339,24 +13434,21 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 sysContent += '\n\n' + parts.join('\n\n');
               } catch (e) { /* answer without live data */ }
             }
-            const messages = [{ role: 'system', content: sysContent }].concat(history);
             const useWeb = detectWeb(q);
             let reply;
             if (useWeb) {
               typingEl.innerHTML = '<span class="chat-typing"><span></span><span></span><span></span></span> <span style="font-size:.82em;opacity:.7;">Searching the web&hellip;</span>';
               const istNow = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
-              const webMsgs = messages.slice();
-              webMsgs[0] = { role: 'system', content: webMsgs[0].content + '\n\nWEB ACCESS: you can search the internet for this question. Today is ' + istNow + ' (IST). Search for the latest official information (prefer official sites such as cbse.gov.in / cbseacademic.nic.in for CBSE), give exact dates, and mention the source name in one short line. If official information is not out yet, say so clearly instead of guessing. Keep the answer short and mobile friendly, no tables, use short lines. Remember: Hinglish only, no Devanagari.' };
+              const webSys = sysContent + '\n\nWEB ACCESS: you can search the internet for this question. Today is ' + istNow + ' (IST). Search for the latest official information (prefer official sites such as cbse.gov.in / cbseacademic.nic.in for CBSE), give exact dates, and mention the source name in one short line. If official information is not out yet, say so clearly instead of guessing. Keep the answer short and mobile friendly, no tables, use short lines. Remember: Hinglish only, no Devanagari.';
               try {
-                reply = (await askGroq(webMsgs, { web: true })).trim();
+                reply = (await askGemini(webSys, history, { web: true })).trim();
               } catch (webErr) {
-                const fb = messages.slice();
-                fb[0] = { role: 'system', content: fb[0].content + '\n\nNOTE: live web search failed just now. Tell the user in one short line that you could not check the internet, then answer from general knowledge and warn that dates may be outdated and must be checked on the official website.' };
-                reply = (await askGroq(fb)).trim();
+                const fbSys = sysContent + '\n\nNOTE: live web search failed just now. Tell the user in one short line that you could not check the internet, then answer from general knowledge and warn that dates may be outdated and must be checked on the official website.';
+                reply = (await askGemini(fbSys, history)).trim();
               }
               typingEl.innerHTML = '';
             } else {
-              reply = (await askGroq(messages)).trim();
+              reply = (await askGemini(sysContent, history)).trim();
             }
             reply = reply || 'Sorry, I could not generate a response.';
             history.push({ role: 'assistant', content: reply });
@@ -13364,9 +13456,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             await Promise.race([ensureKatex(), new Promise(function (r) { setTimeout(r, 1500); })]);
             await typeAiReply(typingEl, reply);
           } catch (err) {
-            const msg = (err && err.message) ? err.message : 'Could not reach Groq API.';
+            const msg = (err && err.message) ? err.message : 'Could not reach Gemini API.';
             typingEl.innerHTML = formatAiText('Error: ' + msg);
-            showToast('Groq API error. Check your key or limit.', 'error');
+            showToast('Gemini API error. Check your key or quota.', 'error');
           } finally {
             busy = false;
             sendBtn.disabled = false;
