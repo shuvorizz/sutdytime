@@ -5947,6 +5947,31 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       font-size: 0.88rem;
       line-height: 1.35;
     }
+    .chat-mic-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(var(--w), 0.08);
+      border: 0.5px solid var(--glass-edge);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform .16s ease, background .18s ease, box-shadow .18s ease, color .18s ease;
+    }
+    .chat-mic-btn:active { transform: scale(0.93); }
+    .chat-mic-btn.listening {
+      background: #ef4444;
+      border-color: rgba(239, 68, 68, 0.85);
+      color: #ffffff;
+      animation: micPulse 1.3s ease-in-out infinite;
+    }
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
     .chat-send-btn {
       width: 42px;
       height: 42px;
@@ -5995,7 +6020,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Peoples
         </button>
         <button class="nav-btn" data-view="chat" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C12.3 7.6 16.4 11.7 22 12C16.4 12.3 12.3 16.4 12 22C11.7 16.4 7.6 12.3 2 12C7.6 11.7 11.7 7.6 12 2Z"/></svg>
           AI Chat
         </button>
         <button class="nav-btn" data-view="leaderboard" type="button">
@@ -6367,25 +6392,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             <div class="chat-title-wrap">
               <p class="lb-sub" id="chatModelSub" style="margin:0;">Powered by Gemini</p>
             </div>
-            <div style="display:flex;gap:6px;align-items:center;">
-              <button class="btn btn-secondary btn-sm" id="btnChatConfig" type="button">API</button>
-              <button class="btn btn-secondary btn-sm" id="btnChatClear" type="button">Clear</button>
-            </div>
-          </div>
-
-          <div class="chat-config-bar" id="chatConfigBar">
-            <div class="chat-config-row">
-              <input class="input-field" id="geminiKeyInput" type="password" placeholder="Gemini API Key (AIza...) or Worker URL (https://...)" autocomplete="off" />
-              <select class="input-field" id="geminiModelSelect" style="max-width:190px;">
-                <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
-                <option value="gemini-4-neon">gemini-4-neon</option>
-                <option value="gemini-4-carbon">gemini-4-carbon</option>
-              </select>
-              <button class="btn btn-primary btn-sm" id="btnSaveGeminiConfig" type="button">Save</button>
-            </div>
-            <div class="chat-config-hint">
-              Paste your <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio API key</a> or Cloudflare Worker URL. Saved only on this device.
-            </div>
+            <button class="btn btn-secondary btn-sm" id="btnChatClear" type="button">Clear</button>
           </div>
 
           <div class="chat-chips" id="chatQuickChips">
@@ -6403,6 +6410,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           <form class="chat-composer" id="chatForm">
             <textarea class="input-field chat-input" id="chatInput" rows="1" placeholder="Ask a study question..." autocomplete="off"></textarea>
+            <button class="chat-mic-btn" id="btnChatMic" type="button" aria-label="Voice input" title="Speak your question">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
             <button class="chat-send-btn" id="btnChatSend" type="submit" aria-label="Send question">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
@@ -6667,7 +6677,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 76</span>
+        <span class="app-version">Version 78</span>
       </footer>
       </section>
     </main>
@@ -6687,8 +6697,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       </button>
 
       <button class="bottom-nav-btn" data-view="chat" type="button" aria-label="AI Chat">
-        <svg class="icon-outline" width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
-        <svg class="icon-filled" width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
+        <svg class="icon-outline" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C12.3 7.8 16.2 11.7 21.5 12C16.2 12.3 12.3 16.2 12 21.5C11.7 16.2 7.8 12.3 2.5 12C7.8 11.7 11.7 7.8 12 2.5Z"/></svg>
+        <svg class="icon-filled" width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C12.3 7.6 16.4 11.7 22 12C16.4 12.3 12.3 16.4 12 22C11.7 16.4 7.6 12.3 2 12C7.6 11.7 11.7 7.6 12 2Z"/></svg>
       </button>
 
       <button class="bottom-nav-btn" data-view="leaderboard" type="button" aria-label="Leaderboard">
@@ -12798,7 +12808,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         // Optional: paste your deployed Cloudflare Worker URL here (e.g. 'https://geminiapi.shuvobag76.workers.dev/')
         // so all users can use Study AI without entering an API key.
         const DEFAULT_GEMINI_PROXY = 'https://gemini.shuvobag76.workers.dev/';
-        const DEFAULT_MODEL = 'gemini-4-hydrogen';
+        const DEFAULT_MODEL = 'gemini-2.5-flash';
         const LS_KEY = 'stc_gemini_key_v1';
         const LS_MODEL = 'stc_gemini_model_v1';
         const SYSTEM_PROMPT = [
@@ -12832,17 +12842,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         let busy = false;
 
         function getSavedKey() {
-          try {
-            const saved = (localStorage.getItem(LS_KEY) || '').trim();
-            if (saved) return saved;
-          } catch (e) {}
           return DEFAULT_GEMINI_PROXY;
         }
         function getSavedModel() {
-          try {
-            const saved = (localStorage.getItem(LS_MODEL) || '').trim();
-            if (saved) return saved;
-          } catch (e) {}
           return DEFAULT_MODEL;
         }
         function updateConfigUI() {
@@ -13495,6 +13497,94 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           clearBtn.addEventListener('click', function () {
             history = [];
             msgBox.innerHTML = '<div class="chat-msg ai">Chat cleared! Ask me any study question whenever you&rsquo;re ready.</div>';
+          });
+        }
+
+        /* ---------- Local Speech-to-Text (Web Speech API) ---------- */
+        const micBtn = document.getElementById('btnChatMic');
+        if (micBtn) {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          let recognition = null;
+          let isListening = false;
+          let voiceBaseText = '';
+          const defaultPlaceholder = input.getAttribute('placeholder') || 'Ask a study question...';
+
+          function stopVoiceInput() {
+            if (recognition && isListening) {
+              try { recognition.stop(); } catch (e) {}
+            }
+            isListening = false;
+            micBtn.classList.remove('listening');
+            micBtn.setAttribute('aria-pressed', 'false');
+            input.setAttribute('placeholder', defaultPlaceholder);
+          }
+
+          if (SpeechRec) {
+            recognition = new SpeechRec();
+            recognition.lang = 'en-IN';
+            recognition.interimResults = true;
+            recognition.continuous = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = function () {
+              isListening = true;
+              micBtn.classList.add('listening');
+              micBtn.setAttribute('aria-pressed', 'true');
+              input.setAttribute('placeholder', 'Listening... speak now');
+            };
+
+            recognition.onresult = function (event) {
+              let finalPart = '';
+              let interimPart = '';
+              for (let i = 0; i < event.results.length; i++) {
+                const res = event.results[i];
+                if (res.isFinal) finalPart += res[0].transcript;
+                else interimPart += res[0].transcript;
+              }
+              const spoken = (finalPart + interimPart).trim();
+              const prefix = voiceBaseText ? (voiceBaseText + ' ') : '';
+              input.value = prefix + spoken;
+              input.style.height = 'auto';
+              input.style.height = Math.min(112, input.scrollHeight) + 'px';
+            };
+
+            recognition.onerror = function (event) {
+              const code = event && event.error;
+              stopVoiceInput();
+              if (code === 'not-allowed' || code === 'service-not-allowed') {
+                showToast('Mic permission denied. Allow microphone access in browser/app settings.', 'error');
+              } else if (code === 'audio-capture') {
+                showToast('No microphone detected on this device.', 'error');
+              } else if (code && code !== 'no-speech' && code !== 'aborted') {
+                showToast('Voice recognition error: ' + code, 'error');
+              }
+            };
+
+            recognition.onend = function () {
+              stopVoiceInput();
+              input.focus();
+            };
+          }
+
+          micBtn.addEventListener('click', function () {
+            if (!SpeechRec || !recognition) {
+              showToast('Voice typing is not supported in this browser.', 'error');
+              return;
+            }
+            if (isListening) {
+              stopVoiceInput();
+              return;
+            }
+            voiceBaseText = input.value.trim();
+            try {
+              recognition.start();
+            } catch (e) {
+              stopVoiceInput();
+            }
+          });
+
+          form.addEventListener('submit', function () {
+            if (isListening) stopVoiceInput();
           });
         }
       })();
