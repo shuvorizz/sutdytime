@@ -6649,7 +6649,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 71</span>
+        <span class="app-version">Version 75</span>
       </footer>
       </section>
     </main>
@@ -12802,6 +12802,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "Tip to share: keep the internet on when tapping Stop or Confirm so hours sync to the leaderboard right away.",
           "",
           "When a LIVE LEADERBOARD DATA block is appended below, you can answer questions about who is on top, the user's rank, and how many hours people studied, using only that data.",
+          "When a LIVE PEOPLES DATA block is appended below, you can answer who is studying right now, for how long, when someone last studied, who is offline, streaks and Night Owl status, using only that data.",
+          "When a LIVE DELHI WEATHER DATA block is appended below, answer weather, temperature, rain and AQI questions from it (it is for Delhi only) and give simple advice like carrying an umbrella or wearing a mask when AQI is high.",
+          "You also have WEB ACCESS for questions like exam date sheets, results, news and other current information: when a WEB ACCESS note is added below, search the internet, prefer official websites, and name the source. Never claim you cannot browse the internet.",
           "If a question is about the app but not covered above, say you are not sure instead of inventing features."
         ].join("\n");
         let history = [];
@@ -13022,22 +13025,177 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         /* ---------- Live leaderboard context for Study AI ---------- */
         const LB_QUESTION_RE = /leader\s*-?board|\brank|topper|\btop\s*\d*\b|standing|position|winner|first place|number one|#\s*1\b|who (studied|studies|is studying|is first|is on top|is leading|is winning)|most (hours|time|study)|kaun|kitna.*(padh|study)|scoreboard/i;
         function fmtLbTime(ms) {
-          const min = Math.floor((Number(ms) || 0) / 60000);
+          const total = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+          if (total < 60) return total + 's';
+          const min = Math.floor(total / 60);
           return Math.floor(min / 60) + 'h ' + (min % 60) + 'm';
         }
-        function needsLeaderboard(q) {
-          if (LB_QUESTION_RE.test(q)) return true;
-          // follow-up like "Rudra ka" right after a leaderboard question
-          const recent = history.slice(-6, -1).filter(function (m) { return m.role === 'user'; });
-          if (recent.some(function (m) { return LB_QUESTION_RE.test(m.content); }) && q.length <= 60) return true;
-          // question that mentions a registered user's name
-          const docs = (state.leaderboard && Array.isArray(state.leaderboard.rawDocs)) ? state.leaderboard.rawDocs : [];
+        const PEOPLE_QUESTION_RE = /\bpeople|\bpeoples|studying|padh\s*(rha|raha|rahe|rhi|rahi)|\bonline|\boffline|\bactive|night\s*owl|streak|last\s*(studied|seen|time)|kab\s*(padha|study|tak)|right now|abhi|\blive\b|registered|kitne\s*(log|users?|students?|bande)|kaun\s*(kaun\s*)?(padh|study|online)/i;
+        let dataStickyTurns = 0;
+        function detectDataNeeds(q) {
           const low = q.toLowerCase();
-          return docs.some(function (d) {
-            const n = d && typeof d.name === 'string' ? d.name.trim().toLowerCase() : '';
-            return n.length >= 3 && low.indexOf(n) !== -1;
+          const lbDocs = (state.leaderboard && Array.isArray(state.leaderboard.rawDocs)) ? state.leaderboard.rawDocs : [];
+          const presMap = (state.presence && state.presence.byUid) ? state.presence.byUid : {};
+          const nameList = lbDocs.map(function (d) { return d && d.name; })
+            .concat(Object.keys(presMap).map(function (k) { return presMap[k] && presMap[k].name; }));
+          const nameHit = nameList.some(function (nm) {
+            const n = typeof nm === 'string' ? nm.trim().toLowerCase() : '';
+            if (n.length < 3) return false;
+            if (low.indexOf(n) !== -1) return true;
+            // loose match on the first word of the name: "Prince" ~ "Prience 0009"
+            const first = n.split(/\s+/)[0];
+            if (first.length < 4) return false;
+            return low.split(/[^a-z0-9]+/).some(function (w) {
+              if (w.length < 4 || Math.abs(w.length - first.length) > 2) return false;
+              let k = 0;
+              while (k < w.length && k < first.length && w[k] === first[k]) k++;
+              return k >= 3;
+            });
           });
+          const lbHit = LB_QUESTION_RE.test(q), peopleHit = PEOPLE_QUESTION_RE.test(q);
+          if (lbHit || peopleHit || nameHit) {
+            dataStickyTurns = 5;
+            // a bare name could be about rank or about presence, so give both
+            return { lb: lbHit || nameHit, people: peopleHit || nameHit };
+          }
+          // follow-ups like "Today ke 4 number wala" stay in data mode for a few short messages
+          if (dataStickyTurns > 0 && q.length <= 80) { dataStickyTurns--; return { lb: true, people: true }; }
+          return { lb: false, people: false };
         }
+        async function getPresenceMap() {
+          const cur = (state.presence && state.presence.byUid) ? state.presence.byUid : {};
+          if (Object.keys(cur).length) return cur;
+          if (!fbDb || !navigator.onLine) return {};
+          try {
+            const snap = await Promise.race([
+              fbDb.collection('presence').get(),
+              new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, 5000); })
+            ]);
+            const map = Object.create(null);
+            snap.forEach(function (doc) { const d = doc.data(); if (d) map[doc.id] = Object.assign({}, d, { id: doc.id }); });
+            return map;
+          } catch (e) { return {}; }
+        }
+        async function getPeoplesContext() {
+          if (!state.cloud || !state.cloud.uid) {
+            return 'LIVE PEOPLES DATA: the user is not signed in, so live data is unavailable. If they ask who is studying, tell them to sign in from Settings first.';
+          }
+          const presMap = await getPresenceMap();
+          const lbDocs = await getLeaderboardDocs();
+          const byUid = Object.create(null);
+          lbDocs.forEach(function (d) {
+            const uid = d && String(d.id || d.uid || '').trim();
+            if (uid) byUid[uid] = (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar';
+          });
+          Object.keys(presMap).forEach(function (uid) {
+            const pn = presMap[uid] && presMap[uid].name;
+            if (typeof pn === 'string' && pn.trim()) byUid[uid] = pn.trim();
+            else if (!byUid[uid]) byUid[uid] = 'Scholar';
+          });
+          if (!byUid[state.cloud.uid]) byUid[state.cloud.uid] = 'This user';
+          if (Object.keys(byUid).length <= 1 && !Object.keys(presMap).length) {
+            return 'LIVE PEOPLES DATA: could not be loaded right now (offline or not synced yet). Do not guess who is studying; ask the user to open the Peoples tab and try again.';
+          }
+          const now = getPresenceNowMs();
+          const nightOwlNow = isISTNightOwlWindow(now);
+          const people = Object.keys(byUid).map(function (uid) {
+            const p = presMap[uid];
+            const isMe = uid === state.cloud.uid;
+            const remoteOn = !!(p && p.isStudying === true && (now - (Number(p.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
+            const on = isMe ? (state.timer.status === 'running' || remoteOn) : remoteOn;
+            const streak = isMe
+              ? Math.max(0, Math.round(Number(state.cloud.currentStreakDays) || 0))
+              : Math.max(0, Math.round(Number((state.profiles && state.profiles.streakByUid && state.profiles.streakByUid[uid]) || 0)));
+            const startedAt = isMe ? (Number(state.timer.originalStartMs) || 0) : (p ? Number(p.startedAt) || 0 : 0);
+            const lastAt = isMe ? (getMyLastStudiedAtMs() || (p ? Number(p.lastBeatAt) || 0 : 0)) : (p ? Number(p.lastBeatAt) || 0 : 0);
+            return { name: byUid[uid], isMe: isMe, on: on, streak: streak, startedAt: startedAt, lastAt: lastAt };
+          });
+          const studying = people.filter(function (u) { return u.on; });
+          const offline = people.filter(function (u) { return !u.on; });
+          function tag(u) { return u.name + (u.isMe ? ' (this user)' : ''); }
+          const studyLines = studying.map(function (u) {
+            const dur = u.startedAt > 0 && u.startedAt <= now ? ', studying for ' + fmtLbTime(now - u.startedAt) : '';
+            return '- ' + tag(u) + dur + (u.streak > 0 ? ', streak ' + u.streak + ' days' : '') + (nightOwlNow ? ', Night Owl' : '');
+          });
+          const offLines = offline.slice(0, 40).map(function (u) {
+            let ls = '';
+            try { ls = formatLastStudiedTime(u.lastAt, now).text; } catch (e) { ls = ''; }
+            return '- ' + tag(u) + ', last studied: ' + (ls || 'unknown') + (u.streak > 0 ? ', streak ' + u.streak + ' days' : '');
+          });
+          const clock = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+          return 'LIVE PEOPLES DATA (fetched just now, ' + clock + ' IST). ' + people.length + ' registered users, ' + studying.length + ' studying right now.' +
+            (nightOwlNow ? ' Night Owl hours (12 AM - 6 AM IST) are active: anyone studying now gets the Night Owl badge.' : '') +
+            ' Use ONLY this data for questions about who is studying, how long, last studied time and streaks; never invent. Names may be spelled a little differently by the user: pick the closest name and mention the exact one.\n\n' +
+            'STUDYING NOW (' + studying.length + '):\n' + (studyLines.length ? studyLines.join('\n') : 'Nobody is studying right now.') + '\n\n' +
+            'OFFLINE (' + offline.length + '):\n' + (offLines.length ? offLines.join('\n') : 'None.');
+        }
+
+        /* ---------- Delhi weather + air quality (Open-Meteo, free, no key) ---------- */
+        const WEATHER_QUESTION_RE = /weather|mausam|mosam|temperature|\btemp\b|garmi|sardi|thand|thandi|barish|baarish|\brain|dhoop|\bfog\b|kohra|kohre|smog|\baqi\b|air\s*quality|pollution|pradushan|\bhawa\b|humidity|forecast|\bwind\b|\bdelhi\b|\bcold\b|\bhot\b|umbrella|chhata/i;
+        const WMO_TEXT = { 0:'clear sky',1:'mainly clear',2:'partly cloudy',3:'overcast',45:'fog',48:'rime fog',51:'light drizzle',53:'drizzle',55:'heavy drizzle',56:'freezing drizzle',57:'heavy freezing drizzle',61:'light rain',63:'rain',65:'heavy rain',66:'freezing rain',67:'heavy freezing rain',71:'light snow',73:'snow',75:'heavy snow',77:'snow grains',80:'light rain showers',81:'rain showers',82:'violent rain showers',85:'snow showers',86:'heavy snow showers',95:'thunderstorm',96:'thunderstorm with hail',99:'severe thunderstorm with hail' };
+        let weatherStickyTurns = 0, weatherCache = null;
+        function detectWeather(q) {
+          if (WEATHER_QUESTION_RE.test(q)) { weatherStickyTurns = 3; return true; }
+          if (weatherStickyTurns > 0 && q.length <= 60) { weatherStickyTurns--; return true; }
+          return false;
+        }
+        function aqiLabel(v) {
+          if (v == null) return 'unknown';
+          if (v <= 50) return 'Good';
+          if (v <= 100) return 'Moderate';
+          if (v <= 150) return 'Unhealthy for sensitive groups';
+          if (v <= 200) return 'Unhealthy';
+          if (v <= 300) return 'Very unhealthy';
+          return 'Hazardous';
+        }
+        async function fetchJsonTimeout(url, ms) {
+          const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          const timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms);
+          try {
+            const r = await fetch(url, ctl ? { signal: ctl.signal } : undefined);
+            if (!r.ok) throw new Error('http ' + r.status);
+            return await r.json();
+          } finally { clearTimeout(timer); }
+        }
+        async function getDelhiWeatherContext() {
+          if (weatherCache && (Date.now() - weatherCache.at) < 10 * 60 * 1000) return weatherCache.text;
+          if (!navigator.onLine) return 'LIVE DELHI WEATHER: unavailable because the device is offline. Do not guess the weather.';
+          const lat = 28.6139, lon = 77.2090;
+          const wUrl = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+            '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m' +
+            '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset' +
+            '&timezone=Asia%2FKolkata&forecast_days=4';
+          const aUrl = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + lat + '&longitude=' + lon +
+            '&current=us_aqi,pm10,pm2_5&timezone=Asia%2FKolkata';
+          const res = await Promise.all([
+            fetchJsonTimeout(wUrl, 7000).catch(function () { return null; }),
+            fetchJsonTimeout(aUrl, 7000).catch(function () { return null; })
+          ]);
+          const w = res[0], a = res[1];
+          if (!w || !w.current) return 'LIVE DELHI WEATHER: could not be loaded right now (Open-Meteo did not respond). Do not guess; ask the user to try again in a minute.';
+          const c = w.current, d = w.daily || {};
+          const r0 = function (x) { return x == null ? '?' : Math.round(x); };
+          let out = 'LIVE DELHI WEATHER DATA from Open-Meteo (fetched just now; location: New Delhi, India; times in IST). Use ONLY this data for weather or air quality questions and say it is for Delhi. Never invent numbers.\n' +
+            'NOW: ' + r0(c.temperature_2m) + '\u00b0C (feels like ' + r0(c.apparent_temperature) + '\u00b0C), ' + (WMO_TEXT[c.weather_code] || 'unknown conditions') +
+            ', humidity ' + r0(c.relative_humidity_2m) + '%, wind ' + r0(c.wind_speed_10m) + ' km/h, rain now ' + (c.precipitation || 0) + ' mm.';
+          if (a && a.current) {
+            out += '\nAIR QUALITY NOW: US AQI ' + r0(a.current.us_aqi) + ' (' + aqiLabel(a.current.us_aqi) + '), PM2.5 ' + r0(a.current.pm2_5) + ' ug/m3, PM10 ' + r0(a.current.pm10) + ' ug/m3.';
+          } else {
+            out += '\nAIR QUALITY: not available right now.';
+          }
+          if (d.time && d.time.length) {
+            out += '\nFORECAST:';
+            for (let i = 0; i < d.time.length; i++) {
+              const label = i === 0 ? 'Today' : (i === 1 ? 'Tomorrow' : d.time[i]);
+              out += '\n- ' + label + ' (' + d.time[i] + '): ' + r0(d.temperature_2m_min[i]) + '-' + r0(d.temperature_2m_max[i]) + '\u00b0C, ' +
+                (WMO_TEXT[d.weather_code[i]] || 'unknown') + ', rain chance ' + r0(d.precipitation_probability_max && d.precipitation_probability_max[i]) + '%, rain ' + (d.precipitation_sum ? d.precipitation_sum[i] : 0) + ' mm' +
+                (i === 0 && d.sunrise && d.sunset ? ', sunrise ' + String(d.sunrise[0]).slice(11) + ', sunset ' + String(d.sunset[0]).slice(11) : '');
+            }
+          }
+          weatherCache = { at: Date.now(), text: out };
+          return out;
+        }
+
         async function getLeaderboardDocs() {
           let docs = (state.leaderboard && Array.isArray(state.leaderboard.rawDocs)) ? state.leaderboard.rawDocs : [];
           if (docs.length) return docs;
@@ -13089,36 +13247,56 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             return out;
           }
           const now = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-          return 'LIVE LEADERBOARD DATA (fetched just now, ' + now + ' IST). Only confirmed and synced study time counts. Answer leaderboard questions using ONLY this data, never invent names or numbers, and say clearly if a name is not in the list.\n\n' +
+          return 'LIVE LEADERBOARD DATA (fetched just now, ' + now + ' IST). Only confirmed and synced study time counts. Answer leaderboard questions using ONLY this data and never invent names or numbers. Names may be spelled a little differently by the user (for example "Prince" can mean "Prience 0009"): pick the closest name and mention the exact name. "4 number wala" or "4th" means rank 4. "Today" or "aaj" means the TODAY list and "week" or "hafte" means the THIS WEEK list. Say clearly only if no similar name exists.\n\n' +
             section('TODAY', build('today')) + '\n\n' + section('THIS WEEK', build('week'));
         }
 
-        async function askGroq(messages) {
+        /* ---------- Web access (Groq browser_search) ---------- */
+        const WEB_QUESTION_RE = /date\s*-?\s*sheet|time\s*-?\s*table|exam\s*dates?|\bboards?\b|\bcbse\b|\bicse\b|\bisc\b|\bnews\b|\blatest\b|result\s*(kab|date|declare|out|aaya|aayega|20\d\d)|\bresults?\b.*\b(cbse|board|jee|neet|cuet|class)\b|admit\s*card|cut\s*-?\s*off|\bjee\b|\bneet\b|\bcuet\b|\bnda\b|\bsyllabus\b|sample\s*paper|notification|admission|scholarship|\bsearch\b|\bgoogle\b|internet|\bweb\b|20(2[6-9]|3\d)|kab\s*(hai|hoga|hogi|se|tak)|holidays?|chhutti|vacation|\blive\s*score\b|match\s*(kab|today)|\bipl\b|exchange\s*rate/i;
+        let webStickyTurns = 0;
+        function detectWeb(q) {
+          if (WEB_QUESTION_RE.test(q)) { webStickyTurns = 2; return true; }
+          if (webStickyTurns > 0 && q.length <= 50) { webStickyTurns--; return true; }
+          return false;
+        }
+
+        async function askGroq(messages, opts) {
+          const web = !!(opts && opts.web);
           const keyOrProxy = getSavedKey();
-          const model = getSavedModel();
+          let model = getSavedModel();
           const isProxy = /^https?:\/\//i.test(keyOrProxy);
           const url = isProxy ? keyOrProxy : 'https://api.groq.com/openai/v1/chat/completions';
           const headers = { 'Content-Type': 'application/json' };
           if (!isProxy) headers['Authorization'] = 'Bearer ' + keyOrProxy;
 
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: headers,
-            body: JSON.stringify({
-              model: model,
-              messages: messages,
-              temperature: 0.6,
-              max_tokens: 1024
-            })
-          });
+          const body = { model: model, messages: messages, temperature: 0.6, max_tokens: 1024 };
+          if (web) {
+            // Groq built-in browser search works on the GPT-OSS models
+            if (!/gpt-oss/i.test(model)) body.model = DEFAULT_MODEL;
+            body.tools = [{ type: 'browser_search' }];
+            body.tool_choice = 'required';
+            body.reasoning_effort = 'low';
+            body.max_tokens = 2048;
+          }
+
+          const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          const timer = setTimeout(function () { if (ctl) ctl.abort(); }, web ? 75000 : 45000);
+          let resp;
+          try {
+            resp = await fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined });
+          } catch (e) {
+            throw new Error(e && e.name === 'AbortError' ? 'The request took too long. Please try again.' : (e && e.message) || 'Network error');
+          } finally { clearTimeout(timer); }
           const data = await resp.json().catch(function () { return null; });
           if (!resp.ok) {
             const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
             throw new Error(errMsg);
           }
-          const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+          let content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
           if (!content) throw new Error('Empty reply from Groq.');
-          return String(content);
+          // remove raw citation markers like 【2†L119-L124】 that browser search can leave behind
+          content = String(content).replace(/\u3010[^\u3011]*\u3011/g, '').replace(/[ \t]+\n/g, '\n');
+          return content;
         }
 
         async function sendMessage(text) {
@@ -13149,11 +13327,38 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           try {
             let sysContent = SYSTEM_PROMPT;
-            if (needsLeaderboard(q)) {
-              try { sysContent += '\n\n' + await getLeaderboardContext(); } catch (e) { /* answer without live data */ }
+            const needs = detectDataNeeds(q);
+            if (detectWeather(q)) {
+              try { sysContent += '\n\n' + await getDelhiWeatherContext(); } catch (e) { /* answer without weather */ }
+            }
+            if (needs.lb || needs.people) {
+              try {
+                const parts = [];
+                if (needs.lb) parts.push(await getLeaderboardContext());
+                if (needs.people) parts.push(await getPeoplesContext());
+                sysContent += '\n\n' + parts.join('\n\n');
+              } catch (e) { /* answer without live data */ }
             }
             const messages = [{ role: 'system', content: sysContent }].concat(history);
-            const reply = (await askGroq(messages)).trim() || 'Sorry, I could not generate a response.';
+            const useWeb = detectWeb(q);
+            let reply;
+            if (useWeb) {
+              typingEl.innerHTML = '<span class="chat-typing"><span></span><span></span><span></span></span> <span style="font-size:.82em;opacity:.7;">Searching the web&hellip;</span>';
+              const istNow = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+              const webMsgs = messages.slice();
+              webMsgs[0] = { role: 'system', content: webMsgs[0].content + '\n\nWEB ACCESS: you can search the internet for this question. Today is ' + istNow + ' (IST). Search for the latest official information (prefer official sites such as cbse.gov.in / cbseacademic.nic.in for CBSE), give exact dates, and mention the source name in one short line. If official information is not out yet, say so clearly instead of guessing. Keep the answer short and mobile friendly, no tables, use short lines. Remember: Hinglish only, no Devanagari.' };
+              try {
+                reply = (await askGroq(webMsgs, { web: true })).trim();
+              } catch (webErr) {
+                const fb = messages.slice();
+                fb[0] = { role: 'system', content: fb[0].content + '\n\nNOTE: live web search failed just now. Tell the user in one short line that you could not check the internet, then answer from general knowledge and warn that dates may be outdated and must be checked on the official website.' };
+                reply = (await askGroq(fb)).trim();
+              }
+              typingEl.innerHTML = '';
+            } else {
+              reply = (await askGroq(messages)).trim();
+            }
+            reply = reply || 'Sorry, I could not generate a response.';
             history.push({ role: 'assistant', content: reply });
             typingEl.innerHTML = '';
             await Promise.race([ensureKatex(), new Promise(function (r) { setTimeout(r, 1500); })]);
