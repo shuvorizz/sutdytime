@@ -5930,6 +5930,387 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
     .chat-send-btn:active:not(:disabled) { transform: scale(0.9); }
     .chat-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ===== AI Study Assistant v64 — Liquid Glass, Usage Dashboard, History Sidebar, Floating FAB ===== */
+    .ai-fab {
+      position: fixed;
+      right: 18px;
+      bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 12px 30px rgba(var(--ac), 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 240ms var(--spring-bounce), opacity 220ms ease, box-shadow 240ms ease;
+    }
+    .ai-fab:hover { transform: translateY(-2px) scale(1.05); }
+    .ai-fab:active { transform: scale(0.92); }
+    body:has(#view-chat.active) .ai-fab { opacity: 0; pointer-events: none; transform: scale(0.8); }
+    @media (min-width: 900px) {
+      .ai-fab { bottom: 26px; right: 26px; width: 58px; height: 58px; }
+    }
+
+    .ai-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ai-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .ai-topbar-left, .ai-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ai-model-pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(var(--w), 0.07);
+      border: 0.5px solid var(--glass-edge);
+      color: var(--text-secondary);
+      max-width: 155px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ai-web-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      background: rgba(var(--w), 0.07);
+      border: 0.5px solid var(--glass-edge);
+      color: var(--text-secondary);
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 160ms var(--spring-bounce);
+    }
+    .ai-web-toggle:active { transform: scale(0.94); }
+    .ai-web-toggle.is-on {
+      background: var(--accent-soft);
+      border-color: rgba(var(--ac), 0.45);
+      color: var(--accent);
+    }
+    .ai-web-toggle.is-auto {
+      background: rgba(48, 209, 88, 0.14);
+      border-color: rgba(48, 209, 88, 0.35);
+      color: var(--ok);
+    }
+
+    /* Usage Dashboard */
+    .ai-usage-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 15px;
+      background: rgba(var(--w), 0.045);
+      border: 0.5px solid var(--border-subtle);
+      align-items: center;
+      flex-shrink: 0;
+    }
+    @media (max-width: 520px) {
+      .ai-usage-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ai-reset-box { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding-top: 2px; border-top: 0.5px solid var(--border-subtle); }
+    }
+    .ai-usage-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .ai-usage-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .ai-usage-head strong { color: var(--text-primary); }
+    .ai-usage-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(var(--w), 0.1);
+      overflow: hidden;
+    }
+    .ai-usage-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      transform-origin: left center;
+      transform: scaleX(1);
+      transition: transform 360ms var(--spring);
+    }
+    .ai-usage-fill.is-search { background: linear-gradient(90deg, var(--ok), var(--cyan)); }
+    .ai-usage-fill.is-low { background: linear-gradient(90deg, var(--warn), var(--bad)); }
+    .ai-reset-box {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ai-reset-box strong { color: var(--text-secondary); font-weight: 600; }
+
+    .ai-limit-banner {
+      display: none;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+    .ai-limit-banner.visible { display: block; }
+    .ai-limit-banner.is-warn { background: rgba(255, 159, 10, 0.15); border: 0.5px solid rgba(255, 159, 10, 0.4); color: var(--warn); }
+    .ai-limit-banner.is-danger { background: rgba(255, 69, 58, 0.15); border: 0.5px solid rgba(255, 69, 58, 0.4); color: var(--bad); }
+
+    /* Welcome Screen */
+    .ai-welcome {
+      margin: auto 0;
+      padding: 18px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .ai-welcome-orb {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(var(--ac), 0.28), rgba(100, 210, 255, 0.2));
+      border: 0.5px solid var(--glass-edge);
+      color: var(--accent);
+    }
+    .ai-welcome h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .ai-welcome p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      max-width: 300px;
+    }
+    .ai-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 6px;
+      max-width: 440px;
+    }
+    .ai-sugg-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(var(--w), 0.065);
+      border: 0.5px solid var(--glass-edge);
+      color: var(--text-primary);
+      font-size: 0.77rem;
+      font-weight: 600;
+      transition: transform 180ms var(--spring-bounce), background 180ms ease;
+    }
+    .ai-sugg-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .ai-sugg-btn:active { transform: scale(0.94); }
+
+    /* Messages, Copy, Sources & Searching Animation */
+    .chat-msg-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 88%;
+    }
+    .chat-msg-wrap.user { align-self: flex-end; align-items: flex-end; }
+    .chat-msg-wrap.ai { align-self: flex-start; align-items: flex-start; }
+    .chat-msg-wrap .chat-msg { max-width: 100%; }
+    .chat-msg-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+    }
+    .chat-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(var(--w), 0.05);
+      border: 0.5px solid var(--border-subtle);
+      transition: color 160ms ease, background 160ms ease;
+    }
+    .chat-copy-btn:hover { color: var(--text-primary); background: rgba(var(--w), 0.1); }
+    .chat-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      padding-top: 7px;
+      border-top: 0.5px solid var(--border-subtle);
+    }
+    .chat-source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      max-width: 210px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-source-link:hover { text-decoration: underline; }
+    .ai-searching-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .ai-searching-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulseDot 1s infinite;
+    }
+    .chat-math-block {
+      display: block;
+      margin: 7px 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(var(--w), 0.06);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      overflow-x: auto;
+    }
+
+    /* Stop Generating Button */
+    .chat-stop-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      place-items: center;
+      background: rgba(255, 69, 58, 0.2);
+      border: 0.5px solid rgba(255, 69, 58, 0.45);
+      color: var(--bad);
+    }
+    .chat-stop-btn.visible { display: grid; }
+
+    /* Chat History Sidebar Drawer inside Chat Card */
+    .ai-history-drawer {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .ai-history-drawer.open {
+      pointer-events: auto;
+      opacity: 1;
+    }
+    .ai-history-backdrop {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(4px);
+    }
+    .ai-history-panel {
+      width: min(270px, 82%);
+      height: 100%;
+      background: var(--sheet-bg);
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+      border-right: 0.5px solid var(--glass-edge);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(-100%);
+      transition: transform 280ms var(--spring);
+    }
+    .ai-history-drawer.open .ai-history-panel { transform: translateX(0); }
+    .ai-history-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ai-history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(var(--w), 0.045);
+      border: 0.5px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+    .ai-history-item.active {
+      background: var(--accent-soft);
+      border-color: rgba(var(--ac), 0.38);
+    }
+    .ai-history-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .ai-history-del {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .ai-history-del:hover { color: var(--bad); background: rgba(255, 69, 58, 0.14); }
   </style>
 </head>
 <body>
@@ -6330,23 +6711,60 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         </div>
       </section>
 
-      <!-- VIEW 2D: AI STUDY CHAT (GROQ API) -->
-      <section class="view-section" id="view-chat" aria-label="AI Study Chat">
+      <!-- VIEW 2D: STUDY AI ASSISTANT (GROQ + TAVILY — NO LIMITS) -->
+      <section class="view-section" id="view-chat" aria-label="Study AI">
         <div class="card chat-card">
-          <div class="chat-header-row" style="justify-content:flex-end;">
-            <button class="btn btn-secondary btn-sm" id="btnChatClear" type="button">Clear</button>
-          </div>
+          <div class="ai-shell">
+            <!-- History Sidebar Drawer -->
+            <div class="ai-history-drawer" id="aiHistoryDrawer" aria-hidden="true">
+              <div class="ai-history-panel">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <strong style="font-size:0.9rem;">Chat History</strong>
+                  <button class="row-icon-btn" id="btnCloseAiHistory" type="button" aria-label="Close history">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btnDrawerNewChat" type="button" style="width:100%;">+ New Chat</button>
+                <div class="ai-history-list" id="aiHistoryList"></div>
+              </div>
+              <div class="ai-history-backdrop" id="aiHistoryBackdrop"></div>
+            </div>
 
-          <div class="chat-messages" id="chatMessages" aria-live="polite">
-            <div class="chat-msg ai">Hi! I&rsquo;m your <strong>Study AI</strong> assistant. Ask me any question from Maths, Science, SST, English, or coding &mdash; I&rsquo;ll explain it clearly.</div>
-          </div>
+            <!-- Study AI Header (Icon + Text + Controls) -->
+            <div class="chat-header-row">
+              <div class="chat-title-wrap">
+                <div class="chat-ai-orb" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
+                </div>
+                <div>
+                  <h2 class="lb-title" style="font-size:1.2rem;margin:0;line-height:1.15;">Study AI</h2>
+                  <p class="lb-sub" style="margin:0;font-size:0.74rem;">Ask any doubt &bull; Live Web Search</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+                <button class="ai-web-toggle is-auto" id="btnAiWebToggle" type="button" title="Toggle Web Search (Auto / On / Off)">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <span id="aiWebToggleLabel">Web: Auto</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" id="btnOpenAiHistory" type="button" title="Chat History">History</button>
+                <button class="btn btn-secondary btn-sm" id="btnChatNew" type="button">Clear</button>
+              </div>
+            </div>
 
-          <form class="chat-composer" id="chatForm">
-            <textarea class="input-field chat-input" id="chatInput" rows="1" placeholder="Ask a study question..." autocomplete="off"></textarea>
-            <button class="chat-send-btn" id="btnChatSend" type="submit" aria-label="Send question">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            </button>
-          </form>
+            <!-- Messages Area -->
+            <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+            <!-- Composer -->
+            <form class="chat-composer" id="chatForm">
+              <textarea class="input-field chat-input" id="chatInput" rows="1" placeholder="Ask a study question..." autocomplete="off"></textarea>
+              <button class="chat-stop-btn" id="btnChatStop" type="button" aria-label="Stop generating" title="Stop generating">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
+              </button>
+              <button class="chat-send-btn" id="btnChatSend" type="submit" aria-label="Send question">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -7145,6 +7563,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       <button class="pfp-lightbox-close" id="btnClosePfpLightbox" type="button">Close</button>
     </div>
   </div>
+
+  <!-- FLOATING AI ASSISTANT BUTTON -->
+  <button class="ai-fab" id="btnFloatingAi" type="button" aria-label="Open Study AI Assistant" title="Study AI Assistant">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+  </button>
 
   <!-- TOAST CONTAINER -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
@@ -12716,61 +13139,59 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
       }
 
-      /* ===== AI Study Chatbot (Groq API — Llama 3.3 / 3.1) ===== */
-      (function initStudyAIChat() {
+      /* ===== Study AI Assistant v65 (Groq + Tavily Live Web Search — No Limits) ===== */
+      (function initStudyAIAssistant() {
+        const WORKER_BASE_URL = 'https://groqapi.shuvobag76.workers.dev';
         const form = document.getElementById('chatForm');
         const input = document.getElementById('chatInput');
         const sendBtn = document.getElementById('btnChatSend');
-        const clearBtn = document.getElementById('btnChatClear');
-        const configBtn = document.getElementById('btnChatConfig');
-        const configBar = document.getElementById('chatConfigBar');
-        const keyInput = document.getElementById('groqKeyInput');
-        const modelSelect = document.getElementById('groqModelSelect');
-        const saveConfigBtn = document.getElementById('btnSaveGroqConfig');
-        const modelSub = document.getElementById('chatModelSub');
+        const stopBtn = document.getElementById('btnChatStop');
         const msgBox = document.getElementById('chatMessages');
-        const chipsBox = document.getElementById('chatQuickChips');
+        const webToggleBtn = document.getElementById('btnAiWebToggle');
+        const webToggleLabel = document.getElementById('aiWebToggleLabel');
+        const historyDrawer = document.getElementById('aiHistoryDrawer');
+        const historyList = document.getElementById('aiHistoryList');
+        const openHistoryBtn = document.getElementById('btnOpenAiHistory');
+        const closeHistoryBtn = document.getElementById('btnCloseAiHistory');
+        const historyBackdrop = document.getElementById('aiHistoryBackdrop');
+        const newChatBtn = document.getElementById('btnChatNew');
+        const drawerNewChatBtn = document.getElementById('btnDrawerNewChat');
+        const floatingAiBtn = document.getElementById('btnFloatingAi');
+
         if (!form || !input || !sendBtn || !msgBox) return;
 
-        const DEFAULT_GROQ_PROXY = 'https://groqapi.shuvobag76.workers.dev/';
-        const DEFAULT_MODEL = 'openai/gpt-oss-120b';
-        const LS_KEY = 'stc_groq_key_v1';
-        const LS_MODEL = 'stc_groq_model_v1';
-        const SYSTEM_PROMPT = 'You are Study AI, the official built-in AI assistant of the Study Time Counter app. Always know and state that you are the Study Time Counter app\'s AI assistant whenever asked who you are. Be concise, friendly, and accurate as a study tutor—explain concepts clearly, show step-by-step math/science solutions when asked, and keep answers easy to read on mobile.';
-        let history = [];
+        let webSearchMode = 'auto'; // 'auto' | 'on' | 'off'
+        let activeChatId = null;
+        let activeMessages = [];
+        let conversations = [];
         let busy = false;
+        let activeAbort = null;
 
-        function getSavedKey() {
-          return DEFAULT_GROQ_PROXY;
-        }
-        function getSavedModel() {
-          return DEFAULT_MODEL;
-        }
-        function updateConfigUI() {
-          if (modelSub) {
-            modelSub.innerHTML = 'Ask any doubt &bull; Powered by OpenAI ChatGPT';
-          }
-        }
-        updateConfigUI();
-
-        if (configBtn && configBar) {
-          configBtn.addEventListener('click', function () {
-            configBar.classList.toggle('open');
-            if (configBar.classList.contains('open') && keyInput) keyInput.focus();
+        if (floatingAiBtn) {
+          floatingAiBtn.addEventListener('click', function () {
+            if (typeof switchView === 'function') switchView('chat');
+            setTimeout(function () { input.focus(); }, 180);
           });
         }
-        if (saveConfigBtn && keyInput && modelSelect) {
-          saveConfigBtn.addEventListener('click', function () {
-            const val = keyInput.value.trim();
-            const mod = modelSelect.value || 'llama-3.3-70b-versatile';
-            try {
-              if (val) localStorage.setItem(LS_KEY, val);
-              else localStorage.removeItem(LS_KEY);
-              localStorage.setItem(LS_MODEL, mod);
-            } catch (e) {}
-            updateConfigUI();
-            if (configBar) configBar.classList.remove('open');
-            showToast(val ? 'Groq API settings saved!' : 'Groq API key cleared.', 'success');
+
+        function setWebMode(mode) {
+          webSearchMode = mode;
+          if (!webToggleBtn || !webToggleLabel) return;
+          webToggleBtn.classList.remove('is-auto', 'is-on');
+          if (mode === 'auto') {
+            webToggleBtn.classList.add('is-auto');
+            webToggleLabel.textContent = 'Web: Auto';
+          } else if (mode === 'on') {
+            webToggleBtn.classList.add('is-on');
+            webToggleLabel.textContent = 'Web: On';
+          } else {
+            webToggleLabel.textContent = 'Web: Off';
+          }
+        }
+        if (webToggleBtn) {
+          webToggleBtn.addEventListener('click', function () {
+            const next = webSearchMode === 'auto' ? 'on' : (webSearchMode === 'on' ? 'off' : 'auto');
+            setWebMode(next);
           });
         }
 
@@ -12779,90 +13200,312 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           s = s.replace(/```([\s\S]*?)```/g, function (_, code) {
             return '<pre><code>' + code.trim() + '</code></pre>';
           });
+          s = s.replace(/\$\$([\s\S]+?)\$\$/g, function (_, eq) {
+            return '<span class="chat-math-block">' + eq.trim() + '</span>';
+          });
+          s = s.replace(/\$([^$\n]+)\$/g, '<code>$1</code>');
           s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
           s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+          s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+          s = s.replace(/^### (.+)$/gm, '<strong style="font-size:0.95em;display:block;margin-top:6px;">$1</strong>');
+          s = s.replace(/^## (.+)$/gm, '<strong style="font-size:1.02em;display:block;margin-top:8px;">$1</strong>');
           s = s.replace(/\n/g, '<br>');
           return s;
         }
 
-        function appendMsg(role, content, isRawHtml) {
-          const div = document.createElement('div');
-          div.className = 'chat-msg ' + role;
-          if (isRawHtml) div.innerHTML = content;
-          else if (role === 'ai') div.innerHTML = formatAiText(content);
-          else div.textContent = content;
-          msgBox.appendChild(div);
-          msgBox.scrollTop = msgBox.scrollHeight;
-          return div;
+        function renderWelcome() {
+          msgBox.innerHTML =
+            '<div class="chat-msg ai">Hi! I&rsquo;m your <strong>Study AI</strong> assistant. Ask me any question from Maths, Science, SST, English, coding, or search the web &mdash; I&rsquo;ll explain it clearly.</div>';
         }
 
-        async function askGroq(messages) {
-          const keyOrProxy = getSavedKey();
-          const model = getSavedModel();
-          const isProxy = /^https?:\/\//i.test(keyOrProxy);
-          const url = isProxy ? keyOrProxy : 'https://api.groq.com/openai/v1/chat/completions';
-          const headers = { 'Content-Type': 'application/json' };
-          if (!isProxy) headers['Authorization'] = 'Bearer ' + keyOrProxy;
+        function createMessageElement(role, content, sources) {
+          const wrap = document.createElement('div');
+          wrap.className = 'chat-msg-wrap ' + role;
 
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: headers,
-            body: JSON.stringify({
-              model: model,
-              messages: messages,
-              temperature: 0.6,
-              max_tokens: 1024
-            })
-          });
-          const data = await resp.json().catch(function () { return null; });
-          if (!resp.ok) {
-            const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
-            throw new Error(errMsg);
+          const bubble = document.createElement('div');
+          bubble.className = 'chat-msg ' + role;
+          if (role === 'ai') bubble.innerHTML = formatAiText(content);
+          else bubble.textContent = content;
+          wrap.appendChild(bubble);
+
+          if (role === 'ai' && Array.isArray(sources) && sources.length) {
+            const srcDiv = document.createElement('div');
+            srcDiv.className = 'chat-sources';
+            sources.forEach(function (s) {
+              const a = document.createElement('a');
+              a.className = 'chat-source-link';
+              a.href = s.url;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = s.title || s.url;
+              srcDiv.appendChild(a);
+            });
+            bubble.appendChild(srcDiv);
           }
-          const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-          if (!content) throw new Error('Empty reply from Groq.');
-          return String(content);
+
+          if (role === 'ai') {
+            const tools = document.createElement('div');
+            tools.className = 'chat-msg-tools';
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'chat-copy-btn';
+            copyBtn.textContent = 'Copy';
+            copyBtn.addEventListener('click', function () {
+              const raw = bubble.getAttribute('data-raw') || content || bubble.innerText;
+              navigator.clipboard.writeText(raw).then(function () {
+                copyBtn.textContent = 'Copied!';
+                setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+              }).catch(function () {});
+            });
+            tools.appendChild(copyBtn);
+            wrap.appendChild(tools);
+          }
+
+          msgBox.appendChild(wrap);
+          msgBox.scrollTop = msgBox.scrollHeight;
+          return { wrap: wrap, bubble: bubble };
+        }
+
+        function renderActiveConversation() {
+          if (!activeMessages.length) {
+            renderWelcome();
+            return;
+          }
+          msgBox.innerHTML = '';
+          activeMessages.forEach(function (m) {
+            const el = createMessageElement(m.role === 'assistant' ? 'ai' : 'user', m.content, m.sources);
+            el.bubble.setAttribute('data-raw', m.content);
+          });
+        }
+
+        function getChatsCollection() {
+          if (!fbDb || !fbAuth || !fbAuth.currentUser) return null;
+          return fbDb.collection('aiChats').doc(fbAuth.currentUser.uid).collection('conversations');
+        }
+
+        async function loadHistoryList() {
+          const col = getChatsCollection();
+          if (!col || !historyList) return;
+          try {
+            const snap = await col.orderBy('updatedAt', 'desc').limit(30).get();
+            conversations = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+            renderHistoryList();
+          } catch (e) {}
+        }
+
+        function renderHistoryList() {
+          if (!historyList) return;
+          if (!conversations.length) {
+            historyList.innerHTML = '<div style="font-size:0.78rem;color:var(--text-muted);text-align:center;padding:18px 8px;">No saved chats yet.</div>';
+            return;
+          }
+          historyList.innerHTML = '';
+          conversations.forEach(function (c) {
+            const row = document.createElement('div');
+            row.className = 'ai-history-item' + (c.id === activeChatId ? ' active' : '');
+            const title = document.createElement('span');
+            title.className = 'ai-history-title';
+            title.textContent = c.title || 'Untitled Chat';
+            row.appendChild(title);
+
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'ai-history-del';
+            del.setAttribute('aria-label', 'Delete conversation');
+            del.innerHTML = '&times;';
+            del.addEventListener('click', async function (e) {
+              e.stopPropagation();
+              const col = getChatsCollection();
+              if (!col) return;
+              await col.doc(c.id).delete().catch(function () {});
+              if (activeChatId === c.id) startNewChat();
+              loadHistoryList();
+            });
+            row.appendChild(del);
+
+            row.addEventListener('click', function () {
+              activeChatId = c.id;
+              activeMessages = Array.isArray(c.messages) ? c.messages.slice() : [];
+              renderActiveConversation();
+              closeHistoryDrawer();
+              renderHistoryList();
+            });
+            historyList.appendChild(row);
+          });
+        }
+
+        async function saveActiveConversation() {
+          const col = getChatsCollection();
+          if (!col || !activeMessages.length) return;
+          const firstUser = activeMessages.find(function (m) { return m.role === 'user'; });
+          const title = firstUser ? firstUser.content.slice(0, 48) : 'Study Chat';
+          const now = Date.now();
+          if (!activeChatId) {
+            activeChatId = 'chat_' + now + '_' + Math.random().toString(36).slice(2, 7);
+          }
+          const payload = {
+            title: title,
+            updatedAt: now,
+            createdAt: now,
+            messages: activeMessages.slice(-30)
+          };
+          await col.doc(activeChatId).set(payload, { merge: true }).catch(function () {});
+          loadHistoryList();
+        }
+
+        function startNewChat() {
+          activeChatId = null;
+          activeMessages = [];
+          renderWelcome();
+          closeHistoryDrawer();
+          renderHistoryList();
+        }
+
+        function openHistoryDrawer() {
+          if (!historyDrawer) return;
+          historyDrawer.classList.add('open');
+          historyDrawer.setAttribute('aria-hidden', 'false');
+          loadHistoryList();
+        }
+        function closeHistoryDrawer() {
+          if (!historyDrawer) return;
+          historyDrawer.classList.remove('open');
+          historyDrawer.setAttribute('aria-hidden', 'true');
+        }
+
+        if (openHistoryBtn) openHistoryBtn.addEventListener('click', openHistoryDrawer);
+        if (closeHistoryBtn) closeHistoryBtn.addEventListener('click', closeHistoryDrawer);
+        if (historyBackdrop) historyBackdrop.addEventListener('click', closeHistoryDrawer);
+        if (newChatBtn) newChatBtn.addEventListener('click', startNewChat);
+        if (drawerNewChatBtn) drawerNewChatBtn.addEventListener('click', startNewChat);
+
+        if (stopBtn) {
+          stopBtn.addEventListener('click', function () {
+            if (activeAbort) activeAbort.abort();
+          });
         }
 
         async function sendMessage(text) {
           const q = String(text || '').trim();
           if (!q || busy) return;
+
           if (!navigator.onLine) {
-            showToast('You are offline. Connect to the internet to ask Study AI.', 'error');
-            return;
-          }
-          if (!getSavedKey()) {
-            if (configBar) configBar.classList.add('open');
-            if (keyInput) keyInput.focus();
-            showToast('Add your free Groq API key first (console.groq.com/keys).', 'error');
+            showToast('You are offline. Connect to the internet to use Study AI.', 'error');
             return;
           }
 
           busy = true;
           sendBtn.disabled = true;
+          if (stopBtn) stopBtn.classList.add('visible');
           input.value = '';
           input.style.height = 'auto';
-          input.blur();
 
-          appendMsg('user', q, false);
-          history.push({ role: 'user', content: q });
-          if (history.length > 16) history = history.slice(-16);
+          activeMessages.push({ role: 'user', content: q });
+          createMessageElement('user', q);
 
-          const typingEl = appendMsg('ai', '<span class="chat-typing"><span></span><span></span><span></span></span>', true);
+          const aiEl = createMessageElement('ai', '');
+          aiEl.bubble.innerHTML = '<span class="chat-typing"><span></span><span></span><span></span></span>';
+
+          activeAbort = new AbortController();
+          let fullReply = '';
+          let sources = [];
 
           try {
-            const messages = [{ role: 'system', content: SYSTEM_PROMPT }].concat(history);
-            const reply = (await askGroq(messages)).trim() || 'Sorry, I could not generate a response.';
-            typingEl.innerHTML = formatAiText(reply);
-            history.push({ role: 'assistant', content: reply });
-            msgBox.scrollTop = msgBox.scrollHeight;
+            const resp = await fetch(WORKER_BASE_URL + '/api/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: q,
+                messages: activeMessages.slice(-12).map(function (m) { return { role: m.role, content: m.content }; }),
+                webSearchMode: webSearchMode
+              }),
+              signal: activeAbort.signal
+            });
+
+            if (!resp.ok) {
+              const errData = await resp.json().catch(function () { return {}; });
+              throw new Error(errData.error || ('Request failed (' + resp.status + ')'));
+            }
+
+            const reader = resp.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+            let currentEvent = 'message';
+
+            while (true) {
+              const res = await reader.read();
+              if (res.done) break;
+              buffer += decoder.decode(res.value, { stream: true });
+              const lines = buffer.split('\n');
+              buffer = lines.pop() || '';
+
+              for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (line.startsWith('event:')) {
+                  currentEvent = line.slice(6).trim();
+                } else if (line.startsWith('data:')) {
+                  const dataStr = line.slice(5).trim();
+                  if (!dataStr) continue;
+                  let payload = null;
+                  try { payload = JSON.parse(dataStr); } catch (e) {}
+                  if (!payload) continue;
+
+                  if (currentEvent === 'status' && payload.state === 'searching') {
+                    aiEl.bubble.innerHTML = '<span class="ai-searching-pill"><span class="ai-searching-dot"></span>Searching the web...</span>';
+                  } else if (currentEvent === 'meta') {
+                    if (Array.isArray(payload.sources)) sources = payload.sources;
+                  } else if (currentEvent === 'delta' && payload.text) {
+                    fullReply += payload.text;
+                    aiEl.bubble.innerHTML = formatAiText(fullReply);
+                    aiEl.bubble.setAttribute('data-raw', fullReply);
+                    msgBox.scrollTop = msgBox.scrollHeight;
+                  } else if (currentEvent === 'error') {
+                    throw new Error(payload.message || 'AI generation error');
+                  }
+                }
+              }
+            }
+
+            if (!fullReply) fullReply = 'Response stopped.';
+            aiEl.bubble.innerHTML = formatAiText(fullReply);
+            aiEl.bubble.setAttribute('data-raw', fullReply);
+
+            if (sources.length) {
+              const srcDiv = document.createElement('div');
+              srcDiv.className = 'chat-sources';
+              sources.forEach(function (s) {
+                const a = document.createElement('a');
+                a.className = 'chat-source-link';
+                a.href = s.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.textContent = s.title || s.url;
+                srcDiv.appendChild(a);
+              });
+              aiEl.bubble.appendChild(srcDiv);
+            }
+
+            activeMessages.push({ role: 'assistant', content: fullReply, sources: sources });
+            await saveActiveConversation();
           } catch (err) {
-            const msg = (err && err.message) ? err.message : 'Could not reach Groq API.';
-            typingEl.innerHTML = formatAiText('Error: ' + msg);
-            showToast('Groq API error. Check your key or limit.', 'error');
+            if (err && err.name === 'AbortError') {
+              if (fullReply) {
+                activeMessages.push({ role: 'assistant', content: fullReply, sources: sources });
+                await saveActiveConversation();
+              } else {
+                aiEl.bubble.innerHTML = formatAiText('Generation stopped.');
+              }
+            } else {
+              const msg = (err && err.message) ? err.message : 'Could not reach Study AI.';
+              aiEl.bubble.innerHTML = formatAiText(msg);
+              showToast(msg, 'error');
+            }
           } finally {
             busy = false;
+            activeAbort = null;
             sendBtn.disabled = false;
+            if (stopBtn) stopBtn.classList.remove('visible');
+            msgBox.scrollTop = msgBox.scrollHeight;
           }
         }
 
@@ -12870,34 +13513,26 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           e.preventDefault();
           sendMessage(input.value);
         });
-
         input.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
             sendMessage(input.value);
           }
         });
-
         input.addEventListener('input', function () {
           input.style.height = 'auto';
-          input.style.height = Math.min(112, input.scrollHeight) + 'px';
+          input.style.height = Math.min(input.scrollHeight, 112) + 'px';
         });
 
-        if (chipsBox) {
-          chipsBox.addEventListener('click', function (e) {
-            const btn = e.target.closest('[data-chat-prompt]');
-            if (!btn) return;
-            input.value = btn.getAttribute('data-chat-prompt') || '';
-            input.focus();
-          });
-        }
+        renderWelcome();
 
-        if (clearBtn) {
-          clearBtn.addEventListener('click', function () {
-            history = [];
-            msgBox.innerHTML = '<div class="chat-msg ai">Chat cleared! Ask me any study question whenever you&rsquo;re ready.</div>';
-          });
-        }
+        const authCheckInterval = setInterval(function () {
+          if (fbAuth && fbAuth.currentUser) {
+            clearInterval(authCheckInterval);
+            loadHistoryList();
+          }
+        }, 1000);
+        setTimeout(function () { clearInterval(authCheckInterval); }, 15000);
       })();
     })();
   </script>

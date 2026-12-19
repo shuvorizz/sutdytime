@@ -1,0 +1,8 @@
+name = "study-ai-assistant"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+GROQ_MODEL = "llama-3.3-70b-versatile"
+MAX_TOKENS = "1024"
+ALLOWED_ORIGINS = "*"
