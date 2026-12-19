@@ -5539,10 +5539,78 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     .sidebar-help-btn svg {
       color: var(--accent);
     }
+    /* Floating Popover (Speech-Bubble Dropdown anchored to Help button) */
+    .modal-backdrop.help-popover-backdrop {
+      background: rgba(0, 0, 0, 0.24) !important;
+      backdrop-filter: blur(3px) !important;
+      -webkit-backdrop-filter: blur(3px) !important;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 0;
+    }
+    .modal-backdrop.help-popover-backdrop.open .help-modal-card {
+      animation: helpPopoverIn 320ms var(--spring-bounce) both !important;
+    }
+    @keyframes helpPopoverIn {
+      0%   { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.88); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
     .help-modal-card {
-      max-width: 520px;
-      max-height: 86vh;
+      position: fixed;
+      top: 66px;
+      right: 12px;
+      width: min(82vw, 355px);
+      max-width: calc(100vw - 24px);
+      max-height: min(68vh, 520px);
+      display: flex;
+      flex-direction: column;
+      overflow: visible !important;
+      padding: 16px 16px 14px !important;
+      border-radius: 22px !important;
+      transform-origin: var(--arrow-x, 82%) -10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(var(--hl), var(--spec)) !important;
+    }
+    .help-popover-arrow {
+      position: absolute;
+      top: -8px;
+      left: var(--arrow-x, 80%);
+      width: 16px;
+      height: 16px;
+      margin-left: -8px;
+      background: var(--sheet-bg);
+      border-top: 0.5px solid var(--glass-edge);
+      border-left: 0.5px solid var(--glass-edge);
+      transform: rotate(45deg);
+      border-top-left-radius: 4px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .help-modal-card.arrow-hidden .help-popover-arrow {
+      display: none;
+    }
+    .help-modal-card .modal-header {
+      margin-bottom: 10px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+    .help-scroll-body {
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+      flex: 1;
+      min-height: 0;
+    }
+    .help-modal-card .modal-actions {
+      margin-top: 12px;
+      flex-shrink: 0;
+    }
+    @media (min-width: 900px) {
+      .help-modal-card {
+        width: 390px;
+        max-height: min(74vh, 580px);
+      }
     }
     .help-intro {
       font-size: 0.86rem;
@@ -6679,19 +6747,20 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     </div>
   </div>
 
-  <!-- MODAL: HELP & APP INSTRUCTIONS -->
-  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
-    <div class="modal-card help-modal-card">
+  <!-- MODAL: HELP & APP INSTRUCTIONS (FLOATING POPOVER) -->
+  <div class="modal-backdrop help-popover-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card help-modal-card" id="helpPopoverCard">
+      <div class="help-popover-arrow" aria-hidden="true"></div>
       <div class="modal-header">
         <div>
-          <div class="modal-title" id="helpModalTitle">Help &amp; App Guide</div>
-          <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Everything you need to know in simple English</div>
+          <div class="modal-title" id="helpModalTitle">Instructions</div>
+          <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:1px;">Quick guide in simple English</div>
         </div>
         <button class="row-icon-btn" data-close-modal="helpModal" type="button" aria-label="Close Help">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <div class="modal-body" style="gap:0;">
+      <div class="modal-body help-scroll-body" style="gap:0;">
         <p class="help-intro">Welcome to <strong>Study Time Counter</strong>! Here is a quick guide to every feature in the app.</p>
 
         <div class="help-section">
@@ -9485,6 +9554,66 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         return createdRecently && firstSignIn;
       }
 
+      function positionHelpPopover(anchorEl) {
+        const card = document.getElementById('helpPopoverCard');
+        if (!card) return;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const isDesktop = vw >= 900;
+        const btn = anchorEl || (isDesktop ? document.getElementById('btnSidebarHelp') : document.getElementById('btnHeaderHelp'));
+        const rect = btn && btn.getBoundingClientRect ? btn.getBoundingClientRect() : null;
+        const hasVisibleAnchor = Boolean(rect && rect.width > 0 && rect.height > 0);
+
+        if (!isDesktop && hasVisibleAnchor) {
+          const popW = Math.min(Math.round(vw * 0.82), 355);
+          const rightGap = 12;
+          const popLeft = Math.max(12, vw - rightGap - popW);
+          const topPos = Math.max(54, Math.round(rect.bottom + 10));
+          const maxH = Math.max(240, Math.min(Math.round(vh * 0.68), vh - topPos - 92));
+          const btnCenterX = rect.left + rect.width / 2;
+          const arrowX = Math.max(24, Math.min(popW - 24, Math.round(btnCenterX - popLeft)));
+
+          card.style.left = popLeft + 'px';
+          card.style.right = 'auto';
+          card.style.top = topPos + 'px';
+          card.style.bottom = 'auto';
+          card.style.width = popW + 'px';
+          card.style.maxHeight = maxH + 'px';
+          card.style.setProperty('--arrow-x', arrowX + 'px');
+          card.classList.remove('arrow-hidden');
+        } else if (isDesktop && hasVisibleAnchor) {
+          const popW = 390;
+          const leftPos = Math.min(vw - popW - 16, Math.round(rect.right + 14));
+          card.style.left = Math.max(16, leftPos) + 'px';
+          card.style.right = 'auto';
+          card.style.top = 'auto';
+          card.style.bottom = '20px';
+          card.style.width = popW + 'px';
+          card.style.maxHeight = 'min(74vh, 580px)';
+          card.classList.add('arrow-hidden');
+        } else {
+          card.style.left = '';
+          card.style.right = '12px';
+          card.style.top = '66px';
+          card.style.bottom = 'auto';
+          card.style.width = '';
+          card.style.maxHeight = '';
+          card.classList.remove('arrow-hidden');
+        }
+      }
+
+      function openHelpPopover(anchorEl) {
+        const backdrop = document.getElementById('helpModal');
+        if (!backdrop) return;
+        if (backdrop.classList.contains('open')) {
+          backdrop.classList.remove('open');
+          return;
+        }
+        positionHelpPopover(anchorEl);
+        backdrop.classList.remove('is-flip-animating', 'is-flip-closing');
+        backdrop.classList.add('open');
+      }
+
       function maybeOpenNewUserHelp(uid, force) {
         if (!uid) return;
         if (!force && hasSeenHelpGuide(uid)) return;
@@ -9494,7 +9623,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           helpAutoOpenTimerId = null;
           const authModal = document.getElementById('authModal');
           if (authModal && authModal.classList.contains('open')) return;
-          openModal('helpModal');
+          openHelpPopover(null);
         }, 480);
       }
 
@@ -11682,11 +11811,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           switchView('sessions');
         });
 
-        // Help & App Instructions Buttons (Header & Sidebar -> Help Modal)
+        // Help & App Instructions Buttons (Header & Sidebar -> Floating Popover)
         const btnHeaderHelp = document.getElementById('btnHeaderHelp');
-        if (btnHeaderHelp) btnHeaderHelp.addEventListener('click', function () { openModal('helpModal', btnHeaderHelp); });
+        if (btnHeaderHelp) btnHeaderHelp.addEventListener('click', function () { openHelpPopover(btnHeaderHelp); });
         const btnSidebarHelp = document.getElementById('btnSidebarHelp');
-        if (btnSidebarHelp) btnSidebarHelp.addEventListener('click', function () { openModal('helpModal', btnSidebarHelp); });
+        if (btnSidebarHelp) btnSidebarHelp.addEventListener('click', function () { openHelpPopover(btnSidebarHelp); });
+        window.addEventListener('resize', function () {
+          const hm = document.getElementById('helpModal');
+          if (hm && hm.classList.contains('open')) positionHelpPopover(null);
+        });
 
         // Profile Circle Buttons (Header & Sidebar -> Settings) + Offline Mode Toggle
         const hpBtn = document.getElementById('headerProfileBtn');
