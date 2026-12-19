@@ -5719,7 +5719,41 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       line-height: 1.45;
     }
 
-    /* ===== AI Study Chat View (Pollinations.ai) ===== */
+    /* ===== AI Study Chat View (Groq API) ===== */
+    .chat-config-bar {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: rgba(var(--w), 0.055);
+      border: 0.5px solid var(--glass-edge);
+      flex-shrink: 0;
+    }
+    .chat-config-bar.open { display: flex; }
+    .chat-config-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .chat-config-row .input-field {
+      flex: 1;
+      min-width: 150px;
+      min-height: 36px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+    }
+    .chat-config-hint {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+    .chat-config-hint a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
     .chat-card {
       display: flex;
       flex-direction: column;
@@ -6285,7 +6319,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         </div>
       </section>
 
-      <!-- VIEW 2D: AI STUDY CHAT (POLLINATIONS.AI) -->
+      <!-- VIEW 2D: AI STUDY CHAT (GROQ API) -->
       <section class="view-section" id="view-chat" aria-label="AI Study Chat">
         <div class="card chat-card">
           <div class="chat-header-row">
@@ -6295,10 +6329,27 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               </div>
               <div>
                 <h2 class="lb-title" style="font-size:1.3rem;margin:0;">Study AI</h2>
-                <p class="lb-sub" style="margin:0;">Ask any doubt &bull; Powered by Pollinations.ai</p>
+                <p class="lb-sub" id="chatModelSub" style="margin:0;">Ask any doubt &bull; Groq (Llama 3.3 70B)</p>
               </div>
             </div>
-            <button class="btn btn-secondary btn-sm" id="btnChatClear" type="button">Clear</button>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="btn btn-secondary btn-sm" id="btnChatConfig" type="button">Model</button>
+              <button class="btn btn-secondary btn-sm" id="btnChatClear" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="chat-config-bar" id="chatConfigBar">
+            <div class="chat-config-row">
+              <input type="password" class="input-field" id="groqKeyInput" placeholder="Optional: Custom Groq Key (default ready)" autocomplete="off">
+              <select class="input-field" id="groqModelSelect" style="flex:0 0 auto;min-width:148px;" aria-label="Groq Model">
+                <option value="llama-3.3-70b-versatile">Llama 3.3 70B</option>
+                <option value="llama-3.1-8b-instant">Llama 3.1 8B (Fast)</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btnSaveGroqConfig" type="button">Save</button>
+            </div>
+            <div class="chat-config-hint">
+              Get a free key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">console.groq.com/keys</a>. Saved only on this device.
+            </div>
           </div>
 
           <div class="chat-chips" id="chatQuickChips">
@@ -12687,19 +12738,76 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
       }
 
-      /* ===== AI Study Chatbot (Pollinations.ai) ===== */
+      /* ===== AI Study Chatbot (Groq API — Llama 3.3 / 3.1) ===== */
       (function initStudyAIChat() {
         const form = document.getElementById('chatForm');
         const input = document.getElementById('chatInput');
         const sendBtn = document.getElementById('btnChatSend');
         const clearBtn = document.getElementById('btnChatClear');
+        const configBtn = document.getElementById('btnChatConfig');
+        const configBar = document.getElementById('chatConfigBar');
+        const keyInput = document.getElementById('groqKeyInput');
+        const modelSelect = document.getElementById('groqModelSelect');
+        const saveConfigBtn = document.getElementById('btnSaveGroqConfig');
+        const modelSub = document.getElementById('chatModelSub');
         const msgBox = document.getElementById('chatMessages');
         const chipsBox = document.getElementById('chatQuickChips');
         if (!form || !input || !sendBtn || !msgBox) return;
 
+        const DEFAULT_GROQ_PROXY = 'https://groqapi.shuvobag76.workers.dev/';
+        const LS_KEY = 'stc_groq_key_v1';
+        const LS_MODEL = 'stc_groq_model_v1';
         const SYSTEM_PROMPT = 'You are Study AI, a concise, friendly, and accurate study tutor inside the Study Time Counter app. Explain concepts clearly, show step-by-step math/science solutions when asked, and keep answers easy to read on mobile.';
         let history = [];
         let busy = false;
+
+        function getSavedKey() {
+          try {
+            const custom = (localStorage.getItem(LS_KEY) || '').trim();
+            return custom || DEFAULT_GROQ_PROXY;
+          } catch (e) {
+            return DEFAULT_GROQ_PROXY;
+          }
+        }
+        function getSavedModel() {
+          try { return localStorage.getItem(LS_MODEL) || 'llama-3.3-70b-versatile'; } catch (e) { return 'llama-3.3-70b-versatile'; }
+        }
+        function updateConfigUI() {
+          let customKey = '';
+          try { customKey = (localStorage.getItem(LS_KEY) || '').trim(); } catch (e) {}
+          const m = getSavedModel();
+          if (keyInput) keyInput.value = customKey;
+          if (modelSelect) modelSelect.value = m;
+          if (modelSub) {
+            const label = m === 'llama-3.1-8b-instant' ? 'Llama 3.1 8B' : 'Llama 3.3 70B';
+            modelSub.innerHTML = 'Ask any doubt &bull; Groq (' + label + ')';
+          }
+          if (configBtn) {
+            configBtn.textContent = 'Model';
+          }
+        }
+        updateConfigUI();
+
+        if (configBtn && configBar) {
+          configBtn.addEventListener('click', function () {
+            configBar.classList.toggle('open');
+            if (configBar.classList.contains('open') && keyInput) keyInput.focus();
+          });
+        }
+        if (saveConfigBtn && keyInput && modelSelect) {
+          saveConfigBtn.addEventListener('click', function () {
+            const val = keyInput.value.trim();
+            const mod = modelSelect.value || 'llama-3.3-70b-versatile';
+            try {
+              if (val) localStorage.setItem(LS_KEY, val);
+              else localStorage.removeItem(LS_KEY);
+              localStorage.setItem(LS_MODEL, mod);
+            } catch (e) {}
+            updateConfigUI();
+            if (configBar) configBar.classList.remove('open');
+            showToast(val ? 'Groq API settings saved!' : 'Groq API key cleared.', 'success');
+          });
+        }
 
         function formatAiText(raw) {
           let s = escapeHtml(String(raw || ''));
@@ -12723,29 +12831,32 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return div;
         }
 
-        async function askPollinations(messages) {
-          try {
-            const resp = await fetch('https://text.pollinations.ai/openai', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ model: 'openai', messages: messages })
-            });
-            if (resp.ok) {
-              const data = await resp.json();
-              const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-              if (content) return String(content);
-            }
-          } catch (e) {}
+        async function askGroq(messages) {
+          const keyOrProxy = getSavedKey();
+          const model = getSavedModel();
+          const isProxy = /^https?:\/\//i.test(keyOrProxy);
+          const url = isProxy ? keyOrProxy : 'https://api.groq.com/openai/v1/chat/completions';
+          const headers = { 'Content-Type': 'application/json' };
+          if (!isProxy) headers['Authorization'] = 'Bearer ' + keyOrProxy;
 
-          const fallbackResp = await fetch('https://text.pollinations.ai/', {
+          const resp = await fetch(url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ model: 'openai', messages: messages })
+            headers: headers,
+            body: JSON.stringify({
+              model: model,
+              messages: messages,
+              temperature: 0.6,
+              max_tokens: 1024
+            })
           });
-          if (!fallbackResp.ok) {
-            throw new Error('HTTP ' + fallbackResp.status);
+          const data = await resp.json().catch(function () { return null; });
+          if (!resp.ok) {
+            const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
+            throw new Error(errMsg);
           }
-          return await fallbackResp.text();
+          const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+          if (!content) throw new Error('Empty reply from Groq.');
+          return String(content);
         }
 
         async function sendMessage(text) {
@@ -12753,6 +12864,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           if (!q || busy) return;
           if (!navigator.onLine) {
             showToast('You are offline. Connect to the internet to ask Study AI.', 'error');
+            return;
+          }
+          if (!getSavedKey()) {
+            if (configBar) configBar.classList.add('open');
+            if (keyInput) keyInput.focus();
+            showToast('Add your free Groq API key first (console.groq.com/keys).', 'error');
             return;
           }
 
@@ -12769,14 +12886,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           try {
             const messages = [{ role: 'system', content: SYSTEM_PROMPT }].concat(history);
-            const reply = (await askPollinations(messages)).trim() || 'Sorry, I could not generate a response. Please try again.';
+            const reply = (await askGroq(messages)).trim() || 'Sorry, I could not generate a response.';
             typingEl.innerHTML = formatAiText(reply);
             history.push({ role: 'assistant', content: reply });
             msgBox.scrollTop = msgBox.scrollHeight;
           } catch (err) {
-            const msg = (err && err.message) ? err.message : 'Could not reach Study AI. Please try again.';
+            const msg = (err && err.message) ? err.message : 'Could not reach Groq API.';
             typingEl.innerHTML = formatAiText('Error: ' + msg);
-            showToast('AI request failed. Try again.', 'error');
+            showToast('Groq API error. Check your key or limit.', 'error');
           } finally {
             busy = false;
             sendBtn.disabled = false;
