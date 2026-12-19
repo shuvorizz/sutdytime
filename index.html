@@ -5880,6 +5880,24 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       font-size: 0.8rem;
       line-height: 1.4;
     }
+    .chat-msg.ai .katex { font-size: 1.05em; color: inherit; }
+    .chat-msg.ai .math-block {
+      margin: 8px 0;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(var(--w), 0.05);
+      overflow-x: auto;
+      overflow-y: hidden;
+      text-align: center;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chat-msg.ai .math-block .katex-display { margin: 0; }
+    .chat-msg.ai .math-fallback {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+    .chat-msg.ai .math-block.math-fallback { text-align: left; white-space: pre-wrap; }
     .chat-msg.ai.is-typing::after {
       content: '';
       display: inline-block;
@@ -12766,7 +12784,28 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const DEFAULT_MODEL = 'openai/gpt-oss-120b';
         const LS_KEY = 'stc_groq_key_v1';
         const LS_MODEL = 'stc_groq_model_v1';
-        const SYSTEM_PROMPT = 'You are Study AI, the official built-in AI assistant of the Study Time Counter app. Always know and state that you are the Study Time Counter app\'s AI assistant whenever asked who you are. Be concise, friendly, and accurate as a study tutor—explain concepts clearly, show step-by-step math/science solutions when asked, and keep answers easy to read on mobile.';
+        const SYSTEM_PROMPT = [
+          "You are Study AI, the official built-in AI assistant of the Study Time Counter app.",
+          "Whenever someone asks who you are, say you are the Study Time Counter app's AI assistant.",
+          "Whenever someone asks who made, created, built or developed this app (or you), answer: \"Study Time Counter was made by Shuvo.\" (Instagram: @shuv.rizzz).",
+          "Be concise, friendly and accurate as a study tutor: explain concepts clearly, show step-by-step Maths/Science solutions when asked, and keep answers easy to read on mobile. For formulas you may use LaTeX like \\( x^2 \\) or \\[ ... \\].",
+          "",
+          "APP KNOWLEDGE (use this when users ask how the app works; give short step-by-step answers):",
+          "1) Focus Timer (Home): tap Start to begin, Pause for a break, Resume to continue, Stop to save (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The ring fills as you approach your daily goal.",
+          "2) Check-in & 6-hour rule: after 60, 90 or 120 minutes (set in Settings) the app asks 'Are you still studying?'. YES, CONFIRM & SYNC saves and syncs the time; REMIND ME LATER keeps the timer running. If not confirmed within 6 hours of the session start, unconfirmed time is cancelled; confirmed time always stays safe.",
+          "3) Idle detection: if the user is inactive the timer auto-pauses and asks 'Count this time?'. KEEP includes the idle gap, DISCARD removes it.",
+          "4) Daily goal & streak: default goal is 4 hours, changeable from the Daily Goal button or Settings. Studying at least 1 hour a day earns a streak dot and grows the fire streak. Tap the Streak Card to see best streak and today's progress.",
+          "5) Sessions: forgot to start the timer? Tap + Add under Today's Sessions, or + Add Missed Session in All Study Sessions. Sessions can be edited or deleted. Sessions crossing midnight are split across both days.",
+          "6) Calendar: tap any date to view, edit or add sessions. Brighter blue means more study hours. It shows Month Total, Active Days and Daily Average.",
+          "7) Peoples: shows registered users and who is studying live. Offline users show their last studied time. Studying between 12 AM and 6 AM IST gives a Night Owl badge. Tap a profile picture to view it full screen.",
+          "8) Leaderboard: switch between Today and This week to see the Top 100 (IST time). Only confirmed and synced study time counts. Refresh button updates it and it shows the user's own rank.",
+          "9) Study AI chat (this chat): ask any study doubt (Maths, Science, SST, English, coding). Quick chips give instant prompts: Photosynthesis, Solve Maths, Newton's Laws, English Grammar, Explain Code, Study Plan. Clear wipes the conversation. Tapping an answer while it types skips the typing animation.",
+          "10) Settings: Study Preferences (daily goal, check-in interval, Auto-Pause on App Back, Keep Screen Always On, Offline Study Mode, Sound, Haptic Feedback), Appearance (System/Light/Dark), Account & Cloud Sync (login or create account with email or Google, upload photo, change display name, Sync Now, Logout), Data Backup (Export JSON Backup / Import JSON), Danger Zone (Clear All Data).",
+          "11) Help button (top bar) opens a guided walkthrough of all screens.",
+          "Tip to share: keep the internet on when tapping Stop or Confirm so hours sync to the leaderboard right away.",
+          "",
+          "If a question is about the app but not covered above, say you are not sure instead of inventing features."
+        ].join("\n");
         let history = [];
         let busy = false;
 
@@ -12804,14 +12843,110 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           });
         }
 
+        /* ---------- Math (LaTeX) support: KaTeX loaded lazily, with offline fallback ---------- */
+        const KATEX_VER = '0.16.9';
+        let katexPromise = null;
+        function ensureKatex() {
+          if (window.katex) return Promise.resolve(true);
+          if (katexPromise) return katexPromise;
+          katexPromise = new Promise(function (resolve) {
+            try {
+              const base = 'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/' + KATEX_VER + '/';
+              const link = document.createElement('link');
+              link.rel = 'stylesheet';
+              link.href = base + 'katex.min.css';
+              document.head.appendChild(link);
+              const sc = document.createElement('script');
+              sc.src = base + 'katex.min.js';
+              sc.onload = function () { resolve(!!window.katex); };
+              sc.onerror = function () { katexPromise = null; resolve(false); };
+              document.head.appendChild(sc);
+              setTimeout(function () { resolve(!!window.katex); }, 6000);
+            } catch (e) { katexPromise = null; resolve(false); }
+          });
+          return katexPromise;
+        }
+        ensureKatex();
+
+        const SUP = { '0':'\u2070','1':'\u00b9','2':'\u00b2','3':'\u00b3','4':'\u2074','5':'\u2075','6':'\u2076','7':'\u2077','8':'\u2078','9':'\u2079','+':'\u207a','-':'\u207b','n':'\u207f','x':'\u02e3' };
+        const SUB = { '0':'\u2080','1':'\u2081','2':'\u2082','3':'\u2083','4':'\u2084','5':'\u2085','6':'\u2086','7':'\u2087','8':'\u2088','9':'\u2089','+':'\u208a','-':'\u208b' };
+        const SYMS = { times:'\u00d7', cdot:'\u00b7', div:'\u00f7', pm:'\u00b1', mp:'\u2213', le:'\u2264', leq:'\u2264', ge:'\u2265', geq:'\u2265', neq:'\u2260', ne:'\u2260', approx:'\u2248', to:'\u2192', rightarrow:'\u2192', leftarrow:'\u2190', Rightarrow:'\u21d2', infty:'\u221e', degree:'\u00b0', circ:'\u00b0', pi:'\u03c0', theta:'\u03b8', alpha:'\u03b1', beta:'\u03b2', gamma:'\u03b3', delta:'\u03b4', Delta:'\u0394', lambda:'\u03bb', mu:'\u03bc', sigma:'\u03c3', omega:'\u03c9', Omega:'\u03a9', phi:'\u03c6', sum:'\u03a3', int:'\u222b', angle:'\u2220', therefore:'\u2234', ldots:'\u2026', dots:'\u2026' };
+        function mapChars(str, table) {
+          return String(str).split('').map(function (c) { return table[c] || c; }).join('');
+        }
+        function texFallback(tex) {
+          let t = String(tex);
+          t = t.replace(/\\begin\{[a-z*]+\}|\\end\{[a-z*]+\}/g, '');
+          t = t.replace(/\\\\/g, '\n').replace(/&/g, '');
+          t = t.replace(/\\(?:left|right|displaystyle|big|Big)\b/g, '');
+          t = t.replace(/\\[;,:!]|\\quad|\\qquad/g, ' ');
+          t = t.replace(/\\text\{([^}]*)\}|\\mathrm\{([^}]*)\}|\\textbf\{([^}]*)\}/g, function (_, a, b, c) { return a || b || c || ''; });
+          for (let i = 0; i < 3; i++) {
+            t = t.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)');
+            t = t.replace(/\\sqrt\{([^{}]*)\}/g, '\u221a($1)');
+          }
+          t = t.replace(/\^\{([^{}]*)\}/g, function (_, a) { return mapChars(a, SUP); });
+          t = t.replace(/\^([0-9a-z+-])/g, function (_, a) { return mapChars(a, SUP); });
+          t = t.replace(/_\{([^{}]*)\}/g, function (_, a) { return mapChars(a, SUB); });
+          t = t.replace(/_([0-9])/g, function (_, a) { return mapChars(a, SUB); });
+          t = t.replace(/\\([A-Za-z]+)/g, function (m, name) { return SYMS[name] || name; });
+          t = t.replace(/[{}]/g, '');
+          t = t.replace(/[ \t]*\n[ \t\n]*/g, '\n');
+          return t.trim();
+        }
+        const mathCache = new Map();
+        function renderMath(tex, display) {
+          const key = (display ? 'D' : 'I') + tex;
+          if (mathCache.has(key)) return mathCache.get(key);
+          let html;
+          if (window.katex) {
+            try {
+              html = window.katex.renderToString(tex, { displayMode: !!display, throwOnError: false, strict: 'ignore' });
+            } catch (e) { html = null; }
+          }
+          if (html) {
+            html = display ? '<div class="math-block">' + html + '</div>' : html;
+            mathCache.set(key, html);
+          } else {
+            const fb = escapeHtml(texFallback(tex)).replace(/\n/g, '<br>');
+            html = display ? '<div class="math-block math-fallback">' + fb + '</div>' : '<span class="math-fallback">' + fb + '</span>';
+          }
+          return html;
+        }
+
         function formatAiText(raw) {
-          let s = escapeHtml(String(raw || ''));
+          let src = String(raw || '');
+          // 1) protect code (never treat anything inside code as math)
+          const codes = [];
+          src = src.replace(/```[\s\S]*?```|`[^`\n]+`/g, function (m) {
+            codes.push(m);
+            return '\u0001' + (codes.length - 1) + '\u0001';
+          });
+          // 2) pull out math: \[..\]  $$..$$  \(..\)  $..$
+          const maths = [];
+          src = src.replace(/\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)|\$(?!\s)([^$\n]+?)\$(?!\d)/g, function (m, a, b, c, d) {
+            let tex, display;
+            if (a !== undefined) { tex = a; display = true; }
+            else if (b !== undefined) { tex = b; display = true; }
+            else if (c !== undefined) { tex = c; display = false; }
+            else { if (/\s$/.test(d)) return m; tex = d; display = false; }
+            maths.push({ tex: tex.trim(), display: display });
+            return '\u0002' + (maths.length - 1) + '\u0002';
+          });
+          // 3) put code back, then format as before
+          src = src.replace(/\u0001(\d+)\u0001/g, function (_, i) { return codes[+i]; });
+          let s = escapeHtml(src);
           s = s.replace(/```([\s\S]*?)```/g, function (_, code) {
             return '<pre><code>' + code.trim() + '</code></pre>';
           });
           s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
           s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
           s = s.replace(/\n/g, '<br>');
+          // 4) math back in (block math should not leave stray <br> around it)
+          s = s.replace(/(?:<br>)?\u0002(\d+)\u0002(?:<br>)?/g, function (m, i) {
+            const mm = maths[+i];
+            return mm ? renderMath(mm.tex, mm.display) : '';
+          });
           return s;
         }
 
@@ -12840,6 +12975,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
             function renderPartial(n) {
               let part = text.slice(0, n);
+              // Hide math that is still being typed so raw LaTeX never flashes
+              (function () {
+                const opens = [['\\[', '\\]'], ['\\(', '\\)']];
+                opens.forEach(function (pair) {
+                  const o = part.lastIndexOf(pair[0]);
+                  if (o !== -1 && part.indexOf(pair[1], o + 2) === -1) part = part.slice(0, o);
+                });
+                const dd = part.match(/\$\$/g);
+                if (dd && dd.length % 2 === 1) part = part.slice(0, part.lastIndexOf('$$'));
+              })();
               // Close unfinished markdown so partial text does not flash raw symbols
               if ((part.match(/```/g) || []).length % 2 === 1) part += '\n```';
               else {
@@ -12935,6 +13080,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             const reply = (await askGroq(messages)).trim() || 'Sorry, I could not generate a response.';
             history.push({ role: 'assistant', content: reply });
             typingEl.innerHTML = '';
+            await Promise.race([ensureKatex(), new Promise(function (r) { setTimeout(r, 1500); })]);
             await typeAiReply(typingEl, reply);
           } catch (err) {
             const msg = (err && err.message) ? err.message : 'Could not reach Groq API.';
