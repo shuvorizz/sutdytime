@@ -2423,7 +2423,7 @@
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 0;
       align-items: center;
       z-index: 40;
@@ -2434,7 +2434,7 @@
       position: absolute;
       top: 6px;
       left: 6px;
-      width: calc((100% - 12px) / 6);
+      width: calc((100% - 12px) / 5);
       height: calc(100% - 12px);
       border-radius: 999px;
       background: rgba(var(--w), 0.16);
@@ -5719,7 +5719,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       line-height: 1.45;
     }
 
-    /* ===== AI Study Chat View (Puter.js) ===== */
+    /* ===== AI Study Chat View (Pollinations.ai) ===== */
     .chat-card {
       display: flex;
       flex-direction: column;
@@ -5919,17 +5919,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           Peoples
         </button>
-        <button class="nav-btn" data-view="leaderboard" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-          Leaderboard
-        </button>
         <button class="nav-btn" data-view="chat" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           AI Chat
         </button>
-        <button class="nav-btn" data-view="calendar" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          Calendar
+        <button class="nav-btn" data-view="leaderboard" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          Leaderboard
         </button>
         <button class="nav-btn" data-view="settings" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -6289,7 +6285,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         </div>
       </section>
 
-      <!-- VIEW 2D: AI STUDY CHAT (PUTER.JS) -->
+      <!-- VIEW 2D: AI STUDY CHAT (POLLINATIONS.AI) -->
       <section class="view-section" id="view-chat" aria-label="AI Study Chat">
         <div class="card chat-card">
           <div class="chat-header-row">
@@ -6299,7 +6295,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               </div>
               <div>
                 <h2 class="lb-title" style="font-size:1.3rem;margin:0;">Study AI</h2>
-                <p class="lb-sub" style="margin:0;">Ask any doubt &bull; Powered by Puter.js</p>
+                <p class="lb-sub" style="margin:0;">Ask any doubt &bull; Powered by Pollinations.ai</p>
               </div>
             </div>
             <button class="btn btn-secondary btn-sm" id="btnChatClear" type="button">Clear</button>
@@ -6599,19 +6595,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM2 19.5C2 16.46 5.13 14 9 14s7 2.46 7 5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 19.5zm15.2-5.15c2.78.42 4.8 2.45 4.8 5.15a1.5 1.5 0 0 1-1.5 1.5h-2.9a3.1 3.1 0 0 0 .4-1.5c0-2.06-.82-3.88-2.18-5.15.45-.03.92-.05 1.38 0z"/></svg>
       </button>
 
-      <button class="bottom-nav-btn" data-view="leaderboard" type="button" aria-label="Leaderboard">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1h1.5a3.5 3.5 0 0 1 0 7h-1.84a7.01 7.01 0 0 1-5.66 4.92V19h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.08A7.01 7.01 0 0 1 5.34 11H3.5a3.5 3.5 0 0 1 0-7H5V3zm0 3H3.5a1.5 1.5 0 0 0 0 3H5V6zm14 0v3h1.5a1.5 1.5 0 0 0 0-3H19z"/></svg>
-      </button>
-
       <button class="bottom-nav-btn" data-view="chat" type="button" aria-label="AI Chat">
         <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.09.79 4.02 2.13 5.56L2.6 20.68a.75.75 0 0 0 .95.97l4.38-1.46A10.7 10.7 0 0 0 12 20c5.52 0 10-4.03 10-9s-4.48-9-10-9z"/></svg>
       </button>
 
-      <button class="bottom-nav-btn" data-view="calendar" type="button" aria-label="Calendar">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zm15 9v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8h20z"/></svg>
+      <button class="bottom-nav-btn" data-view="leaderboard" type="button" aria-label="Leaderboard">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1h1.5a3.5 3.5 0 0 1 0 7h-1.84a7.01 7.01 0 0 1-5.66 4.92V19h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.08A7.01 7.01 0 0 1 5.34 11H3.5a3.5 3.5 0 0 1 0-7H5V3zm0 3H3.5a1.5 1.5 0 0 0 0 3H5V6zm14 0v3h1.5a1.5 1.5 0 0 0 0-3H19z"/></svg>
       </button>
 
       <button class="bottom-nav-btn" data-view="settings" type="button" aria-label="Settings">
@@ -7129,7 +7120,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
   <!-- TOAST CONTAINER -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="https://js.puter.com/v2/"></script>
   <script src="./firebase-config.js"></script>
   <script>
     (function () {
@@ -9515,7 +9505,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }, 3200);
       }
 
-      const TAB_ORDER = ['home', 'peoples', 'leaderboard', 'chat', 'calendar', 'settings'];
+      const TAB_ORDER = ['home', 'peoples', 'chat', 'leaderboard', 'settings'];
 
       function switchView(viewName, explicitTrigger) {
         const prevView = state.activeView;
@@ -12697,7 +12687,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
       }
 
-      /* ===== AI Study Chatbot (Puter.js) ===== */
+      /* ===== AI Study Chatbot (Pollinations.ai) ===== */
       (function initStudyAIChat() {
         const form = document.getElementById('chatForm');
         const input = document.getElementById('chatInput');
@@ -12733,15 +12723,29 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return div;
         }
 
-        function extractPuterReply(res) {
-          if (!res) return '';
-          if (typeof res === 'string') return res;
-          if (res.message && typeof res.message.content === 'string') return res.message.content;
-          if (res.message && Array.isArray(res.message.content)) {
-            return res.message.content.map(function (p) { return (p && p.text) ? p.text : ''; }).join('');
+        async function askPollinations(messages) {
+          try {
+            const resp = await fetch('https://text.pollinations.ai/openai', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ model: 'openai', messages: messages })
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+              if (content) return String(content);
+            }
+          } catch (e) {}
+
+          const fallbackResp = await fetch('https://text.pollinations.ai/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model: 'openai', messages: messages })
+          });
+          if (!fallbackResp.ok) {
+            throw new Error('HTTP ' + fallbackResp.status);
           }
-          if (typeof res.text === 'string') return res.text;
-          return String(res);
+          return await fallbackResp.text();
         }
 
         async function sendMessage(text) {
@@ -12749,10 +12753,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           if (!q || busy) return;
           if (!navigator.onLine) {
             showToast('You are offline. Connect to the internet to ask Study AI.', 'error');
-            return;
-          }
-          if (typeof window.puter === 'undefined' || !window.puter.ai || typeof window.puter.ai.chat !== 'function') {
-            showToast('Puter.js is still loading or blocked. Please check your connection.', 'error');
             return;
           }
 
@@ -12769,8 +12769,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           try {
             const messages = [{ role: 'system', content: SYSTEM_PROMPT }].concat(history);
-            const res = await window.puter.ai.chat(messages);
-            const reply = extractPuterReply(res).trim() || 'Sorry, I could not generate a response. Please try again.';
+            const reply = (await askPollinations(messages)).trim() || 'Sorry, I could not generate a response. Please try again.';
             typingEl.innerHTML = formatAiText(reply);
             history.push({ role: 'assistant', content: reply });
             msgBox.scrollTop = msgBox.scrollHeight;
