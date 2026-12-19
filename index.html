@@ -6677,7 +6677,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 78</span>
+        <span class="app-version">Version 79</span>
       </footer>
       </section>
     </main>
@@ -12808,7 +12808,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         // Optional: paste your deployed Cloudflare Worker URL here (e.g. 'https://geminiapi.shuvobag76.workers.dev/')
         // so all users can use Study AI without entering an API key.
         const DEFAULT_GEMINI_PROXY = 'https://gemini.shuvobag76.workers.dev/';
-        const DEFAULT_MODEL = 'gemini-2.5-flash';
+        const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+        const FALLBACK_MODEL = 'gemini-4-hydrogen';
         const LS_KEY = 'stc_gemini_key_v1';
         const LS_MODEL = 'stc_gemini_model_v1';
         const SYSTEM_PROMPT = [
@@ -13340,7 +13341,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         async function askGemini(systemInstruction, convoHistory, opts) {
           const web = !!(opts && opts.web);
           const keyOrProxy = getSavedKey();
-          const model = getSavedModel();
+          const model = (opts && opts.modelOverride) ? opts.modelOverride : getSavedModel();
           const isProxy = /^https?:\/\//i.test(keyOrProxy);
           const url = isProxy ? keyOrProxy : GEMINI_INTERACTIONS_URL;
           const headers = { 'Content-Type': 'application/json' };
@@ -13381,6 +13382,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           } finally { clearTimeout(timer); }
           const data = await resp.json().catch(function () { return null; });
           if (!resp.ok) {
+            if ((resp.status === 503 || resp.status === 429) && !(opts && opts.modelOverride) && FALLBACK_MODEL && FALLBACK_MODEL !== model) {
+              return askGemini(systemInstruction, convoHistory, Object.assign({}, opts, { modelOverride: FALLBACK_MODEL }));
+            }
             const errMsg = (data && data.error && data.error.message)
               ? data.error.message
               : ((data && data.message) ? data.message : ('HTTP ' + resp.status));
