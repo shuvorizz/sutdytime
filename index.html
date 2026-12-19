@@ -6365,9 +6365,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <div class="card chat-card">
           <div class="chat-header-row">
             <div class="chat-title-wrap">
-              <div class="chat-ai-orb" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
-              </div>
+              <p class="lb-sub" id="chatModelSub" style="margin:0;">Powered by ChatGPT</p>
             </div>
             <button class="btn btn-secondary btn-sm" id="btnChatClear" type="button">Clear</button>
           </div>
@@ -12800,6 +12798,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "11) Help button (top bar) opens a guided walkthrough of all screens.",
           "Tip to share: keep the internet on when tapping Stop or Confirm so hours sync to the leaderboard right away.",
           "",
+          "When a LIVE LEADERBOARD DATA block is appended below, you can answer questions about who is on top, the user's rank, and how many hours people studied, using only that data.",
           "If a question is about the app but not covered above, say you are not sure instead of inventing features."
         ].join("\n");
         let history = [];
@@ -12813,7 +12812,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
         function updateConfigUI() {
           if (modelSub) {
-            modelSub.innerHTML = 'Ask any doubt &bull; Powered by OpenAI ChatGPT';
+            modelSub.innerHTML = 'Powered by ChatGPT';
           }
         }
         updateConfigUI();
@@ -13017,6 +13016,67 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           });
         }
 
+        /* ---------- Live leaderboard context for Study AI ---------- */
+        const LB_QUESTION_RE = /leader\s*-?board|\brank|topper|\btop\s*\d*\b|standing|position|winner|first place|number one|#\s*1\b|who (studied|studies|is studying|is first|is on top|is leading|is winning)|most (hours|time|study)|kaun|kitna.*(padh|study)|scoreboard/i;
+        function fmtLbTime(ms) {
+          const min = Math.floor((Number(ms) || 0) / 60000);
+          return Math.floor(min / 60) + 'h ' + (min % 60) + 'm';
+        }
+        async function getLeaderboardDocs() {
+          let docs = (state.leaderboard && Array.isArray(state.leaderboard.rawDocs)) ? state.leaderboard.rawDocs : [];
+          if (docs.length) return docs;
+          if (!fbDb || !navigator.onLine) return [];
+          try {
+            const snap = await Promise.race([
+              fbDb.collection('leaderboard').get(),
+              new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, 5000); })
+            ]);
+            return snap.docs.map(function (d) { const x = d.data() || {}; x.id = d.id; return x; });
+          } catch (e) { return []; }
+        }
+        async function getLeaderboardContext() {
+          if (!state.cloud || !state.cloud.uid) {
+            return 'LIVE LEADERBOARD: the user is not signed in, so live data is unavailable. If they ask about rankings, tell them to sign in from Settings to see the live leaderboard.';
+          }
+          const docs = await getLeaderboardDocs();
+          if (!docs.length) {
+            return 'LIVE LEADERBOARD: data could not be loaded right now (offline or not synced yet). Do not guess any ranks; ask the user to open the Leaderboard tab and try again.';
+          }
+          const ist = getISTWeekInfo(Date.now());
+          function build(period) {
+            const seen = Object.create(null), list = [];
+            docs.forEach(function (d) {
+              if (!d) return;
+              const uid = String(d.id || d.uid || '').trim();
+              if (!uid || seen[uid]) return;
+              seen[uid] = 1;
+              let ms = 0;
+              if (period === 'today') ms = d.todayKey === ist.todayKey ? Math.min(86400000, Math.max(0, Math.round(Number(d.todayMs) || 0))) : 0;
+              else ms = d.weekKey === ist.weekKey ? Math.min(604800000, Math.max(0, Math.round(Number(d.weekMs) || 0))) : 0;
+              const created = Number(d.createdAt) > 0 ? Number(d.createdAt) : Number.MAX_SAFE_INTEGER;
+              list.push({ uid: uid, name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar', ms: ms, created: created });
+            });
+            list.sort(function (a, b) {
+              if (b.ms !== a.ms) return b.ms - a.ms;
+              if (a.created !== b.created) return a.created - b.created;
+              return a.uid < b.uid ? -1 : (a.uid > b.uid ? 1 : 0);
+            });
+            return list;
+          }
+          function section(title, list) {
+            const me = list.findIndex(function (e) { return e.uid === state.cloud.uid; });
+            const lines = list.slice(0, 10).filter(function (e) { return e.ms > 0; }).map(function (e, i) {
+              return (i + 1) + '. ' + e.name + (e.uid === state.cloud.uid ? ' (this user)' : '') + ' - ' + fmtLbTime(e.ms);
+            });
+            let out = title + ' (' + list.filter(function (e) { return e.ms > 0; }).length + ' of ' + list.length + ' registered users have studied):\n' + (lines.length ? lines.join('\n') : 'Nobody has confirmed study time yet.');
+            if (me >= 0) out += '\nThis user: ' + (list[me].ms > 0 ? 'rank #' + (me + 1) + ' with ' + fmtLbTime(list[me].ms) : 'no confirmed study time yet in this period');
+            return out;
+          }
+          const now = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+          return 'LIVE LEADERBOARD DATA (fetched just now, ' + now + ' IST). Only confirmed and synced study time counts. Answer leaderboard questions using ONLY this data, never invent names or numbers, and say if someone is not in the top 10 list.\n\n' +
+            section('TODAY', build('today')) + '\n\n' + section('THIS WEEK', build('week'));
+        }
+
         async function askGroq(messages) {
           const keyOrProxy = getSavedKey();
           const model = getSavedModel();
@@ -13072,7 +13132,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const typingEl = appendMsg('ai', '<span class="chat-typing"><span></span><span></span><span></span></span>', true);
 
           try {
-            const messages = [{ role: 'system', content: SYSTEM_PROMPT }].concat(history);
+            let sysContent = SYSTEM_PROMPT;
+            if (LB_QUESTION_RE.test(q)) {
+              try { sysContent += '\n\n' + await getLeaderboardContext(); } catch (e) { /* answer without live data */ }
+            }
+            const messages = [{ role: 'system', content: sysContent }].concat(history);
             const reply = (await askGroq(messages)).trim() || 'Sorry, I could not generate a response.';
             history.push({ role: 'assistant', content: reply });
             typingEl.innerHTML = '';
