@@ -4035,6 +4035,54 @@
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.26), inset 0 0.5px 0 rgba(255, 255, 255, 0.34);
     }
 
+    /* Floating Liquid Glass Gemini AI Bubble (above Settings) */
+    .gemini-fab {
+      position: fixed;
+      right: 20px;
+      bottom: calc(var(--bottom-nav-h, 68px) + 28px + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(var(--w), 0.16), rgba(var(--surf), 0.72));
+      border: 0.5px solid rgba(var(--w), 0.24);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.08),
+        0 0 22px rgba(96, 165, 250, 0.25);
+      backdrop-filter: blur(32px) saturate(195%);
+      -webkit-backdrop-filter: blur(32px) saturate(195%);
+      cursor: pointer;
+      transition: transform 220ms cubic-bezier(.22, 1, .36, 1), opacity 200ms ease, box-shadow 220ms ease;
+    }
+    .gemini-fab:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.46),
+        0 0 28px rgba(96, 165, 250, 0.4);
+    }
+    .gemini-fab:active {
+      transform: scale(0.92);
+    }
+    .gemini-fab svg {
+      filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.55));
+    }
+    body:has(#view-chat.active) .gemini-fab {
+      opacity: 0;
+      transform: scale(0.75) translateY(12px);
+      pointer-events: none;
+    }
+    @media (min-width: 900px) {
+      .gemini-fab {
+        right: 26px;
+        bottom: 26px;
+      }
+    }
+
     /* Apple Elevated Surfaces */
     .card, .mini-stat-card, .sidebar-stat-box {
       background: var(--glass-bg);
@@ -5931,39 +5979,140 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
     .chat-composer {
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 10px 8px 14px;
+      border-radius: 24px;
+      background: rgba(var(--w), 0.065);
+      border: 0.5px solid var(--glass-edge);
+      flex-shrink: 0;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .chat-composer:focus-within {
+      border-color: rgba(var(--w), 0.22);
+      background: rgba(var(--w), 0.085);
+    }
+    .chat-attach-preview {
+      display: none;
+      align-items: center;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 0.5px solid var(--border-subtle);
+      padding: 4px 0 2px;
+    }
+    .chat-attach-preview.has-file { display: flex; }
+    .chat-attach-thumb-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 14px;
+      background: rgba(var(--w), 0.08);
+      border: 0.5px solid var(--glass-edge);
+      max-width: 100%;
+    }
+    .chat-attach-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+    }
+    .chat-attach-file-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(var(--w), 0.1);
+      color: var(--accent);
       flex-shrink: 0;
     }
+    .chat-attach-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-right: 16px;
+    }
+    .chat-attach-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
+    }
+    .chat-attach-size {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+    .chat-attach-remove {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(20, 22, 28, 0.92);
+      color: #fff;
+      font-size: 13px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
     .chat-input {
-      flex: 1;
-      min-height: 42px;
+      width: 100%;
+      min-height: 28px;
       max-height: 112px;
       resize: none;
-      padding: 10px 14px;
-      border-radius: 20px !important;
-      font-size: 0.88rem;
-      line-height: 1.35;
+      padding: 2px 4px 2px 0 !important;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: var(--text-primary);
     }
+    .chat-input:focus { outline: none; box-shadow: none !important; }
+    .chat-composer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chat-composer-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chat-attach-btn,
     .chat-mic-btn {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      background: rgba(var(--w), 0.08);
-      border: 0.5px solid var(--glass-edge);
-      color: var(--text-primary);
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
       cursor: pointer;
       transition: transform .16s ease, background .18s ease, box-shadow .18s ease, color .18s ease;
     }
-    .chat-mic-btn:active { transform: scale(0.93); }
+    .chat-attach-btn:hover,
+    .chat-mic-btn:hover {
+      background: rgba(var(--w), 0.08);
+      color: var(--text-primary);
+    }
+    .chat-attach-btn:active,
+    .chat-mic-btn:active { transform: scale(0.92); }
     .chat-mic-btn.listening {
       background: #ef4444;
-      border-color: rgba(239, 68, 68, 0.85);
       color: #ffffff;
       animation: micPulse 1.3s ease-in-out infinite;
     }
@@ -5972,9 +6121,93 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
-    .chat-send-btn {
+    .chat-msg-photo {
+      display: block;
+      max-width: 210px;
+      max-height: 220px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .chat-msg-file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.22);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      max-width: 100%;
+    }
+    .chat-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+    .chat-sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .chat-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: #14161b;
+      border: 0.5px solid rgba(255,255,255,0.12);
+      border-bottom: none;
+      border-radius: 26px 26px 0 0;
+      padding: 12px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+      transform: translateY(100%);
+      transition: transform .24s cubic-bezier(.22, 1, .36, 1);
+      box-shadow: 0 -14px 40px rgba(0,0,0,0.55);
+    }
+    .chat-sheet-backdrop.open .chat-sheet {
+      transform: translateY(0);
+    }
+    .chat-sheet-handle {
       width: 42px;
-      height: 42px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.26);
+      margin: 0 auto 16px;
+    }
+    .chat-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .chat-sheet-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px 10px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.06);
+      border: 0.5px solid rgba(255,255,255,0.08);
+      color: #f3f4f6;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform .15s ease, background .16s ease;
+    }
+    .chat-sheet-tile:hover { background: rgba(255,255,255,0.11); }
+    .chat-sheet-tile:active { transform: scale(0.95); }
+    .chat-send-btn {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       flex-shrink: 0;
       display: grid;
@@ -6409,14 +6642,45 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           </div>
 
           <form class="chat-composer" id="chatForm">
+            <div class="chat-attach-preview" id="chatAttachPreview"></div>
             <textarea class="input-field chat-input" id="chatInput" rows="1" placeholder="Ask a study question..." autocomplete="off"></textarea>
-            <button class="chat-mic-btn" id="btnChatMic" type="button" aria-label="Voice input" title="Speak your question">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-            </button>
-            <button class="chat-send-btn" id="btnChatSend" type="submit" aria-label="Send question">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            </button>
+            <div class="chat-composer-bar">
+              <button class="chat-attach-btn" id="btnChatAttach" type="button" aria-label="Add photo or file" title="Photos, Camera, Files">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="chat-composer-right">
+                <button class="chat-mic-btn" id="btnChatMic" type="button" aria-label="Voice input" title="Speak your question">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                </button>
+                <button class="chat-send-btn" id="btnChatSend" type="submit" aria-label="Send question">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                </button>
+              </div>
+            </div>
+            <input type="file" id="chatPhotoInput" accept="image/*" style="display:none;" />
+            <input type="file" id="chatCameraInput" accept="image/*" capture="environment" style="display:none;" />
+            <input type="file" id="chatFileInput" accept="image/*,.pdf,.txt,.md,.csv,.json,.js,.py,.html,.css" style="display:none;" />
           </form>
+        </div>
+
+        <div class="chat-sheet-backdrop" id="chatAttachBackdrop" aria-hidden="true">
+          <div class="chat-sheet" id="chatAttachSheet" role="dialog" aria-label="Attach media">
+            <div class="chat-sheet-handle"></div>
+            <div class="chat-sheet-grid">
+              <button class="chat-sheet-tile" id="btnSheetPhotos" type="button">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Photos</span>
+              </button>
+              <button class="chat-sheet-tile" id="btnSheetCamera" type="button">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                <span>Camera</span>
+              </button>
+              <button class="chat-sheet-tile" id="btnSheetFiles" type="button">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                <span>Files</span>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -6677,7 +6941,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 79</span>
+        <span class="app-version">Version 81</span>
       </footer>
       </section>
     </main>
@@ -6711,6 +6975,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.32 2.25a1.75 1.75 0 0 1 3.36 0l.26 1.01a1.75 1.75 0 0 0 2.38 1.18l.95-.44a1.75 1.75 0 0 1 2.38 2.38l-.44.95a1.75 1.75 0 0 0 1.18 2.38l1.01.26a1.75 1.75 0 0 1 0 3.36l-1.01.26a1.75 1.75 0 0 0-1.18 2.38l.44.95a1.75 1.75 0 0 1-2.38 2.38l-.95-.44a1.75 1.75 0 0 0-2.38 1.18l-.26 1.01a1.75 1.75 0 0 1-3.36 0l-.26-1.01a1.75 1.75 0 0 0-2.38-1.18l-.95.44a1.75 1.75 0 0 1-2.38-2.38l.44-.95a1.75 1.75 0 0 0-1.18-2.38l-1.01-.26a1.75 1.75 0 0 1 0-3.36l1.01-.26a1.75 1.75 0 0 0 1.18-2.38l-.44-.95a1.75 1.75 0 0 1 2.38-2.38l.95.44a1.75 1.75 0 0 0 2.38-1.18l.26-1.01zM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5z"/></svg>
       </button>
     </nav>
+
+    <button class="gemini-fab" id="btnGeminiFab" type="button" aria-label="Open Study AI" title="Ask Study AI">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="geminiFabGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#60a5fa"/>
+            <stop offset="50%" stop-color="#818cf8"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#geminiFabGrad)" d="M12 2C12.3 7.6 16.4 11.7 22 12C16.4 12.3 12.3 16.4 12 22C11.7 16.4 7.6 12.3 2 12C7.6 11.7 11.7 7.6 12 2Z"/>
+      </svg>
+    </button>
   </div>
 
   <!-- MODAL 1: IDLE DETECTION ("Count this time?") -->
@@ -9607,6 +9884,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       }
 
       const TAB_ORDER = ['home', 'peoples', 'chat', 'leaderboard', 'settings'];
+
+      const geminiFabBtn = document.getElementById('btnGeminiFab');
+      if (geminiFabBtn) {
+        geminiFabBtn.addEventListener('click', function () {
+          switchView('chat', geminiFabBtn);
+          const ci = document.getElementById('chatInput');
+          if (ci) setTimeout(function () { ci.focus(); }, 220);
+        });
+      }
 
       function switchView(viewName, explicitTrigger) {
         const prevView = state.activeView;
@@ -12808,6 +13094,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         // Optional: paste your deployed Cloudflare Worker URL here (e.g. 'https://geminiapi.shuvobag76.workers.dev/')
         // so all users can use Study AI without entering an API key.
         const DEFAULT_GEMINI_PROXY = 'https://gemini.shuvobag76.workers.dev/';
+        const GROQ_WEB_PROXY = 'https://groqapi.shuvobag76.workers.dev/';
+        const GROQ_WEB_MODEL = 'openai/gpt-oss-120b';
         const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
         const FALLBACK_MODEL = 'gemini-4-hydrogen';
         const LS_KEY = 'stc_gemini_key_v1';
@@ -13338,8 +13626,57 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return '';
         }
 
+        let pendingAttachment = null;
+
+        function buildUserContentParts(text, attachment) {
+          const parts = [{ type: 'text', text: text }];
+          if (attachment && attachment.kind === 'image' && attachment.base64) {
+            parts.push({ type: 'image', data: attachment.base64, mime_type: attachment.mimeType || 'image/jpeg' });
+          } else if (attachment && attachment.kind === 'document' && attachment.base64) {
+            parts.push({ type: 'document', data: attachment.base64, mime_type: attachment.mimeType || 'application/pdf' });
+          }
+          return parts;
+        }
+
+        async function askGroqWeb(systemInstruction, convoHistory) {
+          const messages = [{ role: 'system', content: systemInstruction }].concat(
+            convoHistory.map(function (m) {
+              return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content };
+            })
+          );
+          const body = {
+            model: GROQ_WEB_MODEL,
+            messages: messages,
+            temperature: 0.6,
+            tools: [{ type: 'browser_search' }],
+            tool_choice: 'required',
+            reasoning_effort: 'low',
+            max_tokens: 2048
+          };
+          const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          const timer = setTimeout(function () { if (ctl) ctl.abort(); }, 75000);
+          let resp;
+          try {
+            resp = await fetch(GROQ_WEB_PROXY, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+              signal: ctl ? ctl.signal : undefined
+            });
+          } finally { clearTimeout(timer); }
+          const data = await resp.json().catch(function () { return null; });
+          if (!resp.ok) {
+            const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
+            throw new Error(errMsg);
+          }
+          let content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+          if (!content) throw new Error('Empty web search reply.');
+          return String(content).replace(/\u3010[^\u3011]*\u3011/g, '').replace(/[ \t]+\n/g, '\n');
+        }
+
         async function askGemini(systemInstruction, convoHistory, opts) {
           const web = !!(opts && opts.web);
+          const attachment = opts && opts.attachment ? opts.attachment : null;
           const keyOrProxy = getSavedKey();
           const model = (opts && opts.modelOverride) ? opts.modelOverride : getSavedModel();
           const isProxy = /^https?:\/\//i.test(keyOrProxy);
@@ -13349,12 +13686,20 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           let inputPayload;
           if (convoHistory.length === 1) {
-            inputPayload = convoHistory[0].content;
+            if (attachment && (attachment.kind === 'image' || attachment.kind === 'document')) {
+              inputPayload = buildUserContentParts(convoHistory[0].content, attachment);
+            } else {
+              inputPayload = convoHistory[0].content;
+            }
           } else {
-            inputPayload = convoHistory.map(function (m) {
+            inputPayload = convoHistory.map(function (m, idx) {
+              const isLast = idx === convoHistory.length - 1;
+              const parts = (isLast && m.role === 'user' && attachment && (attachment.kind === 'image' || attachment.kind === 'document'))
+                ? buildUserContentParts(m.content, attachment)
+                : [{ type: 'text', text: m.content }];
               return {
                 type: m.role === 'assistant' ? 'model_output' : 'user_input',
-                content: [{ type: 'text', text: m.content }]
+                content: parts
               };
             });
           }
@@ -13365,7 +13710,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             system_instruction: systemInstruction,
             generation_config: {
               temperature: 0.6,
-              max_output_tokens: web ? 2048 : 1024
+              max_output_tokens: (web || attachment) ? 2048 : 1024
             }
           };
           if (web) {
@@ -13373,7 +13718,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           }
 
           const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-          const timer = setTimeout(function () { if (ctl) ctl.abort(); }, web ? 75000 : 45000);
+          const timer = setTimeout(function () { if (ctl) ctl.abort(); }, (web || attachment) ? 75000 : 45000);
           let resp;
           try {
             resp = await fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined });
@@ -13400,18 +13745,55 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return content;
         }
 
+        function appendUserMessageWithAttachment(text, attachment) {
+          if (!attachment) {
+            return appendMsg('user', text, false);
+          }
+          const div = document.createElement('div');
+          div.className = 'chat-msg user';
+          if (attachment.kind === 'image' && attachment.previewUrl) {
+            const img = document.createElement('img');
+            img.className = 'chat-msg-photo';
+            img.src = attachment.previewUrl;
+            img.alt = attachment.name || 'Uploaded photo';
+            div.appendChild(img);
+          } else {
+            const pill = document.createElement('div');
+            pill.className = 'chat-msg-file-pill';
+            pill.textContent = '\uD83D\uDCCE ' + (attachment.name || 'Attachment');
+            div.appendChild(pill);
+          }
+          const span = document.createElement('div');
+          span.textContent = text;
+          div.appendChild(span);
+          msgBox.appendChild(div);
+          msgBox.scrollTop = msgBox.scrollHeight;
+          return div;
+        }
+
         async function sendMessage(text) {
-          const q = String(text || '').trim();
-          if (!q || busy) return;
+          const rawQ = String(text || '').trim();
+          const att = pendingAttachment;
+          if ((!rawQ && !att) || busy) return;
           if (!navigator.onLine) {
             showToast('You are offline. Connect to the internet to ask Study AI.', 'error');
             return;
           }
           if (!getSavedKey()) {
-            if (configBar) configBar.classList.add('open');
-            if (keyInput) keyInput.focus();
-            showToast('Add your Gemini API key (aistudio.google.com/apikey) or Worker URL first.', 'error');
+            showToast('Gemini proxy URL is not configured.', 'error');
             return;
+          }
+
+          let displayQ = rawQ;
+          if (!displayQ && att) {
+            displayQ = att.kind === 'image'
+              ? 'Is photo mein jo question ya content hai usko clearly solve/explain karo.'
+              : 'Is file ke content ko clearly explain/summarize karo.';
+          }
+
+          let modelQ = displayQ;
+          if (att && att.kind === 'text' && att.textContent) {
+            modelQ = displayQ + '\n\n[Attached file: ' + att.name + ']\n' + att.textContent;
           }
 
           busy = true;
@@ -13419,17 +13801,18 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           input.value = '';
           input.style.height = 'auto';
           input.blur();
+          clearPendingAttachment();
 
-          appendMsg('user', q, false);
-          history.push({ role: 'user', content: q });
+          appendUserMessageWithAttachment(displayQ, att);
+          history.push({ role: 'user', content: modelQ });
           if (history.length > 16) history = history.slice(-16);
 
           const typingEl = appendMsg('ai', '<span class="chat-typing"><span></span><span></span><span></span></span>', true);
 
           try {
             let sysContent = SYSTEM_PROMPT;
-            const needs = detectDataNeeds(q);
-            if (detectWeather(q)) {
+            const needs = detectDataNeeds(displayQ);
+            if (detectWeather(displayQ)) {
               try { sysContent += '\n\n' + await getDelhiWeatherContext(); } catch (e) { /* answer without weather */ }
             }
             if (needs.lb || needs.people) {
@@ -13440,23 +13823,38 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 sysContent += '\n\n' + parts.join('\n\n');
               } catch (e) { /* answer without live data */ }
             }
-            const useWeb = detectWeb(q);
+            const useWeb = !att && detectWeb(displayQ);
             let reply;
             if (useWeb) {
               typingEl.innerHTML = '<span class="chat-typing"><span></span><span></span><span></span></span> <span style="font-size:.82em;opacity:.7;">Searching the web&hellip;</span>';
               const istNow = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
               const webSys = sysContent + '\n\nWEB ACCESS: you can search the internet for this question. Today is ' + istNow + ' (IST). Search for the latest official information (prefer official sites such as cbse.gov.in / cbseacademic.nic.in for CBSE), give exact dates, and mention the source name in one short line. If official information is not out yet, say so clearly instead of guessing. Keep the answer short and mobile friendly, no tables, use short lines. Remember: Hinglish only, no Devanagari.';
               try {
+                // Free Hybrid Mode: try Gemini Google Search first; if unavailable on Free Tier, auto-use free Groq browser_search worker
                 reply = (await askGemini(webSys, history, { web: true })).trim();
-              } catch (webErr) {
-                const fbSys = sysContent + '\n\nNOTE: live web search failed just now. Tell the user in one short line that you could not check the internet, then answer from general knowledge and warn that dates may be outdated and must be checked on the official website.';
-                reply = (await askGemini(fbSys, history)).trim();
+              } catch (gemWebErr) {
+                try {
+                  reply = (await askGroqWeb(webSys, history)).trim();
+                } catch (groqWebErr) {
+                  const fbSys = sysContent + '\n\nNOTE: live web search failed just now. Tell the user in one short line that you could not check the internet, then answer from general knowledge and warn that dates may be outdated and must be checked on the official website.';
+                  reply = (await askGemini(fbSys, history)).trim();
+                }
               }
               typingEl.innerHTML = '';
             } else {
-              reply = (await askGemini(sysContent, history)).trim();
+              if (att && att.kind === 'image') {
+                typingEl.innerHTML = '<span class="chat-typing"><span></span><span></span><span></span></span> <span style="font-size:.82em;opacity:.7;">Analyzing photo&hellip;</span>';
+              } else if (att) {
+                typingEl.innerHTML = '<span class="chat-typing"><span></span><span></span><span></span></span> <span style="font-size:.82em;opacity:.7;">Reading file&hellip;</span>';
+              }
+              reply = (await askGemini(sysContent, history, { attachment: att })).trim();
+              typingEl.innerHTML = '';
             }
             reply = reply || 'Sorry, I could not generate a response.';
+            // Keep follow-up history compact (don't keep huge raw file text in memory)
+            if (att && att.kind === 'text') {
+              history[history.length - 1] = { role: 'user', content: displayQ + ' [Attached file: ' + att.name + ']' };
+            }
             history.push({ role: 'assistant', content: reply });
             typingEl.innerHTML = '';
             await Promise.race([ensureKatex(), new Promise(function (r) { setTimeout(r, 1500); })]);
@@ -13464,7 +13862,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           } catch (err) {
             const msg = (err && err.message) ? err.message : 'Could not reach Gemini API.';
             typingEl.innerHTML = formatAiText('Error: ' + msg);
-            showToast('Gemini API error. Check your key or quota.', 'error');
+            showToast('Gemini API error. Please try again.', 'error');
           } finally {
             busy = false;
             sendBtn.disabled = false;
@@ -13591,6 +13989,218 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             if (isListening) stopVoiceInput();
           });
         }
+
+        /* ---------- Photo / Camera / File Attachment Bottom Sheet ---------- */
+        const attachBtn = document.getElementById('btnChatAttach');
+        const attachBackdrop = document.getElementById('chatAttachBackdrop');
+        const attachPreview = document.getElementById('chatAttachPreview');
+        const btnSheetPhotos = document.getElementById('btnSheetPhotos');
+        const btnSheetCamera = document.getElementById('btnSheetCamera');
+        const btnSheetFiles = document.getElementById('btnSheetFiles');
+        const photoInput = document.getElementById('chatPhotoInput');
+        const cameraInput = document.getElementById('chatCameraInput');
+        const fileInput = document.getElementById('chatFileInput');
+
+        function formatFileSize(bytes) {
+          if (!bytes || bytes < 1024) return (bytes || 0) + ' B';
+          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+          return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function openAttachSheet() {
+          if (!attachBackdrop) return;
+          attachBackdrop.classList.add('open');
+          attachBackdrop.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeAttachSheet() {
+          if (!attachBackdrop) return;
+          attachBackdrop.classList.remove('open');
+          attachBackdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        function clearPendingAttachment() {
+          pendingAttachment = null;
+          if (attachPreview) {
+            attachPreview.innerHTML = '';
+            attachPreview.classList.remove('has-file');
+          }
+          if (photoInput) photoInput.value = '';
+          if (cameraInput) cameraInput.value = '';
+          if (fileInput) fileInput.value = '';
+        }
+
+        function renderAttachmentPreview(att) {
+          if (!attachPreview) return;
+          attachPreview.innerHTML = '';
+          if (!att) {
+            attachPreview.classList.remove('has-file');
+            return;
+          }
+          const wrap = document.createElement('div');
+          wrap.className = 'chat-attach-thumb-wrap';
+          if (att.kind === 'image' && att.previewUrl) {
+            const img = document.createElement('img');
+            img.className = 'chat-attach-thumb';
+            img.src = att.previewUrl;
+            img.alt = att.name || 'Selected photo';
+            wrap.appendChild(img);
+          } else {
+            const icon = document.createElement('div');
+            icon.className = 'chat-attach-file-icon';
+            icon.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+            wrap.appendChild(icon);
+          }
+          const meta = document.createElement('div');
+          meta.className = 'chat-attach-meta';
+          const nm = document.createElement('span');
+          nm.className = 'chat-attach-name';
+          nm.textContent = att.name || 'Attachment';
+          const sz = document.createElement('span');
+          sz.className = 'chat-attach-size';
+          sz.textContent = att.sizeLabel || '';
+          meta.appendChild(nm);
+          meta.appendChild(sz);
+          wrap.appendChild(meta);
+
+          const rem = document.createElement('button');
+          rem.type = 'button';
+          rem.className = 'chat-attach-remove';
+          rem.setAttribute('aria-label', 'Remove attachment');
+          rem.textContent = '\u00D7';
+          rem.addEventListener('click', clearPendingAttachment);
+          wrap.appendChild(rem);
+
+          attachPreview.appendChild(wrap);
+          attachPreview.classList.add('has-file');
+        }
+
+        function compressImageFile(file) {
+          return new Promise(function (resolve, reject) {
+            const reader = new FileReader();
+            reader.onerror = function () { reject(new Error('Could not read image.')); };
+            reader.onload = function () {
+              const dataUrl = String(reader.result || '');
+              const img = new Image();
+              img.onerror = function () {
+                const base64 = dataUrl.split(',')[1] || '';
+                resolve({ base64: base64, mimeType: file.type || 'image/jpeg', previewUrl: dataUrl, sizeBytes: file.size });
+              };
+              img.onload = function () {
+                const maxSide = 1440;
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (w > maxSide || h > maxSide) {
+                  if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+                  else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                const outUrl = canvas.toDataURL('image/jpeg', 0.82);
+                const base64 = outUrl.split(',')[1] || '';
+                resolve({ base64: base64, mimeType: 'image/jpeg', previewUrl: outUrl, sizeBytes: Math.round(base64.length * 0.75) });
+              };
+              img.src = dataUrl;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        async function handleSelectedFile(file) {
+          if (!file) return;
+          closeAttachSheet();
+          const mime = (file.type || '').toLowerCase();
+          const name = file.name || 'file';
+
+          if (mime.startsWith('image/') || /\.(png|jpe?g|webp|gif|heic|heif)$/i.test(name)) {
+            if (file.size > 15 * 1024 * 1024) {
+              showToast('Image is too large (max 15 MB).', 'error');
+              return;
+            }
+            try {
+              const comp = await compressImageFile(file);
+              pendingAttachment = {
+                kind: 'image',
+                name: name,
+                mimeType: comp.mimeType,
+                base64: comp.base64,
+                previewUrl: comp.previewUrl,
+                sizeLabel: 'Photo \u2022 ' + formatFileSize(comp.sizeBytes)
+              };
+              renderAttachmentPreview(pendingAttachment);
+              input.focus();
+            } catch (e) {
+              showToast('Could not load image. Try another photo.', 'error');
+            }
+            return;
+          }
+
+          if (mime === 'application/pdf' || /\.pdf$/i.test(name)) {
+            if (file.size > 8 * 1024 * 1024) {
+              showToast('PDF is too large (max 8 MB).', 'error');
+              return;
+            }
+            const reader = new FileReader();
+            reader.onload = function () {
+              const dataUrl = String(reader.result || '');
+              const base64 = dataUrl.split(',')[1] || '';
+              pendingAttachment = {
+                kind: 'document',
+                name: name,
+                mimeType: 'application/pdf',
+                base64: base64,
+                sizeLabel: 'PDF \u2022 ' + formatFileSize(file.size)
+              };
+              renderAttachmentPreview(pendingAttachment);
+              input.focus();
+            };
+            reader.onerror = function () { showToast('Could not read PDF file.', 'error'); };
+            reader.readAsDataURL(file);
+            return;
+          }
+
+          // Plain text / code files
+          if (file.size > 512 * 1024) {
+            showToast('Text file is too large (max 500 KB).', 'error');
+            return;
+          }
+          const txtReader = new FileReader();
+          txtReader.onload = function () {
+            const content = String(txtReader.result || '').slice(0, 18000);
+            pendingAttachment = {
+              kind: 'text',
+              name: name,
+              textContent: content,
+              sizeLabel: 'File \u2022 ' + formatFileSize(file.size)
+            };
+            renderAttachmentPreview(pendingAttachment);
+            input.focus();
+          };
+          txtReader.onerror = function () { showToast('Could not read file.', 'error'); };
+          txtReader.readAsText(file);
+        }
+
+        if (attachBtn) attachBtn.addEventListener('click', openAttachSheet);
+        if (attachBackdrop) {
+          attachBackdrop.addEventListener('click', function (e) {
+            if (e.target === attachBackdrop) closeAttachSheet();
+          });
+        }
+        if (btnSheetPhotos && photoInput) {
+          btnSheetPhotos.addEventListener('click', function () { closeAttachSheet(); photoInput.click(); });
+        }
+        if (btnSheetCamera && cameraInput) {
+          btnSheetCamera.addEventListener('click', function () { closeAttachSheet(); cameraInput.click(); });
+        }
+        if (btnSheetFiles && fileInput) {
+          btnSheetFiles.addEventListener('click', function () { closeAttachSheet(); fileInput.click(); });
+        }
+        if (photoInput) photoInput.addEventListener('change', function () { handleSelectedFile(this.files && this.files[0]); });
+        if (cameraInput) cameraInput.addEventListener('change', function () { handleSelectedFile(this.files && this.files[0]); });
+        if (fileInput) fileInput.addEventListener('change', function () { handleSelectedFile(this.files && this.files[0]); });
       })();
     })();
   </script>
