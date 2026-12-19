@@ -12780,6 +12780,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const LS_MODEL = 'stc_groq_model_v1';
         const SYSTEM_PROMPT = [
           "You are Study AI, the official built-in AI assistant of the Study Time Counter app.",
+          "LANGUAGE RULE (very important): NEVER write in Hindi/Devanagari script (no \u0939\u093f\u0928\u094d\u0926\u0940 letters at all). Reply in Hinglish, meaning Hindi written in English/Roman letters mixed with simple English (example: 'Aaj ka top Shuvo hai, 6h 15m'). If the user writes fully in English, reply in English. Keep names exactly as written in the data.",
           "Whenever someone asks who you are, say you are the Study Time Counter app's AI assistant.",
           "Whenever someone asks who made, created, built or developed this app (or you), answer: \"Study Time Counter was made by Shuvo.\" (Instagram: @shuv.rizzz).",
           "Be concise, friendly and accurate as a study tutor: explain concepts clearly, show step-by-step Maths/Science solutions when asked, and keep answers easy to read on mobile. For formulas you may use LaTeX like \\( x^2 \\) or \\[ ... \\].",
@@ -13022,6 +13023,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const min = Math.floor((Number(ms) || 0) / 60000);
           return Math.floor(min / 60) + 'h ' + (min % 60) + 'm';
         }
+        function needsLeaderboard(q) {
+          if (LB_QUESTION_RE.test(q)) return true;
+          // follow-up like "Rudra ka" right after a leaderboard question
+          const recent = history.slice(-6, -1).filter(function (m) { return m.role === 'user'; });
+          if (recent.some(function (m) { return LB_QUESTION_RE.test(m.content); }) && q.length <= 60) return true;
+          // question that mentions a registered user's name
+          const docs = (state.leaderboard && Array.isArray(state.leaderboard.rawDocs)) ? state.leaderboard.rawDocs : [];
+          const low = q.toLowerCase();
+          return docs.some(function (d) {
+            const n = d && typeof d.name === 'string' ? d.name.trim().toLowerCase() : '';
+            return n.length >= 3 && low.indexOf(n) !== -1;
+          });
+        }
         async function getLeaderboardDocs() {
           let docs = (state.leaderboard && Array.isArray(state.leaderboard.rawDocs)) ? state.leaderboard.rawDocs : [];
           if (docs.length) return docs;
@@ -13065,15 +13079,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           }
           function section(title, list) {
             const me = list.findIndex(function (e) { return e.uid === state.cloud.uid; });
-            const lines = list.slice(0, 10).filter(function (e) { return e.ms > 0; }).map(function (e, i) {
-              return (i + 1) + '. ' + e.name + (e.uid === state.cloud.uid ? ' (this user)' : '') + ' - ' + fmtLbTime(e.ms);
+            const lines = list.slice(0, 30).map(function (e, i) {
+              return (e.ms > 0 ? (i + 1) + '. ' : '- (no rank) ') + e.name + (e.uid === state.cloud.uid ? ' (this user)' : '') + ' - ' + fmtLbTime(e.ms);
             });
-            let out = title + ' (' + list.filter(function (e) { return e.ms > 0; }).length + ' of ' + list.length + ' registered users have studied):\n' + (lines.length ? lines.join('\n') : 'Nobody has confirmed study time yet.');
+            let out = title + ' (' + list.filter(function (e) { return e.ms > 0; }).length + ' of ' + list.length + ' registered users have studied):\n' + (lines.length ? lines.join('\n') : 'No users found.');
             if (me >= 0) out += '\nThis user: ' + (list[me].ms > 0 ? 'rank #' + (me + 1) + ' with ' + fmtLbTime(list[me].ms) : 'no confirmed study time yet in this period');
             return out;
           }
           const now = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-          return 'LIVE LEADERBOARD DATA (fetched just now, ' + now + ' IST). Only confirmed and synced study time counts. Answer leaderboard questions using ONLY this data, never invent names or numbers, and say if someone is not in the top 10 list.\n\n' +
+          return 'LIVE LEADERBOARD DATA (fetched just now, ' + now + ' IST). Only confirmed and synced study time counts. Answer leaderboard questions using ONLY this data, never invent names or numbers, and say clearly if a name is not in the list.\n\n' +
             section('TODAY', build('today')) + '\n\n' + section('THIS WEEK', build('week'));
         }
 
@@ -13133,7 +13147,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           try {
             let sysContent = SYSTEM_PROMPT;
-            if (LB_QUESTION_RE.test(q)) {
+            if (needsLeaderboard(q)) {
               try { sysContent += '\n\n' + await getLeaderboardContext(); } catch (e) { /* answer without live data */ }
             }
             const messages = [{ role: 'system', content: sysContent }].concat(history);
