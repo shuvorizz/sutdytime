@@ -5480,6 +5480,119 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         color: #0062cc !important;
       }
     }
+
+    /* ===== Header Help Button & App Guide Modal ===== */
+    .header-help-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      border: 0.5px solid var(--glass-edge);
+      box-shadow: inset 0 1px 0 rgba(var(--hl), var(--spec)), 0 3px 10px rgba(0, 0, 0, 0.14);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 200ms var(--spring-bounce), background-color 200ms ease, border-color 200ms ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-help-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(var(--ac), 0.45);
+    }
+    .header-help-btn:active {
+      transform: scale(0.93);
+    }
+    .header-help-btn svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .sidebar-help-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      border: 0.5px solid var(--glass-edge);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 200ms var(--spring-bounce), background-color 200ms ease;
+    }
+    .sidebar-help-btn:hover {
+      background: var(--bg-card-hover);
+    }
+    .sidebar-help-btn:active {
+      transform: scale(0.97);
+    }
+    .sidebar-help-btn svg {
+      color: var(--accent);
+    }
+    .help-modal-card {
+      max-width: 520px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+    .help-intro {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      margin-bottom: 12px;
+    }
+    .help-section {
+      padding: 12px 13px;
+      border-radius: 15px;
+      background: rgba(var(--w), 0.045);
+      border: 0.5px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+    .help-section:last-of-type {
+      margin-bottom: 0;
+    }
+    .help-section-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .help-list {
+      margin: 0;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .help-list strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .help-tip-box {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      border: 0.5px solid rgba(var(--ac), 0.3);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
@@ -5529,6 +5642,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       </nav>
 
       <div class="sidebar-footer">
+        <button class="sidebar-help-btn" id="btnSidebarHelp" type="button" title="Help &amp; App Instructions">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Help &amp; Guide</span>
+        </button>
+
         <button class="sidebar-profile-btn" id="sidebarProfileBtn" type="button" title="Profile &amp; Settings">
           <span class="sidebar-profile-avatar" id="sidebarProfileAvatar">S</span>
           <span class="sidebar-profile-meta">
@@ -5562,6 +5680,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         </div>
 
         <div class="header-actions">
+          <button class="header-help-btn" id="btnHeaderHelp" type="button" aria-label="Open Help and App Instructions" title="Help &amp; Instructions">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Help</span>
+          </button>
           <button class="header-profile-btn" id="headerProfileBtn" type="button" aria-label="Open profile and settings" title="Profile &amp; Settings">
             <span id="headerProfileAvatar">S</span>
           </button>
@@ -6553,6 +6675,105 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <button class="btn btn-primary" id="btnMergeGuestYes" type="button">Merge Into Account</button>
           <button class="btn btn-secondary" id="btnMergeGuestNo" type="button">Keep Separate</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: HELP & APP INSTRUCTIONS -->
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card help-modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="helpModalTitle">Help &amp; App Guide</div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Everything you need to know in simple English</div>
+        </div>
+        <button class="row-icon-btn" data-close-modal="helpModal" type="button" aria-label="Close Help">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="gap:0;">
+        <p class="help-intro">Welcome to <strong>Study Time Counter</strong>! Here is a quick guide to every feature in the app.</p>
+
+        <div class="help-section">
+          <div class="help-section-title">1. Focus Timer (Home)</div>
+          <ul class="help-list">
+            <li>Tap <strong>Start</strong> when you begin studying. The ring fills up as you move closer to your daily goal.</li>
+            <li>Tap <strong>Pause</strong> for a short break, then tap <strong>Resume</strong> to continue the same session.</li>
+            <li>Tap <strong>Stop</strong> when you finish. Your study time is saved automatically (sessions under 1 second are not saved).</li>
+            <li>Tap <strong>Discard &amp; Reset Timer</strong> if you want to cancel your current unconfirmed timer.</li>
+          </ul>
+        </div>
+
+        <div class="help-section">
+          <div class="help-section-title">2. Check-in &amp; 6-Hour Rule</div>
+          <ul class="help-list">
+            <li>To keep the leaderboard fair, the app asks <strong>"Are you still studying?"</strong> after your check-in time (60, 90, or 120 minutes).</li>
+            <li>Tap <strong>YES, CONFIRM &amp; SYNC</strong> to save and sync your studied time immediately.</li>
+            <li>Tap <strong>REMIND ME LATER</strong> to keep the timer running and confirm later.</li>
+            <li>If you do not confirm within <strong>6 hours</strong> from when the session started, unconfirmed time is cancelled. Already confirmed time always stays safe.</li>
+          </ul>
+        </div>
+
+        <div class="help-section">
+          <div class="help-section-title">3. Daily Goal &amp; Study Streak</div>
+          <ul class="help-list">
+            <li>Your default daily goal is <strong>4 hours</strong>. You can change it anytime from the <strong>Daily Goal</strong> button or in <strong>Settings</strong>.</li>
+            <li>Study at least <strong>1 hour in a day</strong> to earn a streak dot and grow your fire streak.</li>
+            <li>Tap the <strong>Streak Card</strong> to see your best streak and today&rsquo;s progress.</li>
+          </ul>
+        </div>
+
+        <div class="help-section">
+          <div class="help-section-title">4. Add, Edit &amp; Delete Sessions</div>
+          <ul class="help-list">
+            <li>Forgot to start the timer? Tap <strong>+ Add</strong> on Today&rsquo;s Sessions, or <strong>+ Add Missed Session</strong> inside All Study Sessions.</li>
+            <li>You can also tap any date in the <strong>Calendar</strong> to view, edit, delete, or add sessions for that day.</li>
+            <li>Sessions that cross midnight are automatically split between both days.</li>
+          </ul>
+        </div>
+
+        <div class="help-section">
+          <div class="help-section-title">5. Peoples (Live Status)</div>
+          <ul class="help-list">
+            <li>See all registered users and who is <strong>Studying</strong> right now in real time.</li>
+            <li>Users who are offline show their <strong>last studied time</strong> under their name (e.g., 15m ago, today 8:15 PM).</li>
+            <li>Anyone studying between <strong>12:00 AM and 6:00 AM IST</strong> gets a <strong>Night Owl</strong> badge.</li>
+            <li>Tap any user&rsquo;s row or profile picture to view their photo full screen.</li>
+          </ul>
+        </div>
+
+        <div class="help-section">
+          <div class="help-section-title">6. Leaderboard</div>
+          <ul class="help-list">
+            <li>Switch between <strong>Today</strong> and <strong>This week</strong> to see the Top 100 learners (updated using IST time).</li>
+            <li>Only <strong>confirmed and synced</strong> study time counts toward your leaderboard rank.</li>
+          </ul>
+        </div>
+
+        <div class="help-section">
+          <div class="help-section-title">7. Calendar &amp; Weekly View</div>
+          <ul class="help-list">
+            <li>Brighter blue cells mean more study hours on that day.</li>
+            <li>Check your <strong>Month Total</strong>, <strong>Active Days</strong>, and <strong>Daily Average</strong> at the bottom of the Calendar tab.</li>
+          </ul>
+        </div>
+
+        <div class="help-section">
+          <div class="help-section-title">8. Settings &amp; Cloud Sync</div>
+          <ul class="help-list">
+            <li>Sign in with <strong>Email</strong> or <strong>Google</strong> to sync your study data across phone and laptop.</li>
+            <li>Upload a profile photo, change your display name, or switch theme (<strong>System / Light / Dark</strong>).</li>
+            <li>Toggle <strong>Auto-Pause on App Back</strong>, <strong>Keep Screen Always On</strong>, <strong>Sound</strong>, and <strong>Haptic Feedback</strong> anytime.</li>
+            <li>Use <strong>Export / Import JSON Backup</strong> to safely back up or restore your sessions.</li>
+          </ul>
+        </div>
+
+        <div class="help-tip-box">
+          <strong>Tip:</strong> Keep your internet on when you tap <strong>Stop</strong> or <strong>Confirm</strong> so your study hours sync right away to the leaderboard and your friends can see your live status.
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" data-close-modal="helpModal" type="button">Got it!</button>
       </div>
     </div>
   </div>
@@ -9219,7 +9440,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           fbAuth.onAuthStateChanged(handleAuthStateChanged);
           // Completes a Google sign-in that used the redirect fallback
           fbAuth.getRedirectResult().then(function (res) {
-            if (res && res.user) showToast('Signed in with Google.', 'success');
+            if (res && res.user) {
+              showToast('Signed in with Google.', 'success');
+              const isNewRedirect = Boolean(res.additionalUserInfo && res.additionalUserInfo.isNewUser);
+              if (isNewRedirect) maybeOpenNewUserHelp(res.user.uid, true);
+            }
           }).catch(function (err) {
             if (err && err.code && err.code !== 'auth/no-auth-event') showToast(friendlyAuthError(err), 'error');
           });
@@ -9234,6 +9459,43 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       function detachFirestoreListeners() {
         fbUnsubs.forEach(function (u) { try { u(); } catch (e) {} });
         fbUnsubs = [];
+      }
+
+      const HELP_SEEN_PREFIX = 'sct_help_seen_v1_';
+      let helpAutoOpenTimerId = null;
+
+      function hasSeenHelpGuide(uid) {
+        if (!uid) return false;
+        try { return window.localStorage.getItem(HELP_SEEN_PREFIX + uid) === '1'; } catch (e) { return false; }
+      }
+
+      function markHelpGuideSeen(uid) {
+        if (!uid) return;
+        try { window.localStorage.setItem(HELP_SEEN_PREFIX + uid, '1'); } catch (e) {}
+      }
+
+      function isFreshUserAccount(user) {
+        if (!user || !user.metadata) return false;
+        const createdMs = Date.parse(user.metadata.creationTime || '');
+        const lastSignInMs = Date.parse(user.metadata.lastSignInTime || '');
+        if (!Number.isFinite(createdMs)) return false;
+        const now = Date.now();
+        const createdRecently = (now - createdMs) <= 5 * 60 * 1000;
+        const firstSignIn = Number.isFinite(lastSignInMs) ? Math.abs(lastSignInMs - createdMs) <= 120 * 1000 : true;
+        return createdRecently && firstSignIn;
+      }
+
+      function maybeOpenNewUserHelp(uid, force) {
+        if (!uid) return;
+        if (!force && hasSeenHelpGuide(uid)) return;
+        markHelpGuideSeen(uid);
+        if (helpAutoOpenTimerId) clearTimeout(helpAutoOpenTimerId);
+        helpAutoOpenTimerId = setTimeout(function () {
+          helpAutoOpenTimerId = null;
+          const authModal = document.getElementById('authModal');
+          if (authModal && authModal.classList.contains('open')) return;
+          openModal('helpModal');
+        }, 480);
       }
 
       function handleAuthStateChanged(user) {
@@ -9336,6 +9598,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         attachFirestoreListeners(user.uid);
         flushCloudQueue(true);
+        if (isFreshUserAccount(user) && !hasSeenHelpGuide(user.uid)) {
+          maybeOpenNewUserHelp(user.uid, false);
+        }
       }
 
       function attachFirestoreListeners(uid) {
@@ -9880,6 +10145,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           document.getElementById('signupPassword').value = '';
           closeModal('authModal');
           showToast('Account created! Welcome, ' + fullName + '.', 'success');
+          if (cred && cred.user) maybeOpenNewUserHelp(cred.user.uid, true);
         } catch (err) {
           showErr(friendlyAuthError(err));
         } finally {
@@ -9925,6 +10191,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             try { await publishLeaderboardScore(); } catch (e) {}
             const firstName = ((result.user && result.user.displayName) || '').split(' ')[0];
             showToast('Account created! Welcome' + (firstName ? ', ' + firstName : '') + '.', 'success');
+            if (result && result.user) maybeOpenNewUserHelp(result.user.uid, true);
           } else {
             showToast('Welcome back! Signed in with Google.', 'success');
           }
@@ -11414,6 +11681,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         document.getElementById('btnViewAllSessions').addEventListener('click', function () {
           switchView('sessions');
         });
+
+        // Help & App Instructions Buttons (Header & Sidebar -> Help Modal)
+        const btnHeaderHelp = document.getElementById('btnHeaderHelp');
+        if (btnHeaderHelp) btnHeaderHelp.addEventListener('click', function () { openModal('helpModal', btnHeaderHelp); });
+        const btnSidebarHelp = document.getElementById('btnSidebarHelp');
+        if (btnSidebarHelp) btnSidebarHelp.addEventListener('click', function () { openModal('helpModal', btnSidebarHelp); });
 
         // Profile Circle Buttons (Header & Sidebar -> Settings) + Offline Mode Toggle
         const hpBtn = document.getElementById('headerProfileBtn');
