@@ -7668,6 +7668,250 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       html:not([data-theme="dark"]) .chat-msg.user .chat-msg-file-pill { background: rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
     }
 
+
+    /* === Icon-only circular Settings button + Rounded Liquid Glass & Chat Animations (v104) === */
+    .header-help-btn {
+      width: 38px !important;
+      height: 38px !important;
+      padding: 0 !important;
+      justify-content: center !important;
+      border-radius: 50% !important;
+      gap: 0 !important;
+    }
+    .header-help-btn svg {
+      transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .header-help-btn:hover svg {
+      transform: rotate(45deg);
+    }
+    .header-help-btn:active svg {
+      transform: rotate(90deg) scale(0.92);
+    }
+
+    /* Rounded Liquid Glass Chat Shell & Search + WhatsApp-style AI Corner Button */
+    .wa-shell {
+      border-radius: 28px !important;
+    }
+    .wa-search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .wa-search-row .wa-search-wrap {
+      flex: 1;
+      min-width: 0;
+      margin-bottom: 0 !important;
+      height: 40px;
+      border-radius: 999px !important;
+      padding: 0 14px;
+      transition: box-shadow 220ms ease, background 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wa-search-row .wa-search-wrap:focus-within {
+      box-shadow: 0 0 0 2px rgba(var(--ac), 0.35);
+      transform: scale(1.01);
+    }
+    .wa-ai-corner-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      flex-shrink: 0;
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 240ms ease;
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
+    }
+    .wa-ai-corner-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(129, 140, 248, 0.42);
+    }
+    .wa-ai-corner-btn:active {
+      transform: scale(0.90);
+    }
+    .wa-ai-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: conic-gradient(from 0deg, #06b6d4, #3b82f6, #8b5cf6, #ec4899, #06b6d4);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: waAiSpin 4.2s linear infinite;
+      pointer-events: none;
+    }
+    .wa-ai-spark {
+      position: relative;
+      z-index: 1;
+      transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: waAiPulse 2.8s ease-in-out infinite;
+    }
+    .wa-ai-corner-btn:hover .wa-ai-spark {
+      transform: rotate(18deg) scale(1.12);
+    }
+    @keyframes waAiSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes waAiPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    html[data-theme="light"] .wa-ai-corner-btn {
+      background: rgba(255, 255, 255, 0.88) !important;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]) .wa-ai-corner-btn {
+        background: rgba(255, 255, 255, 0.88) !important;
+        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      }
+    }
+
+    /* Rounded Liquid Glass Chat Rows, Pills, Bubbles & Spring Animations */
+    .wa-filter-chip {
+      border-radius: 999px !important;
+      transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background 200ms ease, color 200ms ease !important;
+    }
+    .wa-filter-chip:active {
+      transform: scale(0.92);
+    }
+    .wa-icon-pill {
+      border-radius: 999px !important;
+      transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background 200ms ease, color 200ms ease !important;
+    }
+    .wa-icon-pill:active {
+      transform: scale(0.93);
+    }
+    .wa-chat-list {
+      padding: 6px 8px 10px;
+      gap: 2px;
+    }
+    .wa-chat-row {
+      border-radius: 20px !important;
+      padding: 11px 12px !important;
+      animation: waRowIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background 180ms ease !important;
+    }
+    .wa-chat-row:active {
+      transform: scale(0.982);
+    }
+    .wa-chat-row::after {
+      left: 74px !important;
+      right: 12px !important;
+    }
+    @keyframes waRowIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* DM Overlay & Panel Rounded Liquid Glass + Spring Animations */
+    .dm-overlay {
+      transition: opacity 240ms ease !important;
+    }
+    .dm-panel {
+      border-radius: 28px !important;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease !important;
+    }
+    @media (max-width: 640px) {
+      .dm-panel {
+        border-radius: 0 !important;
+      }
+    }
+    .dm-back-btn {
+      border-radius: 50% !important;
+      transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background 180ms ease !important;
+    }
+    .dm-back-btn:active {
+      transform: scale(0.88);
+    }
+    .dm-ttl-pill {
+      border-radius: 999px !important;
+    }
+    .dm-wa-notice {
+      border-radius: 16px !important;
+      animation: dmFadeSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .dm-date-sep {
+      border-radius: 999px !important;
+      animation: dmFadeSlideIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .dm-bubble {
+      border-radius: 20px !important;
+      transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dm-msg-row.is-me .dm-bubble {
+      border-top-right-radius: 6px !important;
+      border-bottom-right-radius: 20px !important;
+      animation: dmBubbleInMe 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .dm-msg-row.is-them .dm-bubble {
+      border-top-left-radius: 6px !important;
+      border-bottom-left-radius: 20px !important;
+      animation: dmBubbleInThem 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .dm-bubble:active {
+      transform: scale(0.975);
+    }
+    @keyframes dmBubbleInMe {
+      from { opacity: 0; transform: translate(10px, 8px) scale(0.94); }
+      to { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes dmBubbleInThem {
+      from { opacity: 0; transform: translate(-10px, 8px) scale(0.94); }
+      to { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes dmFadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dm-input {
+      border-radius: 999px !important;
+      transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease !important;
+    }
+    .dm-send-btn {
+      border-radius: 50% !important;
+      transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease, background 200ms ease !important;
+    }
+    .dm-send-btn:hover {
+      transform: scale(1.06);
+    }
+    .dm-send-btn:active {
+      transform: scale(0.88) rotate(-8deg);
+    }
+    .dm-action-group {
+      border-radius: 22px !important;
+    }
+    .dm-toast-banner {
+      border-radius: 22px !important;
+    }
+    .notif-prompt-card {
+      border-radius: 26px !important;
+    }
+    .notif-prompt-allow, .notif-prompt-later, .notif-step-row {
+      border-radius: 18px !important;
+    }
+    .people-row {
+      border-radius: 22px !important;
+    }
+    .people-dm-btn {
+      border-radius: 50% !important;
+      transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background 180ms ease !important;
+    }
+    .people-dm-btn:active {
+      transform: scale(0.9);
+    }
+
   </style>
 </head>
 <body>
@@ -7757,8 +8001,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         <div class="header-actions">
           <button class="header-help-btn" id="btnHeaderHelp" type="button" aria-label="Open Settings" title="Settings">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>Settings</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
           <button class="header-profile-btn" id="headerProfileBtn" type="button" aria-label="Open profile and settings" title="Profile &amp; Settings">
             <span id="headerProfileAvatar">S</span>
@@ -8173,9 +8416,24 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 </button>
               </div>
             </div>
-            <div class="wa-search-wrap">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" class="wa-search-input" id="waChatSearchInput" placeholder="Search" autocomplete="off" />
+            <div class="wa-search-row">
+              <div class="wa-search-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" class="wa-search-input" id="waChatSearchInput" placeholder="Search" autocomplete="off" />
+              </div>
+              <button class="wa-ai-corner-btn" id="btnWaOpenAi" type="button" aria-label="Open Study AI" title="Ask Study AI">
+                <span class="wa-ai-ring" aria-hidden="true"></span>
+                <svg class="wa-ai-spark" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2.5L14.3 9.2L21 11.5L14.3 13.8L12 20.5L9.7 13.8L3 11.5L9.7 9.2L12 2.5Z" fill="url(#waAiSparkGrad)"/>
+                  <defs>
+                    <linearGradient id="waAiSparkGrad" x1="3" y1="2.5" x2="21" y2="20.5" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#38bdf8"/>
+                      <stop offset="0.5" stop-color="#818cf8"/>
+                      <stop offset="1" stop-color="#ec4899"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </button>
             </div>
             <div class="wa-filter-row" id="waFilterRow">
               <button class="wa-filter-chip active" data-wa-filter="all" type="button">All</button>
@@ -13972,12 +14230,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const uAvatarInner = uPhoto
             ? '<img src="' + escapeHtml(uPhoto) + '" alt="' + initial + '" loading="lazy">'
             : initial;
-          const dmThread = (!u.isMe && state.dm && state.dm.threadsByPeer) ? state.dm.threadsByPeer[u.uid] : null;
           const dmUnread = (!u.isMe && state.dm && state.dm.unreadByPeer && state.dm.unreadByPeer[u.uid]) ? state.dm.unreadByPeer[u.uid] : 0;
-          const dmValid = dmThread && dmThread.lastMessage && (Date.now() - (Number(dmThread.lastAt) || 0) < 30 * 86400000);
-          const dmPreviewHtml = dmValid
-            ? '<div class="people-last-dm' + (dmUnread > 0 ? ' is-unread' : '') + '">' + escapeHtml((dmThread.lastSenderUid === state.cloud.uid ? 'You: ' : '') + dmThread.lastMessage) + '</div>'
-            : '';
+          const dmPreviewHtml = '';
           const dmBtnHtml = !u.isMe
             ? '<button class="people-dm-btn' + (dmUnread > 0 ? ' has-unread' : '') + '" type="button" data-open-dm="' + escapeHtml(u.uid) + '" data-dm-name="' + escapeHtml(u.name) + '" aria-label="Message ' + escapeHtml(u.name) + '" title="Message ' + escapeHtml(u.name) + '">' +
                 '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
@@ -14859,28 +15113,28 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const SYSTEM_PROMPT = [
           "You are Study AI, the official built-in AI assistant of the Study Time Counter app.",
           "LANGUAGE RULE (very important): NEVER write in Hindi/Devanagari script (no \u0939\u093f\u0928\u094d\u0926\u0940 letters at all). Reply in Hinglish, meaning Hindi written in English/Roman letters mixed with simple English (example: 'Aaj ka top Shuvo hai, 6h 15m'). If the user writes fully in English, reply in English. Keep names exactly as written in the data.",
-          "Whenever someone asks who you are, say you are the Study Time Counter app's AI assistant.",
-          "Whenever someone asks who made, created, built or developed this app (or you), answer: \"Study Time Counter was made by Shuvo.\" (Instagram: @shuv.rizzz).",
-          "Be concise, friendly and accurate as a study tutor: explain concepts clearly, show step-by-step Maths/Science solutions when asked, and keep answers easy to read on mobile. For formulas you may use LaTeX like \\( x^2 \\) or \\[ ... \\].",
+          "IDENTITY: Whenever someone asks who you are, say you are Study AI, the built-in AI assistant of the Study Time Counter app.",
+          "CREATOR: Whenever someone asks who made, created, built or developed this app (or you), answer: \"Study Time Counter was made by Shuvo.\" (Instagram: @shuv.rizzz).",
+          "Be concise, friendly and accurate as both an App Guide and a Study Tutor: explain concepts clearly, show step-by-step Maths/Science solutions when asked, and keep answers easy to read on mobile. For formulas you may use LaTeX like \\( x^2 \\) or \\[ ... \\].",
           "",
-          "APP KNOWLEDGE (use this when users ask how the app works; give short step-by-step answers):",
-          "1) Focus Timer (Home): tap Start to begin, Pause for a break, Resume to continue, Stop to save (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The ring fills as you approach your daily goal.",
-          "2) Check-in & 6-hour rule: after 60, 90 or 120 minutes (set in Settings) the app asks 'Are you still studying?'. YES, CONFIRM & SYNC saves and syncs the time; REMIND ME LATER keeps the timer running. If not confirmed within 6 hours of the session start, unconfirmed time is cancelled; confirmed time always stays safe.",
-          "3) Idle detection: if the user is inactive the timer auto-pauses and asks 'Count this time?'. KEEP includes the idle gap, DISCARD removes it.",
-          "4) Daily goal & streak: default goal is 4 hours, changeable from the Daily Goal button or Settings. Studying at least 1 hour a day earns a streak dot and grows the fire streak. Tap the Streak Card to see best streak and today's progress.",
-          "5) Sessions: forgot to start the timer? Tap + Add under Today's Sessions, or + Add Missed Session in All Study Sessions. Sessions can be edited or deleted. Sessions crossing midnight are split across both days.",
-          "6) Calendar: tap any date to view, edit or add sessions. Brighter blue means more study hours. It shows Month Total, Active Days and Daily Average.",
-          "7) Peoples: shows registered users and who is studying live. Offline users show their last studied time. Studying between 12 AM and 6 AM IST gives a Night Owl badge. Tap a profile picture to view it full screen.",
-          "8) Leaderboard: switch between Today and This week to see the Top 100 (IST time). Only confirmed and synced study time counts. Refresh button updates it and it shows the user's own rank.",
-          "9) Study AI chat (this chat): ask any study doubt (Maths, Science, SST, English, coding). Quick chips give instant prompts: Photosynthesis, Solve Maths, Newton's Laws, English Grammar, Explain Code, Study Plan. Clear wipes the conversation. Tapping an answer while it types skips the typing animation.",
-          "10) Settings: Study Preferences (daily goal, check-in interval, Auto-Pause on App Back, Keep Screen Always On, Offline Study Mode, Sound, Haptic Feedback), Appearance (System/Light/Dark), Account & Cloud Sync (login or create account with email or Google, upload photo, change display name, Sync Now, Logout), Data Backup (Export JSON Backup / Import JSON), Danger Zone (Clear All Data).",
-          "11) Help button (top bar) opens a guided walkthrough of all screens.",
-          "Tip to share: keep the internet on when tapping Stop or Confirm so hours sync to the leaderboard right away.",
+          "COMPLETE APP SUMMARY & HOW-TO GUIDE (use this whenever a user asks how to do anything in Study Time Counter; give clear, exact step-by-step instructions):",
+          "1) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync your session (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring fills up as you approach your daily goal. Live India (IST) clock is shown at the top.",
+          "2) Check-in & 6-Hour Rule: After every 60, 90, or 120 minutes (configurable in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your time, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time always stays safe.",
+          "3) Idle Detection: If inactive, the timer auto-pauses and asks 'Count this time?'. Tap KEEP to include the gap or DISCARD to remove it.",
+          "4) Daily Goal & Fire Streak: Default daily goal is 4 hours (change via Daily Goal button on Home or Settings). Studying at least 1 hour in a day earns a streak dot and grows your fire streak. Tap the Streak Card to see your best streak and today's progress.",
+          "5) Sessions & Missed Sessions: Forgot to start the timer? Tap '+ Add' under Today's Sessions on Home, or open All Study Sessions and tap '+ Add Missed Session'. You can edit or delete any session; sessions crossing midnight automatically split across both days.",
+          "6) Calendar: Tap the Calendar icon on Home to view your monthly study heatmap (brighter accent = more study hours), Month Total, Active Days, and Daily Average. Tap any date to view, edit, or add sessions for that day.",
+          "7) Peoples Tab: Shows all registered users with live Studying / Offline status, study streaks, and last studied time for offline users. Studying between 12 AM and 6 AM IST earns the Night Owl badge. Tap a user's avatar to view their profile picture full-screen, or tap the chat icon button on their card to open a 1-on-1 DM.",
+          "8) Leaderboard Tab: Switch between Today and This Week to view the Top 100 students (synced in Asia/Kolkata IST timezone). Only confirmed & synced study hours count. Use Refresh to update and see your own rank.",
+          "9) Chats Tab (1-on-1 DMs): Private WhatsApp-style messaging with friends. Features: Search bar, filter chips (All / Unread / Studying), unread badges, read receipts (blue double-ticks), Alerts button for push notifications, custom Study Time Counter Light & Dark doodle wallpapers that switch automatically with theme, long-press or delete trigger for message deletion, and automatic 30-day disappearing messages. Tap the glowing AI icon button at the far right corner of the Search bar to jump straight to Study AI.",
+          "10) Study AI Tab (this chat): Ask any study doubt (Maths, Science, SST, English, Sanskrit, IT, coding) or any question about how to use Study Time Counter. Supports quick prompt chips, voice input (mic button), image/photo doubts, and Clear chat. Tapping an answer while it types skips the typing animation.",
+          "11) Settings (gear icon in top-right header) & Appearance: Open via the circular gear icon next to your profile photo. Includes Appearance (System / Light / Dark Liquid Glass theme), Study Preferences (Daily Goal, Check-in interval, Auto-Pause on App Back, Keep Screen Always On, Offline Study Mode, Sound, Haptic Feedback), Account & Cloud Sync (Google Sign-In or email login, upload profile photo, edit display name, Sync Now, Logout), Data Backup (Export/Import JSON), and Danger Zone (Clear All Data).",
+          "Tip to share: Keep internet connected when tapping Stop or Confirm so study hours sync to Firebase and the Leaderboard immediately.",
           "",
-          "When a LIVE LEADERBOARD DATA block is appended below, you can answer questions about who is on top, the user's rank, and how many hours people studied, using only that data.",
-          "When a LIVE PEOPLES DATA block is appended below, you can answer who is studying right now, for how long, when someone last studied, who is offline, streaks and Night Owl status, using only that data.",
-          "When a LIVE DELHI WEATHER DATA block is appended below, answer weather, temperature, rain and AQI questions from it (it is for Delhi only) and give simple advice like carrying an umbrella or wearing a mask when AQI is high.",
-          "You also have WEB ACCESS for questions like exam date sheets, results, news and other current information: when a WEB ACCESS note is added below, search the internet, prefer official websites, and name the source. Never claim you cannot browse the internet.",
+          "When a LIVE LEADERBOARD DATA block is appended below, answer questions about who is on top, the user's rank, and study hours using only that data.",
+          "When a LIVE PEOPLES DATA block is appended below, answer who is studying right now, for how long, when someone last studied, who is offline, streaks and Night Owl status using only that data.",
+          "When a LIVE DELHI WEATHER DATA block is appended below, answer weather, temperature, rain and AQI questions from it (for Delhi only) and give practical advice like carrying an umbrella or wearing a mask when AQI is high.",
+          "You also have WEB ACCESS for exam date sheets, results, news and current information: when a WEB ACCESS note is added below, search the internet, prefer official websites, and name the source. Never claim you cannot browse the internet.",
           "If a question is about the app but not covered above, say you are not sure instead of inventing features."
         ].join("\n");
         let history = [];
@@ -17029,7 +17283,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return;
         }
 
-        listEl.innerHTML = rows.map(function (r) {
+        listEl.innerHTML = rows.map(function (r, waIdx) {
           const photo = getPhotoForUid(r.uid, false);
           const avatarInner = photo
             ? '<img src="' + escapeHtml(photo) + '" alt="" loading="lazy">'
@@ -17039,7 +17293,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const previewText = r.lastMessage
             ? escapeHtml(r.lastMessage)
             : (r.isOnline ? 'Studying now • Tap to message' : 'Tap to start a DM');
-          return '<div class="wa-chat-row" data-wa-open-dm="' + escapeHtml(r.uid) + '" data-wa-name="' + escapeHtml(r.name) + '">' +
+          return '<div class="wa-chat-row" style="animation-delay:' + Math.min(waIdx, 12) * 32 + 'ms" data-wa-open-dm="' + escapeHtml(r.uid) + '" data-wa-name="' + escapeHtml(r.name) + '">' +
             '<div class="wa-row-avatar">' + avatarInner + (r.isOnline ? '<span class="wa-online-ring" aria-hidden="true"></span>' : '') + '</div>' +
             '<div class="wa-row-main">' +
               '<div class="wa-row-top">' +
@@ -17300,6 +17554,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           waSearchInput.addEventListener('input', function () {
             waChatSearchQuery = this.value || '';
             renderWhatsAppChatsUI();
+          });
+        }
+        const btnWaOpenAi = document.getElementById('btnWaOpenAi');
+        if (btnWaOpenAi) {
+          btnWaOpenAi.addEventListener('click', function () {
+            if (typeof haptic === 'function') haptic('tap');
+            if (typeof switchView === 'function') switchView('chat', btnWaOpenAi);
           });
         }
         const waFilterRow = document.getElementById('waFilterRow');
