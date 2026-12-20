@@ -14,7 +14,7 @@ const APP_AI_SUMMARY = {
   settings: 'Top-right circular gear icon (icon-only): Appearance (System/Light/Dark), Daily Goal, Check-in interval, Auto-Pause, Keep Screen On, Offline Mode, Sound, Haptics, Google/Email Cloud Sync, JSON Backup, Clear All Data'
 };
 
-const CACHE_NAME = 'study-time-counter-v119';
+const CACHE_NAME = 'study-time-counter-v120';
 const APP_ASSETS = [
   './',
   './index.html',
