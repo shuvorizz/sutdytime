@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-time-counter-v90';
+const CACHE_NAME = 'study-time-counter-v94';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -32,9 +32,48 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+// Background Push Notification Handler (works even when app & browser are closed!)
+self.addEventListener('push', function (event) {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (e) {
+    payload = { data: { title: 'Study Time Counter', body: event.data ? event.data.text() : 'New message' } };
+  }
+  const d = payload.data || payload.notification || payload || {};
+  const title = d.title || d.name || 'New DM • Study Time Counter';
+  const body = d.body || 'You received a new message';
+  const uid = d.uid || '';
+  const name = d.name || title;
+
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+      // If user already has app open and focused, let in-app banner handle it to avoid duplicates
+      for (let i = 0; i < clientList.length; i++) {
+        if (clientList[i].visibilityState === 'visible' && clientList[i].focused) {
+          return;
+        }
+      }
+      return self.registration.showNotification(title, {
+        body: body,
+        icon: './icon-192.png',
+        badge: './icon-192.png',
+        tag: uid ? ('dm-' + uid) : 'dm-general',
+        renotify: true,
+        vibrate: [120, 60, 120],
+        data: { uid: uid, name: name }
+      });
+    })
+  );
+});
+
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
   const data = (event.notification && event.notification.data) || {};
+  const targetUrl = data.uid
+    ? ('./index.html?openDm=' + encodeURIComponent(data.uid) + '&openDmName=' + encodeURIComponent(data.name || 'Friend'))
+    : './index.html';
+
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
       for (let i = 0; i < clientList.length; i++) {
@@ -48,7 +87,7 @@ self.addEventListener('notificationclick', function (event) {
         }
       }
       if (self.clients.openWindow) {
-        return self.clients.openWindow('./index.html');
+        return self.clients.openWindow(targetUrl);
       }
     })
   );
@@ -59,7 +98,6 @@ self.addEventListener('fetch', function (event) {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML/navigation so leaderboard & auth updates load immediately
   if (event.request.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname === '/') {
     event.respondWith(
       fetch(event.request).then(function (response) {

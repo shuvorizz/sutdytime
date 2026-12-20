@@ -7134,6 +7134,119 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       color: #25d366 !important;
     }
 
+
+    /* === WHATSAPP IOS MESSAGE DELETE ACTION SHEET (v93) === */
+    .dm-msg-row {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .dm-msg-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+    .dm-msg-del-trigger {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #8696a0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.16s ease, background 0.16s ease, color 0.16s ease;
+      flex-shrink: 0;
+    }
+    .dm-msg-row:hover .dm-msg-del-trigger,
+    .dm-msg-del-trigger:focus-visible {
+      opacity: 1;
+    }
+    .dm-msg-del-trigger:hover {
+      background: rgba(255, 69, 58, 0.18);
+      color: #ff453a;
+    }
+    .dm-action-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 14px max(18px, env(safe-area-inset-bottom));
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .dm-action-backdrop.open {
+      display: flex;
+    }
+    .dm-action-sheet {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: dmSheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes dmSheetUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dm-action-group {
+      border-radius: 16px;
+      background: rgba(28, 36, 44, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 0.5px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .dm-action-preview {
+      padding: 12px 16px;
+      font-size: 12.5px;
+      color: #8696a0;
+      text-align: center;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dm-action-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      background: transparent;
+      color: #e9edef;
+      font-size: 16px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.14s ease;
+    }
+    .dm-action-btn:first-child {
+      border-top: none;
+    }
+    .dm-action-btn:active,
+    .dm-action-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .dm-action-btn.is-danger {
+      color: #ff453a;
+      font-weight: 600;
+    }
+    .dm-action-btn.is-cancel {
+      font-weight: 700;
+      color: #25d366;
+    }
+
   </style>
 </head>
 <body>
@@ -7184,9 +7297,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       </nav>
 
       <div class="sidebar-footer">
-        <button class="sidebar-help-btn" id="btnSidebarHelp" type="button" title="Help &amp; App Instructions">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span>Help &amp; Guide</span>
+        <button class="sidebar-help-btn" id="btnSidebarHelp" type="button" title="Settings" aria-label="Open Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
         </button>
 
         <button class="sidebar-profile-btn" id="sidebarProfileBtn" type="button" title="Profile &amp; Settings">
@@ -7222,9 +7335,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         </div>
 
         <div class="header-actions">
-          <button class="header-help-btn" id="btnHeaderHelp" type="button" aria-label="Open Help and App Instructions" title="Help &amp; Instructions">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>Help</span>
+          <button class="header-help-btn" id="btnHeaderHelp" type="button" aria-label="Open Settings" title="Settings">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
           </button>
           <button class="header-profile-btn" id="headerProfileBtn" type="button" aria-label="Open profile and settings" title="Profile &amp; Settings">
             <span id="headerProfileAvatar">S</span>
@@ -7895,7 +8008,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 90</span>
+        <span class="app-version">Version 94</span>
       </footer>
       </section>
     </main>
@@ -8451,6 +8564,27 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
       </form>
+    </div>
+  </div>
+
+
+  <!-- IPHONE WHATSAPP MESSAGE ACTION SHEET (COPY / DELETE) -->
+  <div class="dm-action-backdrop" id="dmMsgActionBackdrop" role="dialog" aria-modal="true" aria-label="Message options">
+    <div class="dm-action-sheet">
+      <div class="dm-action-group">
+        <div class="dm-action-preview" id="dmActionPreview">Message</div>
+        <button class="dm-action-btn" id="btnDmActionCopy" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+        <button class="dm-action-btn is-danger" id="btnDmActionDelete" type="button" style="display:none;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          <span>Delete for Everyone</span>
+        </button>
+      </div>
+      <div class="dm-action-group">
+        <button class="dm-action-btn is-cancel" id="btnDmActionCancel" type="button">Cancel</button>
+      </div>
     </div>
   </div>
 
@@ -13548,9 +13682,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         // Help & App Instructions Buttons (Header & Sidebar -> Floating Popover)
         const btnHeaderHelp = document.getElementById('btnHeaderHelp');
-        if (btnHeaderHelp) btnHeaderHelp.addEventListener('click', function () { openHelpPopover(btnHeaderHelp); });
+        if (btnHeaderHelp) btnHeaderHelp.addEventListener('click', function () { switchView('settings', btnHeaderHelp); });
         const btnSidebarHelp = document.getElementById('btnSidebarHelp');
-        if (btnSidebarHelp) btnSidebarHelp.addEventListener('click', function () { openHelpPopover(btnSidebarHelp); });
+        if (btnSidebarHelp) btnSidebarHelp.addEventListener('click', function () { switchView('settings', btnSidebarHelp); });
         window.addEventListener('resize', function () {
           const hm = document.getElementById('helpModal');
           if (hm && hm.classList.contains('open')) positionHelpPopover(null);
@@ -15535,7 +15669,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return;
         }
         if (Notification.permission === 'granted') {
-          showToast('DM notifications are already enabled!', 'success');
+          registerBgPushToken(true);
+          showToast('DM notifications are enabled!', 'success');
           updateDmNotifButtonUI();
           return;
         }
@@ -15548,9 +15683,70 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           updateDmNotifButtonUI();
           if (perm === 'granted') {
             showToast('DM notifications enabled!', 'success');
+            registerBgPushToken(true);
           } else {
             showToast('Notification permission not granted.', 'info');
           }
+        }).catch(function () {});
+      }
+
+
+      const BG_PUSH_WORKER_BASE = 'https://gemini.shuvobag76.workers.dev';
+      let bgPushRegistering = false;
+      let bgPushRegisteredUid = null;
+
+      async function registerBgPushToken(forceRefresh) {
+        if (!state.cloud.uid || !fbDb) return false;
+        if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) return false;
+        if (bgPushRegistering) return false;
+        if (!forceRefresh && bgPushRegisteredUid === state.cloud.uid) return true;
+        bgPushRegistering = true;
+        try {
+          const cfgRes = await fetch(BG_PUSH_WORKER_BASE + '/push-config', { cache: 'no-store' });
+          const cfg = await cfgRes.json().catch(function () { return null; });
+          const vapidKey = cfg && typeof cfg.vapidKey === 'string' ? cfg.vapidKey.trim() : '';
+          if (!vapidKey) return false;
+
+          if (!window.firebase || typeof window.firebase.messaging !== 'function') {
+            await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-messaging-compat.js');
+          }
+          if (!window.firebase || typeof window.firebase.messaging !== 'function') return false;
+
+          const swReg = await navigator.serviceWorker.ready;
+          const messaging = window.firebase.messaging();
+          const fcmToken = await messaging.getToken({
+            vapidKey: vapidKey,
+            serviceWorkerRegistration: swReg
+          });
+          if (!fcmToken) return false;
+
+          const myUid = state.cloud.uid;
+          await fbDb.collection('pushTokens').doc(myUid).set({
+            token: fcmToken,
+            tokens: window.firebase.firestore.FieldValue.arrayUnion(fcmToken),
+            updatedAt: Date.now()
+          }, { merge: true });
+          bgPushRegisteredUid = myUid;
+          return true;
+        } catch (err) {
+          return false;
+        } finally {
+          bgPushRegistering = false;
+        }
+      }
+
+      function triggerBgPushDm(toUid, senderUid, senderName, text) {
+        if (!toUid || !senderUid || toUid === senderUid) return;
+        fetch(BG_PUSH_WORKER_BASE + '/push-dm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            toUid: toUid,
+            senderUid: senderUid,
+            senderName: senderName,
+            text: String(text || 'New message').slice(0, 160)
+          })
         }).catch(function () {});
       }
 
@@ -15636,6 +15832,24 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       function startDmThreadsListener(myUid) {
         if (!fbDb || !myUid) return null;
         state.dm.initialized = false;
+        if ('Notification' in window && Notification.permission === 'granted') {
+          registerBgPushToken(false);
+        }
+        try {
+          const qp = new URLSearchParams(window.location.search);
+          const openDmUid = qp.get('openDm');
+          if (openDmUid && openDmUid !== myUid) {
+            const openDmName = qp.get('openDmName') || 'Friend';
+            setTimeout(function () {
+              switchView('dm');
+              openDmChat(openDmUid, openDmName);
+              try {
+                const cleanUrl = window.location.pathname + window.location.hash;
+                window.history.replaceState({}, '', cleanUrl);
+              } catch (e) {}
+            }, 400);
+          }
+        } catch (e) {}
         return fbDb.collection('dmThreads')
           .where('participants', 'array-contains', myUid)
           .onSnapshot(function (snapshot) {
@@ -15752,6 +15966,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       }
 
       function renderDmMessages(messages) {
+        state.dm.activeMessages = Array.isArray(messages) ? messages : [];
         const listEl = document.getElementById('dmMessagesList');
         if (!listEl) return;
         const noticeHtml = '<div class="dm-wa-notice">&#128337; Disappearing messages are on. New messages automatically delete after 30 days.</div>';
@@ -15776,11 +15991,20 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           }
           const isMe = m.senderUid === myUid;
           const isRead = isMe && peerReadAt >= ts && ts > 0;
+          const msgIdAttr = escapeHtml(m.id || '');
+          const delBtnHtml = isMe && m.id
+            ? '<button class="dm-msg-del-trigger" type="button" data-dm-del-btn="' + msgIdAttr + '" title="Delete message" aria-label="Delete message">' +
+                '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+              '</button>'
+            : '';
           parts.push(
-            '<div class="dm-msg-row ' + (isMe ? 'is-me' : 'is-them') + '">' +
-              '<div class="dm-bubble">' +
-                '<span class="dm-bubble-text">' + escapeHtml(m.text || '') + '</span>' +
-                '<span class="dm-bubble-meta">' + escapeHtml(formatDmTimeIST(ts)) + (isMe ? getDoubleTickSvg(isRead) : '') + '</span>' +
+            '<div class="dm-msg-row ' + (isMe ? 'is-me' : 'is-them') + '" data-dm-msg-id="' + msgIdAttr + '" data-dm-msg-me="' + (isMe ? '1' : '0') + '">' +
+              '<div class="dm-msg-wrap">' +
+                delBtnHtml +
+                '<div class="dm-bubble">' +
+                  '<span class="dm-bubble-text">' + escapeHtml(m.text || '') + '</span>' +
+                  '<span class="dm-bubble-meta">' + escapeHtml(formatDmTimeIST(ts)) + (isMe ? getDoubleTickSvg(isRead) : '') + '</span>' +
+                '</div>' +
               '</div>' +
             '</div>'
           );
@@ -15862,6 +16086,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           };
         });
 
+        // Only show friends with whom you have an active chat (within 30 days)
+        rows = rows.filter(function (r) {
+          return r.lastAt > 0 && Boolean(r.lastMessage);
+        });
+
         const q = waChatSearchQuery.trim().toLowerCase();
         if (q) {
           rows = rows.filter(function (r) {
@@ -15881,10 +16110,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
 
         if (!rows.length) {
-          const msg = waChatFilter === 'unread'
-            ? 'No unread messages.'
-            : (waChatFilter === 'studying' ? 'No friends studying right now.' : 'No friends found.');
-          listEl.innerHTML = '<div class="wa-empty-state">' + escapeHtml(msg) + '</div>';
+          if (waChatFilter === 'unread') {
+            listEl.innerHTML = '<div class="wa-empty-state">No unread messages.</div>';
+          } else if (waChatFilter === 'studying') {
+            listEl.innerHTML = '<div class="wa-empty-state">No chatted friends are studying right now.</div>';
+          } else if (q) {
+            listEl.innerHTML = '<div class="wa-empty-state">No matching chats found.</div>';
+          } else {
+            listEl.innerHTML = '<div class="wa-empty-state">No chats yet.<br><span style="opacity:0.8;font-size:12.5px;">Open <b>Peoples</b> tab and tap a friend to start a DM.</span></div>';
+          }
           return;
         }
 
@@ -15974,7 +16208,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               if (ts > 0 && ts < cutoffMs) {
                 expiredDocs.push(docSnap);
               } else {
-                validMsgs.push(d);
+                validMsgs.push(Object.assign({}, d, { id: docSnap.id }));
               }
             });
             renderDmMessages(validMsgs);
@@ -16043,10 +16277,67 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             createdAt: nowMs,
             expiresAt: expiresAt
           });
+          triggerBgPushDm(peerUid, myUid, myName, text);
         } catch (err) {
           showToast('Message send nahi hua. Updated firestore.rules Firebase Console mein publish karein.', 'error');
         } finally {
           if (sendBtn) sendBtn.disabled = false;
+        }
+      }
+
+
+      let dmActionTargetMsg = null;
+
+      function openDmMsgActionSheet(msgId, isMe, msgText) {
+        const backdrop = document.getElementById('dmMsgActionBackdrop');
+        const previewEl = document.getElementById('dmActionPreview');
+        const delBtn = document.getElementById('btnDmActionDelete');
+        if (!backdrop) return;
+        dmActionTargetMsg = { id: msgId, isMe: Boolean(isMe), text: String(msgText || '') };
+        if (previewEl) {
+          const snippet = dmActionTargetMsg.text.trim();
+          previewEl.textContent = snippet.length > 60 ? (snippet.slice(0, 60) + '…') : (snippet || 'Message');
+        }
+        if (delBtn) {
+          delBtn.style.display = (isMe && msgId) ? 'flex' : 'none';
+        }
+        haptic('tap');
+        backdrop.classList.add('open');
+      }
+
+      function closeDmMsgActionSheet() {
+        const backdrop = document.getElementById('dmMsgActionBackdrop');
+        if (backdrop) backdrop.classList.remove('open');
+        dmActionTargetMsg = null;
+      }
+
+      async function deleteDmMessage(msgId) {
+        if (!msgId || !fbDb || !state.cloud.uid || !state.dm.activePeerUid) return;
+        const myUid = state.cloud.uid;
+        const peerUid = state.dm.activePeerUid;
+        const threadId = getDmThreadId(myUid, peerUid);
+        const threadRef = fbDb.collection('dmThreads').doc(threadId);
+        try {
+          await threadRef.collection('messages').doc(msgId).delete();
+          // Keep thread lastMessage preview in sync if latest message was deleted
+          const remaining = (state.dm.activeMessages || []).filter(function (m) { return m && m.id !== msgId; });
+          const prev = remaining.length ? remaining[remaining.length - 1] : null;
+          if (prev) {
+            await threadRef.update({
+              lastMessage: String(prev.text || '').slice(0, 240),
+              lastSenderUid: prev.senderUid || myUid,
+              lastSenderName: prev.senderName || '',
+              lastAt: Number(prev.createdAt) || Date.now()
+            }).catch(function () {});
+          } else {
+            await threadRef.update({
+              lastMessage: '',
+              lastAt: 0
+            }).catch(function () {});
+          }
+          showToast('Message deleted.', 'info');
+        } catch (err) {
+          showToast('Message delete nahi hua. Please try again.', 'error');
         }
       }
 
@@ -16132,9 +16423,108 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             sendDmMessage(val);
           });
         }
+
+        const dmMessagesListEl = document.getElementById('dmMessagesList');
+        const dmActionBackdrop = document.getElementById('dmMsgActionBackdrop');
+        const btnDmActionCopy = document.getElementById('btnDmActionCopy');
+        const btnDmActionDelete = document.getElementById('btnDmActionDelete');
+        const btnDmActionCancel = document.getElementById('btnDmActionCancel');
+
+        if (dmMessagesListEl) {
+          let lpTimer = null;
+          let lpMoved = false;
+
+          dmMessagesListEl.addEventListener('click', function (e) {
+            const delBtn = e.target.closest('[data-dm-del-btn]');
+            if (delBtn) {
+              e.stopPropagation();
+              const row = delBtn.closest('[data-dm-msg-id]');
+              const msgId = delBtn.getAttribute('data-dm-del-btn');
+              const txtEl = row ? row.querySelector('.dm-bubble-text') : null;
+              openDmMsgActionSheet(msgId, true, txtEl ? txtEl.textContent : '');
+            }
+          });
+
+          dmMessagesListEl.addEventListener('contextmenu', function (e) {
+            const row = e.target.closest('[data-dm-msg-id]');
+            if (!row) return;
+            e.preventDefault();
+            const txtEl = row.querySelector('.dm-bubble-text');
+            openDmMsgActionSheet(
+              row.getAttribute('data-dm-msg-id'),
+              row.getAttribute('data-dm-msg-me') === '1',
+              txtEl ? txtEl.textContent : ''
+            );
+          });
+
+          dmMessagesListEl.addEventListener('touchstart', function (e) {
+            const row = e.target.closest('[data-dm-msg-id]');
+            if (!row) return;
+            lpMoved = false;
+            if (lpTimer) clearTimeout(lpTimer);
+            lpTimer = setTimeout(function () {
+              if (lpMoved) return;
+              const txtEl = row.querySelector('.dm-bubble-text');
+              openDmMsgActionSheet(
+                row.getAttribute('data-dm-msg-id'),
+                row.getAttribute('data-dm-msg-me') === '1',
+                txtEl ? txtEl.textContent : ''
+              );
+            }, 420);
+          }, { passive: true });
+
+          dmMessagesListEl.addEventListener('touchmove', function () {
+            lpMoved = true;
+            if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+          }, { passive: true });
+
+          dmMessagesListEl.addEventListener('touchend', function () {
+            if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+          }, { passive: true });
+
+          dmMessagesListEl.addEventListener('touchcancel', function () {
+            if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+          }, { passive: true });
+        }
+
+        if (dmActionBackdrop) {
+          dmActionBackdrop.addEventListener('click', function (e) {
+            if (e.target === dmActionBackdrop) closeDmMsgActionSheet();
+          });
+        }
+        if (btnDmActionCancel) {
+          btnDmActionCancel.addEventListener('click', closeDmMsgActionSheet);
+        }
+        if (btnDmActionCopy) {
+          btnDmActionCopy.addEventListener('click', function () {
+            const txt = dmActionTargetMsg ? dmActionTargetMsg.text : '';
+            closeDmMsgActionSheet();
+            if (!txt) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(txt).then(function () {
+                showToast('Message copied!', 'success');
+              }).catch(function () {});
+            }
+          });
+        }
+        if (btnDmActionDelete) {
+          btnDmActionDelete.addEventListener('click', function () {
+            const targetId = dmActionTargetMsg ? dmActionTargetMsg.id : '';
+            closeDmMsgActionSheet();
+            if (targetId) deleteDmMessage(targetId);
+          });
+        }
+
         document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && state.dm && state.dm.activePeerUid) {
-            closeDmChat();
+          if (e.key === 'Escape') {
+            const ab = document.getElementById('dmMsgActionBackdrop');
+            if (ab && ab.classList.contains('open')) {
+              closeDmMsgActionSheet();
+              return;
+            }
+            if (state.dm && state.dm.activePeerUid) {
+              closeDmChat();
+            }
           }
         });
         document.addEventListener('visibilitychange', function () {
