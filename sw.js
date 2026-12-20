@@ -1,4 +1,4 @@
-// Study Time Counter — Complete App Summary & AI Guide Reference (v107)
+// Study Time Counter — Complete App Summary & AI Guide Reference (v110)
 const APP_AI_SUMMARY = {
   appName: 'Study Time Counter',
   creator: 'Shuvo (@shuv.rizzz)',
@@ -14,7 +14,7 @@ const APP_AI_SUMMARY = {
   settings: 'Top-right circular gear icon (icon-only): Appearance (System/Light/Dark), Daily Goal, Check-in interval, Auto-Pause, Keep Screen On, Offline Mode, Sound, Haptics, Google/Email Cloud Sync, JSON Backup, Clear All Data'
 };
 
-const CACHE_NAME = 'study-time-counter-v107';
+const CACHE_NAME = 'study-time-counter-v110';
 const APP_ASSETS = [
   './',
   './index.html',
