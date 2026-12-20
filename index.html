@@ -7332,6 +7332,77 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       cursor: pointer;
     }
 
+
+    .notif-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: left;
+      margin-bottom: 9px;
+    }
+    .notif-step-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .notif-step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #e9edef;
+    }
+    .notif-step-desc {
+      font-size: 11.5px;
+      color: #8f9ea8;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .notif-step-btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: none;
+      background: #25d366;
+      color: #0b141a;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .notif-step-btn.is-secondary {
+      background: rgba(255, 214, 10, 0.16);
+      border: 1px solid rgba(255, 214, 10, 0.35);
+      color: #ffd60a;
+    }
+    .notif-step-btn.is-done {
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.38);
+      color: #25d366;
+    }
+    .notif-batt-guide {
+      display: none;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #cfd8de;
+      background: rgba(255, 214, 10, 0.08);
+      border: 1px solid rgba(255, 214, 10, 0.22);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .notif-batt-guide.open {
+      display: block;
+    }
+    .notif-batt-guide b {
+      color: #ffd60a;
+    }
+
   </style>
 </head>
 <body>
@@ -7362,22 +7433,22 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
           Home
         </button>
-        <button class="nav-btn" data-view="leaderboard" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-          Leaderboard
-        </button>
-        <button class="nav-btn" data-view="chat" type="button">
-          <img class="nav-ai-logo" src="data:image/jpeg;base64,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" alt="" aria-hidden="true" />
-          AI Chat
-        </button>
         <button class="nav-btn" data-view="peoples" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           Peoples
+        </button>
+        <button class="nav-btn" data-view="leaderboard" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          Leaderboard
         </button>
         <button class="nav-btn" data-view="dm" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           Chats
           <span class="nav-dm-badge" id="sidebarDmBadge" style="display:none;"></span>
+        </button>
+        <button class="nav-btn" data-view="chat" type="button">
+          <img class="nav-ai-logo" src="data:image/jpeg;base64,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" alt="" aria-hidden="true" />
+          AI Chat
         </button>
       </nav>
 
@@ -8093,7 +8164,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 95</span>
+        <span class="app-version">Version 101</span>
       </footer>
       </section>
     </main>
@@ -8107,24 +8178,24 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.64 2.46a1 1 0 0 0-1.28 0l-9 7.5A1 1 0 0 0 3 11.73h1V20a2 2 0 0 0 2 2h4.25a.75.75 0 0 0 .75-.75V16a1 1 0 0 1 1-1h0a1 1 0 0 1 1 1v5.25c0 .41.34.75.75.75H18a2 2 0 0 0 2-2v-8.27h1a1 1 0 0 0 .64-1.77l-9-7.5z"/></svg>
       </button>
 
-      <button class="bottom-nav-btn" data-view="leaderboard" type="button" aria-label="Leaderboard">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1h1.5a3.5 3.5 0 0 1 0 7h-1.84a7.01 7.01 0 0 1-5.66 4.92V19h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.08A7.01 7.01 0 0 1 5.34 11H3.5a3.5 3.5 0 0 1 0-7H5V3zm0 3H3.5a1.5 1.5 0 0 0 0 3H5V6zm14 0v3h1.5a1.5 1.5 0 0 0 0-3H19z"/></svg>
-      </button>
-
-      <button class="bottom-nav-btn" data-view="chat" type="button" aria-label="AI Chat">
-        <img class="nav-ai-logo" src="data:image/jpeg;base64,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" alt="" aria-hidden="true" />
-      </button>
-
       <button class="bottom-nav-btn" data-view="peoples" type="button" aria-label="Peoples">
         <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM2 19.5C2 16.46 5.13 14 9 14s7 2.46 7 5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 19.5zm15.2-5.15c2.78.42 4.8 2.45 4.8 5.15a1.5 1.5 0 0 1-1.5 1.5h-2.9a3.1 3.1 0 0 0 .4-1.5c0-2.06-.82-3.88-2.18-5.15.45-.03.92-.05 1.38 0z"/></svg>
+      </button>
+
+      <button class="bottom-nav-btn" data-view="leaderboard" type="button" aria-label="Leaderboard">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1h1.5a3.5 3.5 0 0 1 0 7h-1.84a7.01 7.01 0 0 1-5.66 4.92V19h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.08A7.01 7.01 0 0 1 5.34 11H3.5a3.5 3.5 0 0 1 0-7H5V3zm0 3H3.5a1.5 1.5 0 0 0 0 3H5V6zm14 0v3h1.5a1.5 1.5 0 0 0 0-3H19z"/></svg>
       </button>
 
       <button class="bottom-nav-btn" data-view="dm" type="button" aria-label="Chats">
         <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
         <span class="nav-dm-badge is-mobile" id="mobileDmBadge" style="display:none;"></span>
+      </button>
+
+      <button class="bottom-nav-btn" data-view="chat" type="button" aria-label="AI Chat">
+        <img class="nav-ai-logo" src="data:image/jpeg;base64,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" alt="" aria-hidden="true" />
       </button>
     </nav>
   </div>
@@ -8674,17 +8745,40 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
   </div>
 
 
-  <!-- AUTO NOTIFICATION PERMISSION PROMPT (NEW USER POST-LOGIN & 3s RETURNING USER) -->
-  <div class="notif-prompt-backdrop" id="notifPromptBackdrop" role="dialog" aria-modal="true" aria-label="Enable Notifications">
+  <!-- AUTO NOTIFICATION & BATTERY NO-RESTRICTION PROMPT (v98) -->
+  <div class="notif-prompt-backdrop" id="notifPromptBackdrop" role="dialog" aria-modal="true" aria-label="Enable Notifications and Background Access">
     <div class="notif-prompt-card">
       <div class="notif-prompt-icon" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       </div>
-      <h3 class="notif-prompt-title">Enable Notifications</h3>
-      <p class="notif-prompt-sub">Friends ke DM messages ki instant notification paane ke liye notification access allow karein — app band hone par bhi alerts aayenge.</p>
+      <h3 class="notif-prompt-title">Enable Background Alerts</h3>
+      <p class="notif-prompt-sub">App band hone par bhi instant DM notifications paane ke liye dono settings on kar lein:</p>
+
+      <div class="notif-step-row">
+        <div class="notif-step-info">
+          <div class="notif-step-title">1. Notification Access</div>
+          <div class="notif-step-desc">DM aate hi phone par instant alert ke liye</div>
+        </div>
+        <button class="notif-step-btn" id="btnNotifPromptAllow" type="button">Allow</button>
+      </div>
+
+      <div class="notif-step-row">
+        <div class="notif-step-info">
+          <div class="notif-step-title">2. Battery: No Restrictions</div>
+          <div class="notif-step-desc">Taaki app band hone par Android push kill na kare</div>
+        </div>
+        <button class="notif-step-btn is-secondary" id="btnNotifBatteryNoRestrict" type="button">Set Up</button>
+      </div>
+
+      <div class="notif-batt-guide" id="notifBatteryGuide">
+        <b>Android / POCO / Xiaomi steps:</b><br>
+        1. App / Chrome icon par <b>long-press → App info</b> kholein<br>
+        2. <b>Battery</b> par tap karke <b>No restrictions</b> select karein<br>
+        3. <b>Autostart / Background autostart</b> ko <b>ON</b> kar dein
+      </div>
+
       <div class="notif-prompt-actions">
-        <button class="notif-prompt-allow" id="btnNotifPromptAllow" type="button">Allow Notifications</button>
-        <button class="notif-prompt-later" id="btnNotifPromptLater" type="button">Not Now</button>
+        <button class="notif-prompt-later" id="btnNotifPromptLater" type="button">Done / Later</button>
       </div>
     </div>
   </div>
@@ -11109,7 +11203,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }, 3200);
       }
 
-      const TAB_ORDER = ['home', 'leaderboard', 'chat', 'peoples', 'dm'];
+      const TAB_ORDER = ['home', 'peoples', 'leaderboard', 'dm', 'chat'];
 
       /* ---------- Left / Right Swipe Navigation Between Tabs ---------- */
       (function initTabSwipeNavigation() {
@@ -15775,9 +15869,37 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return;
         }
         if (Notification.permission === 'granted') {
-          registerBgPushToken(true);
-          showToast('DM notifications are enabled!', 'success');
           updateDmNotifButtonUI();
+          showToast('Syncing push token...', 'info');
+          registerBgPushToken(true).then(function (res) {
+            if (!res || !res.ok) {
+              showToast('Push token error: ' + ((res && res.reason) || 'Unknown'), 'error');
+              return;
+            }
+            if (!state.cloud.uid) {
+              showToast('Push token saved!', 'success');
+              return;
+            }
+            fetch(BG_PUSH_WORKER_BASE + '/push-dm', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                toUid: state.cloud.uid,
+                senderUid: state.cloud.uid,
+                senderName: 'Study Time Counter',
+                text: 'Background Push Notifications active hain!',
+                isTest: true
+              })
+            }).then(function (r) { return r.json(); }).then(function (d) {
+              if (d && d.ok) {
+                showToast('Push active! (' + (d.sent || 1) + ' device synced)', 'success');
+              } else {
+                showToast('Push setup issue: ' + ((d && d.reason) || 'Check Cloudflare Worker secrets'), 'error');
+              }
+            }).catch(function () {
+              showToast('Worker unreachable. Check gemini-worker.js deploy.', 'error');
+            });
+          });
           return;
         }
         if (Notification.permission === 'denied') {
@@ -15852,14 +15974,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
       function scheduleAutoNotificationPrompt(isPostLogin) {
         if (!state.cloud.uid) return;
-        if (!('Notification' in window)) return;
-        if (Notification.permission === 'granted') {
+        const hasCapNotif = Boolean(
+          window.Capacitor && window.Capacitor.Plugins &&
+          (window.Capacitor.Plugins.PushNotifications || window.Capacitor.Plugins.LocalNotifications)
+        );
+        const hasWebNotif = ('Notification' in window);
+        if (!hasWebNotif && !hasCapNotif) return;
+
+        if (hasWebNotif && Notification.permission === 'granted') {
           registerBgPushToken(false);
           return;
         }
-        if (Notification.permission === 'denied') return;
+        if (hasWebNotif && Notification.permission === 'denied') return;
 
-        // Avoid repeating in the same session once handled
         if (autoNotifPromptedThisSession && !isPostLogin) return;
 
         if (autoNotifPromptTimer) {
@@ -15867,30 +15994,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           autoNotifPromptTimer = null;
         }
 
-        // New user / fresh login -> ask right after login (350ms); Old returning user -> ask after 3 seconds (3000ms)
-        const delayMs = isPostLogin ? 350 : 3000;
+        // New user / fresh login -> ask right after login (400ms); Old returning user -> ask after 3 seconds (3000ms)
+        const delayMs = isPostLogin ? 400 : 3000;
         autoNotifPromptedThisSession = true;
 
-        autoNotifPromptTimer = setTimeout(async function () {
+        autoNotifPromptTimer = setTimeout(function () {
           autoNotifPromptTimer = null;
           if (!state.cloud.uid) return;
-          if (!('Notification' in window) || Notification.permission !== 'default') return;
-
-          // Try native Android/Browser permission dialog first; if browser blocks non-gesture prompt, show Liquid Glass prompt card
-          let resolved = false;
-          const fallbackTimer = setTimeout(function () {
-            if (!resolved && Notification.permission === 'default') {
-              openNotifPromptSheet();
-            }
-          }, 400);
-
-          const res = await requestNativeAndWebNotificationAccess(false);
-          resolved = true;
-          clearTimeout(fallbackTimer);
-
-          if (res === 'default' && Notification.permission === 'default') {
-            openNotifPromptSheet();
-          }
+          if (hasWebNotif && Notification.permission !== 'default') return;
+          // Show Liquid Glass prompt sheet so user's tap is a genuine gesture that Android Chrome/PWA never blocks
+          openNotifPromptSheet();
         }, delayMs);
       }
 
@@ -15898,23 +16011,115 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       let bgPushRegistering = false;
       let bgPushRegisteredUid = null;
 
+      let capPushListenersBound = false;
+
+      function isCapacitorNativeApp() {
+        try {
+          return Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function savePushTokenToFirestore(fcmToken, platformLabel) {
+        if (!fcmToken || !fbDb || !state.cloud.uid) return false;
+        const myUid = state.cloud.uid;
+        await fbDb.collection('pushTokens').doc(myUid).set({
+          token: fcmToken,
+          tokens: window.firebase.firestore.FieldValue.arrayUnion(fcmToken),
+          platform: platformLabel || 'web',
+          updatedAt: Date.now()
+        }, { merge: true });
+        bgPushRegisteredUid = myUid;
+        return true;
+      }
+
+      async function registerCapacitorNativePush() {
+        const cap = window.Capacitor && window.Capacitor.Plugins;
+        const Push = cap && cap.PushNotifications;
+        if (!Push) return { ok: false, reason: 'Capacitor PushNotifications plugin not installed in APK' };
+        try {
+          let perm = await Push.checkPermissions();
+          if (!perm || perm.receive !== 'granted') {
+            perm = await Push.requestPermissions();
+          }
+          if (!perm || perm.receive !== 'granted') {
+            return { ok: false, reason: 'Android notification permission denied' };
+          }
+          return await new Promise(function (resolve) {
+            let done = false;
+            const finish = function (res) {
+              if (done) return;
+              done = true;
+              resolve(res);
+            };
+            const timer = setTimeout(function () {
+              finish({ ok: false, reason: 'Native FCM token timeout (check google-services.json in android/app/)' });
+            }, 6500);
+
+            if (!capPushListenersBound) {
+              capPushListenersBound = true;
+              Push.addListener('registration', function (tok) {
+                clearTimeout(timer);
+                const val = tok && tok.value ? String(tok.value).trim() : '';
+                if (!val) {
+                  finish({ ok: false, reason: 'Empty native FCM token' });
+                  return;
+                }
+                savePushTokenToFirestore(val, 'android').then(function () {
+                  finish({ ok: true, token: val });
+                }).catch(function (err) {
+                  finish({ ok: false, reason: (err && err.message) || 'Failed to save native token' });
+                });
+              });
+              Push.addListener('registrationError', function (err) {
+                clearTimeout(timer);
+                finish({ ok: false, reason: (err && (err.error || err.message)) || 'Native FCM registration failed' });
+              });
+              Push.addListener('pushNotificationActionPerformed', function (action) {
+                const d = action && action.notification && action.notification.data;
+                if (d && d.uid) {
+                  switchView('dm');
+                  openDmChat(String(d.uid), String(d.name || 'Friend'));
+                }
+              });
+            }
+            Push.register();
+          });
+        } catch (err) {
+          return { ok: false, reason: (err && err.message) || 'Native push error' };
+        }
+      }
+
       async function registerBgPushToken(forceRefresh) {
-        if (!state.cloud.uid || !fbDb) return false;
-        if (!('Notification' in window) || Notification.permission !== 'granted') return false;
-        if (!('serviceWorker' in navigator) || !('PushManager' in window)) return false;
-        if (bgPushRegistering) return false;
-        if (!forceRefresh && bgPushRegisteredUid === state.cloud.uid) return true;
+        if (!state.cloud.uid || !fbDb) return { ok: false, reason: 'Sign in first' };
+        if (bgPushRegistering) return { ok: false, reason: 'Registering...' };
+        if (!forceRefresh && bgPushRegisteredUid === state.cloud.uid) return { ok: true };
         bgPushRegistering = true;
         try {
-          const cfgRes = await fetch(BG_PUSH_WORKER_BASE + '/push-config', { cache: 'no-store' });
-          const cfg = await cfgRes.json().catch(function () { return null; });
-          const vapidKey = cfg && typeof cfg.vapidKey === 'string' ? cfg.vapidKey.trim() : '';
-          if (!vapidKey) return false;
+          // Path A: Native Capacitor Android APK (@capacitor/push-notifications)
+          if (isCapacitorNativeApp()) {
+            return await registerCapacitorNativePush();
+          }
+
+          // Path B: Web / Chrome PWA (Firebase Cloud Messaging Web Push)
+          if (!('Notification' in window) || Notification.permission !== 'granted') return { ok: false, reason: 'Notification permission not granted' };
+          if (!('serviceWorker' in navigator) || !('PushManager' in window)) return { ok: false, reason: 'Push not supported in this browser' };
+
+          let vapidKey = (typeof window.STUDY_COUNTER_VAPID_KEY === 'string') ? window.STUDY_COUNTER_VAPID_KEY.trim() : '';
+          if (!vapidKey) {
+            const cfgRes = await fetch(BG_PUSH_WORKER_BASE + '/push-config', { cache: 'no-store' });
+            const cfg = await cfgRes.json().catch(function () { return null; });
+            vapidKey = cfg && typeof cfg.vapidKey === 'string' ? cfg.vapidKey.trim() : '';
+          }
+          if (!vapidKey) return { ok: false, reason: 'VAPID key missing' };
 
           if (!window.firebase || typeof window.firebase.messaging !== 'function') {
             await loadScriptOnce(FIREBASE_SDK_BASE + 'firebase-messaging-compat.js');
           }
-          if (!window.firebase || typeof window.firebase.messaging !== 'function') return false;
+          if (!window.firebase || typeof window.firebase.messaging !== 'function') {
+            return { ok: false, reason: 'Firebase Messaging SDK failed to load' };
+          }
 
           const swReg = await navigator.serviceWorker.ready;
           const messaging = window.firebase.messaging();
@@ -15922,18 +16127,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             vapidKey: vapidKey,
             serviceWorkerRegistration: swReg
           });
-          if (!fcmToken) return false;
+          if (!fcmToken) return { ok: false, reason: 'Could not generate FCM token' };
 
-          const myUid = state.cloud.uid;
-          await fbDb.collection('pushTokens').doc(myUid).set({
-            token: fcmToken,
-            tokens: window.firebase.firestore.FieldValue.arrayUnion(fcmToken),
-            updatedAt: Date.now()
-          }, { merge: true });
-          bgPushRegisteredUid = myUid;
-          return true;
+          await savePushTokenToFirestore(fcmToken, 'web');
+          return { ok: true, token: fcmToken };
         } catch (err) {
-          return false;
+          return { ok: false, reason: (err && err.message) ? err.message : 'Token registration failed' };
         } finally {
           bgPushRegistering = false;
         }
@@ -15975,14 +16174,40 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }, 4500);
       }
 
+      function makeInitialAvatarPng(name) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 128;
+          c.height = 128;
+          const ctx = c.getContext('2d');
+          const grad = ctx.createLinearGradient(0, 0, 128, 128);
+          grad.addColorStop(0, '#128c7e');
+          grad.addColorStop(1, '#25d366');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(64, 64, 64, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 58px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(name || 'F').trim().charAt(0).toUpperCase() || 'F', 64, 68);
+          return c.toDataURL('image/png');
+        } catch (e) {
+          return './icon-192.png';
+        }
+      }
+
       function fireBrowserDmNotification(peerUid, peerName, text) {
         if (!('Notification' in window) || Notification.permission !== 'granted') return;
-        const title = (peerName || 'Friend') + ' • Study DM';
+        const senderPhoto = getPhotoForUid(peerUid, false);
+        const notifIcon = senderPhoto || makeInitialAvatarPng(peerName);
+        const title = peerName || 'Friend';
         const opts = {
           body: String(text || 'New message').slice(0, 140),
-          icon: './icon-192.png',
+          icon: notifIcon,
           badge: './icon-192.png',
-          tag: 'dm-' + peerUid,
+          tag: 'dm-' + peerUid + '-' + Date.now(),
           renotify: true,
           data: { uid: peerUid, name: peerName || 'Friend' }
         };
@@ -16035,7 +16260,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       function startDmThreadsListener(myUid) {
         if (!fbDb || !myUid) return null;
         state.dm.initialized = false;
-        if ('Notification' in window && Notification.permission === 'granted') {
+        if (isCapacitorNativeApp()) {
+          registerBgPushToken(false);
+        } else if ('Notification' in window && Notification.permission === 'granted') {
           registerBgPushToken(false);
         } else if ('Notification' in window && Notification.permission === 'default') {
           scheduleAutoNotificationPrompt(false);
@@ -16706,8 +16933,62 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const btnNotifPromptLater = document.getElementById('btnNotifPromptLater');
         if (btnNotifPromptAllow) {
           btnNotifPromptAllow.addEventListener('click', function () {
-            closeNotifPromptSheet();
-            requestNativeAndWebNotificationAccess(true);
+            // Trigger Web Notification.requestPermission() synchronously in the click event so Android Chrome always shows the native dialog
+            if ('Notification' in window && Notification.permission === 'default') {
+              try {
+                const p = Notification.requestPermission();
+                if (p && typeof p.then === 'function') {
+                  p.then(function (perm) {
+                    updateDmNotifButtonUI();
+                    if (perm === 'granted') {
+                      btnNotifPromptAllow.textContent = 'Allowed ✓';
+                      btnNotifPromptAllow.classList.add('is-done');
+                      registerBgPushToken(true);
+                      showToast('Notifications enabled!', 'success');
+                    } else if (perm === 'denied') {
+                      showToast('Notifications blocked. Browser settings se allow kar sakte hain.', 'info');
+                    }
+                  }).catch(function () {});
+                }
+              } catch (e) {}
+            } else if ('Notification' in window && Notification.permission === 'granted') {
+              btnNotifPromptAllow.textContent = 'Allowed ✓';
+              btnNotifPromptAllow.classList.add('is-done');
+              registerBgPushToken(true);
+            } else {
+              requestNativeAndWebNotificationAccess(true);
+            }
+            // Also request native Android 13+ permission if running inside Capacitor APK
+            try {
+              const cap = window.Capacitor && window.Capacitor.Plugins;
+              if (cap && cap.PushNotifications && typeof cap.PushNotifications.requestPermissions === 'function') {
+                cap.PushNotifications.requestPermissions();
+              } else if (cap && cap.LocalNotifications && typeof cap.LocalNotifications.requestPermissions === 'function') {
+                cap.LocalNotifications.requestPermissions();
+              }
+            } catch (e) {}
+          });
+        }
+        const btnNotifBattery = document.getElementById('btnNotifBatteryNoRestrict');
+        const notifBattGuide = document.getElementById('notifBatteryGuide');
+        if (btnNotifBattery) {
+          btnNotifBattery.addEventListener('click', function () {
+            let openedNative = false;
+            try {
+              // If running inside Capacitor Android APK with a native battery optimization bridge, invoke it directly
+              const cap = window.Capacitor && window.Capacitor.Plugins;
+              if (window.AndroidBridge && typeof window.AndroidBridge.requestIgnoreBatteryOptimizations === 'function') {
+                window.AndroidBridge.requestIgnoreBatteryOptimizations();
+                openedNative = true;
+              } else if (cap && cap.BatteryOptimization && typeof cap.BatteryOptimization.requestIgnoreBatteryOptimization === 'function') {
+                cap.BatteryOptimization.requestIgnoreBatteryOptimization();
+                openedNative = true;
+              }
+            } catch (e) {}
+            if (notifBattGuide) notifBattGuide.classList.add('open');
+            btnNotifBattery.textContent = openedNative ? 'Opened ✓' : 'Steps Shown';
+            btnNotifBattery.classList.remove('is-secondary');
+            btnNotifBattery.classList.add('is-done');
           });
         }
         if (btnNotifPromptLater) {

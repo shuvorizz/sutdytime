@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-time-counter-v95';
+const CACHE_NAME = 'study-time-counter-v101';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -45,6 +45,7 @@ self.addEventListener('push', function (event) {
   const body = d.body || 'You received a new message';
   const uid = d.uid || '';
   const name = d.name || title;
+  const senderIcon = (d.icon && typeof d.icon === 'string' && d.icon.startsWith('http')) ? d.icon : './icon-192.png';
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
@@ -56,9 +57,9 @@ self.addEventListener('push', function (event) {
       }
       return self.registration.showNotification(title, {
         body: body,
-        icon: './icon-192.png',
+        icon: senderIcon,
         badge: './icon-192.png',
-        tag: uid ? ('dm-' + uid) : 'dm-general',
+        tag: (uid ? ('dm-' + uid + '-') : 'dm-') + Date.now(),
         renotify: true,
         vibrate: [120, 60, 120],
         data: { uid: uid, name: name }
