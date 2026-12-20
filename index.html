@@ -7247,6 +7247,91 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       color: #25d366;
     }
 
+
+    /* === AUTO NOTIFICATION PERMISSION PROMPT (v95) === */
+    .notif-prompt-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1550;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 14px max(22px, env(safe-area-inset-bottom));
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .notif-prompt-backdrop.open {
+      display: flex;
+    }
+    .notif-prompt-card {
+      width: 100%;
+      max-width: 390px;
+      border-radius: 24px;
+      padding: 22px 20px 18px;
+      background: rgba(20, 28, 36, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      text-align: center;
+      animation: dmSheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .notif-prompt-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      color: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .notif-prompt-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e9edef;
+      margin: 0 0 6px;
+    }
+    .notif-prompt-sub {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #9aa7b0;
+      margin: 0 0 18px;
+    }
+    .notif-prompt-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .notif-prompt-allow {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 14px;
+      background: #25d366;
+      color: #0b141a;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .notif-prompt-allow:active {
+      transform: scale(0.98);
+    }
+    .notif-prompt-later {
+      width: 100%;
+      height: 40px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #aebac1;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -8008,7 +8093,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 94</span>
+        <span class="app-version">Version 95</span>
       </footer>
       </section>
     </main>
@@ -8584,6 +8669,22 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       </div>
       <div class="dm-action-group">
         <button class="dm-action-btn is-cancel" id="btnDmActionCancel" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- AUTO NOTIFICATION PERMISSION PROMPT (NEW USER POST-LOGIN & 3s RETURNING USER) -->
+  <div class="notif-prompt-backdrop" id="notifPromptBackdrop" role="dialog" aria-modal="true" aria-label="Enable Notifications">
+    <div class="notif-prompt-card">
+      <div class="notif-prompt-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </div>
+      <h3 class="notif-prompt-title">Enable Notifications</h3>
+      <p class="notif-prompt-sub">Friends ke DM messages ki instant notification paane ke liye notification access allow karein — app band hone par bhi alerts aayenge.</p>
+      <div class="notif-prompt-actions">
+        <button class="notif-prompt-allow" id="btnNotifPromptAllow" type="button">Allow Notifications</button>
+        <button class="notif-prompt-later" id="btnNotifPromptLater" type="button">Not Now</button>
       </div>
     </div>
   </div>
@@ -11345,6 +11446,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           fbAuth.getRedirectResult().then(function (res) {
             if (res && res.user) {
               showToast('Signed in with Google.', 'success');
+              scheduleAutoNotificationPrompt(true);
               const isNewRedirect = Boolean(res.additionalUserInfo && res.additionalUserInfo.isNewUser);
               if (isNewRedirect) maybeOpenNewUserHelp(res.user.uid, true);
             }
@@ -12071,6 +12173,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           document.getElementById('signinPassword').value = '';
           closeModal('authModal');
           showToast('Welcome back! Signed in successfully.', 'success');
+          scheduleAutoNotificationPrompt(true);
         } catch (err) {
           showErr(friendlyAuthError(err));
         } finally {
@@ -12113,6 +12216,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           document.getElementById('signupPassword').value = '';
           closeModal('authModal');
           showToast('Account created! Welcome, ' + fullName + '.', 'success');
+          scheduleAutoNotificationPrompt(true);
           if (cred && cred.user) maybeOpenNewUserHelp(cred.user.uid, true);
         } catch (err) {
           showErr(friendlyAuthError(err));
@@ -12159,9 +12263,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             try { await publishLeaderboardScore(); } catch (e) {}
             const firstName = ((result.user && result.user.displayName) || '').split(' ')[0];
             showToast('Account created! Welcome' + (firstName ? ', ' + firstName : '') + '.', 'success');
+            scheduleAutoNotificationPrompt(true);
             if (result && result.user) maybeOpenNewUserHelp(result.user.uid, true);
           } else {
             showToast('Welcome back! Signed in with Google.', 'success');
+            scheduleAutoNotificationPrompt(true);
           }
         } catch (err) {
           const code = err && err.code ? err.code : '';
@@ -15691,6 +15797,103 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       }
 
 
+
+      let autoNotifPromptTimer = null;
+      let autoNotifPromptedThisSession = false;
+
+      function openNotifPromptSheet() {
+        const bd = document.getElementById('notifPromptBackdrop');
+        if (!bd) return;
+        const authModal = document.getElementById('authModal');
+        if (authModal && authModal.classList.contains('open')) return;
+        bd.classList.add('open');
+      }
+
+      function closeNotifPromptSheet() {
+        const bd = document.getElementById('notifPromptBackdrop');
+        if (bd) bd.classList.remove('open');
+      }
+
+      async function requestNativeAndWebNotificationAccess(fromUserGesture) {
+        // 1. If running inside Capacitor Android APK, also request native Android 13+ POST_NOTIFICATIONS
+        try {
+          const cap = window.Capacitor && window.Capacitor.Plugins;
+          if (cap && cap.PushNotifications && typeof cap.PushNotifications.requestPermissions === 'function') {
+            await cap.PushNotifications.requestPermissions();
+          } else if (cap && cap.LocalNotifications && typeof cap.LocalNotifications.requestPermissions === 'function') {
+            await cap.LocalNotifications.requestPermissions();
+          }
+        } catch (e) {}
+
+        // 2. Standard Web / Android PWA Notification Permission
+        if (!('Notification' in window)) return 'unsupported';
+        if (Notification.permission === 'granted') {
+          updateDmNotifButtonUI();
+          registerBgPushToken(false);
+          return 'granted';
+        }
+        if (Notification.permission === 'denied') {
+          updateDmNotifButtonUI();
+          return 'denied';
+        }
+
+        try {
+          const perm = await Notification.requestPermission();
+          updateDmNotifButtonUI();
+          if (perm === 'granted') {
+            registerBgPushToken(true);
+            if (fromUserGesture) showToast('Notifications enabled!', 'success');
+          }
+          return perm;
+        } catch (e) {
+          return 'default';
+        }
+      }
+
+      function scheduleAutoNotificationPrompt(isPostLogin) {
+        if (!state.cloud.uid) return;
+        if (!('Notification' in window)) return;
+        if (Notification.permission === 'granted') {
+          registerBgPushToken(false);
+          return;
+        }
+        if (Notification.permission === 'denied') return;
+
+        // Avoid repeating in the same session once handled
+        if (autoNotifPromptedThisSession && !isPostLogin) return;
+
+        if (autoNotifPromptTimer) {
+          clearTimeout(autoNotifPromptTimer);
+          autoNotifPromptTimer = null;
+        }
+
+        // New user / fresh login -> ask right after login (350ms); Old returning user -> ask after 3 seconds (3000ms)
+        const delayMs = isPostLogin ? 350 : 3000;
+        autoNotifPromptedThisSession = true;
+
+        autoNotifPromptTimer = setTimeout(async function () {
+          autoNotifPromptTimer = null;
+          if (!state.cloud.uid) return;
+          if (!('Notification' in window) || Notification.permission !== 'default') return;
+
+          // Try native Android/Browser permission dialog first; if browser blocks non-gesture prompt, show Liquid Glass prompt card
+          let resolved = false;
+          const fallbackTimer = setTimeout(function () {
+            if (!resolved && Notification.permission === 'default') {
+              openNotifPromptSheet();
+            }
+          }, 400);
+
+          const res = await requestNativeAndWebNotificationAccess(false);
+          resolved = true;
+          clearTimeout(fallbackTimer);
+
+          if (res === 'default' && Notification.permission === 'default') {
+            openNotifPromptSheet();
+          }
+        }, delayMs);
+      }
+
       const BG_PUSH_WORKER_BASE = 'https://gemini.shuvobag76.workers.dev';
       let bgPushRegistering = false;
       let bgPushRegisteredUid = null;
@@ -15834,6 +16037,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         state.dm.initialized = false;
         if ('Notification' in window && Notification.permission === 'granted') {
           registerBgPushToken(false);
+        } else if ('Notification' in window && Notification.permission === 'default') {
+          scheduleAutoNotificationPrompt(false);
         }
         try {
           const qp = new URLSearchParams(window.location.search);
@@ -16495,6 +16700,25 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (btnDmActionCancel) {
           btnDmActionCancel.addEventListener('click', closeDmMsgActionSheet);
         }
+
+        const notifPromptBackdrop = document.getElementById('notifPromptBackdrop');
+        const btnNotifPromptAllow = document.getElementById('btnNotifPromptAllow');
+        const btnNotifPromptLater = document.getElementById('btnNotifPromptLater');
+        if (btnNotifPromptAllow) {
+          btnNotifPromptAllow.addEventListener('click', function () {
+            closeNotifPromptSheet();
+            requestNativeAndWebNotificationAccess(true);
+          });
+        }
+        if (btnNotifPromptLater) {
+          btnNotifPromptLater.addEventListener('click', closeNotifPromptSheet);
+        }
+        if (notifPromptBackdrop) {
+          notifPromptBackdrop.addEventListener('click', function (e) {
+            if (e.target === notifPromptBackdrop) closeNotifPromptSheet();
+          });
+        }
+
         if (btnDmActionCopy) {
           btnDmActionCopy.addEventListener('click', function () {
             const txt = dmActionTargetMsg ? dmActionTargetMsg.text : '';
