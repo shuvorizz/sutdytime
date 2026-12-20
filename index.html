@@ -9205,6 +9205,446 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     @media (prefers-color-scheme: light) {
       html:not([data-theme="dark"]) .wa-typing-preview { color: #008f6b !important; }
     }
+    /* ===== v121 Hyper-Glossy Liquid Glass Redesign (Bottom Nav Untouched) ===== */
+    body {
+      background-color: #070b11 !important;
+      background-image:
+        radial-gradient(68% 46% at 14% 4%, rgba(20, 184, 166, 0.24), transparent 62%),
+        radial-gradient(64% 48% at 92% 24%, rgba(124, 58, 237, 0.20), transparent 64%),
+        radial-gradient(70% 50% at 50% 96%, rgba(37, 99, 235, 0.14), transparent 68%) !important;
+    }
+    /* Floating Top Header Pill + Glass Orbs */
+    .top-header {
+      background: transparent !important;
+      border-bottom: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      padding: 10px 14px 6px !important;
+      gap: 10px !important;
+    }
+    .top-header .brand {
+      padding: 5px 14px 5px 7px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(145deg, rgba(52, 82, 92, 0.44), rgba(18, 25, 36, 0.58)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.26) !important;
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+      gap: 8px !important;
+    }
+    .top-header .brand-icon {
+      width: 28px !important;
+      height: 28px !important;
+      border-radius: 50% !important;
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.32), rgba(15, 23, 42, 0.45)) !important;
+      border: 0.5px solid rgba(186, 230, 253, 0.35) !important;
+      box-shadow: none !important;
+    }
+    .top-header .brand-title {
+      font-size: 14.5px !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.015em !important;
+    }
+    .top-header .header-actions {
+      gap: 8px !important;
+    }
+    .top-header #btnHeaderHelp {
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 50% !important;
+      background: linear-gradient(145deg, rgba(48, 72, 98, 0.48), rgba(18, 26, 40, 0.62)) !important;
+      border: 1px solid rgba(186, 230, 253, 0.32) !important;
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+      color: #60a5fa !important;
+    }
+    .top-header #headerProfileBtn {
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 50% !important;
+      border: 1.2px solid rgba(255, 255, 255, 0.34) !important;
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    }
+    .top-header #btnHeaderOpenAi,
+    .wa-ai-corner-btn {
+      background: radial-gradient(circle at 30% 25%, rgba(99, 102, 241, 0.34), rgba(20, 26, 42, 0.72)) !important;
+      border: 1.2px solid rgba(167, 139, 250, 0.56) !important;
+      box-shadow:
+        0 6px 20px rgba(99, 102, 241, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.44) !important;
+    }
+
+    /* Main Frosted Liquid Glass Containers */
+    .wa-shell,
+    body .card {
+      border-radius: 30px !important;
+      background: linear-gradient(160deg, rgba(38, 60, 70, 0.36) 0%, rgba(16, 20, 30, 0.64) 46%, rgba(28, 22, 46, 0.50) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.46),
+        inset 0 1.2px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    .wa-header {
+      background: transparent !important;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .wa-title {
+      font-size: 26px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.025em !important;
+      color: #f8fafc !important;
+    }
+    .wa-notif-btn.is-on,
+    #btnPeoplesNotifPerm.is-on {
+      border-radius: 999px !important;
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.30), rgba(16, 185, 129, 0.16)) !important;
+      border: 1px solid rgba(110, 231, 183, 0.56) !important;
+      color: #a7f3d0 !important;
+      box-shadow:
+        0 0 18px rgba(34, 197, 94, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+    }
+    .wa-search-box {
+      border-radius: 999px !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.06)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 6px 18px rgba(0, 0, 0, 0.22) !important;
+    }
+    .wa-filter-chip {
+      border-radius: 999px !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 4px 12px rgba(0, 0, 0, 0.20) !important;
+      color: rgba(241, 245, 249, 0.88) !important;
+      font-weight: 600 !important;
+    }
+    .wa-filter-chip.active {
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.34), rgba(16, 185, 129, 0.20)) !important;
+      border-color: rgba(110, 231, 183, 0.60) !important;
+      color: #a7f3d0 !important;
+      box-shadow:
+        0 0 16px rgba(34, 197, 94, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+    }
+
+    /* Chat Rows & 3D Glossy Glass Avatars */
+    .wa-chat-row {
+      background: transparent !important;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 16px !important;
+      padding: 12px 10px !important;
+    }
+    .wa-chat-row:active,
+    .wa-chat-row:hover {
+      background: rgba(255, 255, 255, 0.06) !important;
+    }
+    .wa-row-avatar {
+      background: radial-gradient(circle at 30% 24%, rgba(125, 211, 252, 0.44), rgba(28, 56, 86, 0.78) 64%, rgba(12, 20, 34, 0.92)) !important;
+      border: 1px solid rgba(186, 230, 253, 0.42) !important;
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.34),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.42) !important;
+      color: #e0f2fe !important;
+    }
+    .wa-row-name {
+      color: #f8fafc !important;
+      font-weight: 600 !important;
+    }
+    .wa-row-time {
+      color: rgba(203, 213, 225, 0.68) !important;
+    }
+    .wa-row-preview {
+      color: rgba(203, 213, 225, 0.76) !important;
+    }
+
+    /* Light Mode Matching Liquid Glass */
+    html[data-theme="light"] body {
+      background-color: #eef3f9 !important;
+      background-image:
+        radial-gradient(68% 46% at 14% 4%, rgba(20, 184, 166, 0.16), transparent 62%),
+        radial-gradient(64% 48% at 92% 24%, rgba(124, 58, 237, 0.14), transparent 64%),
+        radial-gradient(70% 50% at 50% 96%, rgba(56, 189, 248, 0.14), transparent 68%) !important;
+    }
+    html[data-theme="light"] .top-header .brand {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(240, 246, 252, 0.76)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+    }
+    html[data-theme="light"] .top-header #btnHeaderHelp {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(238, 244, 252, 0.78)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+      color: #0284c7 !important;
+    }
+    html[data-theme="light"] .wa-shell,
+    html[data-theme="light"] body .card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(244, 248, 253, 0.70)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.90) !important;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.09), inset 0 1.2px 0 rgba(255, 255, 255, 0.98) !important;
+    }
+    html[data-theme="light"] .wa-title { color: #0f172a !important; }
+    html[data-theme="light"] .wa-search-box {
+      background: rgba(255, 255, 255, 0.78) !important;
+      border: 1px solid rgba(15, 23, 42, 0.09) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+    }
+    html[data-theme="light"] .wa-filter-chip {
+      background: rgba(255, 255, 255, 0.74) !important;
+      border: 1px solid rgba(15, 23, 42, 0.09) !important;
+      color: #334155 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+    html[data-theme="light"] .wa-filter-chip.active {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.14)) !important;
+      border-color: rgba(5, 150, 105, 0.42) !important;
+      color: #065f46 !important;
+    }
+    html[data-theme="light"] .wa-chat-row { border-bottom-color: rgba(15, 23, 42, 0.07) !important; }
+    html[data-theme="light"] .wa-chat-row:hover { background: rgba(15, 23, 42, 0.04) !important; }
+    html[data-theme="light"] .wa-row-avatar {
+      background: radial-gradient(circle at 30% 24%, rgba(56, 189, 248, 0.36), rgba(37, 99, 235, 0.78)) !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
+      color: #ffffff !important;
+    }
+    html[data-theme="light"] .wa-row-name { color: #0f172a !important; }
+    html[data-theme="light"] .wa-row-time,
+    html[data-theme="light"] .wa-row-preview { color: #475569 !important; }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]) body {
+        background-color: #eef3f9 !important;
+        background-image:
+          radial-gradient(68% 46% at 14% 4%, rgba(20, 184, 166, 0.16), transparent 62%),
+          radial-gradient(64% 48% at 92% 24%, rgba(124, 58, 237, 0.14), transparent 64%),
+          radial-gradient(70% 50% at 50% 96%, rgba(56, 189, 248, 0.14), transparent 68%) !important;
+      }
+      html:not([data-theme="dark"]) .top-header .brand {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(240, 246, 252, 0.76)) !important;
+        border: 1px solid rgba(255, 255, 255, 0.92) !important;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+      }
+      html:not([data-theme="dark"]) .wa-shell,
+      html:not([data-theme="dark"]) body .card {
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(244, 248, 253, 0.70)) !important;
+        border: 1px solid rgba(255, 255, 255, 0.90) !important;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.09), inset 0 1.2px 0 rgba(255, 255, 255, 0.98) !important;
+      }
+      html:not([data-theme="dark"]) .wa-title,
+      html:not([data-theme="dark"]) .wa-row-name { color: #0f172a !important; }
+      html:not([data-theme="dark"]) .wa-row-time,
+      html:not([data-theme="dark"]) .wa-row-preview { color: #475569 !important; }
+    }
+    /* ===== v122 Leaderboard 3D Beveled Glass Podium & Study AI Liquid Glass (Nav Bar Untouched) ===== */
+    /* Leaderboard Controls & My Rank Banner */
+    #btnRefreshLeaderboard {
+      border-radius: 999px !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+    }
+    body .lb-segment {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+      padding: 4px !important;
+    }
+    body .lb-seg-btn.active {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.14)) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.34) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+      color: #ffffff !important;
+    }
+    body .lb-my-rank-bar {
+      border-radius: 18px !important;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(30, 58, 138, 0.30)) !important;
+      border: 1px solid rgba(147, 197, 253, 0.32) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 8px 22px rgba(15, 23, 42, 0.28) !important;
+    }
+
+    /* 3D Beveled Metallic Glass Podium Blocks (Gold #1, Silver #2, Bronze #3) */
+    .podium-slot .podium-block {
+      position: relative !important;
+      border-radius: 14px 14px 10px 10px !important;
+      font-weight: 700 !important;
+      color: #ffffff !important;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+      overflow: hidden !important;
+    }
+    .podium-slot .podium-block::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.04));
+      pointer-events: none;
+    }
+    .podium-slot.rank-1 .podium-block {
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.86) 0%, rgba(150, 118, 36, 0.78) 52%, rgba(92, 70, 20, 0.88) 100%) !important;
+      border: 1px solid rgba(253, 224, 118, 0.68) !important;
+      box-shadow:
+        0 12px 30px rgba(202, 138, 4, 0.32),
+        inset 0 6px 10px rgba(255, 246, 196, 0.44),
+        inset 0 -6px 12px rgba(48, 34, 8, 0.58),
+        inset 4px 0 8px rgba(255, 240, 175, 0.26),
+        inset -4px 0 8px rgba(56, 40, 10, 0.42) !important;
+    }
+    .podium-slot.rank-2 .podium-block {
+      background: linear-gradient(180deg, rgba(164, 178, 196, 0.80) 0%, rgba(108, 122, 140, 0.74) 52%, rgba(66, 78, 94, 0.86) 100%) !important;
+      border: 1px solid rgba(226, 232, 240, 0.58) !important;
+      box-shadow:
+        0 10px 26px rgba(148, 163, 184, 0.22),
+        inset 0 6px 10px rgba(248, 250, 252, 0.46),
+        inset 0 -6px 12px rgba(15, 23, 42, 0.56),
+        inset 4px 0 8px rgba(241, 245, 249, 0.24),
+        inset -4px 0 8px rgba(20, 28, 38, 0.40) !important;
+    }
+    .podium-slot.rank-3 .podium-block {
+      background: linear-gradient(180deg, rgba(196, 122, 82, 0.84) 0%, rgba(138, 82, 54, 0.76) 52%, rgba(84, 48, 30, 0.88) 100%) !important;
+      border: 1px solid rgba(251, 182, 138, 0.58) !important;
+      box-shadow:
+        0 10px 26px rgba(180, 83, 9, 0.26),
+        inset 0 6px 10px rgba(254, 215, 170, 0.42),
+        inset 0 -6px 12px rgba(48, 22, 10, 0.58),
+        inset 4px 0 8px rgba(254, 215, 170, 0.22),
+        inset -4px 0 8px rgba(48, 22, 10, 0.42) !important;
+    }
+    .podium-slot.rank-1 .podium-avatar {
+      border: 2px solid rgba(253, 224, 118, 0.75) !important;
+      box-shadow: 0 0 26px rgba(250, 204, 21, 0.46) !important;
+    }
+    .podium-slot.rank-2 .podium-avatar {
+      border: 1.5px solid rgba(226, 232, 240, 0.65) !important;
+      box-shadow: 0 0 18px rgba(148, 163, 184, 0.32) !important;
+    }
+    .podium-slot.rank-3 .podium-avatar {
+      border: 1.5px solid rgba(251, 182, 138, 0.65) !important;
+      box-shadow: 0 0 18px rgba(217, 119, 6, 0.30) !important;
+    }
+    .lb-row {
+      border-radius: 22px !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    }
+
+    /* Study AI Chat — Hyper-Glossy Liquid Glass (10964.jpg) */
+    #btnChatClear {
+      border-radius: 999px !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 4px 14px rgba(0, 0, 0, 0.24) !important;
+      color: #f8fafc !important;
+      padding: 6px 14px !important;
+    }
+    .chat-chip {
+      border-radius: 999px !important;
+      border: 1px solid rgba(255, 255, 255, 0.26) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 5px 14px rgba(0, 0, 0, 0.22) !important;
+      font-weight: 600 !important;
+      color: #f1f5f9 !important;
+    }
+    .chat-chip:nth-child(4n+1) {
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.28), rgba(16, 185, 129, 0.14)) !important;
+      border-color: rgba(110, 231, 183, 0.50) !important;
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+    }
+    .chat-chip:nth-child(4n+2) {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.28), rgba(37, 99, 235, 0.14)) !important;
+      border-color: rgba(147, 197, 253, 0.50) !important;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+    }
+    .chat-chip:nth-child(4n+3) {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.26), rgba(180, 83, 9, 0.14)) !important;
+      border-color: rgba(253, 224, 71, 0.48) !important;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+    }
+    .chat-chip:nth-child(4n+4) {
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.26), rgba(124, 58, 237, 0.14)) !important;
+      border-color: rgba(216, 180, 254, 0.48) !important;
+      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+    }
+    .chat-msg.ai {
+      border-radius: 22px 22px 22px 8px !important;
+      background: linear-gradient(150deg, rgba(64, 74, 92, 0.52), rgba(24, 30, 42, 0.66)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.30),
+        inset 0 1.2px 0 rgba(255, 255, 255, 0.30) !important;
+    }
+    .chat-composer {
+      border-radius: 26px !important;
+      background: linear-gradient(160deg, rgba(64, 74, 92, 0.48), rgba(24, 30, 44, 0.64)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.26) !important;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.40),
+        inset 0 1.2px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+    .chat-send-btn {
+      border-radius: 50% !important;
+      background: radial-gradient(circle at 30% 25%, #60a5fa, #2563eb 72%, #1d4ed8) !important;
+      border: 1px solid rgba(191, 219, 254, 0.68) !important;
+      box-shadow:
+        0 6px 20px rgba(37, 99, 235, 0.48),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.56) !important;
+      color: #ffffff !important;
+    }
+
+    /* Light Mode Matching Styles for Leaderboard & Study AI */
+    html[data-theme="light"] #btnChatClear,
+    html[data-theme="light"] #btnRefreshLeaderboard {
+      background: rgba(255, 255, 255, 0.80) !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] body .lb-seg-btn.active {
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="light"] .lb-row {
+      background: rgba(255, 255, 255, 0.72) !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="light"] .chat-chip { color: #0f172a !important; }
+    html[data-theme="light"] .chat-msg.ai {
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 252, 0.82)) !important;
+      border-color: rgba(15, 23, 42, 0.09) !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .chat-composer {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 252, 0.80)) !important;
+      border-color: rgba(15, 23, 42, 0.11) !important;
+    }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]) #btnChatClear,
+      html:not([data-theme="dark"]) #btnRefreshLeaderboard {
+        background: rgba(255, 255, 255, 0.80) !important;
+        border-color: rgba(15, 23, 42, 0.10) !important;
+        color: #0f172a !important;
+      }
+      html:not([data-theme="dark"]) .chat-chip { color: #0f172a !important; }
+      html:not([data-theme="dark"]) .chat-msg.ai {
+        background: linear-gradient(150deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 252, 0.82)) !important;
+        border-color: rgba(15, 23, 42, 0.09) !important;
+        color: #0f172a !important;
+      }
+      html:not([data-theme="dark"]) .chat-composer {
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 252, 0.80)) !important;
+        border-color: rgba(15, 23, 42, 0.11) !important;
+      }
+    }
   </style>
 </head>
 <body>
