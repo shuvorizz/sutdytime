@@ -25,13 +25,15 @@ service cloud.firestore {
       allow write: if request.auth != null
         && request.auth.uid == uid
         && request.resource.data.uid == uid
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'isStudying', 'startedAt', 'lastBeatAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'isStudying', 'isOnline', 'startedAt', 'lastBeatAt', 'lastSeenAt'])
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1
         && request.resource.data.name.size() <= 80
         && request.resource.data.isStudying is bool
+        && (!('isOnline' in request.resource.data) || request.resource.data.isOnline is bool)
         && request.resource.data.startedAt is number
-        && request.resource.data.lastBeatAt is number;
+        && request.resource.data.lastBeatAt is number
+        && (!('lastSeenAt' in request.resource.data) || request.resource.data.lastSeenAt is number);
     }
     match /profiles/{uid} {
       allow read: if request.auth != null;

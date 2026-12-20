@@ -7538,6 +7538,139 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     html[data-theme="light"] .dm-peer-name { color: #1c1c1e !important; }
     html[data-theme="light"] .dm-peer-status { color: #636366 !important; }
     html[data-theme="light"] .dm-peer-status.is-online { color: #008f6b !important; }
+    /* ===== 3-State Presence: App Online (Blue) vs Studying (Green) ===== */
+    .peoples-stat-chip.is-app-online-chip,
+    body .peoples-stat-chip.is-app-online-chip {
+      background: rgba(56, 189, 248, 0.16) !important;
+      border-color: rgba(56, 189, 248, 0.38) !important;
+      color: #7dd3fc !important;
+    }
+    html[data-theme="light"] body .peoples-stat-chip.is-app-online-chip {
+      background: rgba(2, 132, 199, 0.12) !important;
+      border-color: rgba(2, 132, 199, 0.30) !important;
+      color: #0369a1 !important;
+    }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]) body .peoples-stat-chip.is-app-online-chip {
+        background: rgba(2, 132, 199, 0.12) !important;
+        border-color: rgba(2, 132, 199, 0.30) !important;
+        color: #0369a1 !important;
+      }
+    }
+    .people-row.is-app-online,
+    body .people-row.is-app-online {
+      border-color: rgba(56, 189, 248, 0.34) !important;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.10), inset 0 1px 0 rgba(186, 230, 253, 0.22) !important;
+    }
+    .people-row.is-app-online .people-avatar {
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+    .people-row.is-app-online .people-status-dot,
+    body .people-row.is-app-online .people-status-dot {
+      background: #38bdf8 !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22) !important;
+    }
+    body .presence-pill.is-app-online {
+      background: rgba(56, 189, 248, 0.16);
+      border: 0.5px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+    .presence-pill.is-app-online::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.75);
+    }
+    html[data-theme="light"] body .presence-pill.is-app-online {
+      background: rgba(2, 132, 199, 0.13);
+      border-color: rgba(2, 132, 199, 0.34);
+      color: #0369a1;
+    }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]) body .presence-pill.is-app-online {
+        background: rgba(2, 132, 199, 0.13);
+        border-color: rgba(2, 132, 199, 0.34);
+        color: #0369a1;
+      }
+    }
+    .wa-online-ring.is-app-online {
+      background: #38bdf8 !important;
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.6) !important;
+    }
+    .wa-row-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .wa-status-tag {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 3px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+    .wa-status-tag.is-studying {
+      background: rgba(48, 209, 88, 0.18);
+      border: 0.5px solid rgba(48, 209, 88, 0.42);
+      color: #63e686;
+    }
+    .wa-status-tag.is-app-online {
+      background: rgba(56, 189, 248, 0.16);
+      border: 0.5px solid rgba(56, 189, 248, 0.40);
+      color: #7dd3fc;
+    }
+    html[data-theme="light"] .wa-status-tag.is-studying {
+      background: rgba(52, 199, 89, 0.15);
+      border-color: rgba(36, 138, 61, 0.32);
+      color: #1b7a36;
+    }
+    html[data-theme="light"] .wa-status-tag.is-app-online {
+      background: rgba(2, 132, 199, 0.12);
+      border-color: rgba(2, 132, 199, 0.30);
+      color: #0369a1;
+    }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]) .wa-status-tag.is-studying {
+        background: rgba(52, 199, 89, 0.15);
+        border-color: rgba(36, 138, 61, 0.32);
+        color: #1b7a36;
+      }
+      html:not([data-theme="dark"]) .wa-status-tag.is-app-online {
+        background: rgba(2, 132, 199, 0.12);
+        border-color: rgba(2, 132, 199, 0.30);
+        color: #0369a1;
+      }
+    }
+    .dm-peer-dot.is-app-online {
+      background: #38bdf8 !important;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.65) !important;
+    }
+    .dm-peer-status.is-app-online {
+      color: #38bdf8 !important;
+    }
+    html[data-theme="light"] .dm-peer-dot.is-app-online {
+      background: #0284c7 !important;
+      border-color: #ffffff !important;
+    }
+    html[data-theme="light"] .dm-peer-status.is-app-online {
+      color: #0284c7 !important;
+    }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]) .dm-peer-dot.is-app-online {
+        background: #0284c7 !important;
+        border-color: #ffffff !important;
+      }
+      html:not([data-theme="dark"]) .dm-peer-status.is-app-online {
+        color: #0284c7 !important;
+      }
+    }
     html[data-theme="light"] .dm-ttl-pill { background: rgba(0, 168, 132, 0.10) !important; border-color: rgba(0, 168, 132, 0.28) !important; color: #007a60 !important; }
     html[data-theme="light"] .dm-messages { background-color: #f2f4f7 !important; background-image: linear-gradient(rgba(242, 244, 247, 0.72), rgba(242, 244, 247, 0.72)), var(--dm-bg-light) !important; background-size: cover !important; background-position: center center !important; background-repeat: no-repeat !important; }
     html[data-theme="light"] .dm-wa-notice { color: #78560a !important; background: rgba(255, 249, 219, 0.96) !important; border: 0.5px solid rgba(180, 130, 10, 0.24) !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important; }
@@ -9130,6 +9263,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           <div class="peoples-summary-bar" id="peoplesSummaryBar">
             <span class="peoples-stat-chip is-online-chip" id="peoplesOnlineChip">0 Studying</span>
+            <span class="peoples-stat-chip is-app-online-chip" id="peoplesAppOnlineChip">0 Online</span>
             <span class="peoples-stat-chip" id="peoplesTotalChip">0 Registered</span>
             <span class="peoples-stat-chip is-owl-chip" id="peoplesOwlChip" style="display:none;">&#129417; Night Owl Hours (12 AM &ndash; 6 AM IST)</span>
           </div>
@@ -9176,6 +9310,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             <div class="wa-filter-row" id="waFilterRow">
               <button class="wa-filter-chip active" data-wa-filter="all" type="button">All</button>
               <button class="wa-filter-chip" data-wa-filter="unread" type="button">Unread</button>
+              <button class="wa-filter-chip" data-wa-filter="online" type="button">Online</button>
               <button class="wa-filter-chip" data-wa-filter="studying" type="button">Studying</button>
             </div>
           </div>
@@ -11202,9 +11337,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         persistTimer();
         releaseWakeLock();
         renderTimerUI();
-        syncMyPresence(false, true, false, { isExplicitStopOrPause: true });
+        syncMyPresence(false, true, false, { isExplicitStopOrPause: true, isOnline: false });
         if (fromUnload) {
-          sendPresenceKeepaliveOffline(getPresenceNowMs());
+          sendPresenceKeepaliveOffline(getPresenceNowMs(), false);
         }
         return true;
       }
@@ -11333,9 +11468,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           requestWakeLock(true);
           syncServerClockOffset(false);
           refreshCachedPresenceToken(false);
-          syncMyPresence(true, true, false);
+          syncMyPresence(true, true, false, { isOnline: true });
         } else {
           renderWakeLockBadge();
+          if (state.cloud.uid && navigator.onLine) {
+            syncServerClockOffset(false);
+            refreshCachedPresenceToken(false);
+            syncMyPresence(false, true, true, { skipIfStudyingElsewhere: true, isOnline: true });
+          }
         }
         renderTimerUI();
         renderDashboardStats();
@@ -11353,6 +11493,17 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             autoPauseOnBackground();
           } else if (state.timer.status !== 'idle') {
             persistTimer();
+            if (state.cloud.uid && navigator.onLine) {
+              if (state.timer.status === 'running') {
+                sendPresenceKeepaliveOffline(getPresenceNowMs(), true);
+              } else {
+                syncMyPresence(false, true, true, { skipIfStudyingElsewhere: true, isOnline: false });
+                sendPresenceKeepaliveOffline(getMyLastStudiedAtMs(), false);
+              }
+            }
+          } else if (state.cloud.uid && navigator.onLine) {
+            syncMyPresence(false, true, true, { skipIfStudyingElsewhere: true, isOnline: false });
+            sendPresenceKeepaliveOffline(getMyLastStudiedAtMs(), false);
           }
         }
       }
@@ -12815,15 +12966,25 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 updateRunningTickUI(now);
                 if (state.cloud.uid && navigator.onLine && (now - (state.presence.lastBeatSentAt || 0)) >= 40000) {
                   refreshCachedPresenceToken(false);
-                  syncMyPresence(true, false, false);
+                  syncMyPresence(true, false, false, { isOnline: document.visibilityState === 'visible' });
                 }
               }
             }
           } else if (state.timer.status === 'paused') {
             renderSmartSessionTelemetry(now);
           }
-          if (state.activeView === 'peoples' && (now - (state.presence.lastUiRefreshAt || 0)) >= 15000) {
-            renderPeoplesUI();
+          if (state.timer.status !== 'running' && state.cloud.uid && navigator.onLine && document.visibilityState === 'visible' && (now - (state.presence.lastBeatSentAt || 0)) >= 40000) {
+            refreshCachedPresenceToken(false);
+            syncMyPresence(false, false, true, { skipIfStudyingElsewhere: true, isOnline: true });
+          }
+          if ((now - (state.presence.lastUiRefreshAt || 0)) >= 15000) {
+            if (state.activeView === 'peoples') {
+              renderPeoplesUI();
+            } else if (state.activeView === 'dm') {
+              state.presence.lastUiRefreshAt = now;
+              if (typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
+              if (state.dm && state.dm.activePeerUid) refreshDmHeaderStatus();
+            }
           }
         }, 1000);
       }
@@ -13823,7 +13984,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const runningHere = state.timer.status === 'running';
           await syncMyPresence(false, true, !runningHere, {
             isExplicitStopOrPause: runningHere,
-            skipIfStudyingElsewhere: !runningHere
+            skipIfStudyingElsewhere: !runningHere,
+            isOnline: false
           });
           if (getPendingQueueCount() > 0 && navigator.onLine) {
             await flushCloudQueue(true);
@@ -14545,6 +14707,22 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
          ===================================================================== */
       const PRESENCE_STALE_MS = 120000; // 2 min freshness window (heartbeat every 40s)
 
+      function getPresenceStatus(p, nowMs, isMe) {
+        const now = typeof nowMs === 'number' ? nowMs : getPresenceNowMs();
+        const remoteStudying = Boolean(p && p.isStudying === true && (now - (Number(p.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
+        const lastSeenRef = p ? (Number(p.lastSeenAt) || Number(p.lastBeatAt) || 0) : 0;
+        const remoteAppOnline = Boolean(p && p.isOnline === true && (now - lastSeenRef) < PRESENCE_STALE_MS);
+        if (isMe) {
+          const studying = state.timer.status === 'running' || (!state.presence.pendingOfflineSync && remoteStudying);
+          const appOnline = !studying && ((typeof document === 'undefined' || document.visibilityState === 'visible') || remoteAppOnline);
+          return { isStudying: studying, isAppOnline: appOnline };
+        }
+        return {
+          isStudying: remoteStudying,
+          isAppOnline: !remoteStudying && remoteAppOnline
+        };
+      }
+
       function isISTNightOwlWindow(nowMs) {
         const now = typeof nowMs === 'number' ? nowMs : Date.now();
         const shifted = new Date(now + IST_OFFSET_MS);
@@ -14609,7 +14787,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
       }
 
-      function sendPresenceKeepaliveOffline(lastBeatMs) {
+      function sendPresenceKeepaliveOffline(lastBeatMs, keepStudying) {
         try {
           const cfg = getFirebaseConfig();
           const token = state.presence.cachedIdToken;
@@ -14619,9 +14797,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           state.presence.lastKeepaliveAt = nowLocal;
 
           const safeName = (getCurrentLeaderboardName() || 'Scholar').slice(0, 80);
+          const nowPresence = Math.max(0, Math.round(getPresenceNowMs()));
           const beatVal = (lastBeatMs !== undefined && lastBeatMs !== null && Number.isFinite(Number(lastBeatMs)))
             ? Math.max(0, Math.round(Number(lastBeatMs)))
-            : Math.max(0, Math.round(getPresenceNowMs()));
+            : nowPresence;
+          const studyingFlag = Boolean(keepStudying);
+          const startedVal = studyingFlag
+            ? Math.max(0, Math.round((state.timer.originalStartMs || nowLocal) + (Number(state.presence.serverClockOffsetMs) || 0)))
+            : 0;
           const url = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(cfg.projectId) +
             '/databases/(default)/documents/presence/' + encodeURIComponent(state.cloud.uid);
 
@@ -14636,9 +14819,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               fields: {
                 uid: { stringValue: String(state.cloud.uid) },
                 name: { stringValue: safeName },
-                isStudying: { booleanValue: false },
-                startedAt: { integerValue: '0' },
-                lastBeatAt: { integerValue: String(beatVal) }
+                isStudying: { booleanValue: studyingFlag },
+                isOnline: { booleanValue: false },
+                startedAt: { integerValue: String(startedVal) },
+                lastBeatAt: { integerValue: String(beatVal) },
+                lastSeenAt: { integerValue: String(nowPresence) }
               }
             })
           }).catch(function () {});
@@ -14715,6 +14900,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         const myName = (getCurrentLeaderboardName() || 'Scholar').slice(0, 80);
         const mySeq = ++state.presence.writeSeq;
+        const isOnlineVal = typeof opts.isOnline === 'boolean'
+          ? opts.isOnline
+          : (typeof document === 'undefined' || document.visibilityState === 'visible');
+        const nowSeenMs = Math.max(0, Math.round(nowMs));
 
         // Offline handling: record explicit state locally and flush once reconnected
         if (!fbDb || !navigator.onLine) {
@@ -14726,8 +14915,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               uid: state.cloud.uid,
               name: myName,
               isStudying: true,
+              isOnline: isOnlineVal,
               startedAt: Math.round((state.timer.originalStartMs || nowLocal) + (Number(state.presence.serverClockOffsetMs) || 0)),
-              lastBeatAt: Math.max(0, Math.round(nowMs))
+              lastBeatAt: nowSeenMs,
+              lastSeenAt: nowSeenMs
             };
           } else if (opts.isExplicitStopOrPause || force) {
             if (!preserveLastBeat) {
@@ -14741,8 +14932,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 uid: state.cloud.uid,
                 name: myName,
                 isStudying: false,
+                isOnline: isOnlineVal,
                 startedAt: 0,
-                lastBeatAt: Math.max(0, Math.round(offlineBeat))
+                lastBeatAt: Math.max(0, Math.round(offlineBeat)),
+                lastSeenAt: nowSeenMs
               };
             }
           }
@@ -14752,7 +14945,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         state.presence.lastBeatSentAt = nowLocal;
         try {
-          let lastBeatAtVal = Math.max(0, Math.round(nowMs));
+          let lastBeatAtVal = nowSeenMs;
           if (!isStudying && preserveLastBeat) {
             let existing = state.presence.byUid[state.cloud.uid];
             if (!existing && (!state.presence.subscribed || opts.skipIfStudyingElsewhere)) {
@@ -14775,13 +14968,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               existing && existing.isStudying === true && (nowMs - (Number(existing.lastBeatAt) || 0)) < PRESENCE_STALE_MS
             );
             if (opts.skipIfStudyingElsewhere && existingIsFreshStudying) {
-              if (existing.name === myName) return true;
+              if (existing.name === myName && existing.isOnline === isOnlineVal && (nowMs - (Number(existing.lastSeenAt) || 0)) < 25000) return true;
               const nameOnlyPayload = {
                 uid: state.cloud.uid,
                 name: myName,
                 isStudying: true,
+                isOnline: isOnlineVal,
                 startedAt: Math.max(0, Math.round(Number(existing.startedAt) || nowMs)),
-                lastBeatAt: Math.max(0, Math.round(Number(existing.lastBeatAt) || nowMs))
+                lastBeatAt: Math.max(0, Math.round(Number(existing.lastBeatAt) || nowMs)),
+                lastSeenAt: nowSeenMs
               };
               state.presence.byUid[state.cloud.uid] = Object.assign({}, nameOnlyPayload, { id: state.cloud.uid });
               if (state.activeView === 'peoples') renderPeoplesUI(); if (state.activeView === 'dm' && typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
@@ -14792,7 +14987,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             const myLatestEnd = getMyLastStudiedAtMs();
             const prevBeat = (existing && Number.isFinite(Number(existing.lastBeatAt))) ? Math.max(0, Math.round(Number(existing.lastBeatAt))) : 0;
             lastBeatAtVal = state.cloud.sessionsHydrated ? myLatestEnd : (myLatestEnd > 0 ? Math.max(myLatestEnd, prevBeat) : prevBeat);
-            if (!state.presence.pendingOfflineSync && existing && existing.isStudying === false && existing.name === myName && Number(existing.lastBeatAt) === lastBeatAtVal) {
+            if (!state.presence.pendingOfflineSync && existing && existing.isStudying === false && existing.isOnline === isOnlineVal && existing.name === myName && Number(existing.lastBeatAt) === lastBeatAtVal && (nowMs - (Number(existing.lastSeenAt) || 0)) < 25000) {
               return true;
             }
           } else {
@@ -14803,8 +14998,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             uid: state.cloud.uid,
             name: myName,
             isStudying: Boolean(isStudying),
+            isOnline: isOnlineVal,
             startedAt: isStudying ? Math.max(0, Math.round((state.timer.originalStartMs || nowLocal) + (Number(state.presence.serverClockOffsetMs) || 0))) : 0,
-            lastBeatAt: Math.max(0, Math.round(lastBeatAtVal))
+            lastBeatAt: Math.max(0, Math.round(lastBeatAtVal)),
+            lastSeenAt: nowSeenMs
           };
           if (opts.isExplicitStopOrPause || isStudying) {
             state.presence.pendingOfflineSync = true;
@@ -14867,6 +15064,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const listEl = document.getElementById('peoplesListContainer');
         const subEl = document.getElementById('peoplesSubText');
         const onlineChip = document.getElementById('peoplesOnlineChip');
+        const appOnlineChip = document.getElementById('peoplesAppOnlineChip');
         const totalChip = document.getElementById('peoplesTotalChip');
         const owlChip = document.getElementById('peoplesOwlChip');
         if (!listEl) return;
@@ -14919,16 +15117,17 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const people = Object.keys(byUid).map(function (uid) {
           const p = presMap[uid];
           const isMe = Boolean(state.cloud.uid && uid === state.cloud.uid);
-          const remoteIsOnline = Boolean(p && p.isStudying === true && (now - (Number(p.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
-          const isOnline = isMe
-            ? (state.timer.status === 'running' || (!state.presence.pendingOfflineSync && remoteIsOnline))
-            : remoteIsOnline;
-          const isNightOwl = isOnline && nightOwlNow;
+          const st = getPresenceStatus(p, now, isMe);
+          const isStudying = st.isStudying;
+          const isAppOnline = st.isAppOnline;
+          const isNightOwl = isStudying && nightOwlNow;
           return {
             uid: uid,
             name: byUid[uid].name,
             isMe: isMe,
-            isOnline: isOnline,
+            isOnline: isStudying,
+            isStudying: isStudying,
+            isAppOnline: isAppOnline,
             isNightOwl: isNightOwl,
             streakDays: isMe
               ? Math.max(0, Math.round(Number(state.cloud.currentStreakDays) || 0))
@@ -14940,7 +15139,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           };
         });
 
-        // Studying users first, Offline below — randomized order on every open/refresh (no A-Z)
+        // Studying users first, Online users second, Offline below — randomized order within each group
         if (!state.presence.shuffleOrder) state.presence.shuffleOrder = Object.create(null);
         people.forEach(function (u) {
           if (typeof state.presence.shuffleOrder[u.uid] !== 'number') {
@@ -14951,17 +15150,27 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const aUnread = (state.dm && state.dm.unreadByPeer && state.dm.unreadByPeer[a.uid]) ? state.dm.unreadByPeer[a.uid] : 0;
           const bUnread = (state.dm && state.dm.unreadByPeer && state.dm.unreadByPeer[b.uid]) ? state.dm.unreadByPeer[b.uid] : 0;
           if ((aUnread > 0) !== (bUnread > 0)) return aUnread > 0 ? -1 : 1;
-          if (a.isOnline !== b.isOnline) return a.isOnline ? -1 : 1;
+          const aRank = a.isStudying ? 2 : (a.isAppOnline ? 1 : 0);
+          const bRank = b.isStudying ? 2 : (b.isAppOnline ? 1 : 0);
+          if (aRank !== bRank) return bRank - aRank;
           return state.presence.shuffleOrder[a.uid] - state.presence.shuffleOrder[b.uid];
         });
 
-        const onlineCount = people.filter(function (u) { return u.isOnline; }).length;
-        if (onlineChip) onlineChip.textContent = onlineCount + ' Studying';
+        const studyingCount = people.filter(function (u) { return u.isStudying; }).length;
+        const appOnlineCount = people.filter(function (u) { return u.isAppOnline; }).length;
+        if (onlineChip) onlineChip.textContent = studyingCount + ' Studying';
+        if (appOnlineChip) appOnlineChip.textContent = appOnlineCount + ' Online';
         if (totalChip) totalChip.textContent = people.length + ' Registered';
         if (subEl) {
-          subEl.textContent = onlineCount > 0
-            ? (onlineCount + (onlineCount === 1 ? ' person studying right now' : ' people studying right now') + ' • Live')
-            : 'All registered Firebase users • Live';
+          if (studyingCount > 0 && appOnlineCount > 0) {
+            subEl.textContent = studyingCount + ' studying • ' + appOnlineCount + ' online • Live';
+          } else if (studyingCount > 0) {
+            subEl.textContent = studyingCount + (studyingCount === 1 ? ' person studying right now' : ' people studying right now') + ' • Live';
+          } else if (appOnlineCount > 0) {
+            subEl.textContent = appOnlineCount + (appOnlineCount === 1 ? ' person online right now' : ' people online right now') + ' • Live';
+          } else {
+            subEl.textContent = 'All registered Firebase users • Live';
+          }
         }
 
         if (people.length === 0) {
@@ -14972,18 +15181,22 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         listEl.innerHTML = people.map(function (u, idx) {
           const initial = escapeHtml((u.name || 'S').charAt(0).toUpperCase());
           const youTag = u.isMe ? '<span class="lb-you-tag">You</span>' : '';
-          const lastStudied = !u.isOnline ? formatLastStudiedTime(u.lastStudiedAt, now) : null;
-          const statusLabel = u.isOnline
+          const lastStudied = (!u.isStudying && !u.isAppOnline) ? formatLastStudiedTime(u.lastStudiedAt, now) : null;
+          const statusLabel = u.isStudying
             ? 'Studying now'
-            : (lastStudied && lastStudied.text
-              ? '<span class="people-last-time" title="' + escapeHtml(lastStudied.title) + '">' + escapeHtml(lastStudied.text) + '</span>'
-              : '');
+            : (u.isAppOnline
+              ? 'Online'
+              : (lastStudied && lastStudied.text
+                ? '<span class="people-last-time" title="' + escapeHtml(lastStudied.title) + '">' + escapeHtml(lastStudied.text) + '</span>'
+                : ''));
           const owlBadge = u.isNightOwl
             ? '<span class="night-owl-badge" title="Studying between 12:00 AM and 6:00 AM IST">&#129417; Night Owl</span>'
             : '';
-          const presPill = u.isOnline
+          const presPill = u.isStudying
             ? '<span class="presence-pill is-online">Studying</span>'
-            : '<span class="presence-pill is-offline">Offline</span>';
+            : (u.isAppOnline
+              ? '<span class="presence-pill is-app-online">Online</span>'
+              : '<span class="presence-pill is-offline">Offline</span>');
           const animCls = idx < 12 ? ' anim-in' : '';
           const animStyle = idx < 12 ? ' style="animation-delay:' + (idx * 28) + 'ms"' : '';
           const uPhoto = getPhotoForUid(u.uid, u.isMe);
@@ -14998,7 +15211,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 (dmUnread > 0 ? '<span class="people-dm-unread-dot">' + (dmUnread > 9 ? '9+' : dmUnread) + '</span>' : '') +
               '</button>'
             : '';
-          return '<div class="people-row' + (u.isOnline ? ' is-online' : '') + (u.isMe ? ' is-me' : '') + animCls + '" data-open-pfp="' + escapeHtml(u.uid) + '" data-pfp-name="' + escapeHtml(u.name) + '" data-pfp-me="' + (u.isMe ? '1' : '0') + '"' + animStyle + '>' +
+          const rowStateCls = u.isStudying ? ' is-online' : (u.isAppOnline ? ' is-app-online' : '');
+          return '<div class="people-row' + rowStateCls + (u.isMe ? ' is-me' : '') + animCls + '" data-open-pfp="' + escapeHtml(u.uid) + '" data-pfp-name="' + escapeHtml(u.name) + '" data-pfp-me="' + (u.isMe ? '1' : '0') + '"' + animStyle + '>' +
             '<div class="people-left">' +
               '<div class="people-avatar' + (uPhoto ? ' has-photo' : '') + '" data-avatar-only="1">' + uAvatarInner + '<span class="people-status-dot" aria-hidden="true"></span></div>' +
               '<div class="people-meta">' +
@@ -15790,11 +16004,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             autoPauseOnBackground(true);
           } else if (state.timer.status !== 'idle') {
             persistTimer();
-            if (state.presence.pendingOfflineSync) {
-              sendPresenceKeepaliveOffline(getMyLastStudiedAtMs());
-            }
-          } else if (state.presence.pendingOfflineSync) {
-            sendPresenceKeepaliveOffline(getMyLastStudiedAtMs());
+            sendPresenceKeepaliveOffline(
+              state.timer.status === 'running' ? getPresenceNowMs() : getMyLastStudiedAtMs(),
+              state.timer.status === 'running'
+            );
+          } else if (state.cloud.uid) {
+            sendPresenceKeepaliveOffline(getMyLastStudiedAtMs(), false);
           }
         });
         window.addEventListener('beforeunload', function () {
@@ -15803,13 +16018,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             autoPauseOnBackground(true);
           } else if (state.timer.status !== 'idle') {
             persistTimer();
-            if (state.presence.pendingOfflineSync) {
-              sendPresenceKeepaliveOffline(getMyLastStudiedAtMs());
-            } else if (state.timer.status !== 'running') {
-              syncMyPresence(false, true, true, { skipIfStudyingElsewhere: true });
-            }
-          } else if (state.presence.pendingOfflineSync) {
-            sendPresenceKeepaliveOffline(getMyLastStudiedAtMs());
+            sendPresenceKeepaliveOffline(
+              state.timer.status === 'running' ? getPresenceNowMs() : getMyLastStudiedAtMs(),
+              state.timer.status === 'running'
+            );
+          } else if (state.cloud.uid) {
+            sendPresenceKeepaliveOffline(getMyLastStudiedAtMs(), false);
           }
         });
       }
@@ -17839,12 +18053,18 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const statusEl = document.getElementById('dmPeerStatus');
         const p = state.presence && state.presence.byUid ? state.presence.byUid[peerUid] : null;
         const now = getPresenceNowMs();
-        const isOnline = Boolean(p && p.isStudying === true && (now - (Number(p.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
-        if (dotEl) dotEl.classList.toggle('is-online', isOnline);
+        const st = getPresenceStatus(p, now, false);
+        if (dotEl) {
+          dotEl.classList.toggle('is-online', st.isStudying);
+          dotEl.classList.toggle('is-app-online', st.isAppOnline);
+        }
         if (statusEl) {
-          statusEl.classList.toggle('is-online', isOnline);
-          if (isOnline) {
+          statusEl.classList.toggle('is-online', st.isStudying);
+          statusEl.classList.toggle('is-app-online', st.isAppOnline);
+          if (st.isStudying) {
             statusEl.textContent = 'Studying now';
+          } else if (st.isAppOnline) {
+            statusEl.textContent = 'Online';
           } else {
             const last = formatLastStudiedTime(p ? (Number(p.lastBeatAt) || 0) : 0, now);
             statusEl.textContent = (last && last.text) ? last.text : 'Offline';
@@ -18030,7 +18250,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         let rows = Object.keys(byUid).map(function (uid) {
           const p = presMap[uid];
-          const isOnline = Boolean(p && p.isStudying === true && (now - (Number(p.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
+          const st = getPresenceStatus(p, now, false);
           const t = threadsMap[uid] || null;
           const lastAt = (t && Number(t.lastAt)) ? Number(t.lastAt) : 0;
           const validMsg = Boolean(t && t.lastMessage && lastAt >= cutoffMs);
@@ -18040,7 +18260,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return {
             uid: uid,
             name: byUid[uid].name,
-            isOnline: isOnline,
+            isOnline: st.isStudying,
+            isStudying: st.isStudying,
+            isAppOnline: st.isAppOnline,
             lastAt: validMsg ? lastAt : 0,
             lastMessage: validMsg ? t.lastMessage : '',
             sentByMe: sentByMe,
@@ -18062,19 +18284,25 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
         if (waChatFilter === 'unread') {
           rows = rows.filter(function (r) { return r.unread > 0; });
+        } else if (waChatFilter === 'online') {
+          rows = rows.filter(function (r) { return r.isAppOnline || r.isStudying; });
         } else if (waChatFilter === 'studying') {
-          rows = rows.filter(function (r) { return r.isOnline; });
+          rows = rows.filter(function (r) { return r.isStudying; });
         }
 
         rows.sort(function (a, b) {
           if (a.lastAt !== b.lastAt) return b.lastAt - a.lastAt;
-          if (a.isOnline !== b.isOnline) return a.isOnline ? -1 : 1;
+          const aRank = a.isStudying ? 2 : (a.isAppOnline ? 1 : 0);
+          const bRank = b.isStudying ? 2 : (b.isAppOnline ? 1 : 0);
+          if (aRank !== bRank) return bRank - aRank;
           return a.name.localeCompare(b.name);
         });
 
         if (!rows.length) {
           if (waChatFilter === 'unread') {
             listEl.innerHTML = '<div class="wa-empty-state">No unread messages.</div>';
+          } else if (waChatFilter === 'online') {
+            listEl.innerHTML = '<div class="wa-empty-state">No chatted friends are online right now.</div>';
           } else if (waChatFilter === 'studying') {
             listEl.innerHTML = '<div class="wa-empty-state">No chatted friends are studying right now.</div>';
           } else if (q) {
@@ -18090,16 +18318,22 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const avatarInner = photo
             ? '<img src="' + escapeHtml(photo) + '" alt="" loading="lazy">'
             : escapeHtml((r.name || 'F').charAt(0).toUpperCase());
-          const timeText = r.lastAt ? formatWaRowTime(r.lastAt) : (r.isOnline ? 'Studying' : '');
+          const timeText = r.lastAt ? formatWaRowTime(r.lastAt) : (r.isStudying ? 'Studying' : (r.isAppOnline ? 'Online' : ''));
           const previewTick = r.sentByMe ? getDoubleTickSvg(r.isReadByPeer) : '';
           const previewText = r.lastMessage
             ? escapeHtml(r.lastMessage)
-            : (r.isOnline ? 'Studying now • Tap to message' : 'Tap to start a DM');
+            : (r.isStudying ? 'Studying now • Tap to message' : (r.isAppOnline ? 'Online • Tap to message' : 'Tap to start a DM'));
+          const ringHtml = r.isStudying
+            ? '<span class="wa-online-ring" aria-hidden="true"></span>'
+            : (r.isAppOnline ? '<span class="wa-online-ring is-app-online" aria-hidden="true"></span>' : '');
+          const statusTagHtml = r.isStudying
+            ? '<span class="wa-status-tag is-studying">Studying</span>'
+            : (r.isAppOnline ? '<span class="wa-status-tag is-app-online">Online</span>' : '');
           return '<div class="wa-chat-row" style="animation-delay:' + Math.min(waIdx, 12) * 32 + 'ms" data-wa-open-dm="' + escapeHtml(r.uid) + '" data-wa-name="' + escapeHtml(r.name) + '">' +
-            '<div class="wa-row-avatar">' + avatarInner + (r.isOnline ? '<span class="wa-online-ring" aria-hidden="true"></span>' : '') + '</div>' +
+            '<div class="wa-row-avatar">' + avatarInner + ringHtml + '</div>' +
             '<div class="wa-row-main">' +
               '<div class="wa-row-top">' +
-                '<div class="wa-row-name">' + escapeHtml(r.name) + '</div>' +
+                '<div class="wa-row-name-wrap"><div class="wa-row-name">' + escapeHtml(r.name) + '</div>' + statusTagHtml + '</div>' +
                 (timeText ? '<div class="wa-row-time' + (r.unread > 0 ? ' is-unread' : '') + '">' + escapeHtml(timeText) + '</div>' : '') +
               '</div>' +
               '<div class="wa-row-bottom">' +
