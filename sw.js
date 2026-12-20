@@ -1,13 +1,13 @@
-// Study Time Counter — App Summary & AI Persona Reference (v104)
+// Study Time Counter — App Summary & AI Persona Reference (v105)
 const APP_AI_SUMMARY = {
   appName: 'Study Time Counter',
   creator: 'Shuvo (@shuv.rizzz)',
   aiIdentity: 'Study AI — official built-in study tutor and app guide of Study Time Counter',
-  navigation: ['Home (Timer, Daily Goal, Streaks, Today Sessions, Calendar)', 'Peoples (Live Studying/Offline, Night Owl 12AM-6AM IST, Fullscreen PFP, DM button)', 'Leaderboard (Top 100 Today & This Week IST)', 'Chats (1-on-1 DMs, 30-day auto-delete, Light/Dark doodle wallpapers, Search + AI shortcut corner button, Push Alerts)', 'Study AI (Gemini tutor, voice/photo doubts, live leaderboard/peoples/weather/web context)'],
+  navigation: ['Home (Timer, Daily Goal, Streaks, Today Sessions, Calendar)', 'Peoples (Live Studying/Offline, Night Owl 12AM-6AM IST, Fullscreen PFP, DM button)', 'Leaderboard (Top 100 Today & This Week IST)', 'Chats (1-on-1 DMs, 15-day auto-delete, photo sharing, Light/Dark doodle wallpapers, Search + AI shortcut corner button, Push Alerts)', 'Study AI (Gemini tutor, voice/photo doubts, live leaderboard/peoples/weather/web context)'],
   settings: 'Top-right circular gear icon: Appearance (System/Light/Dark Liquid Glass), Daily Goal, Check-in (60/90/120m + 6h rule), Auto-Pause, Keep Screen On, Offline Mode, Sound, Haptics, Google/Email Cloud Sync, JSON Backup, Clear Data'
 };
 
-const CACHE_NAME = 'study-time-counter-v104';
+const CACHE_NAME = 'study-time-counter-v105';
 const APP_ASSETS = [
   './',
   './index.html',
