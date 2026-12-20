@@ -5786,6 +5786,40 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       gap: 10px;
       flex-shrink: 0;
     }
+    .chat-quota-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+    .chat-quota-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text-secondary);
+      background: rgba(var(--w), 0.07);
+      border: 0.5px solid rgba(var(--w), 0.16);
+      box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: color .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .chat-quota-pill.is-low {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.1);
+    }
+    .chat-quota-pill.is-empty {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.4);
+      background: rgba(248, 113, 113, 0.12);
+    }
     .chat-title-wrap {
       display: flex;
       align-items: center;
@@ -6900,7 +6934,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 83</span>
+        <span class="app-version">Version 85</span>
       </footer>
       </section>
     </main>
@@ -13565,6 +13599,148 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         let pendingAttachment = null;
 
+        /* ---------- Per-User Daily Limits (150 Credits + 3 Photo Uploads / day IST) ---------- */
+        const DAILY_CREDIT_LIMIT = 150;
+        const DAILY_PHOTO_LIMIT = 3;
+        const LS_QUOTA_PREFIX = 'stc_ai_quota_v1_';
+        const creditsPill = document.getElementById('chatCreditsPill');
+        const photosPill = document.getElementById('chatPhotosPill');
+        let aiQuota = { dateKey: '', creditsUsed: 0, photosUsed: 0, uid: 'guest', loaded: false };
+
+        function getIstDateKey() {
+          try {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+              timeZone: 'Asia/Kolkata',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit'
+            }).formatToParts(new Date());
+            const map = {};
+            parts.forEach(function (p) { map[p.type] = p.value; });
+            return map.year + '-' + map.month + '-' + map.day;
+          } catch (e) {
+            return new Date().toISOString().slice(0, 10);
+          }
+        }
+
+        function getQuotaUid() {
+          try {
+            if (fbAuth && fbAuth.currentUser && fbAuth.currentUser.uid) return fbAuth.currentUser.uid;
+            if (state && state.cloud && state.cloud.uid) return state.cloud.uid;
+          } catch (e) {}
+          return 'guest';
+        }
+
+        function readLocalQuota(uid, today) {
+          try {
+            const raw = localStorage.getItem(LS_QUOTA_PREFIX + uid);
+            if (!raw) return { dateKey: today, creditsUsed: 0, photosUsed: 0 };
+            const obj = JSON.parse(raw);
+            if (!obj || obj.dateKey !== today) return { dateKey: today, creditsUsed: 0, photosUsed: 0 };
+            return {
+              dateKey: today,
+              creditsUsed: Math.max(0, Number(obj.creditsUsed) || 0),
+              photosUsed: Math.max(0, Number(obj.photosUsed) || 0)
+            };
+          } catch (e) {
+            return { dateKey: today, creditsUsed: 0, photosUsed: 0 };
+          }
+        }
+
+        function writeLocalQuota(uid, qObj) {
+          try {
+            localStorage.setItem(LS_QUOTA_PREFIX + uid, JSON.stringify({
+              dateKey: qObj.dateKey,
+              creditsUsed: qObj.creditsUsed,
+              photosUsed: qObj.photosUsed
+            }));
+          } catch (e) {}
+        }
+
+        function renderQuotaPills() {
+          const today = getIstDateKey();
+          if (aiQuota.dateKey !== today) {
+            aiQuota.dateKey = today;
+            aiQuota.creditsUsed = 0;
+            aiQuota.photosUsed = 0;
+          }
+          const creditsLeft = Math.max(0, DAILY_CREDIT_LIMIT - aiQuota.creditsUsed);
+          const photosLeft = Math.max(0, DAILY_PHOTO_LIMIT - aiQuota.photosUsed);
+          if (creditsPill) {
+            creditsPill.textContent = '\u26A1 ' + creditsLeft + '/' + DAILY_CREDIT_LIMIT;
+            creditsPill.classList.toggle('is-empty', creditsLeft <= 0);
+            creditsPill.classList.toggle('is-low', creditsLeft > 0 && creditsLeft <= 20);
+          }
+          if (photosPill) {
+            photosPill.textContent = '\uD83D\uDCF7 ' + photosLeft + '/' + DAILY_PHOTO_LIMIT;
+            photosPill.classList.toggle('is-empty', photosLeft <= 0);
+            photosPill.classList.toggle('is-low', photosLeft === 1);
+          }
+        }
+
+        async function syncUserQuota(forceRemote) {
+          const today = getIstDateKey();
+          const uid = getQuotaUid();
+          const localQ = readLocalQuota(uid, today);
+          if (aiQuota.uid !== uid || aiQuota.dateKey !== today) {
+            aiQuota = { dateKey: today, creditsUsed: localQ.creditsUsed, photosUsed: localQ.photosUsed, uid: uid, loaded: false };
+          } else {
+            aiQuota.creditsUsed = Math.max(aiQuota.creditsUsed, localQ.creditsUsed);
+            aiQuota.photosUsed = Math.max(aiQuota.photosUsed, localQ.photosUsed);
+          }
+          renderQuotaPills();
+
+          if (uid !== 'guest' && fbDb && navigator.onLine && (forceRemote || !aiQuota.loaded)) {
+            try {
+              const docRef = fbDb.collection('users').doc(uid).collection('aiUsage').doc('daily');
+              const snap = await docRef.get();
+              if (snap.exists) {
+                const d = snap.data() || {};
+                if (d.dateKey === today) {
+                  aiQuota.creditsUsed = Math.max(aiQuota.creditsUsed, Number(d.creditsUsed) || 0);
+                  aiQuota.photosUsed = Math.max(aiQuota.photosUsed, Number(d.photosUsed) || 0);
+                }
+              }
+              aiQuota.loaded = true;
+              writeLocalQuota(uid, aiQuota);
+              renderQuotaPills();
+            } catch (e) { /* keep local quota if offline */ }
+          }
+          return aiQuota;
+        }
+
+        async function consumeQuota(usedPhoto) {
+          const today = getIstDateKey();
+          const uid = getQuotaUid();
+          if (aiQuota.dateKey !== today || aiQuota.uid !== uid) {
+            await syncUserQuota(false);
+          }
+          aiQuota.creditsUsed = Math.min(DAILY_CREDIT_LIMIT, aiQuota.creditsUsed + 1);
+          if (usedPhoto) {
+            aiQuota.photosUsed = Math.min(DAILY_PHOTO_LIMIT, aiQuota.photosUsed + 1);
+          }
+          writeLocalQuota(uid, aiQuota);
+          renderQuotaPills();
+
+          if (uid !== 'guest' && fbDb && navigator.onLine) {
+            try {
+              await fbDb.collection('users').doc(uid).collection('aiUsage').doc('daily').set({
+                dateKey: today,
+                creditsUsed: aiQuota.creditsUsed,
+                photosUsed: aiQuota.photosUsed,
+                updatedAt: Date.now()
+              }, { merge: true });
+            } catch (e) {}
+          }
+        }
+
+        syncUserQuota(true);
+        try {
+          if (fbAuth && typeof fbAuth.onAuthStateChanged === 'function') {
+            fbAuth.onAuthStateChanged(function () { syncUserQuota(true); });
+          }
+        } catch (e) {}
+
         function buildUserContentParts(text, attachment) {
           const parts = [{ type: 'text', text: text }];
           if (attachment && attachment.kind === 'image' && attachment.base64) {
@@ -13744,6 +13920,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             showToast('Gemini proxy URL is not configured.', 'error');
             return;
           }
+          await syncUserQuota(false);
+          if (aiQuota.creditsUsed >= DAILY_CREDIT_LIMIT) {
+            showToast('Aaj ke 150 AI credits khatam ho gaye! Kal 12:00 AM IST par reset honge.', 'error');
+            return;
+          }
+          if (att && att.kind === 'image' && aiQuota.photosUsed >= DAILY_PHOTO_LIMIT) {
+            showToast('Aaj ke 3 photo uploads khatam ho gaye! Kal 12:00 AM IST par reset honge.', 'error');
+            clearPendingAttachment();
+            return;
+          }
 
           let displayQ = rawQ;
           if (!displayQ && att) {
@@ -13815,6 +14001,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               typingEl.innerHTML = '';
             }
             reply = reply || 'Sorry, I could not generate a response.';
+            consumeQuota(!!(att && att.kind === 'image'));
             // Keep follow-up history compact (don't keep huge raw file text in memory)
             if (att && att.kind === 'text') {
               history[history.length - 1] = { role: 'user', content: displayQ + ' [Attached file: ' + att.name + ']' };
@@ -13973,6 +14160,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         function openAttachSheet() {
           if (!attachBackdrop) return;
+          renderQuotaPills();
+          if (aiQuota.photosUsed >= DAILY_PHOTO_LIMIT) {
+            showToast('Aaj ke 3 photo uploads khatam ho gaye! Kal 12:00 AM IST par reset honge.', 'error');
+            return;
+          }
           attachBackdrop.classList.add('open');
           attachBackdrop.setAttribute('aria-hidden', 'false');
         }
