@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-time-counter-v88';
+const CACHE_NAME = 'study-time-counter-v89';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -28,6 +28,28 @@ self.addEventListener('activate', function (event) {
       );
     }).then(function () {
       return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  const data = (event.notification && event.notification.data) || {};
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+      for (let i = 0; i < clientList.length; i++) {
+        const client = clientList[i];
+        if ('focus' in client) {
+          client.focus();
+          if (data.uid) {
+            client.postMessage({ type: 'OPEN_DM', uid: data.uid, name: data.name || 'Friend' });
+          }
+          return;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow('./index.html');
+      }
     })
   );
 });

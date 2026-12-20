@@ -47,5 +47,34 @@ service cloud.firestore {
     match /pushTokens/{uid} {
       allow read, write, delete: if request.auth != null && request.auth.uid == uid;
     }
+    match /dmThreads/{threadId} {
+      allow get: if request.auth != null
+        && (resource == null || request.auth.uid in resource.data.participants);
+      allow list: if request.auth != null
+        && request.auth.uid in resource.data.participants;
+      allow create: if request.auth != null
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() == 2
+        && request.auth.uid in request.resource.data.participants;
+      allow update: if request.auth != null
+        && request.auth.uid in resource.data.participants
+        && request.resource.data.participants == resource.data.participants;
+      allow delete: if request.auth != null
+        && request.auth.uid in resource.data.participants;
+
+      match /messages/{msgId} {
+        allow read: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/dmThreads/$(threadId)).data.participants;
+        allow create: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/dmThreads/$(threadId)).data.participants
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.createdAt is number;
+        allow delete: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/dmThreads/$(threadId)).data.participants;
+      }
+    }
   }
 }

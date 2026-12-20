@@ -6239,6 +6239,466 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
     .chat-send-btn:active:not(:disabled) { transform: scale(0.9); }
     .chat-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* === 1-ON-1 FRIENDS DM & LIVE NOTIFICATIONS (v89) === */
+    .nav-btn[data-view="peoples"],
+    .bottom-nav-btn[data-view="peoples"] {
+      position: relative;
+    }
+    .nav-dm-badge {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff453a, #ff2d55);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 18px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(255, 45, 85, 0.45);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .nav-dm-badge.is-mobile {
+      top: 6px;
+      right: 12px;
+      min-width: 16px;
+      height: 16px;
+      line-height: 16px;
+      font-size: 9.5px;
+      padding: 0 4px;
+    }
+    .peoples-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dm-notif-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .dm-notif-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+    }
+    .dm-notif-btn.is-granted {
+      border-color: rgba(48, 209, 88, 0.35);
+      background: rgba(48, 209, 88, 0.14);
+      color: #30d158;
+    }
+    .people-row {
+      cursor: pointer;
+    }
+    .people-last-dm {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+    .people-last-dm.is-unread {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .people-dm-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .people-dm-btn:hover {
+      background: rgba(10, 132, 255, 0.22);
+      border-color: rgba(10, 132, 255, 0.45);
+      transform: scale(1.05);
+    }
+    .people-dm-btn.has-unread {
+      background: rgba(10, 132, 255, 0.24);
+      border-color: rgba(10, 132, 255, 0.55);
+      color: #64d2ff;
+    }
+    .people-dm-unread-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff453a, #ff2d55);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 17px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(255, 45, 85, 0.45);
+    }
+
+    /* Fullscreen / Modal Liquid Glass DM Overlay */
+    .dm-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .dm-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+    .dm-panel {
+      width: 100%;
+      max-width: 640px;
+      height: min(86vh, 760px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 26px;
+      background: rgba(18, 22, 32, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      transform: translateY(14px) scale(0.985);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dm-overlay.open .dm-panel {
+      transform: translateY(0) scale(1);
+    }
+    @media (max-width: 640px) {
+      .dm-overlay {
+        padding: 0;
+      }
+      .dm-panel {
+        max-width: 100%;
+        height: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+      }
+    }
+    .dm-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      padding-top: max(14px, env(safe-area-inset-top));
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      flex-shrink: 0;
+    }
+    .dm-back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .dm-back-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .dm-peer-avatar {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(10, 132, 255, 0.35), rgba(94, 92, 230, 0.35));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+    .dm-peer-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 999px;
+    }
+    .dm-peer-dot {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: #636366;
+      border: 2px solid #121620;
+    }
+    .dm-peer-dot.is-online {
+      background: #30d158;
+      box-shadow: 0 0 8px rgba(48, 209, 88, 0.65);
+    }
+    .dm-peer-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .dm-peer-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dm-peer-status {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+    .dm-peer-status.is-online {
+      color: #30d158;
+    }
+    .dm-ttl-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 4px 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dm-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overscroll-behavior: contain;
+    }
+    .dm-empty-hint {
+      margin: auto;
+      text-align: center;
+      max-width: 280px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .dm-date-sep {
+      align-self: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin: 8px 0 4px;
+    }
+    .dm-msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 80%;
+    }
+    .dm-msg-row.is-me {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+    .dm-msg-row.is-them {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+    .dm-bubble {
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.45;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .dm-msg-row.is-me .dm-bubble {
+      background: linear-gradient(135deg, rgba(10, 132, 255, 0.92), rgba(56, 116, 255, 0.88));
+      color: #fff;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 4px 14px rgba(10, 132, 255, 0.25);
+    }
+    .dm-msg-row.is-them .dm-bubble {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text-primary);
+      border-bottom-left-radius: 6px;
+    }
+    .dm-msg-time {
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      padding: 0 4px;
+      opacity: 0.78;
+    }
+    .dm-composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 10px 14px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.04);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      flex-shrink: 0;
+    }
+    .dm-input {
+      flex: 1;
+      min-height: 42px;
+      max-height: 112px;
+      resize: none;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+      padding: 10px 15px;
+      font-size: 14px;
+      font-family: inherit;
+      line-height: 1.4;
+      outline: none;
+    }
+    .dm-input:focus {
+      border-color: rgba(10, 132, 255, 0.6);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .dm-send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(10, 132, 255, 0.35);
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+    .dm-send-btn:active {
+      transform: scale(0.93);
+    }
+    .dm-send-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    /* Clickable Liquid Glass Incoming DM Banner */
+    .dm-toast-banner {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate(-50%, -120px);
+      z-index: 1450;
+      width: min(92vw, 390px);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 20px;
+      background: rgba(22, 28, 42, 0.88);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .dm-toast-banner.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .dm-toast-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .dm-toast-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .dm-toast-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .dm-toast-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .dm-toast-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64d2ff;
+    }
+    .dm-toast-msg {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
   </style>
 </head>
 <body>
@@ -6280,6 +6740,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <button class="nav-btn" data-view="peoples" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           Peoples
+          <span class="nav-dm-badge" id="sidebarDmBadge" style="display:none;"></span>
         </button>
         <button class="nav-btn" data-view="settings" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -6708,7 +7169,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               <h2 class="lb-title">Peoples</h2>
               <p class="lb-sub" id="peoplesSubText">Live study presence &bull; Firebase</p>
             </div>
-            <button class="btn btn-secondary btn-sm" id="btnRefreshPeoples" type="button">Refresh</button>
+            <div class="peoples-header-actions">
+              <button class="dm-notif-btn" id="btnDmNotifPerm" type="button" title="Enable DM Notifications">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span id="dmNotifBtnLabel">Alerts</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" id="btnRefreshPeoples" type="button">Refresh</button>
+            </div>
           </div>
 
           <div class="peoples-summary-bar" id="peoplesSummaryBar">
@@ -6957,7 +7424,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 88</span>
+        <span class="app-version">Version 89</span>
       </footer>
       </section>
     </main>
@@ -6983,6 +7450,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       <button class="bottom-nav-btn" data-view="peoples" type="button" aria-label="Peoples">
         <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM2 19.5C2 16.46 5.13 14 9 14s7 2.46 7 5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 19.5zm15.2-5.15c2.78.42 4.8 2.45 4.8 5.15a1.5 1.5 0 0 1-1.5 1.5h-2.9a3.1 3.1 0 0 0 .4-1.5c0-2.06-.82-3.88-2.18-5.15.45-.03.92-.05 1.38 0z"/></svg>
+        <span class="nav-dm-badge is-mobile" id="mobileDmBadge" style="display:none;"></span>
       </button>
 
       <button class="bottom-nav-btn" data-view="settings" type="button" aria-label="Settings">
@@ -7489,6 +7957,44 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
   </div>
 
   <!-- MODAL: ENLARGED PROFILE PHOTO (LIGHTBOX) -->
+  <!-- 1-ON-1 FRIENDS DM OVERLAY (30-DAY AUTO-DELETE) -->
+  <div class="dm-overlay" id="dmChatOverlay" role="dialog" aria-modal="true" aria-label="Direct Message">
+    <div class="dm-panel">
+      <div class="dm-header">
+        <button class="dm-back-btn" id="btnCloseDmOverlay" type="button" aria-label="Close chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="dm-peer-avatar" id="dmPeerAvatar">S<span class="dm-peer-dot" id="dmPeerDot"></span></div>
+        <div class="dm-peer-info">
+          <div class="dm-peer-name" id="dmPeerName">Friend</div>
+          <div class="dm-peer-status" id="dmPeerStatus">Offline</div>
+        </div>
+        <span class="dm-ttl-pill" title="Messages automatically delete after 30 days">30d auto-delete</span>
+      </div>
+      <div class="dm-messages" id="dmMessagesList">
+        <div class="dm-empty-hint">Say hi! Messages automatically delete after 30 days.</div>
+      </div>
+      <form class="dm-composer" id="dmComposerForm" autocomplete="off">
+        <textarea class="dm-input" id="dmMessageInput" rows="1" maxlength="1000" placeholder="Message..."></textarea>
+        <button class="dm-send-btn" id="dmSendBtn" type="submit" aria-label="Send message">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING INCOMING DM NOTIFICATION BANNER -->
+  <div class="dm-toast-banner" id="dmToastBanner" role="button" tabindex="0" aria-label="Open new message">
+    <div class="dm-toast-avatar" id="dmToastAvatar">F</div>
+    <div class="dm-toast-body">
+      <div class="dm-toast-title">
+        <span id="dmToastName">Friend</span>
+        <span class="dm-toast-tag">New DM</span>
+      </div>
+      <div class="dm-toast-msg" id="dmToastMsg"></div>
+    </div>
+  </div>
+
   <div class="pfp-lightbox" id="pfpLightbox" role="dialog" aria-modal="true" aria-label="Profile Photo">
     <div class="pfp-lightbox-card">
       <div class="pfp-lightbox-ring" id="pfpLightboxMedia"></div>
@@ -7800,7 +8306,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               ? [659.25, 523.25, 783.99]
               : type === 'idle'
                 ? [440, 349.23]
-                : [587.33];
+                : type === 'dm'
+                  ? [659.25, 880]
+                  : [587.33];
 
           notes.forEach(function (freq, idx) {
             const osc = audioCtx.createOscillator();
@@ -7872,6 +8380,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           loading: false,
           subscribed: false,
           error: null
+        },
+        dm: {
+          threadsByPeer: Object.create(null),
+          unreadByPeer: Object.create(null),
+          totalUnread: 0,
+          activePeerUid: null,
+          activePeerName: '',
+          activeMessagesUnsub: null,
+          initialized: false,
+          lastNotifiedAt: Object.create(null)
         },
         presence: {
           byUid: {},
@@ -9898,7 +10416,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         function isHorizontallyScrollable(el) {
           let cur = el;
           while (cur && cur !== document.body && cur !== document.documentElement) {
-            if (cur.matches && cur.matches('.chat-chips, pre, code, .katex-display, input, textarea, select, #mobileBottomNav')) {
+            if (cur.matches && cur.matches('.chat-chips, pre, code, .katex-display, input, textarea, select, #mobileBottomNav, .dm-overlay, .dm-toast-banner')) {
               return true;
             }
             if (cur.scrollWidth > cur.clientWidth + 6) {
@@ -10229,6 +10747,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       function detachFirestoreListeners() {
         fbUnsubs.forEach(function (u) { try { u(); } catch (e) {} });
         fbUnsubs = [];
+        if (typeof resetDmRealtimeState === 'function') resetDmRealtimeState();
       }
 
       const HELP_SEEN_PREFIX = 'sct_help_seen_v1_';
@@ -10625,6 +11144,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
 
         fbUnsubs.push(unsubSessions, unsubSettings, unsubLeaderboard, unsubPresence, unsubProfiles);
+        if (typeof startDmThreadsListener === 'function') {
+          const unsubDm = startDmThreadsListener(uid);
+          if (typeof unsubDm === 'function') fbUnsubs.push(unsubDm);
+        }
         refreshCachedPresenceToken(false);
         syncServerClockOffset(false);
         if (state.timer.status === 'running') {
@@ -12257,6 +12780,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           }
         });
         people.sort(function (a, b) {
+          const aUnread = (state.dm && state.dm.unreadByPeer && state.dm.unreadByPeer[a.uid]) ? state.dm.unreadByPeer[a.uid] : 0;
+          const bUnread = (state.dm && state.dm.unreadByPeer && state.dm.unreadByPeer[b.uid]) ? state.dm.unreadByPeer[b.uid] : 0;
+          if ((aUnread > 0) !== (bUnread > 0)) return aUnread > 0 ? -1 : 1;
           if (a.isOnline !== b.isOnline) return a.isOnline ? -1 : 1;
           return state.presence.shuffleOrder[a.uid] - state.presence.shuffleOrder[b.uid];
         });
@@ -12296,18 +12822,31 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const uAvatarInner = uPhoto
             ? '<img src="' + escapeHtml(uPhoto) + '" alt="' + initial + '" loading="lazy">'
             : initial;
+          const dmThread = (!u.isMe && state.dm && state.dm.threadsByPeer) ? state.dm.threadsByPeer[u.uid] : null;
+          const dmUnread = (!u.isMe && state.dm && state.dm.unreadByPeer && state.dm.unreadByPeer[u.uid]) ? state.dm.unreadByPeer[u.uid] : 0;
+          const dmValid = dmThread && dmThread.lastMessage && (Date.now() - (Number(dmThread.lastAt) || 0) < 30 * 86400000);
+          const dmPreviewHtml = dmValid
+            ? '<div class="people-last-dm' + (dmUnread > 0 ? ' is-unread' : '') + '">' + escapeHtml((dmThread.lastSenderUid === state.cloud.uid ? 'You: ' : '') + dmThread.lastMessage) + '</div>'
+            : '';
+          const dmBtnHtml = !u.isMe
+            ? '<button class="people-dm-btn' + (dmUnread > 0 ? ' has-unread' : '') + '" type="button" data-open-dm="' + escapeHtml(u.uid) + '" data-dm-name="' + escapeHtml(u.name) + '" aria-label="Message ' + escapeHtml(u.name) + '" title="Message ' + escapeHtml(u.name) + '">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+                (dmUnread > 0 ? '<span class="people-dm-unread-dot">' + (dmUnread > 9 ? '9+' : dmUnread) + '</span>' : '') +
+              '</button>'
+            : '';
           return '<div class="people-row' + (u.isOnline ? ' is-online' : '') + (u.isMe ? ' is-me' : '') + animCls + '" data-open-pfp="' + escapeHtml(u.uid) + '" data-pfp-name="' + escapeHtml(u.name) + '" data-pfp-me="' + (u.isMe ? '1' : '0') + '"' + animStyle + '>' +
             '<div class="people-left">' +
-              '<div class="people-avatar' + (uPhoto ? ' has-photo' : '') + '">' + uAvatarInner + '<span class="people-status-dot" aria-hidden="true"></span></div>' +
+              '<div class="people-avatar' + (uPhoto ? ' has-photo' : '') + '" data-avatar-only="1">' + uAvatarInner + '<span class="people-status-dot" aria-hidden="true"></span></div>' +
               '<div class="people-meta">' +
                 '<div class="people-name-row">' +
                   '<div class="people-name">' + escapeHtml(u.name) + youTag + '</div>' +
                   (u.streakDays > 0 ? '<span class="people-streak-badge" title="' + u.streakDays + (u.streakDays === 1 ? ' day' : ' days') + ' study streak">&#128293; ' + u.streakDays + '</span>' : '') +
                 '</div>' +
                 (statusLabel ? '<div class="people-sub">' + statusLabel + '</div>' : '') +
+                dmPreviewHtml +
               '</div>' +
             '</div>' +
-            '<div class="people-badges">' + owlBadge + presPill + '</div>' +
+            '<div class="people-badges">' + owlBadge + presPill + dmBtnHtml + '</div>' +
           '</div>';
         }).join('');
       }
@@ -12473,13 +13012,27 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const peoplesListEl = document.getElementById('peoplesListContainer');
         if (peoplesListEl) {
           peoplesListEl.addEventListener('click', function (e) {
+            const dmBtn = e.target.closest('[data-open-dm]');
+            if (dmBtn) {
+              e.stopPropagation();
+              if (typeof openDmChat === 'function') {
+                openDmChat(dmBtn.getAttribute('data-open-dm'), dmBtn.getAttribute('data-dm-name'));
+              }
+              return;
+            }
             const target = e.target.closest('[data-open-pfp]');
             if (!target) return;
+            const isMeRow = target.getAttribute('data-pfp-me') === '1';
+            const clickedAvatar = Boolean(e.target.closest('[data-avatar-only]'));
+            if (!isMeRow && !clickedAvatar && typeof openDmChat === 'function') {
+              openDmChat(target.getAttribute('data-open-pfp'), target.getAttribute('data-pfp-name'));
+              return;
+            }
             const avatarEl = target.querySelector('.people-avatar') || target;
             openPfpLightbox(
               target.getAttribute('data-open-pfp'),
               target.getAttribute('data-pfp-name'),
-              target.getAttribute('data-pfp-me') === '1',
+              isMeRow,
               avatarEl
             );
           });
@@ -14440,6 +14993,513 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (cameraInput) cameraInput.addEventListener('change', function () { handleSelectedFile(this.files && this.files[0]); });
         if (fileInput) fileInput.addEventListener('change', function () { handleSelectedFile(this.files && this.files[0]); });
       })();
+
+      /* =====================================================================
+         19. 1-ON-1 FRIENDS DM CHAT + LIVE NOTIFICATIONS + 30-DAY AUTO-DELETE
+         ===================================================================== */
+      const DM_TTL_DAYS = 30;
+      const DM_TTL_MS = DM_TTL_DAYS * 24 * 60 * 60 * 1000;
+      let dmToastTimer = null;
+      let dmToastPeer = null;
+
+      function getDmThreadId(uidA, uidB) {
+        return [String(uidA || '').trim(), String(uidB || '').trim()].sort().join('_');
+      }
+
+      function updateDmNavBadges() {
+        const count = (state.dm && state.dm.totalUnread) ? state.dm.totalUnread : 0;
+        const label = count > 99 ? '99+' : String(count);
+        const sideBadge = document.getElementById('sidebarDmBadge');
+        const mobBadge = document.getElementById('mobileDmBadge');
+        if (sideBadge) {
+          sideBadge.style.display = count > 0 ? 'inline-block' : 'none';
+          sideBadge.textContent = label;
+        }
+        if (mobBadge) {
+          mobBadge.style.display = count > 0 ? 'inline-block' : 'none';
+          mobBadge.textContent = label;
+        }
+      }
+
+      function updateDmNotifButtonUI() {
+        const btn = document.getElementById('btnDmNotifPerm');
+        const lbl = document.getElementById('dmNotifBtnLabel');
+        if (!btn || !lbl) return;
+        if (!('Notification' in window)) {
+          btn.style.display = 'none';
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          btn.classList.add('is-granted');
+          lbl.textContent = 'Alerts On';
+          btn.title = 'DM notifications are enabled';
+        } else if (Notification.permission === 'denied') {
+          btn.classList.remove('is-granted');
+          lbl.textContent = 'Blocked';
+          btn.title = 'Enable notifications in browser/site settings';
+        } else {
+          btn.classList.remove('is-granted');
+          lbl.textContent = 'Alerts';
+          btn.title = 'Enable DM notifications';
+        }
+      }
+
+      function requestDmNotificationPermission() {
+        if (!('Notification' in window)) {
+          showToast('Browser notifications are not supported on this device.', 'info');
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          showToast('DM notifications are already enabled!', 'success');
+          updateDmNotifButtonUI();
+          return;
+        }
+        if (Notification.permission === 'denied') {
+          showToast('Notifications blocked. Browser settings mein jakar allow karein.', 'error');
+          updateDmNotifButtonUI();
+          return;
+        }
+        Notification.requestPermission().then(function (perm) {
+          updateDmNotifButtonUI();
+          if (perm === 'granted') {
+            showToast('DM notifications enabled!', 'success');
+          } else {
+            showToast('Notification permission not granted.', 'info');
+          }
+        }).catch(function () {});
+      }
+
+      function showInAppDmBanner(peerUid, peerName, text) {
+        const banner = document.getElementById('dmToastBanner');
+        const avatarEl = document.getElementById('dmToastAvatar');
+        const nameEl = document.getElementById('dmToastName');
+        const msgEl = document.getElementById('dmToastMsg');
+        if (!banner || !nameEl || !msgEl) return;
+        dmToastPeer = { uid: peerUid, name: peerName };
+        nameEl.textContent = peerName || 'Friend';
+        msgEl.textContent = text || 'New message';
+        if (avatarEl) {
+          const photo = getPhotoForUid(peerUid, false);
+          avatarEl.innerHTML = photo
+            ? '<img src="' + escapeHtml(photo) + '" alt="">'
+            : escapeHtml((peerName || 'F').charAt(0).toUpperCase());
+        }
+        banner.classList.add('show');
+        if (dmToastTimer) clearTimeout(dmToastTimer);
+        dmToastTimer = setTimeout(function () {
+          banner.classList.remove('show');
+        }, 4500);
+      }
+
+      function fireBrowserDmNotification(peerUid, peerName, text) {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        const title = (peerName || 'Friend') + ' • Study DM';
+        const opts = {
+          body: String(text || 'New message').slice(0, 140),
+          icon: './icon-192.png',
+          badge: './icon-192.png',
+          tag: 'dm-' + peerUid,
+          renotify: true,
+          data: { uid: peerUid, name: peerName || 'Friend' }
+        };
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(function (reg) {
+            if (reg && typeof reg.showNotification === 'function') {
+              return reg.showNotification(title, opts);
+            }
+            new Notification(title, opts);
+          }).catch(function () {
+            try { new Notification(title, opts); } catch (e) {}
+          });
+        } else {
+          try {
+            const n = new Notification(title, opts);
+            n.onclick = function () {
+              window.focus();
+              openDmChat(peerUid, peerName);
+              n.close();
+            };
+          } catch (e) {}
+        }
+      }
+
+      function markDmThreadRead(threadId) {
+        if (!fbDb || !state.cloud.uid || !threadId) return;
+        const myUid = state.cloud.uid;
+        const updateObj = {};
+        updateObj['readAt.' + myUid] = Date.now();
+        fbDb.collection('dmThreads').doc(threadId).update(updateObj).catch(function () {});
+      }
+
+      function resetDmRealtimeState() {
+        if (state.dm && typeof state.dm.activeMessagesUnsub === 'function') {
+          try { state.dm.activeMessagesUnsub(); } catch (e) {}
+        }
+        state.dm.activeMessagesUnsub = null;
+        state.dm.activePeerUid = null;
+        state.dm.activePeerName = '';
+        state.dm.threadsByPeer = Object.create(null);
+        state.dm.unreadByPeer = Object.create(null);
+        state.dm.totalUnread = 0;
+        state.dm.initialized = false;
+        state.dm.lastNotifiedAt = Object.create(null);
+        updateDmNavBadges();
+        const overlay = document.getElementById('dmChatOverlay');
+        if (overlay) overlay.classList.remove('open');
+      }
+
+      function startDmThreadsListener(myUid) {
+        if (!fbDb || !myUid) return null;
+        state.dm.initialized = false;
+        return fbDb.collection('dmThreads')
+          .where('participants', 'array-contains', myUid)
+          .onSnapshot(function (snapshot) {
+            const nowMs = Date.now();
+            const cutoffMs = nowMs - DM_TTL_MS;
+            const threadsByPeer = Object.create(null);
+            const unreadByPeer = Object.create(null);
+            let totalUnread = 0;
+
+            snapshot.forEach(function (doc) {
+              const d = doc.data();
+              if (!d || !Array.isArray(d.participants)) return;
+              const peerUid = d.participants.find(function (p) { return p !== myUid; });
+              if (!peerUid) return;
+              const lastAt = Number(d.lastAt) || 0;
+              const isExpired = lastAt > 0 && lastAt < cutoffMs;
+              threadsByPeer[peerUid] = Object.assign({}, d, { id: doc.id });
+
+              const myReadAt = (d.readAt && Number(d.readAt[myUid])) ? Number(d.readAt[myUid]) : 0;
+              const isIncomingUnread = !isExpired && d.lastSenderUid && d.lastSenderUid !== myUid && lastAt > myReadAt;
+              if (isIncomingUnread) {
+                const isViewingNow = state.dm.activePeerUid === peerUid && document.visibilityState === 'visible';
+                if (isViewingNow) {
+                  markDmThreadRead(doc.id);
+                } else {
+                  unreadByPeer[peerUid] = 1;
+                  totalUnread += 1;
+                  if (state.dm.initialized && lastAt > (state.dm.lastNotifiedAt[peerUid] || 0)) {
+                    state.dm.lastNotifiedAt[peerUid] = lastAt;
+                    const senderName = d.lastSenderName || (d.participantNames && d.participantNames[peerUid]) || 'Friend';
+                    playChime('dm');
+                    showInAppDmBanner(peerUid, senderName, d.lastMessage || 'New message');
+                    fireBrowserDmNotification(peerUid, senderName, d.lastMessage || 'New message');
+                  }
+                }
+              }
+            });
+
+            state.dm.threadsByPeer = threadsByPeer;
+            state.dm.unreadByPeer = unreadByPeer;
+            state.dm.totalUnread = totalUnread;
+            state.dm.initialized = true;
+            updateDmNavBadges();
+            if (state.activeView === 'peoples') renderPeoplesUI();
+            if (state.dm.activePeerUid) refreshDmHeaderStatus();
+          }, function (err) {
+            // Firestore rules might not be published yet; fail silently
+          });
+      }
+
+      function refreshDmHeaderStatus() {
+        const peerUid = state.dm.activePeerUid;
+        if (!peerUid) return;
+        const dotEl = document.getElementById('dmPeerDot');
+        const statusEl = document.getElementById('dmPeerStatus');
+        const p = state.presence && state.presence.byUid ? state.presence.byUid[peerUid] : null;
+        const now = getPresenceNowMs();
+        const isOnline = Boolean(p && p.isStudying === true && (now - (Number(p.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
+        if (dotEl) dotEl.classList.toggle('is-online', isOnline);
+        if (statusEl) {
+          statusEl.classList.toggle('is-online', isOnline);
+          if (isOnline) {
+            statusEl.textContent = 'Studying now';
+          } else {
+            const last = formatLastStudiedTime(p ? (Number(p.lastBeatAt) || 0) : 0, now);
+            statusEl.textContent = (last && last.text) ? last.text : 'Offline';
+          }
+        }
+      }
+
+      function formatDmTimeIST(ms) {
+        try {
+          return new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+          }).format(new Date(ms));
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function formatDmDayLabelIST(ms) {
+        try {
+          const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' });
+          const msgKey = fmt.format(new Date(ms));
+          const todayKey = fmt.format(new Date());
+          const yestKey = fmt.format(new Date(Date.now() - 86400000));
+          if (msgKey === todayKey) return 'Today';
+          if (msgKey === yestKey) return 'Yesterday';
+          return new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' }).format(new Date(ms));
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function cleanupExpiredDmMessages(threadRef, expiredDocs, allExpired) {
+        if (!fbDb || !expiredDocs || !expiredDocs.length) return;
+        try {
+          const batch = fbDb.batch();
+          expiredDocs.slice(0, 45).forEach(function (docSnap) {
+            batch.delete(docSnap.ref);
+          });
+          if (allExpired) {
+            batch.update(threadRef, { lastMessage: '', lastAt: 0 });
+          }
+          batch.commit().catch(function () {});
+        } catch (e) {}
+      }
+
+      function renderDmMessages(messages) {
+        const listEl = document.getElementById('dmMessagesList');
+        if (!listEl) return;
+        if (!messages.length) {
+          listEl.innerHTML = '<div class="dm-empty-hint">Say hi to ' + escapeHtml(state.dm.activePeerName || 'your friend') + '!<br>Messages automatically delete after 30 days.</div>';
+          return;
+        }
+        const myUid = state.cloud.uid;
+        let lastDay = '';
+        const parts = [];
+        for (let i = 0; i < messages.length; i++) {
+          const m = messages[i];
+          const ts = Number(m.createdAt) || 0;
+          const dayLbl = formatDmDayLabelIST(ts);
+          if (dayLbl && dayLbl !== lastDay) {
+            lastDay = dayLbl;
+            parts.push('<div class="dm-date-sep">' + escapeHtml(dayLbl) + '</div>');
+          }
+          const isMe = m.senderUid === myUid;
+          parts.push(
+            '<div class="dm-msg-row ' + (isMe ? 'is-me' : 'is-them') + '">' +
+              '<div class="dm-bubble">' + escapeHtml(m.text || '') + '</div>' +
+              '<div class="dm-msg-time">' + escapeHtml(formatDmTimeIST(ts)) + '</div>' +
+            '</div>'
+          );
+        }
+        listEl.innerHTML = parts.join('');
+        listEl.scrollTop = listEl.scrollHeight;
+      }
+
+      function openDmChat(peerUid, peerName) {
+        if (!state.cloud.uid || !fbDb) {
+          showToast('Please sign in first to message friends.', 'info');
+          return;
+        }
+        if (!peerUid || peerUid === state.cloud.uid) return;
+        const overlay = document.getElementById('dmChatOverlay');
+        const nameEl = document.getElementById('dmPeerName');
+        const avatarEl = document.getElementById('dmPeerAvatar');
+        const inputEl = document.getElementById('dmMessageInput');
+        const listEl = document.getElementById('dmMessagesList');
+        if (!overlay) return;
+
+        if (typeof state.dm.activeMessagesUnsub === 'function') {
+          try { state.dm.activeMessagesUnsub(); } catch (e) {}
+          state.dm.activeMessagesUnsub = null;
+        }
+
+        const resolvedName = (peerName && String(peerName).trim()) ? String(peerName).trim() : 'Friend';
+        state.dm.activePeerUid = peerUid;
+        state.dm.activePeerName = resolvedName;
+
+        if (nameEl) nameEl.textContent = resolvedName;
+        if (avatarEl) {
+          const photo = getPhotoForUid(peerUid, false);
+          avatarEl.innerHTML = (photo
+            ? '<img src="' + escapeHtml(photo) + '" alt="">'
+            : escapeHtml(resolvedName.charAt(0).toUpperCase())) + '<span class="dm-peer-dot" id="dmPeerDot"></span>';
+        }
+        if (inputEl) {
+          inputEl.placeholder = 'Message ' + resolvedName + '...';
+        }
+        if (listEl) {
+          listEl.innerHTML = '<div class="dm-empty-hint">Loading messages...</div>';
+        }
+
+        refreshDmHeaderStatus();
+        overlay.classList.add('open');
+
+        const banner = document.getElementById('dmToastBanner');
+        if (banner) banner.classList.remove('show');
+
+        const threadId = getDmThreadId(state.cloud.uid, peerUid);
+        const threadRef = fbDb.collection('dmThreads').doc(threadId);
+        markDmThreadRead(threadId);
+
+        state.dm.activeMessagesUnsub = threadRef.collection('messages')
+          .orderBy('createdAt', 'asc')
+          .limitToLast(150)
+          .onSnapshot(function (snap) {
+            const cutoffMs = Date.now() - DM_TTL_MS;
+            const validMsgs = [];
+            const expiredDocs = [];
+            snap.forEach(function (docSnap) {
+              const d = docSnap.data();
+              if (!d) return;
+              const ts = Number(d.createdAt) || 0;
+              if (ts > 0 && ts < cutoffMs) {
+                expiredDocs.push(docSnap);
+              } else {
+                validMsgs.push(d);
+              }
+            });
+            renderDmMessages(validMsgs);
+            if (expiredDocs.length > 0) {
+              cleanupExpiredDmMessages(threadRef, expiredDocs, validMsgs.length === 0);
+            }
+            markDmThreadRead(threadId);
+          }, function (err) {
+            if (listEl) {
+              listEl.innerHTML = '<div class="dm-empty-hint">Say hi to ' + escapeHtml(resolvedName) + '!<br>Messages automatically delete after 30 days.</div>';
+            }
+          });
+      }
+
+      function closeDmChat() {
+        const overlay = document.getElementById('dmChatOverlay');
+        if (overlay) overlay.classList.remove('open');
+        if (typeof state.dm.activeMessagesUnsub === 'function') {
+          try { state.dm.activeMessagesUnsub(); } catch (e) {}
+          state.dm.activeMessagesUnsub = null;
+        }
+        state.dm.activePeerUid = null;
+        state.dm.activePeerName = '';
+      }
+
+      async function sendDmMessage(textRaw) {
+        const text = String(textRaw || '').trim().slice(0, 1000);
+        if (!text || !state.cloud.uid || !fbDb || !state.dm.activePeerUid) return;
+        const myUid = state.cloud.uid;
+        const peerUid = state.dm.activePeerUid;
+        const myName = getCurrentLeaderboardName() || 'Scholar';
+        const peerName = state.dm.activePeerName || 'Friend';
+        const threadId = getDmThreadId(myUid, peerUid);
+        const threadRef = fbDb.collection('dmThreads').doc(threadId);
+        const nowMs = Date.now();
+        const expiresAt = (window.firebase && firebase.firestore && firebase.firestore.Timestamp)
+          ? firebase.firestore.Timestamp.fromMillis(nowMs + DM_TTL_MS)
+          : (nowMs + DM_TTL_MS);
+
+        const sendBtn = document.getElementById('dmSendBtn');
+        if (sendBtn) sendBtn.disabled = true;
+
+        try {
+          const participantNames = {};
+          participantNames[myUid] = myName;
+          participantNames[peerUid] = peerName;
+          const readAt = {};
+          readAt[myUid] = nowMs;
+
+          // Ensure parent thread doc exists before adding subcollection message (required by Firestore security rules)
+          await threadRef.set({
+            participants: [myUid, peerUid].sort(),
+            participantNames: participantNames,
+            lastMessage: text.slice(0, 240),
+            lastSenderUid: myUid,
+            lastSenderName: myName,
+            lastAt: nowMs,
+            readAt: readAt,
+            expiresAt: expiresAt
+          }, { merge: true });
+
+          await threadRef.collection('messages').add({
+            senderUid: myUid,
+            senderName: myName,
+            text: text,
+            createdAt: nowMs,
+            expiresAt: expiresAt
+          });
+        } catch (err) {
+          showToast('Message send nahi hua. Updated firestore.rules Firebase Console mein publish karein.', 'error');
+        } finally {
+          if (sendBtn) sendBtn.disabled = false;
+        }
+      }
+
+      (function bindDmEvents() {
+        const closeBtn = document.getElementById('btnCloseDmOverlay');
+        const overlay = document.getElementById('dmChatOverlay');
+        const form = document.getElementById('dmComposerForm');
+        const input = document.getElementById('dmMessageInput');
+        const notifBtn = document.getElementById('btnDmNotifPerm');
+        const banner = document.getElementById('dmToastBanner');
+
+        updateDmNotifButtonUI();
+        if (notifBtn) {
+          notifBtn.addEventListener('click', requestDmNotificationPermission);
+        }
+        if (closeBtn) {
+          closeBtn.addEventListener('click', closeDmChat);
+        }
+        if (overlay) {
+          overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closeDmChat();
+          });
+        }
+        if (banner) {
+          banner.addEventListener('click', function () {
+            banner.classList.remove('show');
+            if (dmToastPeer && dmToastPeer.uid) {
+              switchView('peoples');
+              openDmChat(dmToastPeer.uid, dmToastPeer.name);
+            }
+          });
+        }
+        if (input) {
+          input.addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 112) + 'px';
+          });
+          input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              if (form) form.dispatchEvent(new Event('submit', { cancelable: true }));
+            }
+          });
+        }
+        if (form && input) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const val = input.value;
+            if (!val.trim()) return;
+            input.value = '';
+            input.style.height = 'auto';
+            sendDmMessage(val);
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && state.dm && state.dm.activePeerUid) {
+            closeDmChat();
+          }
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible' && state.dm && state.dm.activePeerUid && state.cloud.uid) {
+            markDmThreadRead(getDmThreadId(state.cloud.uid, state.dm.activePeerUid));
+          }
+        });
+        if (navigator.serviceWorker) {
+          navigator.serviceWorker.addEventListener('message', function (ev) {
+            const data = ev && ev.data;
+            if (data && data.type === 'OPEN_DM' && data.uid) {
+              switchView('peoples');
+              openDmChat(data.uid, data.name || 'Friend');
+            }
+          });
+        }
+      })();
+
     })();
   </script>
 </body>
