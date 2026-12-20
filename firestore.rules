@@ -74,6 +74,9 @@ service cloud.firestore {
           && request.resource.data.text.size() >= 1
           && request.resource.data.text.size() <= 1000
           && request.resource.data.createdAt is number;
+        allow update: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/dmThreads/$(threadId)).data.participants
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions']);
         allow delete: if request.auth != null
           && request.auth.uid in get(/databases/$(database)/documents/dmThreads/$(threadId)).data.participants;
       }

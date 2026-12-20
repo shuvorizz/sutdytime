@@ -10269,6 +10269,120 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       border-color: rgba(15, 23, 42, 0.14);
       color: #0f172a;
     }
+
+    /* ===== WHATSAPP-STYLE MESSAGE SELECTION BAR (v125 — ONLY BIN ICON) ===== */
+    .dm-header {
+      position: relative;
+    }
+    .dm-selection-bar {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      z-index: 6;
+      background: linear-gradient(145deg, rgba(22, 28, 42, 0.94), rgba(14, 18, 28, 0.96));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      animation: dmSelBarIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dm-selection-bar.open {
+      display: flex;
+    }
+    @keyframes dmSelBarIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dm-sel-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .dm-sel-back-btn,
+    .dm-sel-bin-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.14s ease;
+    }
+    .dm-sel-back-btn:active,
+    .dm-sel-bin-btn:active {
+      transform: scale(0.9);
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .dm-sel-bin-btn:hover {
+      background: rgba(248, 113, 113, 0.18);
+      color: #fca5a5;
+    }
+    .dm-sel-count {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+    html[data-theme="light"] .dm-selection-bar,
+    body[data-theme="light"] .dm-selection-bar {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.96));
+      border-bottom-color: rgba(15, 23, 42, 0.1);
+    }
+    html[data-theme="light"] .dm-sel-back-btn,
+    body[data-theme="light"] .dm-sel-back-btn,
+    html[data-theme="light"] .dm-sel-bin-btn,
+    body[data-theme="light"] .dm-sel-bin-btn,
+    html[data-theme="light"] .dm-sel-count,
+    body[data-theme="light"] .dm-sel-count {
+      color: #0f172a;
+    }
+    .dm-msg-row.is-selected {
+      background: rgba(52, 211, 153, 0.16);
+      border-radius: 12px;
+      margin-left: -6px;
+      margin-right: -6px;
+      padding-left: 6px;
+      padding-right: 6px;
+      padding-top: 4px;
+      padding-bottom: 4px;
+      transition: background 0.15s ease;
+    }
+    html[data-theme="light"] .dm-msg-row.is-selected,
+    body[data-theme="light"] .dm-msg-row.is-selected {
+      background: rgba(16, 185, 129, 0.14);
+    }
+    /* Hide inline floating message delete button during selection */
+    .dm-panel.is-selecting .dm-msg-del-trigger {
+      display: none !important;
+    }
+
+    /* Floating inline emoji reaction pill (no big Message options modal!) */
+    .dm-inline-react-wrap {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 1620;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    .dm-inline-react-wrap.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+    }
   </style>
 </head>
 <body>
@@ -11688,6 +11802,17 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <button class="dm-header-del-btn" id="btnDmHeaderDeleteChat" type="button" title="Delete chat" aria-label="Delete chat">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
         </button>
+        <div class="dm-selection-bar" id="dmSelectionBar" role="toolbar" aria-label="Selected message actions">
+          <div class="dm-sel-left">
+            <button class="dm-sel-back-btn" id="btnDmSelCancel" type="button" aria-label="Cancel selection">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <span class="dm-sel-count" id="dmSelCount">1</span>
+          </div>
+          <button class="dm-sel-bin-btn" id="btnDmSelDelete" type="button" aria-label="Delete message" title="Delete">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
       </div>
       <div class="dm-messages" id="dmMessagesList">
         <div class="dm-empty-hint">Say hi! Messages automatically delete after 15 days.</div>
@@ -11717,6 +11842,28 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
       </form>
+    </div>
+    <div class="dm-inline-react-wrap" id="dmInlineReactWrap" role="group" aria-label="Quick reactions">
+      <div class="dm-react-pill" id="dmInlineReactBar">
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="👍" aria-label="React thumbs up">👍</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="❤️" aria-label="React heart">❤️</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="😂" aria-label="React laugh">😂</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="😮" aria-label="React surprised">😮</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="😢" aria-label="React sad">😢</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="🙏" aria-label="React folded hands">🙏</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="🗿" aria-label="React moai">🗿</button>
+        <button class="dm-react-plus-btn" id="btnDmInlineMoreReact" type="button" aria-label="More reactions">+</button>
+      </div>
+      <div class="dm-react-pill dm-react-pill-extra" id="dmInlineReactExtraBar" role="group" aria-label="More reactions">
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="🔥" aria-label="React fire">🔥</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="💀" aria-label="React skull">💀</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="🥀" aria-label="React wilted rose">🥀</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="😭" aria-label="React crying">😭</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="🎉" aria-label="React party">🎉</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="💯" aria-label="React hundred">💯</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="😎" aria-label="React cool">😎</button>
+        <button class="dm-react-emoji-btn" type="button" data-dm-inline-react="👏" aria-label="React clap">👏</button>
+      </div>
     </div>
   </div>
 
@@ -20456,6 +20603,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       }
 
       function closeDmChat() {
+        if (typeof clearDmMessageSelection === 'function') clearDmMessageSelection();
         if (typeof clearDmReplyTarget === 'function') clearDmReplyTarget();
         if (state.dm && state.dm.activePeerUid) {
           setMyDmTyping(state.dm.activePeerUid, false);
@@ -20596,6 +20744,71 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
       let dmActionTargetMsg = null;
       let dmReplyTarget = null;
+      let dmSelectedMsg = null;
+
+      function clearDmMessageSelection() {
+        dmSelectedMsg = null;
+        const bar = document.getElementById('dmSelectionBar');
+        const panel = document.querySelector('#dmChatOverlay .dm-panel');
+        const reactWrap = document.getElementById('dmInlineReactWrap');
+        const extraBar = document.getElementById('dmInlineReactExtraBar');
+        if (bar) bar.classList.remove('open');
+        if (panel) panel.classList.remove('is-selecting');
+        if (reactWrap) reactWrap.classList.remove('open');
+        if (extraBar) extraBar.classList.remove('open');
+        const listEl = document.getElementById('dmMessagesList');
+        if (listEl) {
+          listEl.querySelectorAll('.dm-msg-row.is-selected').forEach(function (r) {
+            r.classList.remove('is-selected');
+          });
+        }
+      }
+
+      function selectDmMessageForBar(msgId, isMe, msgText, rowEl) {
+        if (!msgId) return;
+        const cleanText = String(msgText || '').replace(/\u200B/g, '').trim();
+        dmSelectedMsg = { id: msgId, isMe: Boolean(isMe), text: cleanText };
+
+        const listEl = document.getElementById('dmMessagesList');
+        if (listEl) {
+          listEl.querySelectorAll('.dm-msg-row.is-selected').forEach(function (r) {
+            r.classList.remove('is-selected');
+          });
+        }
+        const targetRow = rowEl || (listEl ? listEl.querySelector('[data-dm-msg-id="' + CSS.escape(msgId) + '"]') : null);
+        if (targetRow) targetRow.classList.add('is-selected');
+
+        const bar = document.getElementById('dmSelectionBar');
+        const countEl = document.getElementById('dmSelCount');
+        const panel = document.querySelector('#dmChatOverlay .dm-panel');
+        if (countEl) countEl.textContent = '1';
+        if (bar) bar.classList.add('open');
+        if (panel) panel.classList.add('is-selecting');
+
+        // Position floating emoji reaction pill neatly near the selected message
+        const reactWrap = document.getElementById('dmInlineReactWrap');
+        const extraBar = document.getElementById('dmInlineReactExtraBar');
+        if (extraBar) extraBar.classList.remove('open');
+        if (reactWrap) {
+          const msgObj = getDmMessageById(msgId);
+          const myEmoji = (msgObj && msgObj.reactions && state.cloud.uid) ? String(msgObj.reactions[state.cloud.uid] || '') : '';
+          reactWrap.querySelectorAll('[data-dm-inline-react]').forEach(function (btn) {
+            btn.classList.toggle('is-selected', !!myEmoji && btn.getAttribute('data-dm-inline-react') === myEmoji);
+          });
+          if (targetRow) {
+            const rect = targetRow.getBoundingClientRect();
+            const placeAbove = rect.top > 140;
+            const topPx = placeAbove
+              ? Math.max(72, rect.top - 58)
+              : Math.min(window.innerHeight - 130, rect.bottom + 8);
+            reactWrap.style.top = topPx + 'px';
+          } else {
+            reactWrap.style.top = '45%';
+          }
+          reactWrap.classList.add('open');
+        }
+        try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+      }
 
       function getDmMessageById(msgId) {
         if (!msgId || !state.dm || !Array.isArray(state.dm.activeMessages)) return null;
@@ -21052,6 +21265,40 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const btnDmActionDelete = document.getElementById('btnDmActionDelete');
         const btnDmActionCancel = document.getElementById('btnDmActionCancel');
 
+        const btnDmSelCancel = document.getElementById('btnDmSelCancel');
+        if (btnDmSelCancel) {
+          btnDmSelCancel.addEventListener('click', clearDmMessageSelection);
+        }
+        const btnDmSelDelete = document.getElementById('btnDmSelDelete');
+        if (btnDmSelDelete) {
+          btnDmSelDelete.addEventListener('click', function () {
+            if (!dmSelectedMsg) return;
+            const sel = Object.assign({}, dmSelectedMsg);
+            clearDmMessageSelection();
+            openDmMsgActionSheet(sel.id, sel.isMe, sel.text);
+          });
+        }
+        const dmInlineReactWrap = document.getElementById('dmInlineReactWrap');
+        if (dmInlineReactWrap) {
+          dmInlineReactWrap.addEventListener('click', function (e) {
+            const plusBtn = e.target.closest('#btnDmInlineMoreReact');
+            if (plusBtn) {
+              e.stopPropagation();
+              const extra = document.getElementById('dmInlineReactExtraBar');
+              if (extra) extra.classList.toggle('open');
+              try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+              return;
+            }
+            const rBtn = e.target.closest('[data-dm-inline-react]');
+            if (rBtn && dmSelectedMsg) {
+              e.stopPropagation();
+              const emoji = rBtn.getAttribute('data-dm-inline-react');
+              const mId = dmSelectedMsg.id;
+              clearDmMessageSelection();
+              if (mId && emoji) toggleDmMessageReaction(mId, emoji);
+            }
+          });
+        }
         const btnDmCancelReply = document.getElementById('btnDmCancelReply');
         if (btnDmCancelReply) {
           btnDmCancelReply.addEventListener('click', clearDmReplyTarget);
@@ -21095,6 +21342,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           let swipeDx = 0;
 
           dmMessagesListEl.addEventListener('click', function (e) {
+            if (dmSelectedMsg && !e.target.closest('[data-dm-del-btn]')) {
+              clearDmMessageSelection();
+              return;
+            }
             const reactChip = e.target.closest('[data-dm-toggle-react]');
             if (reactChip) {
               e.stopPropagation();
@@ -21141,10 +21392,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             if (!row) return;
             e.preventDefault();
             const txtEl = row.querySelector('.dm-bubble-text');
-            openDmMsgActionSheet(
+            selectDmMessageForBar(
               row.getAttribute('data-dm-msg-id'),
               row.getAttribute('data-dm-msg-me') === '1',
-              txtEl ? txtEl.textContent : ''
+              txtEl ? txtEl.textContent : '',
+              row
             );
           });
 
@@ -21162,12 +21414,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             lpTimer = setTimeout(function () {
               if (lpMoved) return;
               const txtEl = row.querySelector('.dm-bubble-text');
-              openDmMsgActionSheet(
+              selectDmMessageForBar(
                 row.getAttribute('data-dm-msg-id'),
                 row.getAttribute('data-dm-msg-me') === '1',
-                txtEl ? txtEl.textContent : ''
+                txtEl ? txtEl.textContent : '',
+                row
               );
-            }, 420);
+            }, 380);
           }, { passive: true });
 
           dmMessagesListEl.addEventListener('touchmove', function (e) {
