@@ -9645,6 +9645,630 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         border-color: rgba(15, 23, 42, 0.11) !important;
       }
     }
+
+    /* ===== SMART STUDY NOTIFICATION SYSTEM (v123 — APPLE LIQUID GLASS) ===== */
+    .smart-notif-banner {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 12px);
+      left: 50%;
+      width: min(440px, calc(100% - 16px));
+      min-height: 82px;
+      padding: 14px 16px;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      z-index: 1640;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      background: linear-gradient(145deg, rgba(30, 38, 56, 0.84), rgba(16, 20, 32, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.48),
+        0 4px 14px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -140%) scale(0.94);
+      transition:
+        transform 0.44s cubic-bezier(0.22, 1.15, 0.36, 1),
+        opacity 0.28s ease;
+    }
+    .smart-notif-banner.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+    }
+    .smart-notif-banner.hiding {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -130%) scale(0.95);
+      transition:
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.22s ease;
+    }
+    .smart-notif-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.34), rgba(99, 102, 241, 0.28));
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+    .smart-notif-banner[data-cat="late_night"] .smart-notif-icon {
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.4), rgba(30, 27, 75, 0.55));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(124, 58, 237, 0.32);
+    }
+    .smart-notif-banner[data-cat="savage"] .smart-notif-icon {
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.38), rgba(249, 115, 22, 0.3));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(244, 63, 94, 0.3);
+    }
+    .smart-notif-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .smart-notif-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .smart-notif-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .smart-notif-app {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .smart-notif-cat-pill {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.32);
+      color: #bfdbfe;
+      white-space: nowrap;
+    }
+    .smart-notif-banner[data-cat="late_night"] .smart-notif-cat-pill {
+      background: rgba(167, 139, 250, 0.22);
+      border-color: rgba(196, 181, 253, 0.34);
+      color: #ddd6fe;
+    }
+    .smart-notif-banner[data-cat="savage"] .smart-notif-cat-pill {
+      background: rgba(251, 113, 133, 0.22);
+      border-color: rgba(253, 164, 175, 0.34);
+      color: #fecdd3;
+    }
+    .smart-notif-time {
+      font-size: 0.74rem;
+      color: rgba(226, 232, 240, 0.66);
+      flex-shrink: 0;
+    }
+    .smart-notif-msg {
+      font-size: 0.94rem;
+      line-height: 1.35;
+      color: rgba(241, 245, 249, 0.95);
+      font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .smart-notif-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(226, 232, 240, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .smart-notif-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    html[data-theme="light"] .smart-notif-banner,
+    body[data-theme="light"] .smart-notif-banner {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 249, 0.9));
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow:
+        0 18px 42px rgba(15, 23, 42, 0.16),
+        0 4px 12px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    html[data-theme="light"] .smart-notif-app,
+    body[data-theme="light"] .smart-notif-app {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .smart-notif-msg,
+    body[data-theme="light"] .smart-notif-msg {
+      color: #1e293b;
+    }
+    html[data-theme="light"] .smart-notif-time,
+    body[data-theme="light"] .smart-notif-time {
+      color: #64748b;
+    }
+    html[data-theme="light"] .smart-notif-cat-pill,
+    body[data-theme="light"] .smart-notif-cat-pill {
+      background: rgba(59, 130, 246, 0.12);
+      border-color: rgba(59, 130, 246, 0.28);
+      color: #1d4ed8;
+    }
+    html[data-theme="light"] .smart-notif-banner[data-cat="late_night"] .smart-notif-cat-pill,
+    body[data-theme="light"] .smart-notif-banner[data-cat="late_night"] .smart-notif-cat-pill {
+      background: rgba(124, 58, 237, 0.12);
+      border-color: rgba(124, 58, 237, 0.28);
+      color: #6d28d9;
+    }
+    html[data-theme="light"] .smart-notif-banner[data-cat="savage"] .smart-notif-cat-pill,
+    body[data-theme="light"] .smart-notif-banner[data-cat="savage"] .smart-notif-cat-pill {
+      background: rgba(225, 29, 72, 0.12);
+      border-color: rgba(225, 29, 72, 0.28);
+      color: #be123c;
+    }
+    html[data-theme="light"] .smart-notif-close,
+    body[data-theme="light"] .smart-notif-close {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #475569;
+    }
+    .smart-notif-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 8px 28px 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border, rgba(255, 255, 255, 0.16));
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary, #f8fafc);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+      background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    .smart-notif-select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    html[data-theme="light"] .smart-notif-select,
+    body[data-theme="light"] .smart-notif-select {
+      background-color: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+    }
+    html[data-theme="light"] .smart-notif-select option,
+    body[data-theme="light"] .smart-notif-select option {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .smart-notif-quiet-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .smart-notif-quiet-controls.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .smart-notif-perm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary, #cbd5e1);
+    }
+    .smart-notif-perm-badge.granted {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(74, 222, 128, 0.38);
+      color: #4ade80;
+    }
+    .smart-notif-perm-badge.denied {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.38);
+      color: #f87171;
+    }
+    .smart-notif-perm-badge.default {
+      background: rgba(250, 204, 21, 0.16);
+      border-color: rgba(253, 224, 71, 0.36);
+      color: #facc15;
+    }
+    html[data-theme="light"] .smart-notif-perm-badge.granted {
+      color: #15803d;
+    }
+    html[data-theme="light"] .smart-notif-perm-badge.denied {
+      color: #b91c1c;
+    }
+    html[data-theme="light"] .smart-notif-perm-badge.default {
+      color: #a16207;
+    }
+    .smart-notif-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .smart-notif-footnote {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      opacity: 0.88;
+    }
+
+    /* ===== WHATSAPP-STYLE REPLY & EMOJI REACTIONS (v124 — LIQUID GLASS) ===== */
+    .dm-reply-preview-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin: 0 12px 6px;
+      padding: 9px 12px 9px 14px;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(32, 39, 54, 0.82), rgba(20, 25, 36, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      animation: dmReplyBarIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dm-reply-preview-bar.show {
+      display: flex;
+    }
+    @keyframes dmReplyBarIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dm-reply-preview-bar::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4.5px;
+      background: linear-gradient(180deg, #c084fc, #818cf8);
+      border-radius: 4px 0 0 4px;
+    }
+    .dm-reply-preview-bar.is-me-reply::before {
+      background: linear-gradient(180deg, #34d399, #10b981);
+    }
+    .dm-reply-preview-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .dm-reply-preview-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dm-reply-preview-bar.is-me-reply .dm-reply-preview-name {
+      color: #6ee7b7;
+    }
+    .dm-reply-preview-text {
+      font-size: 0.83rem;
+      color: rgba(226, 232, 240, 0.78);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dm-reply-preview-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(226, 232, 240, 0.85);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .dm-reply-preview-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    html[data-theme="light"] .dm-reply-preview-bar,
+    body[data-theme="light"] .dm-reply-preview-bar {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 249, 0.94));
+      border-color: rgba(15, 23, 42, 0.1);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    }
+    html[data-theme="light"] .dm-reply-preview-name,
+    body[data-theme="light"] .dm-reply-preview-name {
+      color: #7c3aed;
+    }
+    html[data-theme="light"] .dm-reply-preview-bar.is-me-reply .dm-reply-preview-name,
+    body[data-theme="light"] .dm-reply-preview-bar.is-me-reply .dm-reply-preview-name {
+      color: #059669;
+    }
+    html[data-theme="light"] .dm-reply-preview-text,
+    body[data-theme="light"] .dm-reply-preview-text {
+      color: #475569;
+    }
+    html[data-theme="light"] .dm-reply-preview-close,
+    body[data-theme="light"] .dm-reply-preview-close {
+      background: rgba(15, 23, 42, 0.07);
+      color: #334155;
+    }
+
+    /* Quoted reply inside message bubble */
+    .dm-reply-quote {
+      position: relative;
+      padding: 6px 9px 6px 11px;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .dm-reply-quote::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3.5px;
+      background: #c084fc;
+    }
+    .dm-reply-quote.is-me-quote::before {
+      background: #34d399;
+    }
+    .dm-reply-quote-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dm-reply-quote.is-me-quote .dm-reply-quote-name {
+      color: #6ee7b7;
+    }
+    .dm-reply-quote-text {
+      font-size: 0.78rem;
+      color: rgba(241, 245, 249, 0.8);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.3;
+    }
+    html[data-theme="light"] .dm-reply-quote,
+    body[data-theme="light"] .dm-reply-quote {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .dm-reply-quote-name,
+    body[data-theme="light"] .dm-reply-quote-name {
+      color: #7c3aed;
+    }
+    html[data-theme="light"] .dm-reply-quote.is-me-quote .dm-reply-quote-name,
+    body[data-theme="light"] .dm-reply-quote.is-me-quote .dm-reply-quote-name {
+      color: #059669;
+    }
+    html[data-theme="light"] .dm-reply-quote-text,
+    body[data-theme="light"] .dm-reply-quote-text {
+      color: #334155;
+    }
+
+    /* Jump-to-replied-message highlight flash */
+    .dm-msg-row.dm-msg-flash .dm-bubble {
+      box-shadow: 0 0 0 2.5px rgba(167, 139, 250, 0.85), 0 0 22px rgba(139, 92, 246, 0.45) !important;
+      transition: box-shadow 0.35s ease;
+    }
+    .dm-msg-row.has-reactions {
+      margin-bottom: 14px;
+    }
+    .dm-msg-col {
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+    }
+    .dm-msg-row.is-me .dm-msg-col {
+      align-items: flex-end;
+    }
+    .dm-msg-row.is-them .dm-msg-col {
+      align-items: flex-start;
+    }
+
+    /* Reaction chips below message bubble */
+    .dm-reactions-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: -7px;
+      padding: 0 6px;
+      position: relative;
+      z-index: 2;
+    }
+    .dm-reaction-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(145deg, rgba(30, 38, 54, 0.92), rgba(18, 22, 34, 0.95));
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .dm-reaction-chip:active {
+      transform: scale(0.9);
+    }
+    .dm-reaction-chip.is-mine {
+      border-color: rgba(96, 165, 250, 0.65);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.34), rgba(22, 32, 54, 0.94));
+    }
+    .dm-reaction-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    html[data-theme="light"] .dm-reaction-chip,
+    body[data-theme="light"] .dm-reaction-chip {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.96));
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+    html[data-theme="light"] .dm-reaction-chip.is-mine,
+    body[data-theme="light"] .dm-reaction-chip.is-mine {
+      border-color: rgba(37, 99, 235, 0.55);
+      background: linear-gradient(145deg, rgba(219, 234, 254, 0.96), rgba(239, 246, 255, 0.96));
+    }
+
+    /* Floating WhatsApp-style Emoji Reaction Picker Pill in Action Sheet */
+    .dm-react-picker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .dm-react-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, rgba(34, 42, 60, 0.88), rgba(18, 22, 34, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      max-width: calc(100vw - 24px);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .dm-react-pill-extra {
+      display: none;
+      flex-wrap: wrap;
+      border-radius: 22px;
+      padding: 6px 10px;
+    }
+    .dm-react-pill-extra.open {
+      display: inline-flex;
+    }
+    .dm-react-emoji-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1.3, 0.36, 1), background 0.16s ease;
+      flex-shrink: 0;
+    }
+    .dm-react-emoji-btn:hover,
+    .dm-react-emoji-btn:active {
+      transform: scale(1.24);
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .dm-react-emoji-btn.is-selected {
+      background: rgba(96, 165, 250, 0.28);
+      border-color: rgba(147, 197, 253, 0.55);
+      transform: scale(1.08);
+    }
+    .dm-react-plus-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-left: 2px;
+    }
+    .dm-react-plus-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    html[data-theme="light"] .dm-react-pill,
+    body[data-theme="light"] .dm-react-pill {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.96));
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    }
+    html[data-theme="light"] .dm-react-plus-btn,
+    body[data-theme="light"] .dm-react-plus-btn {
+      background: rgba(15, 23, 42, 0.08);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+    }
   </style>
 </head>
 <body>
@@ -10326,6 +10950,93 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           <!-- Cloud Account Sync, Backup, Restore & Danger Zone -->
           <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card" id="smartNotifSettingsCard">
+              <div class="section-header" style="margin-bottom:10px;">
+                <div class="section-title">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  Smart Study Notifications
+                </div>
+                <span class="smart-notif-perm-badge default" id="smartNotifPermBadge">Checking...</span>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4>Enable Study Reminders</h4>
+                  <p>Smart nudges when you aren't actively studying</p>
+                </div>
+                <button class="switch-btn" id="setSmartNotifEnabled" role="switch" aria-checked="true" type="button" aria-label="Enable Smart Study Notifications">
+                  <span class="toggle-track" style="display:block;"></span>
+                </button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4>Late Night Reminders (12 AM – 6 AM)</h4>
+                  <p>Night-owl motivation only during 12:00 AM to 6:00 AM</p>
+                </div>
+                <button class="switch-btn" id="setSmartNotifLateNight" role="switch" aria-checked="true" type="button" aria-label="Enable Late Night Reminders">
+                  <span class="toggle-track" style="display:block;"></span>
+                </button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4>Savage / Funny Mode</h4>
+                  <p>Mix savage &amp; funny reality-check reminders during the day</p>
+                </div>
+                <button class="switch-btn" id="setSmartNotifSavage" role="switch" aria-checked="true" type="button" aria-label="Enable Savage Notifications">
+                  <span class="toggle-track" style="display:block;"></span>
+                </button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4>Reminder Interval</h4>
+                  <p>Minimum gap between reminders (anti-spam protected)</p>
+                </div>
+                <select class="smart-notif-select" id="setSmartNotifInterval" aria-label="Notification Interval">
+                  <option value="15">Every 15 min</option>
+                  <option value="30">Every 30 min</option>
+                  <option value="45" selected>Every 45 min</option>
+                  <option value="60">Every 60 min</option>
+                  <option value="90">Every 90 min</option>
+                  <option value="120">Every 2 hours</option>
+                </select>
+              </div>
+
+              <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:6px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                  <div class="setting-info">
+                    <h4>Quiet Hours</h4>
+                    <p>Pause all study reminders during your sleep or class hours</p>
+                  </div>
+                  <button class="switch-btn" id="setSmartNotifQuietEnabled" role="switch" aria-checked="false" type="button" aria-label="Enable Quiet Hours">
+                    <span class="toggle-track" style="display:block;"></span>
+                  </button>
+                </div>
+                <div class="smart-notif-quiet-controls disabled" id="smartNotifQuietRow">
+                  <span style="font-size:0.78rem;color:var(--text-secondary);">From</span>
+                  <select class="smart-notif-select" id="setSmartNotifQuietStart" aria-label="Quiet Hours Start"></select>
+                  <span style="font-size:0.78rem;color:var(--text-secondary);">to</span>
+                  <select class="smart-notif-select" id="setSmartNotifQuietEnd" aria-label="Quiet Hours End"></select>
+                </div>
+              </div>
+
+              <div class="setting-row" style="border-bottom:none;padding-bottom:2px;">
+                <div class="setting-info">
+                  <h4>Android &amp; Browser Alerts</h4>
+                  <p id="smartNotifPermHint">Allow notifications so Android &amp; Chrome can alert you</p>
+                </div>
+                <div class="smart-notif-actions">
+                  <button class="btn btn-primary btn-sm" id="btnSmartNotifRequestPerm" type="button">Allow</button>
+                  <button class="btn btn-secondary btn-sm" id="btnSmartNotifTest" type="button">Test</button>
+                </div>
+              </div>
+
+              <p class="smart-notif-footnote">
+                Scheduled web reminders run while this app or browser tab is open and never fire while your study timer is running. In-app Liquid Glass alerts work even without browser permission.
+              </p>
+            </div>
             <div class="card cloud-card">
               <div class="section-header" style="margin-bottom:10px;">
                 <div class="section-title">
@@ -10989,6 +11700,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         </div>
         <button class="dm-photo-preview-remove" id="btnDmRemovePhoto" type="button" aria-label="Remove photo">&times;</button>
       </div>
+      <div class="dm-reply-preview-bar" id="dmReplyPreviewBar" role="region" aria-label="Replying to message">
+        <div class="dm-reply-preview-body">
+          <span class="dm-reply-preview-name" id="dmReplyPreviewName"></span>
+          <span class="dm-reply-preview-text" id="dmReplyPreviewText"></span>
+        </div>
+        <button class="dm-reply-preview-close" id="btnDmCancelReply" type="button" aria-label="Cancel reply">&times;</button>
+      </div>
       <form class="dm-composer" id="dmComposerForm" autocomplete="off">
         <input type="file" id="dmPhotoInput" accept="image/*" style="display:none;" />
         <button class="dm-attach-btn" id="btnDmAttachPhoto" type="button" aria-label="Send photo" title="Send photo">
@@ -11015,15 +11733,38 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
 
   <!-- LIQUID GLASS WHATSAPP-STYLE DELETE MESSAGE DIALOG -->
-  <div class="dm-action-backdrop" id="dmMsgActionBackdrop" role="dialog" aria-modal="true" aria-label="Delete message">
+  <div class="dm-action-backdrop" id="dmMsgActionBackdrop" role="dialog" aria-modal="true" aria-label="Message options">
     <div class="dm-action-sheet">
+      <div class="dm-react-picker" id="dmReactionPicker">
+        <div class="dm-react-pill" id="dmReactionBar" role="group" aria-label="Quick reactions">
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="👍" aria-label="React thumbs up">👍</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="❤️" aria-label="React heart">❤️</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="😂" aria-label="React laugh">😂</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="😮" aria-label="React surprised">😮</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="😢" aria-label="React sad">😢</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="🙏" aria-label="React folded hands">🙏</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="🗿" aria-label="React moai">🗿</button>
+          <button class="dm-react-plus-btn" id="btnDmMoreReactions" type="button" aria-label="More reactions">+</button>
+        </div>
+        <div class="dm-react-pill dm-react-pill-extra" id="dmReactionExtraBar" role="group" aria-label="More reactions">
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="🔥" aria-label="React fire">🔥</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="💀" aria-label="React skull">💀</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="🥀" aria-label="React wilted rose">🥀</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="😭" aria-label="React crying">😭</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="🎉" aria-label="React party">🎉</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="💯" aria-label="React hundred">💯</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="😎" aria-label="React cool">😎</button>
+          <button class="dm-react-emoji-btn" type="button" data-dm-react="👏" aria-label="React clap">👏</button>
+        </div>
+      </div>
       <div class="dm-action-card">
-        <div class="dm-action-title" id="dmActionTitle">Delete message?</div>
+        <div class="dm-action-title" id="dmActionTitle">Message options</div>
         <div class="dm-action-preview" id="dmActionPreview"></div>
         <div class="dm-action-list">
+          <button class="dm-action-btn is-wa-green" id="btnDmActionReply" type="button">Reply</button>
+          <button class="dm-action-btn is-wa-green" id="btnDmActionCopy" type="button">Copy</button>
           <button class="dm-action-btn is-wa-green" id="btnDmActionDelete" type="button" style="display:none;">Delete for everyone</button>
           <button class="dm-action-btn is-wa-green" id="btnDmActionDeleteMe" type="button">Delete for me</button>
-          <button class="dm-action-btn is-wa-green" id="btnDmActionCopy" type="button">Copy</button>
           <button class="dm-action-btn is-wa-green is-cancel" id="btnDmActionCancel" type="button">Cancel</button>
         </div>
       </div>
@@ -11087,6 +11828,22 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       </div>
       <div class="dm-toast-msg" id="dmToastMsg"></div>
     </div>
+  </div>
+
+  <!-- FLOATING SMART STUDY NOTIFICATION BANNER (APPLE LIQUID GLASS) -->
+  <div class="smart-notif-banner" id="smartStudyNotifBanner" role="status" aria-live="polite" tabindex="0" data-cat="normal" aria-label="Study Reminder">
+    <div class="smart-notif-icon" id="smartNotifIcon" aria-hidden="true">📚</div>
+    <div class="smart-notif-body">
+      <div class="smart-notif-head">
+        <div class="smart-notif-title-wrap">
+          <span class="smart-notif-app">Study Time Counter</span>
+          <span class="smart-notif-cat-pill" id="smartNotifCatPill">Study</span>
+        </div>
+        <span class="smart-notif-time">now</span>
+      </div>
+      <div class="smart-notif-msg" id="smartNotifMsg"></div>
+    </div>
+    <button class="smart-notif-close" id="smartNotifClose" type="button" aria-label="Dismiss notification">&times;</button>
   </div>
 
   <div class="pfp-lightbox" id="pfpLightbox" role="dialog" aria-modal="true" aria-label="Profile Photo">
@@ -19320,14 +20077,56 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const txtHtml = txtVal
             ? '<span class="dm-bubble-text">' + escapeHtml(txtVal) + '</span>'
             : '';
+          let replyQuoteHtml = '';
+          if (m.replyTo && typeof m.replyTo === 'object') {
+            const rqIsMe = m.replyTo.senderUid === myUid;
+            const rqName = rqIsMe ? 'You' : (m.replyTo.senderName || state.dm.activePeerName || 'Friend');
+            const rqText = String(m.replyTo.text || '').replace(/\u200B/g, '').trim() || (m.replyTo.hasImage ? '📷 Photo' : 'Message');
+            const rqIdAttr = escapeHtml(m.replyTo.msgId || '');
+            replyQuoteHtml =
+              '<div class="dm-reply-quote' + (rqIsMe ? ' is-me-quote' : '') + '" data-dm-jump-msg="' + rqIdAttr + '">' +
+                '<span class="dm-reply-quote-name">' + escapeHtml(rqName) + '</span>' +
+                '<span class="dm-reply-quote-text">' + escapeHtml(rqText) + '</span>' +
+              '</div>';
+          }
+          let reactionsHtml = '';
+          let hasReactions = false;
+          if (m.reactions && typeof m.reactions === 'object') {
+            const counts = Object.create(null);
+            const mineMap = Object.create(null);
+            const rKeys = Object.keys(m.reactions);
+            for (let rk = 0; rk < rKeys.length; rk++) {
+              const rUid = rKeys[rk];
+              const rEmoji = String(m.reactions[rUid] || '').trim();
+              if (!rEmoji) continue;
+              counts[rEmoji] = (counts[rEmoji] || 0) + 1;
+              if (rUid === myUid) mineMap[rEmoji] = true;
+            }
+            const emojis = Object.keys(counts);
+            if (emojis.length) {
+              hasReactions = true;
+              const chips = emojis.map(function (em) {
+                const cnt = counts[em];
+                return '<button class="dm-reaction-chip' + (mineMap[em] ? ' is-mine' : '') + '" type="button" data-dm-toggle-react="' + escapeHtml(em) + '" data-dm-react-msg="' + msgIdAttr + '">' +
+                  '<span>' + escapeHtml(em) + '</span>' +
+                  (cnt > 1 ? '<span class="dm-reaction-count">' + cnt + '</span>' : '') +
+                '</button>';
+              }).join('');
+              reactionsHtml = '<div class="dm-reactions-bar">' + chips + '</div>';
+            }
+          }
           parts.push(
-            '<div class="dm-msg-row ' + (isMe ? 'is-me' : 'is-them') + '" data-dm-msg-id="' + msgIdAttr + '" data-dm-msg-me="' + (isMe ? '1' : '0') + '">' +
+            '<div class="dm-msg-row ' + (isMe ? 'is-me' : 'is-them') + (hasReactions ? ' has-reactions' : '') + '" data-dm-msg-id="' + msgIdAttr + '" data-dm-msg-me="' + (isMe ? '1' : '0') + '">' +
               '<div class="dm-msg-wrap">' +
                 delBtnHtml +
-                '<div class="dm-bubble' + (hasImg ? ' has-photo' : '') + '">' +
-                  imgHtml +
-                  txtHtml +
-                  '<span class="dm-bubble-meta">' + escapeHtml(formatDmTimeIST(ts)) + (isMe ? getDoubleTickSvg(isRead) : '') + '</span>' +
+                '<div class="dm-msg-col">' +
+                  '<div class="dm-bubble' + (hasImg ? ' has-photo' : '') + '">' +
+                    replyQuoteHtml +
+                    imgHtml +
+                    txtHtml +
+                    '<span class="dm-bubble-meta">' + escapeHtml(formatDmTimeIST(ts)) + (isMe ? getDoubleTickSvg(isRead) : '') + '</span>' +
+                  '</div>' +
+                  reactionsHtml +
                 '</div>' +
               '</div>' +
             '</div>'
@@ -19657,6 +20456,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       }
 
       function closeDmChat() {
+        if (typeof clearDmReplyTarget === 'function') clearDmReplyTarget();
         if (state.dm && state.dm.activePeerUid) {
           setMyDmTyping(state.dm.activePeerUid, false);
         }
@@ -19773,6 +20573,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             expiresAt: expiresAt
           };
           if (imageData) msgPayload.image = imageData;
+          if (dmReplyTarget && dmReplyTarget.msgId) {
+            msgPayload.replyTo = {
+              msgId: dmReplyTarget.msgId,
+              senderUid: dmReplyTarget.senderUid || '',
+              senderName: dmReplyTarget.senderName || '',
+              text: String(dmReplyTarget.text || '').slice(0, 180),
+              hasImage: !!dmReplyTarget.hasImage
+            };
+            clearDmReplyTarget();
+          }
 
           await threadRef.collection('messages').add(msgPayload);
           triggerBgPushDm(peerUid, myUid, myName, previewText);
@@ -19785,25 +20595,121 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
 
       let dmActionTargetMsg = null;
+      let dmReplyTarget = null;
+
+      function getDmMessageById(msgId) {
+        if (!msgId || !state.dm || !Array.isArray(state.dm.activeMessages)) return null;
+        for (let i = 0; i < state.dm.activeMessages.length; i++) {
+          const m = state.dm.activeMessages[i];
+          if (m && m.id === msgId) return m;
+        }
+        return null;
+      }
+
+      function setDmReplyTargetById(msgId) {
+        const m = getDmMessageById(msgId);
+        if (!m) return;
+        const myUid = state.cloud.uid;
+        const isMe = m.senderUid === myUid;
+        const cleanTxt = String(m.text || '').replace(/\u200B/g, '').trim();
+        const hasImage = typeof m.image === 'string' && m.image.startsWith('data:image/');
+        const previewTxt = cleanTxt ? (hasImage ? ('📷 ' + cleanTxt) : cleanTxt) : (hasImage ? '📷 Photo' : 'Message');
+        const senderName = isMe ? 'You' : (m.senderName || state.dm.activePeerName || 'Friend');
+        dmReplyTarget = {
+          msgId: m.id,
+          senderUid: m.senderUid || '',
+          senderName: m.senderName || (isMe ? (getCurrentLeaderboardName() || 'You') : (state.dm.activePeerName || 'Friend')),
+          text: previewTxt,
+          hasImage: hasImage
+        };
+        const bar = document.getElementById('dmReplyPreviewBar');
+        const nameEl = document.getElementById('dmReplyPreviewName');
+        const txtEl = document.getElementById('dmReplyPreviewText');
+        if (nameEl) nameEl.textContent = senderName;
+        if (txtEl) txtEl.textContent = previewTxt;
+        if (bar) {
+          bar.classList.toggle('is-me-reply', isMe);
+          bar.classList.add('show');
+        }
+        try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+        const inp = document.getElementById('dmMessageInput');
+        if (inp) setTimeout(function () { try { inp.focus(); } catch (_) {} }, 40);
+      }
+
+      function clearDmReplyTarget() {
+        dmReplyTarget = null;
+        const bar = document.getElementById('dmReplyPreviewBar');
+        if (bar) bar.classList.remove('show', 'is-me-reply');
+      }
+
+      async function toggleDmMessageReaction(msgId, emoji) {
+        if (!msgId || !emoji || !fbDb || !state.cloud.uid || !state.dm.activePeerUid) return;
+        const myUid = state.cloud.uid;
+        const peerUid = state.dm.activePeerUid;
+        const threadId = getDmThreadId(myUid, peerUid);
+        const msgObj = getDmMessageById(msgId);
+        const currentMine = (msgObj && msgObj.reactions && msgObj.reactions[myUid]) ? String(msgObj.reactions[myUid]) : '';
+        const isRemoving = currentMine === emoji;
+
+        // Optimistic local update for snappy UI
+        if (msgObj) {
+          if (!msgObj.reactions || typeof msgObj.reactions !== 'object') msgObj.reactions = {};
+          if (isRemoving) delete msgObj.reactions[myUid];
+          else msgObj.reactions[myUid] = emoji;
+          renderDmMessages(state.dm.activeMessages);
+        }
+        try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+
+        try {
+          const msgRef = fbDb.collection('dmThreads').doc(threadId).collection('messages').doc(msgId);
+          const payload = {};
+          const fieldKey = 'reactions.' + myUid;
+          if (isRemoving && window.firebase && firebase.firestore && firebase.firestore.FieldValue) {
+            payload[fieldKey] = firebase.firestore.FieldValue.delete();
+          } else if (isRemoving) {
+            payload[fieldKey] = '';
+          } else {
+            payload[fieldKey] = emoji;
+          }
+          await msgRef.update(payload);
+        } catch (err) {
+          showToast('Reaction sync needs updated Firestore rules.', 'info');
+        }
+      }
 
       function openDmMsgActionSheet(msgId, isMe, msgText) {
         const backdrop = document.getElementById('dmMsgActionBackdrop');
         const cardEl = backdrop ? backdrop.querySelector('.dm-action-card') : null;
+        const reactPicker = document.getElementById('dmReactionPicker');
+        const extraBar = document.getElementById('dmReactionExtraBar');
         const titleEl = document.getElementById('dmActionTitle');
         const previewEl = document.getElementById('dmActionPreview');
+        const replyBtn = document.getElementById('btnDmActionReply');
         const delBtn = document.getElementById('btnDmActionDelete');
         const delMeBtn = document.getElementById('btnDmActionDeleteMe');
         const copyBtn = document.getElementById('btnDmActionCopy');
         if (!backdrop) return;
         if (cardEl) cardEl.classList.remove('is-chat-mode');
+        if (reactPicker) reactPicker.style.display = msgId ? 'flex' : 'none';
+        if (extraBar) extraBar.classList.remove('open');
+
+        const msgObj = getDmMessageById(msgId);
+        const myEmoji = (msgObj && msgObj.reactions && state.cloud.uid) ? String(msgObj.reactions[state.cloud.uid] || '') : '';
+        if (reactPicker) {
+          reactPicker.querySelectorAll('[data-dm-react]').forEach(function (btn) {
+            btn.classList.toggle('is-selected', !!myEmoji && btn.getAttribute('data-dm-react') === myEmoji);
+          });
+        }
+
         const cleanText = String(msgText || '').replace(/\u200B/g, '').trim();
         dmActionTargetMsg = { mode: 'message', id: msgId, isMe: Boolean(isMe), text: cleanText };
-        if (titleEl) titleEl.textContent = 'Delete message?';
+        if (titleEl) titleEl.textContent = 'Message options';
         if (previewEl) {
           previewEl.textContent = cleanText
             ? (cleanText.length > 48 ? (cleanText.slice(0, 48) + '…') : cleanText)
-            : '';
+            : (msgObj && msgObj.image ? '📷 Photo' : '');
         }
+        if (replyBtn) replyBtn.style.display = msgId ? 'flex' : 'none';
         if (delBtn) delBtn.style.display = (isMe && msgId) ? 'flex' : 'none';
         if (delMeBtn) {
           delMeBtn.textContent = 'Delete for me';
@@ -19817,16 +20723,22 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       function openDmChatDeleteDialog(peerUid, peerName) {
         const backdrop = document.getElementById('dmMsgActionBackdrop');
         const cardEl = backdrop ? backdrop.querySelector('.dm-action-card') : null;
+        const reactPicker = document.getElementById('dmReactionPicker');
+        const extraBar = document.getElementById('dmReactionExtraBar');
         const titleEl = document.getElementById('dmActionTitle');
         const previewEl = document.getElementById('dmActionPreview');
+        const replyBtn = document.getElementById('btnDmActionReply');
         const delBtn = document.getElementById('btnDmActionDelete');
         const delMeBtn = document.getElementById('btnDmActionDeleteMe');
         const copyBtn = document.getElementById('btnDmActionCopy');
         if (!backdrop || !peerUid) return;
         if (cardEl) cardEl.classList.add('is-chat-mode');
+        if (reactPicker) reactPicker.style.display = 'none';
+        if (extraBar) extraBar.classList.remove('open');
         dmActionTargetMsg = { mode: 'chat', peerUid: String(peerUid), peerName: String(peerName || 'Friend') };
         if (titleEl) titleEl.textContent = 'Delete this chat?';
         if (previewEl) previewEl.textContent = '';
+        if (replyBtn) replyBtn.style.display = 'none';
         if (delBtn) delBtn.style.display = 'none';
         if (delMeBtn) {
           delMeBtn.textContent = 'Delete chat';
@@ -20140,11 +21052,73 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const btnDmActionDelete = document.getElementById('btnDmActionDelete');
         const btnDmActionCancel = document.getElementById('btnDmActionCancel');
 
+        const btnDmCancelReply = document.getElementById('btnDmCancelReply');
+        if (btnDmCancelReply) {
+          btnDmCancelReply.addEventListener('click', clearDmReplyTarget);
+        }
+        const btnDmActionReply = document.getElementById('btnDmActionReply');
+        if (btnDmActionReply) {
+          btnDmActionReply.addEventListener('click', function () {
+            const targetId = dmActionTargetMsg ? dmActionTargetMsg.id : '';
+            closeDmMsgActionSheet();
+            if (targetId) setDmReplyTargetById(targetId);
+          });
+        }
+        const dmReactionPickerEl = document.getElementById('dmReactionPicker');
+        if (dmReactionPickerEl) {
+          dmReactionPickerEl.addEventListener('click', function (e) {
+            const plusBtn = e.target.closest('#btnDmMoreReactions');
+            if (plusBtn) {
+              e.stopPropagation();
+              const extra = document.getElementById('dmReactionExtraBar');
+              if (extra) extra.classList.toggle('open');
+              try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+              return;
+            }
+            const reactBtn = e.target.closest('[data-dm-react]');
+            if (reactBtn) {
+              e.stopPropagation();
+              const emoji = reactBtn.getAttribute('data-dm-react');
+              const targetId = dmActionTargetMsg ? dmActionTargetMsg.id : '';
+              closeDmMsgActionSheet();
+              if (targetId && emoji) toggleDmMessageReaction(targetId, emoji);
+            }
+          });
+        }
+
         if (dmMessagesListEl) {
           let lpTimer = null;
           let lpMoved = false;
+          let swipeRow = null;
+          let swipeStartX = 0;
+          let swipeStartY = 0;
+          let swipeDx = 0;
 
           dmMessagesListEl.addEventListener('click', function (e) {
+            const reactChip = e.target.closest('[data-dm-toggle-react]');
+            if (reactChip) {
+              e.stopPropagation();
+              const em = reactChip.getAttribute('data-dm-toggle-react');
+              const mId = reactChip.getAttribute('data-dm-react-msg');
+              if (mId && em) toggleDmMessageReaction(mId, em);
+              return;
+            }
+            const jumpQuote = e.target.closest('[data-dm-jump-msg]');
+            if (jumpQuote) {
+              e.stopPropagation();
+              const targetId = jumpQuote.getAttribute('data-dm-jump-msg');
+              if (targetId) {
+                const targetRow = dmMessagesListEl.querySelector('[data-dm-msg-id="' + CSS.escape(targetId) + '"]');
+                if (targetRow) {
+                  targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  targetRow.classList.remove('dm-msg-flash');
+                  void targetRow.offsetWidth;
+                  targetRow.classList.add('dm-msg-flash');
+                  setTimeout(function () { targetRow.classList.remove('dm-msg-flash'); }, 1100);
+                }
+              }
+              return;
+            }
             const zoomImg = e.target.closest('[data-dm-zoom-img]');
             if (zoomImg) {
               e.stopPropagation();
@@ -20178,6 +21152,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             const row = e.target.closest('[data-dm-msg-id]');
             if (!row) return;
             lpMoved = false;
+            swipeRow = row;
+            swipeDx = 0;
+            if (e.touches && e.touches[0]) {
+              swipeStartX = e.touches[0].clientX;
+              swipeStartY = e.touches[0].clientY;
+            }
             if (lpTimer) clearTimeout(lpTimer);
             lpTimer = setTimeout(function () {
               if (lpMoved) return;
@@ -20190,17 +21170,46 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             }, 420);
           }, { passive: true });
 
-          dmMessagesListEl.addEventListener('touchmove', function () {
+          dmMessagesListEl.addEventListener('touchmove', function (e) {
             lpMoved = true;
             if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+            if (swipeRow && e.touches && e.touches[0]) {
+              const dx = e.touches[0].clientX - swipeStartX;
+              const dy = Math.abs(e.touches[0].clientY - swipeStartY);
+              if (dx > 8 && dy < 28) {
+                swipeDx = Math.min(64, dx);
+                swipeRow.style.transform = 'translateX(' + swipeDx + 'px)';
+                swipeRow.style.transition = 'none';
+              } else if (dy >= 28) {
+                swipeRow.style.transform = '';
+                swipeRow.style.transition = '';
+                swipeRow = null;
+                swipeDx = 0;
+              }
+            }
           }, { passive: true });
 
-          dmMessagesListEl.addEventListener('touchend', function () {
+          function resetSwipeRow(triggerReply) {
             if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+            if (swipeRow) {
+              const rowRef = swipeRow;
+              const didSwipe = triggerReply && swipeDx >= 46;
+              const mId = rowRef.getAttribute('data-dm-msg-id');
+              rowRef.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+              rowRef.style.transform = '';
+              setTimeout(function () { rowRef.style.transition = ''; }, 240);
+              swipeRow = null;
+              swipeDx = 0;
+              if (didSwipe && mId) setDmReplyTargetById(mId);
+            }
+          }
+
+          dmMessagesListEl.addEventListener('touchend', function () {
+            resetSwipeRow(true);
           }, { passive: true });
 
           dmMessagesListEl.addEventListener('touchcancel', function () {
-            if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+            resetSwipeRow(false);
           }, { passive: true });
         }
 
@@ -20398,6 +21407,521 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             }
           });
         }
+      })();
+
+      // ===== SMART STUDY NOTIFICATION SYSTEM (v123) =====
+      (function initSmartStudyNotificationSystem() {
+        const STORAGE_KEY = 'stc_smart_study_notif_v1';
+        const AUTO_ASKED_KEY = 'stc_smart_notif_auto_asked_v1';
+        const MIN_INTERVAL_MIN = 15;
+        const CHECK_TICK_MS = 60000;
+
+        const MESSAGES = {
+          late_night: [
+            "12 baj gaye, ab toh padh le bhai 🥀",
+            "Raat jawaan hai, chapters adhure hain.",
+            "Sab so rahe hain, tu padh le legend.",
+            "2 AM ho gaye, topper banne ka time hai.",
+            "Neend baad mein, boards pehle.",
+            "5 AM hone wala hai, kuch toh padh le 😭"
+          ],
+          normal: [
+            "Padh le bhai, paper hai 🥀",
+            "Instagram se marks nahi milenge bhai.",
+            "Phone kam, kitab zyada.",
+            "Break khatam, comeback shuru.",
+            "Aaj ka target complete kar.",
+            "Tera syllabus tujhe miss kar raha hai."
+          ],
+          savage: [
+            "Board wale sympathy marks nahi dete 😭",
+            "Calculator bhi thak gaya, ab tu padh.",
+            "Dost padh rahe hain, tu kya kar raha hai?",
+            "90% chahiye ya sirf sapne dekhne hain?",
+            "Maa ko result dikhana hai ya excuses?",
+            "Padhai kar le bhai, future tera hai."
+          ]
+        };
+
+        const DEFAULTS = {
+          enabled: true,
+          lateNightEnabled: true,
+          savageEnabled: true,
+          intervalMin: 45,
+          quietHoursEnabled: false,
+          quietStart: 23,
+          quietEnd: 7,
+          lastSentAt: 0,
+          lastMsg: ''
+        };
+
+        function loadCfg() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return Object.assign({}, DEFAULTS);
+            const parsed = JSON.parse(raw);
+            return {
+              enabled: parsed.enabled !== false,
+              lateNightEnabled: parsed.lateNightEnabled !== false,
+              savageEnabled: parsed.savageEnabled !== false,
+              intervalMin: Math.max(MIN_INTERVAL_MIN, Math.min(180, Number(parsed.intervalMin) || 45)),
+              quietHoursEnabled: !!parsed.quietHoursEnabled,
+              quietStart: Number.isInteger(parsed.quietStart) ? parsed.quietStart : 23,
+              quietEnd: Number.isInteger(parsed.quietEnd) ? parsed.quietEnd : 7,
+              lastSentAt: Number(parsed.lastSentAt) || 0,
+              lastMsg: typeof parsed.lastMsg === 'string' ? parsed.lastMsg : ''
+            };
+          } catch (_) {
+            return Object.assign({}, DEFAULTS);
+          }
+        }
+
+        let cfg = loadCfg();
+        function saveCfg() {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (_) {}
+        }
+
+        function formatHourLabel(h) {
+          const hr = ((h % 24) + 24) % 24;
+          const suffix = hr < 12 ? 'AM' : 'PM';
+          const h12 = hr % 12 === 0 ? 12 : hr % 12;
+          return h12 + ':00 ' + suffix;
+        }
+
+        function isLateNightHour(hour) {
+          return hour >= 0 && hour < 6;
+        }
+
+        function isInQuietHours(hour) {
+          if (!cfg.quietHoursEnabled) return false;
+          const s = cfg.quietStart;
+          const e = cfg.quietEnd;
+          if (s === e) return false;
+          if (s < e) return hour >= s && hour < e;
+          return hour >= s || hour < e;
+        }
+
+        function isActivelyStudying() {
+          try {
+            return !!(state && state.timer && state.timer.status === 'running');
+          } catch (_) {
+            return false;
+          }
+        }
+
+        function pickNotification(forceTest) {
+          const hour = new Date().getHours();
+          let pool = [];
+
+          if (isLateNightHour(hour)) {
+            if (cfg.lateNightEnabled) {
+              pool = MESSAGES.late_night.map(function (m) { return { cat: 'late_night', msg: m }; });
+            } else if (forceTest) {
+              pool = MESSAGES.normal.map(function (m) { return { cat: 'normal', msg: m }; });
+              if (cfg.savageEnabled) {
+                pool = pool.concat(MESSAGES.savage.map(function (m) { return { cat: 'savage', msg: m }; }));
+              }
+            } else {
+              return null;
+            }
+          } else {
+            pool = MESSAGES.normal.map(function (m) { return { cat: 'normal', msg: m }; });
+            if (cfg.savageEnabled) {
+              pool = pool.concat(MESSAGES.savage.map(function (m) { return { cat: 'savage', msg: m }; }));
+            }
+          }
+
+          if (!pool.length) return null;
+          let candidates = pool.filter(function (item) { return item.msg !== cfg.lastMsg; });
+          if (!candidates.length) candidates = pool;
+          const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+          return chosen;
+        }
+
+        // Apple Liquid Glass in-app banner controller
+        const bannerEl = document.getElementById('smartStudyNotifBanner');
+        const iconEl = document.getElementById('smartNotifIcon');
+        const pillEl = document.getElementById('smartNotifCatPill');
+        const msgEl = document.getElementById('smartNotifMsg');
+        const closeBtn = document.getElementById('smartNotifClose');
+        let hideTimer = null;
+        let cleanupTimer = null;
+        let touchStartY = null;
+
+        function hideBanner() {
+          if (!bannerEl) return;
+          if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+          if (!bannerEl.classList.contains('show')) return;
+          bannerEl.classList.remove('show');
+          bannerEl.classList.add('hiding');
+          if (cleanupTimer) clearTimeout(cleanupTimer);
+          cleanupTimer = setTimeout(function () {
+            bannerEl.classList.remove('hiding');
+          }, 320);
+        }
+
+        function showInAppBanner(item) {
+          if (!bannerEl || !msgEl) return;
+          const meta = item.cat === 'late_night'
+            ? { icon: '🌙', label: 'Late Night' }
+            : item.cat === 'savage'
+              ? { icon: '🔥', label: 'Savage' }
+              : { icon: '📚', label: 'Study' };
+
+          bannerEl.setAttribute('data-cat', item.cat);
+          if (iconEl) iconEl.textContent = meta.icon;
+          if (pillEl) pillEl.textContent = meta.label;
+          msgEl.textContent = item.msg;
+
+          if (hideTimer) clearTimeout(hideTimer);
+          if (cleanupTimer) clearTimeout(cleanupTimer);
+          bannerEl.classList.remove('hiding');
+          // Force reflow for crisp re-entrance
+          void bannerEl.offsetWidth;
+          bannerEl.classList.add('show');
+
+          try {
+            if (typeof playChime === 'function') playChime('dm');
+          } catch (_) {}
+
+          hideTimer = setTimeout(hideBanner, 6500);
+        }
+
+        async function showBrowserOrAndroidNotification(item) {
+          if (typeof Notification === 'undefined' || Notification.permission !== 'granted') {
+            return false;
+          }
+          const title = item.cat === 'late_night'
+            ? 'Study Time Counter • Late Night'
+            : item.cat === 'savage'
+              ? 'Study Time Counter • Reality Check'
+              : 'Study Time Counter';
+          const options = {
+            body: item.msg,
+            icon: './icon-192.png',
+            badge: './icon-192.png',
+            tag: 'stc-smart-study-reminder',
+            renotify: true,
+            data: { type: 'SMART_STUDY_REMINDER', cat: item.cat }
+          };
+
+          // Prefer ServiceWorkerRegistration.showNotification (required by Android Chrome & PWAs)
+          if (navigator.serviceWorker) {
+            try {
+              const reg = await navigator.serviceWorker.ready;
+              if (reg && typeof reg.showNotification === 'function') {
+                await reg.showNotification(title, options);
+                return true;
+              }
+            } catch (_) {}
+          }
+          try {
+            const n = new Notification(title, options);
+            n.onclick = function () {
+              try { window.focus(); } catch (_) {}
+              try { if (typeof switchView === 'function') switchView('home'); } catch (_) {}
+              n.close();
+            };
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+
+        async function dispatchStudyNotification(isTest) {
+          const item = pickNotification(!!isTest);
+          if (!item) return;
+
+          cfg.lastMsg = item.msg;
+          if (!isTest) {
+            cfg.lastSentAt = Date.now();
+          }
+          saveCfg();
+
+          const sentNative = await showBrowserOrAndroidNotification(item);
+          // Always show Apple Liquid Glass in-app banner when visible, or as fallback if native wasn't sent
+          if (document.visibilityState === 'visible' || !sentNative) {
+            showInAppBanner(item);
+          }
+        }
+
+        function checkAndMaybeNotify() {
+          if (!cfg.enabled) return;
+          if (isActivelyStudying()) return;
+          const now = Date.now();
+          const hour = new Date(now).getHours();
+          if (isInQuietHours(hour)) return;
+
+          const minGapMs = Math.max(MIN_INTERVAL_MIN, cfg.intervalMin) * 60000;
+          if (!cfg.lastSentAt) {
+            // Seed baseline on first run so user is not immediately spammed on page load
+            cfg.lastSentAt = now;
+            saveCfg();
+            return;
+          }
+          if (now - cfg.lastSentAt < minGapMs) return;
+
+          dispatchStudyNotification(false);
+        }
+
+        // Permission helpers (Browser + Android Chrome + Capacitor native bridge if present)
+        function getPermissionState() {
+          if (typeof Notification === 'undefined') return 'unsupported';
+          return Notification.permission || 'default';
+        }
+
+        function updatePermissionUI() {
+          const badge = document.getElementById('smartNotifPermBadge');
+          const hint = document.getElementById('smartNotifPermHint');
+          const btn = document.getElementById('btnSmartNotifRequestPerm');
+          const perm = getPermissionState();
+
+          if (badge) {
+            badge.classList.remove('granted', 'denied', 'default');
+            if (perm === 'granted') {
+              badge.classList.add('granted');
+              badge.textContent = 'Allowed';
+            } else if (perm === 'denied') {
+              badge.classList.add('denied');
+              badge.textContent = 'Blocked';
+            } else if (perm === 'default') {
+              badge.classList.add('default');
+              badge.textContent = 'Not Asked';
+            } else {
+              badge.textContent = 'In-App Only';
+            }
+          }
+          if (hint) {
+            if (perm === 'granted') {
+              hint.textContent = 'Android & browser notifications are enabled.';
+            } else if (perm === 'denied') {
+              hint.textContent = 'Blocked in browser/Android settings. In-app Liquid Glass alerts remain active.';
+            } else if (perm === 'default') {
+              hint.textContent = 'Tap Allow to request Android & browser notification permission.';
+            } else {
+              hint.textContent = 'Browser notifications unavailable here — using in-app Liquid Glass alerts.';
+            }
+          }
+          if (btn) {
+            if (perm === 'granted') {
+              btn.textContent = 'Allowed';
+              btn.disabled = true;
+            } else if (perm === 'unsupported') {
+              btn.style.display = 'none';
+            } else {
+              btn.style.display = '';
+              btn.disabled = false;
+              btn.textContent = perm === 'denied' ? 'Blocked' : 'Allow';
+            }
+          }
+          try {
+            if (typeof updateDmNotifButtonUI === 'function') updateDmNotifButtonUI();
+          } catch (_) {}
+        }
+
+        async function requestAndroidAndBrowserPermission(isAutoGesture) {
+          // 1. Native Capacitor Android 13+ notification permission if running inside APK wrapper
+          try {
+            const capPush = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications;
+            if (capPush && typeof capPush.requestPermissions === 'function') {
+              await capPush.requestPermissions();
+            }
+          } catch (_) {}
+
+          // 2. Standard Web Notification API (triggers Android Chrome / PWA permission dialog)
+          if (typeof Notification === 'undefined') {
+            updatePermissionUI();
+            if (!isAutoGesture && typeof showToast === 'function') {
+              showToast('Browser notifications not supported — using in-app alerts.', 'info');
+            }
+            return 'unsupported';
+          }
+          if (Notification.permission === 'granted') {
+            updatePermissionUI();
+            return 'granted';
+          }
+          if (Notification.permission === 'denied') {
+            updatePermissionUI();
+            if (!isAutoGesture && typeof showToast === 'function') {
+              showToast('Notifications blocked. Enable them in Android / browser site settings.', 'error');
+            }
+            return 'denied';
+          }
+          try {
+            const res = await Notification.requestPermission();
+            updatePermissionUI();
+            if (!isAutoGesture && typeof showToast === 'function') {
+              if (res === 'granted') {
+                showToast('Notifications enabled!', 'success');
+              } else {
+                showToast('Permission not granted — in-app Liquid Glass alerts will be used.', 'info');
+              }
+            }
+            return res;
+          } catch (_) {
+            updatePermissionUI();
+            return 'default';
+          }
+        }
+
+        // Settings UI wiring
+        const elEnabled = document.getElementById('setSmartNotifEnabled');
+        const elLateNight = document.getElementById('setSmartNotifLateNight');
+        const elSavage = document.getElementById('setSmartNotifSavage');
+        const elInterval = document.getElementById('setSmartNotifInterval');
+        const elQuietEnabled = document.getElementById('setSmartNotifQuietEnabled');
+        const elQuietRow = document.getElementById('smartNotifQuietRow');
+        const elQuietStart = document.getElementById('setSmartNotifQuietStart');
+        const elQuietEnd = document.getElementById('setSmartNotifQuietEnd');
+        const btnReqPerm = document.getElementById('btnSmartNotifRequestPerm');
+        const btnTest = document.getElementById('btnSmartNotifTest');
+
+        function populateHourSelect(sel, selectedVal) {
+          if (!sel) return;
+          sel.innerHTML = '';
+          for (let h = 0; h < 24; h++) {
+            const opt = document.createElement('option');
+            opt.value = String(h);
+            opt.textContent = formatHourLabel(h);
+            if (h === selectedVal) opt.selected = true;
+            sel.appendChild(opt);
+          }
+        }
+
+        function syncSettingsUI() {
+          if (elEnabled) elEnabled.setAttribute('aria-checked', String(!!cfg.enabled));
+          if (elLateNight) elLateNight.setAttribute('aria-checked', String(!!cfg.lateNightEnabled));
+          if (elSavage) elSavage.setAttribute('aria-checked', String(!!cfg.savageEnabled));
+          if (elInterval) elInterval.value = String(cfg.intervalMin);
+          if (elQuietEnabled) elQuietEnabled.setAttribute('aria-checked', String(!!cfg.quietHoursEnabled));
+          if (elQuietRow) elQuietRow.classList.toggle('disabled', !cfg.quietHoursEnabled);
+          if (elQuietStart) elQuietStart.value = String(cfg.quietStart);
+          if (elQuietEnd) elQuietEnd.value = String(cfg.quietEnd);
+          updatePermissionUI();
+        }
+
+        populateHourSelect(elQuietStart, cfg.quietStart);
+        populateHourSelect(elQuietEnd, cfg.quietEnd);
+        syncSettingsUI();
+
+        function onToggle(el, key) {
+          if (!el) return;
+          el.addEventListener('click', function () {
+            cfg[key] = !cfg[key];
+            saveCfg();
+            syncSettingsUI();
+            try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+            if (key === 'enabled' && cfg.enabled && getPermissionState() === 'default') {
+              requestAndroidAndBrowserPermission(false);
+            }
+          });
+        }
+
+        onToggle(elEnabled, 'enabled');
+        onToggle(elLateNight, 'lateNightEnabled');
+        onToggle(elSavage, 'savageEnabled');
+        onToggle(elQuietEnabled, 'quietHoursEnabled');
+
+        if (elInterval) {
+          elInterval.addEventListener('change', function () {
+            cfg.intervalMin = Math.max(MIN_INTERVAL_MIN, Number(elInterval.value) || 45);
+            saveCfg();
+          });
+        }
+        if (elQuietStart) {
+          elQuietStart.addEventListener('change', function () {
+            cfg.quietStart = Math.max(0, Math.min(23, Number(elQuietStart.value) || 0));
+            saveCfg();
+          });
+        }
+        if (elQuietEnd) {
+          elQuietEnd.addEventListener('change', function () {
+            cfg.quietEnd = Math.max(0, Math.min(23, Number(elQuietEnd.value) || 0));
+            saveCfg();
+          });
+        }
+        if (btnReqPerm) {
+          btnReqPerm.addEventListener('click', function () {
+            try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+            requestAndroidAndBrowserPermission(false);
+          });
+        }
+        if (btnTest) {
+          btnTest.addEventListener('click', function () {
+            try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+            dispatchStudyNotification(true);
+          });
+        }
+
+        // Banner interaction (tap to open Home, close button, swipe-up to dismiss)
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            hideBanner();
+          });
+        }
+        if (bannerEl) {
+          bannerEl.addEventListener('click', function () {
+            hideBanner();
+            try { if (typeof switchView === 'function') switchView('home'); } catch (_) {}
+          });
+          bannerEl.addEventListener('touchstart', function (e) {
+            if (e.touches && e.touches[0]) touchStartY = e.touches[0].clientY;
+          }, { passive: true });
+          bannerEl.addEventListener('touchmove', function (e) {
+            if (touchStartY !== null && e.touches && e.touches[0]) {
+              if (touchStartY - e.touches[0].clientY > 28) {
+                touchStartY = null;
+                hideBanner();
+              }
+            }
+          }, { passive: true });
+          bannerEl.addEventListener('touchend', function () { touchStartY = null; }, { passive: true });
+        }
+
+        // Automatically request notification permission from Android/browser once on first user tap if permission is 'default'
+        function onFirstUserGesture() {
+          try {
+            if (!cfg.enabled) return;
+            if (getPermissionState() !== 'default') return;
+            if (sessionStorage.getItem(AUTO_ASKED_KEY)) return;
+            sessionStorage.setItem(AUTO_ASKED_KEY, '1');
+            requestAndroidAndBrowserPermission(true);
+          } catch (_) {}
+        }
+        if (getPermissionState() === 'default') {
+          document.addEventListener('pointerdown', onFirstUserGesture, { once: true, passive: true });
+        }
+
+        // Single managed scheduler (prevents duplicate timers) + clean teardown
+        if (window.__stcSmartNotifTimer) {
+          clearInterval(window.__stcSmartNotifTimer);
+          window.__stcSmartNotifTimer = null;
+        }
+        window.__stcSmartNotifTimer = setInterval(checkAndMaybeNotify, CHECK_TICK_MS);
+
+        function onVisibilityOrFocus() {
+          updatePermissionUI();
+          if (document.visibilityState === 'visible') {
+            checkAndMaybeNotify();
+          }
+        }
+        document.addEventListener('visibilitychange', onVisibilityOrFocus);
+        window.addEventListener('focus', onVisibilityOrFocus);
+
+        function cleanupSmartNotif() {
+          if (window.__stcSmartNotifTimer) {
+            clearInterval(window.__stcSmartNotifTimer);
+            window.__stcSmartNotifTimer = null;
+          }
+          if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+          if (cleanupTimer) { clearTimeout(cleanupTimer); cleanupTimer = null; }
+          document.removeEventListener('visibilitychange', onVisibilityOrFocus);
+          window.removeEventListener('focus', onVisibilityOrFocus);
+          document.removeEventListener('pointerdown', onFirstUserGesture);
+        }
+        window.addEventListener('pagehide', cleanupSmartNotif);
+        window.addEventListener('beforeunload', cleanupSmartNotif);
       })();
 
     })();
