@@ -10036,17 +10036,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
   <!-- AUTO NOTIFICATION & BATTERY NO-RESTRICTION PROMPT (v98) -->
   <div class="notif-prompt-backdrop" id="notifPromptBackdrop" role="dialog" aria-modal="true" aria-label="Enable Notifications and Background Access">
     <div class="notif-prompt-card">
-      <button class="notif-prompt-x" id="btnNotifPromptClose" type="button" aria-label="Close">&times;</button>
       <div class="notif-prompt-icon" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       </div>
       <h3 class="notif-prompt-title">Enable Background Alerts</h3>
-      <p class="notif-prompt-sub">App band hone par bhi instant DM notifications paane ke liye dono settings on kar lein. <b>Notification Access allow karna zaroori hai</b>. Jab tak allow nahi karte, app kholte hi ye dobara aayega:</p>
+      <p class="notif-prompt-sub">Turn on both settings below to receive instant DM notifications even when the app is closed. <b>Notification Access is required</b> to continue.</p>
 
       <div class="notif-step-row">
         <div class="notif-step-info">
           <div class="notif-step-title">1. Notification Access</div>
-          <div class="notif-step-desc">DM aate hi phone par instant alert ke liye</div>
+          <div class="notif-step-desc">Receive instant alerts on your phone when a DM arrives</div>
         </div>
         <button class="notif-step-btn" id="btnNotifPromptAllow" type="button">Allow</button>
       </div>
@@ -10054,28 +10053,28 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       <div class="notif-step-row">
         <div class="notif-step-info">
           <div class="notif-step-title">2. Battery: No Restrictions</div>
-          <div class="notif-step-desc">Taaki app band hone par Android push kill na kare</div>
+          <div class="notif-step-desc">Prevent Android from pausing background push notifications</div>
         </div>
         <button class="notif-step-btn is-secondary" id="btnNotifBatteryNoRestrict" type="button">Set Up</button>
       </div>
 
       <div class="notif-batt-guide" id="notifBlockedGuide">
-        <b>Allow ka popup nahi aa raha? Notifications blocked hain:</b><br>
-        1. Address bar ke left mein <b>lock / ⓘ icon</b> par tap karein<br>
-        2. <b>Permissions → Notifications → Allow</b> select karein<br>
-        3. Ya Chrome <b>⋮ → Settings → Site settings → Notifications</b> mein is site ko Allow karein<br>
-        4. Phir app par wapas aayein, ye khud detect kar lega
+        <b>Not seeing the Allow popup? Notifications are blocked:</b><br>
+        1. Tap the <b>lock / ⓘ icon</b> on the left of the address bar<br>
+        2. Select <b>Permissions → Notifications → Allow</b><br>
+        3. Or open Chrome <b>⋮ → Settings → Site settings → Notifications</b> and allow this site<br>
+        4. Return to the app — access will be detected automatically
       </div>
 
       <div class="notif-batt-guide" id="notifBatteryGuide">
         <b>Android / POCO / Xiaomi steps:</b><br>
-        1. App / Chrome icon par <b>long-press → App info</b> kholein<br>
-        2. <b>Battery</b> par tap karke <b>No restrictions</b> select karein<br>
-        3. <b>Autostart / Background autostart</b> ko <b>ON</b> kar dein
+        1. Long-press the App / Chrome icon and open <b>App info</b><br>
+        2. Tap <b>Battery</b> and choose <b>No restrictions</b><br>
+        3. Turn <b>Autostart / Background autostart</b> <b>ON</b>
       </div>
 
       <div class="notif-prompt-actions">
-        <button class="notif-prompt-later" id="btnNotifPromptLater" type="button" style="display:none">Done</button>
+        <button class="notif-prompt-allow" id="btnNotifPromptLater" type="button" style="display:none">Done</button>
       </div>
     </div>
   </div>
@@ -17393,7 +17392,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           if (ok) {
             closeNotifPromptSheet();
           } else {
-            showToast('Pehle Notification Access allow karein.', 'info');
+            showToast('Please allow Notification Access first.', 'info');
           }
         });
       }
@@ -17427,7 +17426,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
         if (Notification.permission === 'denied') {
           updateDmNotifButtonUI();
-          if (fromUserGesture) showToast('Notifications blocked hain. Browser/site settings mein jakar allow karein, phir wapas aayein.', 'error');
+          if (fromUserGesture) showToast('Notifications are blocked. Allow them in browser/site settings, then return here.', 'error');
           return 'denied';
         }
 
@@ -18366,7 +18365,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           await threadRef.collection('messages').add(msgPayload);
           triggerBgPushDm(peerUid, myUid, myName, previewText);
         } catch (err) {
-          showToast('Message send nahi hua. Updated firestore.rules Firebase Console mein publish karein.', 'error');
+          showToast('Message failed to send. Please check your connection or Firestore rules.', 'error');
         } finally {
           if (sendBtn) sendBtn.disabled = false;
         }
@@ -18539,7 +18538,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               const sb = document.getElementById('dmSendBtn');
               if (sb) sb.disabled = false;
             } catch (err) {
-              showToast('Photo load nahi hui, koi aur image try karein.', 'error');
+              showToast('Could not load photo. Please try another image.', 'error');
               clearDmPendingPhoto();
             }
           });
