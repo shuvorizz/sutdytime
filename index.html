@@ -6699,6 +6699,441 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       margin-top: 2px;
     }
 
+
+    /* === IPHONE WHATSAPP DARK MODE CHATS & CONVERSATION (v90) === */
+    .nav-btn[data-view="dm"],
+    .bottom-nav-btn[data-view="dm"] {
+      position: relative;
+    }
+    .nav-dm-badge {
+      background: #25d366 !important;
+      color: #0b141a !important;
+      box-shadow: 0 2px 8px rgba(37, 211, 102, 0.45) !important;
+    }
+    .wa-shell {
+      border-radius: 24px;
+      background: rgba(11, 20, 26, 0.88);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      min-height: calc(100vh - 150px);
+      display: flex;
+      flex-direction: column;
+    }
+    .wa-top-bar {
+      padding: 18px 16px 12px;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+      background: rgba(17, 27, 33, 0.72);
+    }
+    .wa-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .wa-title {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: #e9edef;
+      margin: 0;
+      line-height: 1.05;
+    }
+    .wa-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wa-icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      color: #aebac1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .wa-icon-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #e9edef;
+    }
+    .wa-icon-pill.is-granted {
+      background: rgba(37, 211, 102, 0.16);
+      border-color: rgba(37, 211, 102, 0.42);
+      color: #25d366;
+    }
+    .wa-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #8696a0;
+      margin-bottom: 12px;
+    }
+    .wa-search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #e9edef;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .wa-search-input::placeholder {
+      color: #8696a0;
+    }
+    .wa-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .wa-filter-row::-webkit-scrollbar { display: none; }
+    .wa-filter-chip {
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #aebac1;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .wa-filter-chip.active {
+      background: rgba(37, 211, 102, 0.22);
+      color: #25d366;
+    }
+    .wa-chat-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .wa-empty-state {
+      margin: auto;
+      padding: 40px 20px;
+      text-align: center;
+      color: #8696a0;
+      font-size: 14px;
+    }
+    .wa-chat-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .wa-chat-row:hover {
+      background: rgba(255, 255, 255, 0.045);
+    }
+    .wa-chat-row:active {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .wa-chat-row::after {
+      content: '';
+      position: absolute;
+      left: 81px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .wa-chat-row:last-child::after {
+      display: none;
+    }
+    .wa-row-avatar {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1f3b4d, #2c5364);
+      color: #e9edef;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+    .wa-row-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 999px;
+    }
+    .wa-online-ring {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: #25d366;
+      border: 2.5px solid #0b141a;
+      box-shadow: 0 0 8px rgba(37, 211, 102, 0.65);
+    }
+    .wa-row-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .wa-row-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .wa-row-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #e9edef;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wa-row-time {
+      font-size: 12px;
+      color: #8696a0;
+      flex-shrink: 0;
+    }
+    .wa-row-time.is-unread {
+      color: #25d366;
+      font-weight: 600;
+    }
+    .wa-row-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .wa-row-preview {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      color: #8696a0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wa-row-preview.is-unread {
+      color: #d1d7db;
+      font-weight: 500;
+    }
+    .wa-row-preview-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .wa-tick {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      color: #8696a0;
+    }
+    .wa-tick.is-read {
+      color: #53bdeb;
+    }
+    .wa-unread-pill {
+      min-width: 21px;
+      height: 21px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #25d366;
+      color: #0b141a;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 21px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .wa-footer-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 16px;
+      font-size: 11.5px;
+      color: #8696a0;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Authentic iPhone WhatsApp Dark Conversation Screen Overrides */
+    .dm-panel {
+      background: #0b141a !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+    .dm-header {
+      background: rgba(17, 27, 33, 0.92) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.09) !important;
+      gap: 10px !important;
+    }
+    .dm-back-btn {
+      background: transparent !important;
+      border: none !important;
+      color: #25d366 !important;
+      width: 34px !important;
+      height: 34px !important;
+    }
+    .dm-peer-avatar {
+      width: 38px !important;
+      height: 38px !important;
+      background: linear-gradient(135deg, #1f3b4d, #2c5364) !important;
+    }
+    .dm-peer-dot.is-online {
+      background: #25d366 !important;
+      border-color: #111b21 !important;
+    }
+    .dm-peer-name {
+      color: #e9edef !important;
+      font-size: 16px !important;
+    }
+    .dm-peer-status {
+      color: #8696a0 !important;
+      font-size: 12px !important;
+    }
+    .dm-peer-status.is-online {
+      color: #25d366 !important;
+    }
+    .dm-ttl-pill {
+      background: rgba(37, 211, 102, 0.12) !important;
+      border-color: rgba(37, 211, 102, 0.25) !important;
+      color: #25d366 !important;
+    }
+    .dm-messages {
+      background-color: #0b141a !important;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                        radial-gradient(rgba(37, 211, 102, 0.03) 1px, transparent 1px) !important;
+      background-size: 24px 24px !important;
+      background-position: 0 0, 12px 12px !important;
+      padding: 14px 12px !important;
+      gap: 4px !important;
+    }
+    .dm-wa-notice {
+      align-self: center;
+      max-width: 320px;
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #ffd279;
+      background: rgba(24, 34, 41, 0.92);
+      border: 0.5px solid rgba(255, 210, 121, 0.18);
+      border-radius: 10px;
+      padding: 7px 12px;
+      margin: 4px 0 10px;
+    }
+    .dm-date-sep {
+      background: rgba(24, 34, 41, 0.92) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.06) !important;
+      color: #8696a0 !important;
+      font-size: 11.5px !important;
+      border-radius: 8px !important;
+      padding: 4px 10px !important;
+      margin: 10px 0 6px !important;
+    }
+    .dm-msg-row {
+      max-width: 82% !important;
+      margin-bottom: 2px;
+    }
+    .dm-bubble {
+      position: relative;
+      padding: 7px 11px 6px !important;
+      border-radius: 14px !important;
+      font-size: 14.5px !important;
+      line-height: 1.38 !important;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .dm-msg-row.is-me .dm-bubble {
+      background: #005c4b !important;
+      color: #e9edef !important;
+      border: none !important;
+      border-top-right-radius: 4px !important;
+      border-bottom-right-radius: 14px !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+    }
+    .dm-msg-row.is-them .dm-bubble {
+      background: #202c33 !important;
+      color: #e9edef !important;
+      border: none !important;
+      border-top-left-radius: 4px !important;
+      border-bottom-left-radius: 14px !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+    }
+    .dm-bubble-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .dm-bubble-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: auto;
+      font-size: 10.5px;
+      color: rgba(233, 237, 239, 0.62);
+      line-height: 1;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+    .dm-composer {
+      background: rgba(17, 27, 33, 0.96) !important;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.08) !important;
+      padding: 8px 10px !important;
+      padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+      gap: 8px !important;
+    }
+    .dm-input {
+      background: #2a3942 !important;
+      border: none !important;
+      color: #e9edef !important;
+      border-radius: 22px !important;
+      padding: 9px 15px !important;
+      min-height: 40px !important;
+      font-size: 15px !important;
+    }
+    .dm-input::placeholder {
+      color: #8696a0 !important;
+    }
+    .dm-send-btn {
+      width: 40px !important;
+      height: 40px !important;
+      background: #25d366 !important;
+      color: #0b141a !important;
+      box-shadow: 0 2px 10px rgba(37, 211, 102, 0.35) !important;
+    }
+    .dm-toast-banner {
+      background: rgba(17, 27, 33, 0.94) !important;
+      border-color: rgba(37, 211, 102, 0.28) !important;
+    }
+    .dm-toast-tag {
+      color: #25d366 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -6740,11 +7175,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <button class="nav-btn" data-view="peoples" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           Peoples
-          <span class="nav-dm-badge" id="sidebarDmBadge" style="display:none;"></span>
         </button>
-        <button class="nav-btn" data-view="settings" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          Settings
+        <button class="nav-btn" data-view="dm" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Chats
+          <span class="nav-dm-badge" id="sidebarDmBadge" style="display:none;"></span>
         </button>
       </nav>
 
@@ -7190,6 +7625,42 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         </div>
       </section>
 
+
+      <!-- VIEW 2D: CHATS (IPHONE WHATSAPP DARK MODE INTERFACE) -->
+      <section class="view-section" id="view-dm" aria-label="Chats">
+        <div class="wa-shell">
+          <div class="wa-top-bar">
+            <div class="wa-title-row">
+              <h2 class="wa-title">Chats</h2>
+              <div class="wa-top-actions">
+                <button class="wa-icon-pill" id="btnWaNotifPerm" type="button" title="Enable DM Notifications">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <span id="waNotifLabel">Alerts</span>
+                </button>
+              </div>
+            </div>
+            <div class="wa-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" class="wa-search-input" id="waChatSearchInput" placeholder="Search" autocomplete="off" />
+            </div>
+            <div class="wa-filter-row" id="waFilterRow">
+              <button class="wa-filter-chip active" data-wa-filter="all" type="button">All</button>
+              <button class="wa-filter-chip" data-wa-filter="unread" type="button">Unread</button>
+              <button class="wa-filter-chip" data-wa-filter="studying" type="button">Studying</button>
+            </div>
+          </div>
+
+          <div class="wa-chat-list" id="waChatListContainer">
+            <div class="wa-empty-state">Sign in to chat with your friends.</div>
+          </div>
+
+          <div class="wa-footer-note">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Personal DMs automatically delete after 30 days</span>
+          </div>
+        </div>
+      </section>
+
       <!-- VIEW 3: SESSIONS MANAGER -->
       <section class="view-section" id="view-sessions" aria-label="Session Manager">
         <div class="card">
@@ -7424,7 +7895,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 89</span>
+        <span class="app-version">Version 90</span>
       </footer>
       </section>
     </main>
@@ -7450,12 +7921,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       <button class="bottom-nav-btn" data-view="peoples" type="button" aria-label="Peoples">
         <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM2 19.5C2 16.46 5.13 14 9 14s7 2.46 7 5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 19.5zm15.2-5.15c2.78.42 4.8 2.45 4.8 5.15a1.5 1.5 0 0 1-1.5 1.5h-2.9a3.1 3.1 0 0 0 .4-1.5c0-2.06-.82-3.88-2.18-5.15.45-.03.92-.05 1.38 0z"/></svg>
-        <span class="nav-dm-badge is-mobile" id="mobileDmBadge" style="display:none;"></span>
       </button>
 
-      <button class="bottom-nav-btn" data-view="settings" type="button" aria-label="Settings">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.32 2.25a1.75 1.75 0 0 1 3.36 0l.26 1.01a1.75 1.75 0 0 0 2.38 1.18l.95-.44a1.75 1.75 0 0 1 2.38 2.38l-.44.95a1.75 1.75 0 0 0 1.18 2.38l1.01.26a1.75 1.75 0 0 1 0 3.36l-1.01.26a1.75 1.75 0 0 0-1.18 2.38l.44.95a1.75 1.75 0 0 1-2.38 2.38l-.95-.44a1.75 1.75 0 0 0-2.38 1.18l-.26 1.01a1.75 1.75 0 0 1-3.36 0l-.26-1.01a1.75 1.75 0 0 0-2.38-1.18l-.95.44a1.75 1.75 0 0 1-2.38-2.38l.44-.95a1.75 1.75 0 0 0-1.18-2.38l-1.01-.26a1.75 1.75 0 0 1 0-3.36l1.01-.26a1.75 1.75 0 0 0 1.18-2.38l-.44-.95a1.75 1.75 0 0 1 2.38-2.38l.95.44a1.75 1.75 0 0 0 2.38-1.18l.26-1.01zM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5z"/></svg>
+      <button class="bottom-nav-btn" data-view="dm" type="button" aria-label="Chats">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
+        <span class="nav-dm-badge is-mobile" id="mobileDmBadge" style="display:none;"></span>
       </button>
     </nav>
   </div>
@@ -7977,7 +8448,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       <form class="dm-composer" id="dmComposerForm" autocomplete="off">
         <textarea class="dm-input" id="dmMessageInput" rows="1" maxlength="1000" placeholder="Message..."></textarea>
         <button class="dm-send-btn" id="dmSendBtn" type="submit" aria-label="Send message">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
       </form>
     </div>
@@ -10403,7 +10874,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }, 3200);
       }
 
-      const TAB_ORDER = ['home', 'leaderboard', 'chat', 'peoples', 'settings'];
+      const TAB_ORDER = ['home', 'leaderboard', 'chat', 'peoples', 'dm'];
 
       /* ---------- Left / Right Swipe Navigation Between Tabs ---------- */
       (function initTabSwipeNavigation() {
@@ -10467,8 +10938,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
       function switchView(viewName, explicitTrigger) {
         const prevView = state.activeView;
-        const prevIdx = Math.max(0, TAB_ORDER.indexOf(prevView));
-        const nextIdx = Math.max(0, TAB_ORDER.indexOf(viewName));
+        const rawPrevIdx = TAB_ORDER.indexOf(prevView);
+        const rawNextIdx = TAB_ORDER.indexOf(viewName);
+        const prevIdx = Math.max(0, rawPrevIdx);
+        const nextIdx = Math.max(0, rawNextIdx);
         const dirClass = nextIdx > prevIdx ? 'dir-right' : (nextIdx < prevIdx ? 'dir-left' : '');
         const triggerEl = prevView !== viewName ? getRecentTriggerEl(explicitTrigger) : null;
         if (triggerEl) runFullScreenViewMorph(triggerEl);
@@ -10493,17 +10966,25 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const navEl = document.getElementById('mobileBottomNav');
         const capEl = document.getElementById('bottomNavCapsule');
         if (navEl && capEl) {
-          navEl.style.setProperty('--active-idx', String(nextIdx));
-          if (nextIdx !== prevIdx) {
-            capEl.classList.remove('is-gliding');
-            void capEl.offsetWidth;
-            capEl.classList.add('is-gliding');
+          if (rawNextIdx === -1) {
+            capEl.style.opacity = '0';
+          } else {
+            capEl.style.opacity = '';
+            navEl.style.setProperty('--active-idx', String(nextIdx));
+            if (nextIdx !== prevIdx) {
+              capEl.classList.remove('is-gliding');
+              void capEl.offsetWidth;
+              capEl.classList.add('is-gliding');
+            }
           }
         }
         if (viewName === 'leaderboard') {
           loadLeaderboardData(false);
         } else if (viewName === 'peoples') {
           loadPeoplesData(false);
+        } else if (viewName === 'dm') {
+          if (typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
+          if (!state.leaderboard.subscribed) loadPeoplesData(true);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -11090,7 +11571,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           state.leaderboard.loading = false;
           state.leaderboard.error = null;
           recomputeLeaderboardFromFirestore();
-          if (state.activeView === 'peoples') renderPeoplesUI();
+          if (state.activeView === 'peoples') renderPeoplesUI(); if (state.activeView === 'dm' && typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
         }, function () {
           state.leaderboard.loading = false;
           state.leaderboard.error = 'Could not sync leaderboard — check connection or Firestore rules.';
@@ -11110,10 +11591,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           }
           state.presence.byUid = map;
           state.presence.subscribed = true;
-          if (state.activeView === 'peoples') renderPeoplesUI();
+          if (state.activeView === 'peoples') renderPeoplesUI(); if (state.activeView === 'dm' && typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
         }, function () {
           state.presence.subscribed = false;
-          if (state.activeView === 'peoples') renderPeoplesUI();
+          if (state.activeView === 'peoples') renderPeoplesUI(); if (state.activeView === 'dm' && typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
         });
 
         // 6. Real-time Profile Photos Listener (Spark-plan Firestore, compressed data URL)
@@ -11137,7 +11618,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             state.cloud.photoData = pMap[state.cloud.uid] || '';
           }
           renderProfileAvatars();
-          if (state.activeView === 'peoples') renderPeoplesUI();
+          if (state.activeView === 'peoples') renderPeoplesUI(); if (state.activeView === 'dm' && typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
           if (state.activeView === 'leaderboard') renderLeaderboardUI();
         }, function () {
           state.profiles.subscribed = false;
@@ -12578,7 +13059,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               };
             }
           }
-          if (state.activeView === 'peoples') renderPeoplesUI();
+          if (state.activeView === 'peoples') renderPeoplesUI(); if (state.activeView === 'dm' && typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
           return false;
         }
 
@@ -12616,7 +13097,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 lastBeatAt: Math.max(0, Math.round(Number(existing.lastBeatAt) || nowMs))
               };
               state.presence.byUid[state.cloud.uid] = Object.assign({}, nameOnlyPayload, { id: state.cloud.uid });
-              if (state.activeView === 'peoples') renderPeoplesUI();
+              if (state.activeView === 'peoples') renderPeoplesUI(); if (state.activeView === 'dm' && typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
               await fbDb.collection('presence').doc(state.cloud.uid).set(nameOnlyPayload);
               return true;
             }
@@ -12642,7 +13123,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             state.presence.pendingOfflineSync = true;
           }
           state.presence.byUid[state.cloud.uid] = Object.assign({}, payload, { id: state.cloud.uid });
-          if (state.activeView === 'peoples') renderPeoplesUI();
+          if (state.activeView === 'peoples') renderPeoplesUI(); if (state.activeView === 'dm' && typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
           await fbDb.collection('presence').doc(state.cloud.uid).set(payload);
           if (mySeq === state.presence.writeSeq) {
             state.presence.pendingOfflineSync = false;
@@ -15022,26 +15503,30 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       }
 
       function updateDmNotifButtonUI() {
-        const btn = document.getElementById('btnDmNotifPerm');
-        const lbl = document.getElementById('dmNotifBtnLabel');
-        if (!btn || !lbl) return;
-        if (!('Notification' in window)) {
-          btn.style.display = 'none';
-          return;
-        }
-        if (Notification.permission === 'granted') {
-          btn.classList.add('is-granted');
-          lbl.textContent = 'Alerts On';
-          btn.title = 'DM notifications are enabled';
-        } else if (Notification.permission === 'denied') {
-          btn.classList.remove('is-granted');
-          lbl.textContent = 'Blocked';
-          btn.title = 'Enable notifications in browser/site settings';
-        } else {
-          btn.classList.remove('is-granted');
-          lbl.textContent = 'Alerts';
-          btn.title = 'Enable DM notifications';
-        }
+        const pairs = [
+          { btn: document.getElementById('btnDmNotifPerm'), lbl: document.getElementById('dmNotifBtnLabel') },
+          { btn: document.getElementById('btnWaNotifPerm'), lbl: document.getElementById('waNotifLabel') }
+        ];
+        pairs.forEach(function (p) {
+          if (!p.btn || !p.lbl) return;
+          if (!('Notification' in window)) {
+            p.btn.style.display = 'none';
+            return;
+          }
+          if (Notification.permission === 'granted') {
+            p.btn.classList.add('is-granted');
+            p.lbl.textContent = 'Alerts On';
+            p.btn.title = 'DM notifications are enabled';
+          } else if (Notification.permission === 'denied') {
+            p.btn.classList.remove('is-granted');
+            p.lbl.textContent = 'Blocked';
+            p.btn.title = 'Enable notifications in browser/site settings';
+          } else {
+            p.btn.classList.remove('is-granted');
+            p.lbl.textContent = 'Alerts';
+            p.btn.title = 'Enable DM notifications';
+          }
+        });
       }
 
       function requestDmNotificationPermission() {
@@ -15194,7 +15679,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             state.dm.totalUnread = totalUnread;
             state.dm.initialized = true;
             updateDmNavBadges();
-            if (state.activeView === 'peoples') renderPeoplesUI();
+            if (state.activeView === 'peoples') renderPeoplesUI(); if (state.activeView === 'dm' && typeof renderWhatsAppChatsUI === 'function') renderWhatsAppChatsUI();
             if (state.dm.activePeerUid) refreshDmHeaderStatus();
           }, function (err) {
             // Firestore rules might not be published yet; fail silently
@@ -15262,16 +15747,25 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         } catch (e) {}
       }
 
+      function getDoubleTickSvg(isRead) {
+        return '<span class="wa-tick' + (isRead ? ' is-read' : '') + '" aria-hidden="true"><svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M1 5.8L4.2 9L10.5 1.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 5.8L8.6 9L14.9 1.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      }
+
       function renderDmMessages(messages) {
         const listEl = document.getElementById('dmMessagesList');
         if (!listEl) return;
+        const noticeHtml = '<div class="dm-wa-notice">&#128337; Disappearing messages are on. New messages automatically delete after 30 days.</div>';
         if (!messages.length) {
-          listEl.innerHTML = '<div class="dm-empty-hint">Say hi to ' + escapeHtml(state.dm.activePeerName || 'your friend') + '!<br>Messages automatically delete after 30 days.</div>';
+          listEl.innerHTML = noticeHtml + '<div class="dm-empty-hint">Say hi to ' + escapeHtml(state.dm.activePeerName || 'your friend') + '!</div>';
           return;
         }
         const myUid = state.cloud.uid;
+        const peerUid = state.dm.activePeerUid;
+        const thread = (peerUid && state.dm.threadsByPeer) ? state.dm.threadsByPeer[peerUid] : null;
+        const peerReadAt = (thread && thread.readAt && Number(thread.readAt[peerUid])) ? Number(thread.readAt[peerUid]) : 0;
+
         let lastDay = '';
-        const parts = [];
+        const parts = [noticeHtml];
         for (let i = 0; i < messages.length; i++) {
           const m = messages[i];
           const ts = Number(m.createdAt) || 0;
@@ -15281,15 +15775,143 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             parts.push('<div class="dm-date-sep">' + escapeHtml(dayLbl) + '</div>');
           }
           const isMe = m.senderUid === myUid;
+          const isRead = isMe && peerReadAt >= ts && ts > 0;
           parts.push(
             '<div class="dm-msg-row ' + (isMe ? 'is-me' : 'is-them') + '">' +
-              '<div class="dm-bubble">' + escapeHtml(m.text || '') + '</div>' +
-              '<div class="dm-msg-time">' + escapeHtml(formatDmTimeIST(ts)) + '</div>' +
+              '<div class="dm-bubble">' +
+                '<span class="dm-bubble-text">' + escapeHtml(m.text || '') + '</span>' +
+                '<span class="dm-bubble-meta">' + escapeHtml(formatDmTimeIST(ts)) + (isMe ? getDoubleTickSvg(isRead) : '') + '</span>' +
+              '</div>' +
             '</div>'
           );
         }
         listEl.innerHTML = parts.join('');
         listEl.scrollTop = listEl.scrollHeight;
+      }
+
+      let waChatFilter = 'all';
+      let waChatSearchQuery = '';
+
+      function formatWaRowTime(ms) {
+        if (!ms) return '';
+        const dayLbl = formatDmDayLabelIST(ms);
+        if (dayLbl === 'Today') return formatDmTimeIST(ms);
+        return dayLbl;
+      }
+
+      function renderWhatsAppChatsUI() {
+        const listEl = document.getElementById('waChatListContainer');
+        if (!listEl) return;
+        updateDmNotifButtonUI();
+
+        if (!state.cloud.uid || !fbDb) {
+          listEl.innerHTML = '<div class="wa-empty-state">Sign in with your account to chat with friends.</div>';
+          return;
+        }
+
+        const myUid = state.cloud.uid;
+        const now = getPresenceNowMs();
+        const cutoffMs = Date.now() - DM_TTL_MS;
+        const byUid = Object.create(null);
+
+        const lbDocs = Array.isArray(state.leaderboard.rawDocs) ? state.leaderboard.rawDocs : [];
+        for (let i = 0; i < lbDocs.length; i++) {
+          const d = lbDocs[i];
+          if (!d) continue;
+          const uid = String(d.id || d.uid || '').trim();
+          if (!uid || uid === myUid) continue;
+          byUid[uid] = { uid: uid, name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar' };
+        }
+        const presMap = state.presence.byUid || {};
+        Object.keys(presMap).forEach(function (uid) {
+          if (uid === myUid) return;
+          const p = presMap[uid];
+          if (!p) return;
+          if (!byUid[uid]) {
+            byUid[uid] = { uid: uid, name: (typeof p.name === 'string' && p.name.trim()) ? p.name.trim() : 'Scholar' };
+          } else if (typeof p.name === 'string' && p.name.trim()) {
+            byUid[uid].name = p.name.trim();
+          }
+        });
+        const threadsMap = (state.dm && state.dm.threadsByPeer) ? state.dm.threadsByPeer : {};
+        Object.keys(threadsMap).forEach(function (uid) {
+          if (uid === myUid || byUid[uid]) return;
+          const t = threadsMap[uid];
+          const n = (t && t.participantNames && t.participantNames[uid]) || (t && t.lastSenderUid === uid ? t.lastSenderName : '') || 'Friend';
+          byUid[uid] = { uid: uid, name: n };
+        });
+
+        let rows = Object.keys(byUid).map(function (uid) {
+          const p = presMap[uid];
+          const isOnline = Boolean(p && p.isStudying === true && (now - (Number(p.lastBeatAt) || 0)) < PRESENCE_STALE_MS);
+          const t = threadsMap[uid] || null;
+          const lastAt = (t && Number(t.lastAt)) ? Number(t.lastAt) : 0;
+          const validMsg = Boolean(t && t.lastMessage && lastAt >= cutoffMs);
+          const unread = (state.dm && state.dm.unreadByPeer && state.dm.unreadByPeer[uid]) ? state.dm.unreadByPeer[uid] : 0;
+          const sentByMe = validMsg && t.lastSenderUid === myUid;
+          const peerReadAt = (t && t.readAt && Number(t.readAt[uid])) ? Number(t.readAt[uid]) : 0;
+          return {
+            uid: uid,
+            name: byUid[uid].name,
+            isOnline: isOnline,
+            lastAt: validMsg ? lastAt : 0,
+            lastMessage: validMsg ? t.lastMessage : '',
+            sentByMe: sentByMe,
+            isReadByPeer: sentByMe && peerReadAt >= lastAt,
+            unread: unread
+          };
+        });
+
+        const q = waChatSearchQuery.trim().toLowerCase();
+        if (q) {
+          rows = rows.filter(function (r) {
+            return r.name.toLowerCase().indexOf(q) !== -1 || r.lastMessage.toLowerCase().indexOf(q) !== -1;
+          });
+        }
+        if (waChatFilter === 'unread') {
+          rows = rows.filter(function (r) { return r.unread > 0; });
+        } else if (waChatFilter === 'studying') {
+          rows = rows.filter(function (r) { return r.isOnline; });
+        }
+
+        rows.sort(function (a, b) {
+          if (a.lastAt !== b.lastAt) return b.lastAt - a.lastAt;
+          if (a.isOnline !== b.isOnline) return a.isOnline ? -1 : 1;
+          return a.name.localeCompare(b.name);
+        });
+
+        if (!rows.length) {
+          const msg = waChatFilter === 'unread'
+            ? 'No unread messages.'
+            : (waChatFilter === 'studying' ? 'No friends studying right now.' : 'No friends found.');
+          listEl.innerHTML = '<div class="wa-empty-state">' + escapeHtml(msg) + '</div>';
+          return;
+        }
+
+        listEl.innerHTML = rows.map(function (r) {
+          const photo = getPhotoForUid(r.uid, false);
+          const avatarInner = photo
+            ? '<img src="' + escapeHtml(photo) + '" alt="" loading="lazy">'
+            : escapeHtml((r.name || 'F').charAt(0).toUpperCase());
+          const timeText = r.lastAt ? formatWaRowTime(r.lastAt) : (r.isOnline ? 'Studying' : '');
+          const previewTick = r.sentByMe ? getDoubleTickSvg(r.isReadByPeer) : '';
+          const previewText = r.lastMessage
+            ? escapeHtml(r.lastMessage)
+            : (r.isOnline ? 'Studying now • Tap to message' : 'Tap to start a DM');
+          return '<div class="wa-chat-row" data-wa-open-dm="' + escapeHtml(r.uid) + '" data-wa-name="' + escapeHtml(r.name) + '">' +
+            '<div class="wa-row-avatar">' + avatarInner + (r.isOnline ? '<span class="wa-online-ring" aria-hidden="true"></span>' : '') + '</div>' +
+            '<div class="wa-row-main">' +
+              '<div class="wa-row-top">' +
+                '<div class="wa-row-name">' + escapeHtml(r.name) + '</div>' +
+                (timeText ? '<div class="wa-row-time' + (r.unread > 0 ? ' is-unread' : '') + '">' + escapeHtml(timeText) + '</div>' : '') +
+              '</div>' +
+              '<div class="wa-row-bottom">' +
+                '<div class="wa-row-preview' + (r.unread > 0 ? ' is-unread' : '') + '">' + previewTick + '<span class="wa-row-preview-text">' + previewText + '</span></div>' +
+                (r.unread > 0 ? '<span class="wa-unread-pill">' + (r.unread > 99 ? '99+' : r.unread) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
       }
 
       function openDmChat(peerUid, peerName) {
@@ -15440,6 +16062,37 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (notifBtn) {
           notifBtn.addEventListener('click', requestDmNotificationPermission);
         }
+        const waNotifBtn = document.getElementById('btnWaNotifPerm');
+        if (waNotifBtn) {
+          waNotifBtn.addEventListener('click', requestDmNotificationPermission);
+        }
+        const waSearchInput = document.getElementById('waChatSearchInput');
+        if (waSearchInput) {
+          waSearchInput.addEventListener('input', function () {
+            waChatSearchQuery = this.value || '';
+            renderWhatsAppChatsUI();
+          });
+        }
+        const waFilterRow = document.getElementById('waFilterRow');
+        if (waFilterRow) {
+          waFilterRow.addEventListener('click', function (e) {
+            const chip = e.target.closest('[data-wa-filter]');
+            if (!chip) return;
+            waChatFilter = chip.getAttribute('data-wa-filter') || 'all';
+            waFilterRow.querySelectorAll('.wa-filter-chip').forEach(function (c) {
+              c.classList.toggle('active', c === chip);
+            });
+            renderWhatsAppChatsUI();
+          });
+        }
+        const waListEl = document.getElementById('waChatListContainer');
+        if (waListEl) {
+          waListEl.addEventListener('click', function (e) {
+            const row = e.target.closest('[data-wa-open-dm]');
+            if (!row) return;
+            openDmChat(row.getAttribute('data-wa-open-dm'), row.getAttribute('data-wa-name'));
+          });
+        }
         if (closeBtn) {
           closeBtn.addEventListener('click', closeDmChat);
         }
@@ -15452,7 +16105,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           banner.addEventListener('click', function () {
             banner.classList.remove('show');
             if (dmToastPeer && dmToastPeer.uid) {
-              switchView('peoples');
+              switchView('dm');
               openDmChat(dmToastPeer.uid, dmToastPeer.name);
             }
           });
@@ -15493,7 +16146,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           navigator.serviceWorker.addEventListener('message', function (ev) {
             const data = ev && ev.data;
             if (data && data.type === 'OPEN_DM' && data.uid) {
-              switchView('peoples');
+              switchView('dm');
               openDmChat(data.uid, data.name || 'Friend');
             }
           });
