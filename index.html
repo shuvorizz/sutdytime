@@ -4034,6 +4034,29 @@
       border: 0.5px solid rgba(var(--w), 0.22);
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.26), inset 0 0.5px 0 rgba(255, 255, 255, 0.34);
     }
+    .nav-ai-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.28);
+      transition: transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+    }
+    .nav-btn .nav-ai-logo {
+      width: 21px;
+      height: 21px;
+    }
+    .bottom-nav-btn:not(.active) .nav-ai-logo {
+      opacity: 0.86;
+    }
+    .bottom-nav-btn.active .nav-ai-logo {
+      opacity: 1;
+      transform: scale(1.08);
+      border-color: rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+    }
 
 
     /* Apple Elevated Surfaces */
@@ -6246,17 +6269,17 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
           Home
         </button>
-        <button class="nav-btn" data-view="peoples" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Peoples
-        </button>
-        <button class="nav-btn" data-view="chat" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C12.3 7.6 16.4 11.7 22 12C16.4 12.3 12.3 16.4 12 22C11.7 16.4 7.6 12.3 2 12C7.6 11.7 11.7 7.6 12 2Z"/></svg>
-          AI Chat
-        </button>
         <button class="nav-btn" data-view="leaderboard" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           Leaderboard
+        </button>
+        <button class="nav-btn" data-view="chat" type="button">
+          <img class="nav-ai-logo" src="data:image/jpeg;base64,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" alt="" aria-hidden="true" />
+          AI Chat
+        </button>
+        <button class="nav-btn" data-view="peoples" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Peoples
         </button>
         <button class="nav-btn" data-view="settings" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -6934,7 +6957,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 85</span>
+        <span class="app-version">Version 88</span>
       </footer>
       </section>
     </main>
@@ -6948,19 +6971,18 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.64 2.46a1 1 0 0 0-1.28 0l-9 7.5A1 1 0 0 0 3 11.73h1V20a2 2 0 0 0 2 2h4.25a.75.75 0 0 0 .75-.75V16a1 1 0 0 1 1-1h0a1 1 0 0 1 1 1v5.25c0 .41.34.75.75.75H18a2 2 0 0 0 2-2v-8.27h1a1 1 0 0 0 .64-1.77l-9-7.5z"/></svg>
       </button>
 
-      <button class="bottom-nav-btn" data-view="peoples" type="button" aria-label="Peoples">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM2 19.5C2 16.46 5.13 14 9 14s7 2.46 7 5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 19.5zm15.2-5.15c2.78.42 4.8 2.45 4.8 5.15a1.5 1.5 0 0 1-1.5 1.5h-2.9a3.1 3.1 0 0 0 .4-1.5c0-2.06-.82-3.88-2.18-5.15.45-.03.92-.05 1.38 0z"/></svg>
-      </button>
-
-      <button class="bottom-nav-btn" data-view="chat" type="button" aria-label="AI Chat">
-        <svg class="icon-outline" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C12.3 7.8 16.2 11.7 21.5 12C16.2 12.3 12.3 16.2 12 21.5C11.7 16.2 7.8 12.3 2.5 12C7.8 11.7 11.7 7.8 12 2.5Z"/></svg>
-        <svg class="icon-filled" width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C12.3 7.6 16.4 11.7 22 12C16.4 12.3 12.3 16.4 12 22C11.7 16.4 7.6 12.3 2 12C7.6 11.7 11.7 7.6 12 2Z"/></svg>
-      </button>
-
       <button class="bottom-nav-btn" data-view="leaderboard" type="button" aria-label="Leaderboard">
         <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1h1.5a3.5 3.5 0 0 1 0 7h-1.84a7.01 7.01 0 0 1-5.66 4.92V19h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.08A7.01 7.01 0 0 1 5.34 11H3.5a3.5 3.5 0 0 1 0-7H5V3zm0 3H3.5a1.5 1.5 0 0 0 0 3H5V6zm14 0v3h1.5a1.5 1.5 0 0 0 0-3H19z"/></svg>
+      </button>
+
+      <button class="bottom-nav-btn" data-view="chat" type="button" aria-label="AI Chat">
+        <img class="nav-ai-logo" src="data:image/jpeg;base64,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" alt="" aria-hidden="true" />
+      </button>
+
+      <button class="bottom-nav-btn" data-view="peoples" type="button" aria-label="Peoples">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zM2 19.5C2 16.46 5.13 14 9 14s7 2.46 7 5.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 19.5zm15.2-5.15c2.78.42 4.8 2.45 4.8 5.15a1.5 1.5 0 0 1-1.5 1.5h-2.9a3.1 3.1 0 0 0 .4-1.5c0-2.06-.82-3.88-2.18-5.15.45-.03.92-.05 1.38 0z"/></svg>
       </button>
 
       <button class="bottom-nav-btn" data-view="settings" type="button" aria-label="Settings">
@@ -9863,7 +9885,67 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }, 3200);
       }
 
-      const TAB_ORDER = ['home', 'peoples', 'chat', 'leaderboard', 'settings'];
+      const TAB_ORDER = ['home', 'leaderboard', 'chat', 'peoples', 'settings'];
+
+      /* ---------- Left / Right Swipe Navigation Between Tabs ---------- */
+      (function initTabSwipeNavigation() {
+        let sx = 0, sy = 0, st = 0, tracking = false;
+
+        function hasOpenOverlay() {
+          return !!document.querySelector('.modal-backdrop.open, .chat-sheet-backdrop.open, .help-modal.open, .lightbox.open');
+        }
+
+        function isHorizontallyScrollable(el) {
+          let cur = el;
+          while (cur && cur !== document.body && cur !== document.documentElement) {
+            if (cur.matches && cur.matches('.chat-chips, pre, code, .katex-display, input, textarea, select, #mobileBottomNav')) {
+              return true;
+            }
+            if (cur.scrollWidth > cur.clientWidth + 6) {
+              const ox = window.getComputedStyle(cur).overflowX;
+              if (ox === 'auto' || ox === 'scroll') return true;
+            }
+            cur = cur.parentElement;
+          }
+          return false;
+        }
+
+        document.addEventListener('touchstart', function (e) {
+          if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+          if (hasOpenOverlay()) { tracking = false; return; }
+          const t = e.touches[0];
+          // Avoid conflicting with Android/iOS edge back swipe gestures
+          if (t.clientX < 18 || t.clientX > window.innerWidth - 18) { tracking = false; return; }
+          if (isHorizontallyScrollable(e.target)) { tracking = false; return; }
+          sx = t.clientX;
+          sy = t.clientY;
+          st = Date.now();
+          tracking = true;
+        }, { passive: true });
+
+        document.addEventListener('touchcancel', function () {
+          tracking = false;
+        }, { passive: true });
+
+        document.addEventListener('touchend', function (e) {
+          if (!tracking) return;
+          tracking = false;
+          const t = e.changedTouches && e.changedTouches[0];
+          if (!t) return;
+          const dx = t.clientX - sx;
+          const dy = t.clientY - sy;
+          const dt = Date.now() - st;
+          if (dt > 650) return;
+          if (Math.abs(dx) < 62 || Math.abs(dy) > 75) return;
+          if (Math.abs(dx) < Math.abs(dy) * 1.65) return;
+
+          const curIdx = TAB_ORDER.indexOf(state.activeView);
+          if (curIdx === -1) return;
+          const nextIdx = dx < 0 ? curIdx + 1 : curIdx - 1;
+          if (nextIdx < 0 || nextIdx >= TAB_ORDER.length) return;
+          switchView(TAB_ORDER[nextIdx]);
+        }, { passive: true });
+      })();
 
       function switchView(viewName, explicitTrigger) {
         const prevView = state.activeView;
