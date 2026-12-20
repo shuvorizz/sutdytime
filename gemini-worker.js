@@ -17,7 +17,7 @@ const GEMINI_INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1bet
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
 
 let cachedGoogleToken = null;
@@ -114,6 +114,47 @@ async function getGoogleAccessToken(sa) {
   return cachedGoogleToken;
 }
 
+
+async function fetchUserAvatarBytes(projectId, accessToken, uid) {
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/profiles/${encodeURIComponent(uid)}`;
+  const res = await fetch(url, {
+    headers: { Authorization: 'Bearer ' + accessToken },
+  });
+  if (!res.ok) return null;
+  const doc = await res.json().catch(() => null);
+  const photoData = doc && doc.fields && doc.fields.photoData && doc.fields.photoData.stringValue;
+  if (!photoData || typeof photoData !== 'string') return null;
+  const m = photoData.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
+  if (!m) return null;
+  const mime = m[1];
+  const bin = atob(m[2].replace(/\s+/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  return { mime, bytes };
+}
+
+async function handleAvatarRequest(uid, env) {
+  if (!uid || !env.FIREBASE_SERVICE_ACCOUNT) {
+    return new Response('Not found', { status: 404, headers: CORS_HEADERS });
+  }
+  let sa;
+  try { sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT); } catch (e) { return new Response('Not found', { status: 404, headers: CORS_HEADERS }); }
+  if (!sa || !sa.project_id) return new Response('Not found', { status: 404, headers: CORS_HEADERS });
+  const accessToken = await getGoogleAccessToken(sa);
+  const img = await fetchUserAvatarBytes(sa.project_id, accessToken, uid);
+  if (!img) return new Response('Not found', { status: 404, headers: CORS_HEADERS });
+  return new Response(img.bytes, {
+    status: 200,
+    headers: {
+      ...CORS_HEADERS,
+      'Content-Type': img.mime,
+      'Cache-Control': 'public, max-age=300',
+    },
+  });
+}
+
 async function fetchUserPushTokens(projectId, accessToken, toUid) {
   const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/pushTokens/${encodeURIComponent(toUid)}`;
   const res = await fetch(url, {
@@ -138,16 +179,67 @@ async function fetchUserPushTokens(projectId, accessToken, toUid) {
   return Array.from(tokenSet).slice(0, 6);
 }
 
+let cachedJwks = null;
+let cachedJwksExp = 0;
+
+async function getFirebaseJwks() {
+  const now = Date.now();
+  if (cachedJwks && cachedJwksExp > now) return cachedJwks;
+  const res = await fetch('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com');
+  if (!res.ok) throw new Error('Could not load Firebase public keys');
+  const data = await res.json();
+  cachedJwks = (data && data.keys) || [];
+  cachedJwksExp = now + 3600 * 1000;
+  return cachedJwks;
+}
+
+function base64UrlToBytes(b64url) {
+  const b64 = String(b64url).replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+// Verifies a Firebase Auth ID token (RS256) and returns its payload, or null if invalid.
+async function verifyFirebaseIdToken(idToken, projectId) {
+  try {
+    const parts = String(idToken || '').split('.');
+    if (parts.length !== 3) return null;
+    const header = JSON.parse(new TextDecoder().decode(base64UrlToBytes(parts[0])));
+    const payload = JSON.parse(new TextDecoder().decode(base64UrlToBytes(parts[1])));
+    if (header.alg !== 'RS256' || !header.kid) return null;
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (payload.aud !== projectId || payload.iss !== 'https://securetoken.google.com/' + projectId) return null;
+    if (!payload.sub || typeof payload.exp !== 'number' || payload.exp < nowSec - 30) return null;
+    const jwk = (await getFirebaseJwks()).find((k) => k.kid === header.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, base64UrlToBytes(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
+    return ok ? payload : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function dmThreadExists(projectId, accessToken, uidA, uidB) {
+  const threadId = [uidA, uidB].sort().join('_');
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/dmThreads/${encodeURIComponent(threadId)}`;
+  const res = await fetch(url, { headers: { Authorization: 'Bearer ' + accessToken } });
+  return res.ok;
+}
+
 async function handlePushDm(request, env) {
   if (!env.FIREBASE_SERVICE_ACCOUNT) {
-    return jsonResponse({ ok: false, skipped: true, reason: 'FIREBASE_SERVICE_ACCOUNT secret not configured' }, 200);
+    return jsonResponse({ ok: false, skipped: true, reason: 'FIREBASE_SERVICE_ACCOUNT secret not configured in Cloudflare Worker' }, 200);
   }
   const body = await request.json().catch(() => null);
   const toUid = body && typeof body.toUid === 'string' ? body.toUid.trim() : '';
   const senderUid = body && typeof body.senderUid === 'string' ? body.senderUid.trim() : '';
+  const isTest = Boolean(body && body.isTest === true);
   const senderName = body && typeof body.senderName === 'string' ? body.senderName.trim().slice(0, 80) : 'Friend';
   const text = body && typeof body.text === 'string' ? body.text.trim().slice(0, 180) : 'New message';
-  if (!toUid || !senderUid || toUid === senderUid) {
+  if (!toUid || !senderUid || (!isTest && toUid === senderUid)) {
     return jsonResponse({ ok: false, reason: 'Invalid payload' }, 400);
   }
 
@@ -155,22 +247,58 @@ async function handlePushDm(request, env) {
   try {
     sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
   } catch (e) {
-    return jsonResponse({ ok: false, reason: 'Invalid FIREBASE_SERVICE_ACCOUNT JSON' }, 500);
+    return jsonResponse({ ok: false, reason: 'Invalid FIREBASE_SERVICE_ACCOUNT JSON in Worker secret' }, 500);
   }
   if (!sa || !sa.project_id || !sa.client_email || !sa.private_key) {
-    return jsonResponse({ ok: false, reason: 'Incomplete service account JSON' }, 500);
+    return jsonResponse({ ok: false, reason: 'Incomplete FIREBASE_SERVICE_ACCOUNT JSON' }, 500);
+  }
+
+  // SECURITY: only a signed-in user may trigger a push, and only as themselves
+  const authHeader = request.headers.get('Authorization') || '';
+  const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const claims = await verifyFirebaseIdToken(idToken, sa.project_id);
+  if (!claims || claims.sub !== senderUid) {
+    return jsonResponse({ ok: false, reason: 'Unauthorized' }, 401);
   }
 
   const accessToken = await getGoogleAccessToken(sa);
+  // ...and only to someone they actually have a DM thread with (prevents spamming strangers)
+  if (!isTest && !(await dmThreadExists(sa.project_id, accessToken, senderUid, toUid))) {
+    return jsonResponse({ ok: false, reason: 'No DM thread between users' }, 403);
+  }
+  if (isTest && toUid !== senderUid) {
+    return jsonResponse({ ok: false, reason: 'Invalid payload' }, 400);
+  }
   const tokens = await fetchUserPushTokens(sa.project_id, accessToken, toUid);
   if (!tokens.length) {
-    return jsonResponse({ ok: true, sent: 0, reason: 'No registered push token for recipient' });
+    return jsonResponse({ ok: false, sent: 0, reason: 'Recipient has no push token saved yet (tap Alerts in app)' });
   }
+
+  const workerOrigin = new URL(request.url).origin;
+  let senderIconUrl = '';
+  try {
+    const avatarCheck = await fetchUserAvatarBytes(sa.project_id, accessToken, senderUid);
+    if (avatarCheck) {
+      senderIconUrl = `${workerOrigin}/avatar?uid=${encodeURIComponent(senderUid)}`;
+    }
+  } catch (e) {}
 
   const fcmUrl = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(sa.project_id)}/messages:send`;
   let sentCount = 0;
+  const errors = [];
 
   await Promise.allSettled(tokens.map(async (fcmToken) => {
+    const notifObj = { title: senderName, body: text };
+    const androidNotif = {
+      sound: 'default',
+      default_sound: true,
+      default_vibrate_timings: true,
+      notification_priority: 'PRIORITY_HIGH',
+    };
+    if (senderIconUrl) {
+      notifObj.image = senderIconUrl;
+      androidNotif.image = senderIconUrl;
+    }
     const res = await fetch(fcmUrl, {
       method: 'POST',
       headers: {
@@ -180,12 +308,18 @@ async function handlePushDm(request, env) {
       body: JSON.stringify({
         message: {
           token: fcmToken,
+          notification: notifObj,
           data: {
             type: 'dm',
             uid: senderUid,
             name: senderName,
             title: senderName,
             body: text,
+            icon: senderIconUrl,
+          },
+          android: {
+            priority: 'HIGH',
+            notification: androidNotif,
           },
           webpush: {
             headers: {
@@ -196,10 +330,15 @@ async function handlePushDm(request, env) {
         },
       }),
     });
-    if (res.ok) sentCount += 1;
+    if (res.ok) {
+      sentCount += 1;
+    } else {
+      const errTxt = await res.text().catch(() => '');
+      errors.push({ status: res.status, detail: errTxt.slice(0, 220) });
+    }
   }));
 
-  return jsonResponse({ ok: true, sent: sentCount });
+  return jsonResponse({ ok: sentCount > 0, sent: sentCount, totalTokens: tokens.length, errors });
 }
 
 async function searchDuckDuckGo(query) {
@@ -323,6 +462,16 @@ export default {
     }
 
     const reqUrl = new URL(request.url);
+
+    // Serve sender's profile photo over HTTPS for WhatsApp-style notification icon
+    if (reqUrl.pathname === '/avatar' && request.method === 'GET') {
+      try {
+        const uid = (reqUrl.searchParams.get('uid') || '').trim();
+        return await handleAvatarRequest(uid, env);
+      } catch (err) {
+        return new Response('Not found', { status: 404, headers: CORS_HEADERS });
+      }
+    }
 
     // Public FCM VAPID key config for background push registration
     if (reqUrl.pathname === '/push-config') {
