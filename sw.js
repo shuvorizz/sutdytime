@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-time-counter-v101';
+const CACHE_NAME = 'study-time-counter-v102';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,10 @@ const APP_ASSETS = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(APP_ASSETS);
+      // One missing asset must not break the whole install, so cache each file separately
+      return Promise.all(APP_ASSETS.map(function (u) {
+        return cache.add(u).catch(function () {});
+      }));
     }).then(function () {
       return self.skipWaiting();
     })

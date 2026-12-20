@@ -8752,7 +8752,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       </div>
       <h3 class="notif-prompt-title">Enable Background Alerts</h3>
-      <p class="notif-prompt-sub">App band hone par bhi instant DM notifications paane ke liye dono settings on kar lein:</p>
+      <p class="notif-prompt-sub">App band hone par bhi instant DM notifications paane ke liye dono settings on kar lein. <b>Notification Access allow karna zaroori hai</b>, jab tak allow nahi karenge ye screen band nahi hogi:</p>
 
       <div class="notif-step-row">
         <div class="notif-step-info">
@@ -8778,7 +8778,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       </div>
 
       <div class="notif-prompt-actions">
-        <button class="notif-prompt-later" id="btnNotifPromptLater" type="button">Done / Later</button>
+        <button class="notif-prompt-later" id="btnNotifPromptLater" type="button" style="display:none">Done</button>
       </div>
     </div>
   </div>
@@ -15841,6 +15841,26 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           { btn: document.getElementById('btnDmNotifPerm'), lbl: document.getElementById('dmNotifBtnLabel') },
           { btn: document.getElementById('btnWaNotifPerm'), lbl: document.getElementById('waNotifLabel') }
         ];
+        syncNotifGate();
+        if (isCapacitorNativeApp()) {
+          getNativeNotifState().then(function (st) {
+            pairs.forEach(function (p) {
+              if (!p.btn || !p.lbl) return;
+              p.btn.style.display = '';
+              if (st === 'granted') {
+                p.btn.classList.add('is-granted');
+                p.lbl.textContent = 'Alerts On';
+              } else if (st === 'denied') {
+                p.btn.classList.remove('is-granted');
+                p.lbl.textContent = 'Blocked';
+              } else {
+                p.btn.classList.remove('is-granted');
+                p.lbl.textContent = 'Alerts';
+              }
+            });
+          });
+          return;
+        }
         pairs.forEach(function (p) {
           if (!p.btn || !p.lbl) return;
           if (!('Notification' in window)) {
@@ -15863,7 +15883,52 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
       }
 
+      function getNativePush() {
+        const cap = window.Capacitor && window.Capacitor.Plugins;
+        return (cap && cap.PushNotifications) || null;
+      }
+
+      // Android APK: WebView has no reliable web Notification API, so ask the native plugin instead
+      async function getNativeNotifState() {
+        const Push = getNativePush();
+        if (!Push || typeof Push.checkPermissions !== 'function') return 'unavailable';
+        try {
+          const r = await Push.checkPermissions();
+          const v = r && r.receive;
+          if (v === 'granted') return 'granted';
+          if (v === 'denied') return 'denied';
+          return 'prompt';
+        } catch (e) {
+          return 'unavailable';
+        }
+      }
+
+      async function requestNativeNotificationFlow() {
+        if (!getNativePush()) {
+          showToast('Push plugin APK mein installed nahi hai (npx cap sync karke rebuild karein).', 'error');
+          return false;
+        }
+        const st = await getNativeNotifState();
+        if (st === 'denied') {
+          showToast('Notifications blocked hain. Phone Settings > Apps > is app > Notifications mein allow karein.', 'error');
+          updateDmNotifButtonUI();
+          return false;
+        }
+        const res = await registerBgPushToken(true);
+        updateDmNotifButtonUI();
+        if (res && res.ok) {
+          showToast('Notifications enabled!', 'success');
+          return true;
+        }
+        showToast('Push setup: ' + ((res && res.reason) || 'Unknown error'), 'error');
+        return false;
+      }
+
       function requestDmNotificationPermission() {
+        if (isCapacitorNativeApp()) {
+          requestNativeNotificationFlow();
+          return;
+        }
         if (!('Notification' in window)) {
           showToast('Browser notifications are not supported on this device.', 'info');
           return;
@@ -15880,9 +15945,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               showToast('Push token saved!', 'success');
               return;
             }
-            fetch(BG_PUSH_WORKER_BASE + '/push-dm', {
+            getPushAuthHeaders().then(function (hdrs) { return fetch(BG_PUSH_WORKER_BASE + '/push-dm', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: hdrs,
               body: JSON.stringify({
                 toUid: state.cloud.uid,
                 senderUid: state.cloud.uid,
@@ -15890,7 +15955,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 text: 'Background Push Notifications active hain!',
                 isTest: true
               })
-            }).then(function (r) { return r.json(); }).then(function (d) {
+            }); }).then(function (r) { return r.json(); }).then(function (d) {
               if (d && d.ok) {
                 showToast('Push active! (' + (d.sent || 1) + ' device synced)', 'success');
               } else {
@@ -15925,10 +15990,45 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
       function openNotifPromptSheet() {
         const bd = document.getElementById('notifPromptBackdrop');
-        if (!bd) return;
+        if (!bd) return true;
         const authModal = document.getElementById('authModal');
-        if (authModal && authModal.classList.contains('open')) return;
+        if (authModal && authModal.classList.contains('open')) return false;
         bd.classList.add('open');
+        syncNotifGate();
+        return true;
+      }
+
+      async function isNotifAccessGranted() {
+        if (isCapacitorNativeApp()) return (await getNativeNotifState()) === 'granted';
+        return ('Notification' in window) && Notification.permission === 'granted';
+      }
+
+      // The sheet can only be closed once notification access is granted
+      async function syncNotifGate() {
+        const ok = await isNotifAccessGranted();
+        const later = document.getElementById('btnNotifPromptLater');
+        const allow = document.getElementById('btnNotifPromptAllow');
+        if (later) later.style.display = ok ? '' : 'none';
+        if (allow) {
+          if (ok) {
+            allow.textContent = 'Allowed ✓';
+            allow.classList.add('is-done');
+          } else {
+            allow.textContent = 'Allow';
+            allow.classList.remove('is-done');
+          }
+        }
+        return ok;
+      }
+
+      function tryCloseNotifPromptSheet() {
+        syncNotifGate().then(function (ok) {
+          if (ok) {
+            closeNotifPromptSheet();
+          } else {
+            showToast('Pehle Notification Access allow karein.', 'info');
+          }
+        });
       }
 
       function closeNotifPromptSheet() {
@@ -15937,6 +16037,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       }
 
       async function requestNativeAndWebNotificationAccess(fromUserGesture) {
+        if (isCapacitorNativeApp()) {
+          const ok = await requestNativeNotificationFlow();
+          return ok ? 'granted' : 'denied';
+        }
         // 1. If running inside Capacitor Android APK, also request native Android 13+ POST_NOTIFICATIONS
         try {
           const cap = window.Capacitor && window.Capacitor.Plugins;
@@ -15956,6 +16060,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
         if (Notification.permission === 'denied') {
           updateDmNotifButtonUI();
+          if (fromUserGesture) showToast('Notifications blocked hain. Browser/site settings mein jakar allow karein, phir wapas aayein.', 'error');
           return 'denied';
         }
 
@@ -15974,18 +16079,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
       function scheduleAutoNotificationPrompt(isPostLogin) {
         if (!state.cloud.uid) return;
-        const hasCapNotif = Boolean(
-          window.Capacitor && window.Capacitor.Plugins &&
-          (window.Capacitor.Plugins.PushNotifications || window.Capacitor.Plugins.LocalNotifications)
-        );
+        const isNative = isCapacitorNativeApp();
         const hasWebNotif = ('Notification' in window);
-        if (!hasWebNotif && !hasCapNotif) return;
-
-        if (hasWebNotif && Notification.permission === 'granted') {
-          registerBgPushToken(false);
-          return;
-        }
-        if (hasWebNotif && Notification.permission === 'denied') return;
+        if (!isNative && !hasWebNotif) return;
 
         if (autoNotifPromptedThisSession && !isPostLogin) return;
 
@@ -15994,16 +16090,40 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           autoNotifPromptTimer = null;
         }
 
-        // New user / fresh login -> ask right after login (400ms); Old returning user -> ask after 3 seconds (3000ms)
+        // Fresh login -> ask right after login (400ms); returning user -> ask after 3 seconds
         const delayMs = isPostLogin ? 400 : 3000;
-        autoNotifPromptedThisSession = true;
+        let tries = 0;
 
-        autoNotifPromptTimer = setTimeout(function () {
+        const showWhenReady = function () {
           autoNotifPromptTimer = null;
           if (!state.cloud.uid) return;
-          if (hasWebNotif && Notification.permission !== 'default') return;
-          // Show Liquid Glass prompt sheet so user's tap is a genuine gesture that Android Chrome/PWA never blocks
-          openNotifPromptSheet();
+          if (openNotifPromptSheet()) {
+            autoNotifPromptedThisSession = true;
+          } else if (tries++ < 8) {
+            // Login modal still closing: retry instead of silently giving up
+            autoNotifPromptTimer = setTimeout(showWhenReady, 1000);
+          }
+        };
+
+        if (isNative) {
+          getNativeNotifState().then(function (st) {
+            if (st === 'granted') {
+              registerBgPushToken(false);
+              return;
+            }
+            // 'prompt', 'denied' or plugin missing: show our sheet (Allow button will explain if plugin is missing)
+            autoNotifPromptTimer = setTimeout(showWhenReady, delayMs);
+          });
+          return;
+        }
+
+        if (Notification.permission === 'granted') {
+          registerBgPushToken(false);
+          return;
+        }
+        autoNotifPromptTimer = setTimeout(function () {
+          if (Notification.permission === 'granted') { autoNotifPromptTimer = null; return; }
+          showWhenReady();
         }, delayMs);
       }
 
@@ -16012,6 +16132,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       let bgPushRegisteredUid = null;
 
       let capPushListenersBound = false;
+      let capPushFinish = null;
 
       function isCapacitorNativeApp() {
         try {
@@ -16056,25 +16177,25 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             const timer = setTimeout(function () {
               finish({ ok: false, reason: 'Native FCM token timeout (check google-services.json in android/app/)' });
             }, 6500);
+            capPushFinish = function (res) { clearTimeout(timer); finish(res); };
 
             if (!capPushListenersBound) {
               capPushListenersBound = true;
               Push.addListener('registration', function (tok) {
-                clearTimeout(timer);
                 const val = tok && tok.value ? String(tok.value).trim() : '';
+                const fin = capPushFinish || function () {};
                 if (!val) {
-                  finish({ ok: false, reason: 'Empty native FCM token' });
+                  fin({ ok: false, reason: 'Empty native FCM token' });
                   return;
                 }
                 savePushTokenToFirestore(val, 'android').then(function () {
-                  finish({ ok: true, token: val });
+                  fin({ ok: true, token: val });
                 }).catch(function (err) {
-                  finish({ ok: false, reason: (err && err.message) || 'Failed to save native token' });
+                  fin({ ok: false, reason: (err && err.message) || 'Failed to save native token' });
                 });
               });
               Push.addListener('registrationError', function (err) {
-                clearTimeout(timer);
-                finish({ ok: false, reason: (err && (err.error || err.message)) || 'Native FCM registration failed' });
+                (capPushFinish || function () {})({ ok: false, reason: (err && (err.error || err.message)) || 'Native FCM registration failed' });
               });
               Push.addListener('pushNotificationActionPerformed', function (action) {
                 const d = action && action.notification && action.notification.data;
@@ -16138,18 +16259,30 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
       }
 
-      function triggerBgPushDm(toUid, senderUid, senderName, text) {
+      async function getPushAuthHeaders() {
+        const h = { 'Content-Type': 'application/json' };
+        try {
+          if (fbAuth && fbAuth.currentUser) {
+            h['Authorization'] = 'Bearer ' + (await fbAuth.currentUser.getIdToken());
+          }
+        } catch (e) {}
+        return h;
+      }
+
+      async function triggerBgPushDm(toUid, senderUid, senderName, text) {
         if (!toUid || !senderUid || toUid === senderUid) return;
-        fetch(BG_PUSH_WORKER_BASE + '/push-dm', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            toUid: toUid,
-            senderUid: senderUid,
-            senderName: senderName,
-            text: String(text || 'New message').slice(0, 160)
-          })
-        }).catch(function () {});
+        try {
+          await fetch(BG_PUSH_WORKER_BASE + '/push-dm', {
+            method: 'POST',
+            headers: await getPushAuthHeaders(),
+            body: JSON.stringify({
+              toUid: toUid,
+              senderUid: senderUid,
+              senderName: senderName,
+              text: String(text || 'New message').slice(0, 160)
+            })
+          });
+        } catch (e) {}
       }
 
       function showInAppDmBanner(peerUid, peerName, text) {
@@ -16255,13 +16388,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         updateDmNavBadges();
         const overlay = document.getElementById('dmChatOverlay');
         if (overlay) overlay.classList.remove('open');
+        releaseDmHistory();
       }
 
       function startDmThreadsListener(myUid) {
         if (!fbDb || !myUid) return null;
         state.dm.initialized = false;
         if (isCapacitorNativeApp()) {
-          registerBgPushToken(false);
+          scheduleAutoNotificationPrompt(false);
         } else if ('Notification' in window && Notification.permission === 'granted') {
           registerBgPushToken(false);
         } else if ('Notification' in window && Notification.permission === 'default') {
@@ -16580,6 +16714,35 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }).join('');
       }
 
+      // Android/browser Back should close the open DM chat (back to the chat list), not exit the app
+      let dmHistoryPushed = false;
+      let dmIgnorePop = false;
+
+      function pushDmHistory() {
+        if (dmHistoryPushed) return;
+        try {
+          window.history.pushState({ stcDm: 1 }, '');
+          dmHistoryPushed = true;
+        } catch (e) {}
+      }
+
+      function releaseDmHistory() {
+        if (!dmHistoryPushed) return;
+        dmHistoryPushed = false;
+        dmIgnorePop = true;
+        try { window.history.back(); } catch (e) { dmIgnorePop = false; }
+        setTimeout(function () { dmIgnorePop = false; }, 500);
+      }
+
+      window.addEventListener('popstate', function () {
+        if (dmIgnorePop) { dmIgnorePop = false; return; }
+        const ov = document.getElementById('dmChatOverlay');
+        if (ov && ov.classList.contains('open')) {
+          dmHistoryPushed = false; // this Back press already consumed our history entry
+          closeDmChat();
+        }
+      });
+
       function openDmChat(peerUid, peerName) {
         if (!state.cloud.uid || !fbDb) {
           showToast('Please sign in first to message friends.', 'info');
@@ -16618,6 +16781,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         refreshDmHeaderStatus();
         overlay.classList.add('open');
+        pushDmHistory();
 
         const banner = document.getElementById('dmToastBanner');
         if (banner) banner.classList.remove('show');
@@ -16664,6 +16828,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
         state.dm.activePeerUid = null;
         state.dm.activePeerName = '';
+        releaseDmHistory();
       }
 
       async function sendDmMessage(textRaw) {
@@ -16933,6 +17098,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const btnNotifPromptLater = document.getElementById('btnNotifPromptLater');
         if (btnNotifPromptAllow) {
           btnNotifPromptAllow.addEventListener('click', function () {
+            if (isCapacitorNativeApp()) {
+              requestNativeNotificationFlow().then(function (ok) {
+                if (ok) {
+                  btnNotifPromptAllow.textContent = 'Allowed ✓';
+                  btnNotifPromptAllow.classList.add('is-done');
+                }
+              });
+              return;
+            }
             // Trigger Web Notification.requestPermission() synchronously in the click event so Android Chrome always shows the native dialog
             if ('Notification' in window && Notification.permission === 'default') {
               try {
@@ -16969,6 +17143,18 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             } catch (e) {}
           });
         }
+        // When the user comes back from phone Settings, pick up a newly granted permission
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState !== 'visible') return;
+          const bd = document.getElementById('notifPromptBackdrop');
+          if (!bd || !bd.classList.contains('open')) return;
+          syncNotifGate().then(function (ok) {
+            if (ok) {
+              registerBgPushToken(false);
+              updateDmNotifButtonUI();
+            }
+          });
+        });
         const btnNotifBattery = document.getElementById('btnNotifBatteryNoRestrict');
         const notifBattGuide = document.getElementById('notifBatteryGuide');
         if (btnNotifBattery) {
@@ -16992,11 +17178,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           });
         }
         if (btnNotifPromptLater) {
-          btnNotifPromptLater.addEventListener('click', closeNotifPromptSheet);
+          btnNotifPromptLater.addEventListener('click', tryCloseNotifPromptSheet);
         }
         if (notifPromptBackdrop) {
           notifPromptBackdrop.addEventListener('click', function (e) {
-            if (e.target === notifPromptBackdrop) closeNotifPromptSheet();
+            if (e.target === notifPromptBackdrop) tryCloseNotifPromptSheet();
           });
         }
 
