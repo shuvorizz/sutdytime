@@ -4035,53 +4035,6 @@
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.26), inset 0 0.5px 0 rgba(255, 255, 255, 0.34);
     }
 
-    /* Floating Liquid Glass Gemini AI Bubble (above Settings) */
-    .gemini-fab {
-      position: fixed;
-      right: 20px;
-      bottom: calc(var(--bottom-nav-h, 68px) + 28px + env(safe-area-inset-bottom, 0px));
-      z-index: 45;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, rgba(var(--w), 0.16), rgba(var(--surf), 0.72));
-      border: 0.5px solid rgba(var(--w), 0.24);
-      box-shadow:
-        0 14px 34px rgba(0, 0, 0, 0.52),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
-        inset 0 -0.5px 0 rgba(255, 255, 255, 0.08),
-        0 0 22px rgba(96, 165, 250, 0.25);
-      backdrop-filter: blur(32px) saturate(195%);
-      -webkit-backdrop-filter: blur(32px) saturate(195%);
-      cursor: pointer;
-      transition: transform 220ms cubic-bezier(.22, 1, .36, 1), opacity 200ms ease, box-shadow 220ms ease;
-    }
-    .gemini-fab:hover {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow:
-        0 18px 38px rgba(0, 0, 0, 0.58),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.46),
-        0 0 28px rgba(96, 165, 250, 0.4);
-    }
-    .gemini-fab:active {
-      transform: scale(0.92);
-    }
-    .gemini-fab svg {
-      filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.55));
-    }
-    body:has(#view-chat.active) .gemini-fab {
-      opacity: 0;
-      transform: scale(0.75) translateY(12px);
-      pointer-events: none;
-    }
-    @media (min-width: 900px) {
-      .gemini-fab {
-        right: 26px;
-        bottom: 26px;
-      }
-    }
 
     /* Apple Elevated Surfaces */
     .card, .mini-stat-card, .sidebar-stat-box {
@@ -6146,15 +6099,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       position: fixed;
       inset: 0;
       z-index: 950;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      padding: 0 14px calc(18px + env(safe-area-inset-bottom, 0px));
       opacity: 0;
       pointer-events: none;
-      transition: opacity .2s ease;
+      transition: opacity .22s ease;
     }
     .chat-sheet-backdrop.open {
       opacity: 1;
@@ -6162,29 +6116,33 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
     .chat-sheet {
       width: 100%;
-      max-width: 460px;
-      background: #14161b;
-      border: 0.5px solid rgba(255,255,255,0.12);
-      border-bottom: none;
-      border-radius: 26px 26px 0 0;
-      padding: 12px 16px calc(22px + env(safe-area-inset-bottom, 0px));
-      transform: translateY(100%);
-      transition: transform .24s cubic-bezier(.22, 1, .36, 1);
-      box-shadow: 0 -14px 40px rgba(0,0,0,0.55);
+      max-width: 420px;
+      background: linear-gradient(155deg, rgba(var(--w), 0.14), rgba(var(--surf), 0.72));
+      border: 0.5px solid rgba(var(--w), 0.24);
+      border-radius: 30px;
+      padding: 12px 16px 18px;
+      transform: translateY(28px) scale(0.96);
+      transition: transform .26s cubic-bezier(.22, 1, .36, 1);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.36),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(36px) saturate(200%);
+      -webkit-backdrop-filter: blur(36px) saturate(200%);
     }
     .chat-sheet-backdrop.open .chat-sheet {
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
     .chat-sheet-handle {
-      width: 42px;
+      width: 40px;
       height: 4px;
       border-radius: 99px;
-      background: rgba(255,255,255,0.26);
+      background: rgba(var(--w), 0.32);
       margin: 0 auto 16px;
     }
     .chat-sheet-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
     .chat-sheet-tile {
@@ -6193,18 +6151,24 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 20px 10px;
-      border-radius: 24px;
-      background: rgba(255,255,255,0.06);
-      border: 0.5px solid rgba(255,255,255,0.08);
-      color: #f3f4f6;
-      font-size: 0.88rem;
-      font-weight: 500;
+      padding: 20px 12px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(var(--w), 0.12), rgba(var(--w), 0.04));
+      border: 0.5px solid rgba(var(--w), 0.18);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.22),
+        inset 0 0.8px 0 rgba(255, 255, 255, 0.28);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform .15s ease, background .16s ease;
+      transition: transform .16s ease, background .18s ease, border-color .18s ease;
     }
-    .chat-sheet-tile:hover { background: rgba(255,255,255,0.11); }
-    .chat-sheet-tile:active { transform: scale(0.95); }
+    .chat-sheet-tile:hover {
+      background: linear-gradient(160deg, rgba(var(--w), 0.18), rgba(var(--w), 0.07));
+      border-color: rgba(var(--w), 0.3);
+    }
+    .chat-sheet-tile:active { transform: scale(0.94); }
     .chat-send-btn {
       width: 38px;
       height: 38px;
@@ -6645,7 +6609,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             <div class="chat-attach-preview" id="chatAttachPreview"></div>
             <textarea class="input-field chat-input" id="chatInput" rows="1" placeholder="Ask a study question..." autocomplete="off"></textarea>
             <div class="chat-composer-bar">
-              <button class="chat-attach-btn" id="btnChatAttach" type="button" aria-label="Add photo or file" title="Photos, Camera, Files">
+              <button class="chat-attach-btn" id="btnChatAttach" type="button" aria-label="Add photo or file" title="Photos or Camera">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div class="chat-composer-right">
@@ -6659,7 +6623,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             </div>
             <input type="file" id="chatPhotoInput" accept="image/*" style="display:none;" />
             <input type="file" id="chatCameraInput" accept="image/*" capture="environment" style="display:none;" />
-            <input type="file" id="chatFileInput" accept="image/*,.pdf,.txt,.md,.csv,.json,.js,.py,.html,.css" style="display:none;" />
           </form>
         </div>
 
@@ -6674,10 +6637,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               <button class="chat-sheet-tile" id="btnSheetCamera" type="button">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.2"/></svg>
                 <span>Camera</span>
-              </button>
-              <button class="chat-sheet-tile" id="btnSheetFiles" type="button">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-                <span>Files</span>
               </button>
             </div>
           </div>
@@ -6941,7 +6900,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           Instagram @shuv.rizzz
         </a>
         <span aria-hidden="true">&bull;</span>
-        <span class="app-version">Version 81</span>
+        <span class="app-version">Version 83</span>
       </footer>
       </section>
     </main>
@@ -6975,19 +6934,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.32 2.25a1.75 1.75 0 0 1 3.36 0l.26 1.01a1.75 1.75 0 0 0 2.38 1.18l.95-.44a1.75 1.75 0 0 1 2.38 2.38l-.44.95a1.75 1.75 0 0 0 1.18 2.38l1.01.26a1.75 1.75 0 0 1 0 3.36l-1.01.26a1.75 1.75 0 0 0-1.18 2.38l.44.95a1.75 1.75 0 0 1-2.38 2.38l-.95-.44a1.75 1.75 0 0 0-2.38 1.18l-.26 1.01a1.75 1.75 0 0 1-3.36 0l-.26-1.01a1.75 1.75 0 0 0-2.38-1.18l-.95.44a1.75 1.75 0 0 1-2.38-2.38l.44-.95a1.75 1.75 0 0 0-1.18-2.38l-1.01-.26a1.75 1.75 0 0 1 0-3.36l1.01-.26a1.75 1.75 0 0 0 1.18-2.38l-.44-.95a1.75 1.75 0 0 1 2.38-2.38l.95.44a1.75 1.75 0 0 0 2.38-1.18l.26-1.01zM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5z"/></svg>
       </button>
     </nav>
-
-    <button class="gemini-fab" id="btnGeminiFab" type="button" aria-label="Open Study AI" title="Ask Study AI">
-      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-        <defs>
-          <linearGradient id="geminiFabGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#60a5fa"/>
-            <stop offset="50%" stop-color="#818cf8"/>
-            <stop offset="100%" stop-color="#38bdf8"/>
-          </linearGradient>
-        </defs>
-        <path fill="url(#geminiFabGrad)" d="M12 2C12.3 7.6 16.4 11.7 22 12C16.4 12.3 12.3 16.4 12 22C11.7 16.4 7.6 12.3 2 12C7.6 11.7 11.7 7.6 12 2Z"/>
-      </svg>
-    </button>
   </div>
 
   <!-- MODAL 1: IDLE DETECTION ("Count this time?") -->
@@ -9884,15 +9830,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       }
 
       const TAB_ORDER = ['home', 'peoples', 'chat', 'leaderboard', 'settings'];
-
-      const geminiFabBtn = document.getElementById('btnGeminiFab');
-      if (geminiFabBtn) {
-        geminiFabBtn.addEventListener('click', function () {
-          switchView('chat', geminiFabBtn);
-          const ci = document.getElementById('chatInput');
-          if (ci) setTimeout(function () { ci.focus(); }, 220);
-        });
-      }
 
       function switchView(viewName, explicitTrigger) {
         const prevView = state.activeView;
@@ -13638,6 +13575,30 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return parts;
         }
 
+        async function fetchFreeWebSearch(query) {
+          const base = DEFAULT_GEMINI_PROXY.replace(/\/+$/, '');
+          const url = base + '/search?q=' + encodeURIComponent(query);
+          const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          const timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+          let resp;
+          try {
+            resp = await fetch(url, { method: 'GET', signal: ctl ? ctl.signal : undefined });
+          } finally { clearTimeout(timer); }
+          if (!resp.ok) throw new Error('Free search HTTP ' + resp.status);
+          const data = await resp.json().catch(function () { return null; });
+          const results = (data && Array.isArray(data.results)) ? data.results : [];
+          if (!results.length) throw new Error('No live search results.');
+          const lines = ['LIVE WEB SEARCH RESULTS (fetched right now via free web search — use these facts and cite the source name):'];
+          for (let i = 0; i < results.length; i++) {
+            const r = results[i];
+            let line = (i + 1) + ') ' + (r.title || 'Result');
+            if (r.source) line += ' [' + r.source + (r.date ? ', ' + r.date : '') + ']';
+            if (r.snippet) line += ' — ' + r.snippet;
+            lines.push(line);
+          }
+          return lines.join('\n');
+        }
+
         async function askGroqWeb(systemInstruction, convoHistory) {
           const messages = [{ role: 'system', content: systemInstruction }].concat(
             convoHistory.map(function (m) {
@@ -13810,7 +13771,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const typingEl = appendMsg('ai', '<span class="chat-typing"><span></span><span></span><span></span></span>', true);
 
           try {
-            let sysContent = SYSTEM_PROMPT;
+            const nowIstDate = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+            const nowIstTime = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+            let sysContent = SYSTEM_PROMPT + '\n\nCURRENT INDIA DATE & TIME (IST): ' + nowIstDate + ', ' + nowIstTime + ' IST.';
             const needs = detectDataNeeds(displayQ);
             if (detectWeather(displayQ)) {
               try { sysContent += '\n\n' + await getDelhiWeatherContext(); } catch (e) { /* answer without weather */ }
@@ -13830,9 +13793,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               const istNow = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
               const webSys = sysContent + '\n\nWEB ACCESS: you can search the internet for this question. Today is ' + istNow + ' (IST). Search for the latest official information (prefer official sites such as cbse.gov.in / cbseacademic.nic.in for CBSE), give exact dates, and mention the source name in one short line. If official information is not out yet, say so clearly instead of guessing. Keep the answer short and mobile friendly, no tables, use short lines. Remember: Hinglish only, no Devanagari.';
               try {
-                // Free Hybrid Mode: try Gemini Google Search first; if unavailable on Free Tier, auto-use free Groq browser_search worker
-                reply = (await askGemini(webSys, history, { web: true })).trim();
-              } catch (gemWebErr) {
+                // 100% Free, zero-API-key live web search via Worker (/search) -> answered directly by Gemini
+                const searchContext = await fetchFreeWebSearch(displayQ);
+                reply = (await askGemini(webSys + '\n\n' + searchContext, history)).trim();
+              } catch (freeSearchErr) {
                 try {
                   reply = (await askGroqWeb(webSys, history)).trim();
                 } catch (groqWebErr) {
