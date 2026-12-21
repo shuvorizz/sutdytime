@@ -10751,6 +10751,214 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       letter-spacing: 0.01em;
     }
     .wa-row-avatar { cursor: pointer; }
+    /* ===== PFP LIGHTBOX FIX FOR CHATS & DM HEADER (v134) ===== */
+    .pfp-lightbox {
+      z-index: 1800 !important;
+    }
+    .wa-row-avatar {
+      cursor: pointer !important;
+      pointer-events: auto !important;
+      position: relative !important;
+      z-index: 2 !important;
+    }
+    .wa-row-avatar img {
+      pointer-events: none !important;
+    }
+    .wa-online-ring {
+      pointer-events: none !important;
+    }
+    #dmPeerAvatar {
+      cursor: pointer !important;
+    }
+
+    /* ===== STEP 1: APPLE iOS LIQUID GLASS THEME FOUNDATION (v135) ===== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --radius-sm: 14px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+      --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+      --ease-out-smooth: cubic-bezier(0.25, 0.9, 0.3, 1);
+      --dur-fast: 180ms;
+      --dur-med: 300ms;
+      --dur-slow: 380ms;
+      --glass-surface: linear-gradient(155deg, rgba(36, 44, 62, 0.68), rgba(16, 20, 32, 0.78));
+      --glass-surface-strong: linear-gradient(155deg, rgba(44, 52, 74, 0.80), rgba(18, 22, 36, 0.88));
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-strong: rgba(255, 255, 255, 0.24);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38), 0 2px 8px rgba(0, 0, 0, 0.24);
+      --shadow-float: 0 20px 48px rgba(0, 0, 0, 0.48), 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #f2f2f7;
+      --bg-elevated: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #525866;
+      --text-muted: #7c8496;
+      --glass-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.84), rgba(244, 246, 251, 0.76));
+      --glass-surface-strong: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(242, 245, 250, 0.88));
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --glass-border-strong: rgba(15, 23, 42, 0.15);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 18px 40px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-color-scheme: light) {
+      html[data-theme="system"] {
+        --bg-base: #f2f2f7;
+        --bg-elevated: #ffffff;
+        --text-primary: #111827;
+        --text-secondary: #525866;
+        --text-muted: #7c8496;
+        --glass-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.84), rgba(244, 246, 251, 0.76));
+        --glass-surface-strong: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(242, 245, 250, 0.88));
+        --glass-border: rgba(15, 23, 42, 0.09);
+        --glass-border-strong: rgba(15, 23, 42, 0.15);
+        --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+        --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+        --shadow-float: 0 18px 40px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+      }
+    }
+
+    body {
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      letter-spacing: -0.011em;
+    }
+
+    .card {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card), var(--glass-specular);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      transition: transform var(--dur-fast) var(--ease-out-smooth), opacity var(--dur-fast) ease;
+    }
+
+    .section-title {
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .input-field,
+    .btn {
+      border-radius: var(--radius-sm);
+      transition: transform var(--dur-fast) var(--ease-spring), opacity var(--dur-fast) ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ===== STEP 2: FLOATING GLASS BOTTOM NAV & SIDEBAR SLIDING INDICATOR ===== */
+    .bottom-nav {
+      background: var(--glass-surface-strong) !important;
+      border: 1px solid var(--glass-border-strong) !important;
+      box-shadow: var(--shadow-float), var(--glass-specular) !important;
+      backdrop-filter: blur(28px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    }
+
+    .bottom-nav-capsule {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.10)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.26) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+      transition: transform 340ms var(--ease-spring) !important;
+      will-change: transform;
+    }
+
+    html[data-theme="light"] .bottom-nav-capsule {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(235, 241, 252, 0.84)) !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    }
+
+    .bottom-nav-btn {
+      transition: transform var(--dur-fast) var(--ease-spring), opacity var(--dur-fast) ease !important;
+      will-change: transform;
+    }
+
+    .bottom-nav-btn:active {
+      transform: scale(0.88) !important;
+    }
+
+    .bottom-nav-btn.active svg {
+      transform: scale(1.06);
+      transition: transform var(--dur-med) var(--ease-spring);
+    }
+
+    .sidebar {
+      background: var(--glass-surface-strong) !important;
+      border-right: 1px solid var(--glass-border) !important;
+      box-shadow: var(--shadow-card), var(--glass-specular) !important;
+      backdrop-filter: blur(28px) saturate(185%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+    }
+
+    .sidebar .nav-list {
+      position: relative;
+    }
+
+    .sidebar-active-pill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 44px;
+      border-radius: 14px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      background: linear-gradient(145deg, rgba(96, 165, 250, 0.24), rgba(167, 139, 250, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      transition: transform 320ms var(--ease-spring), height 240ms var(--ease-out-smooth), opacity 180ms ease;
+      will-change: transform;
+    }
+
+    html[data-theme="light"] .sidebar-active-pill {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.14), rgba(99, 102, 241, 0.10));
+      border-color: rgba(59, 130, 246, 0.22);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .sidebar .nav-btn {
+      position: relative;
+      z-index: 1;
+      border-radius: 14px !important;
+      transition: transform var(--dur-fast) var(--ease-spring), color var(--dur-fast) ease, opacity var(--dur-fast) ease !important;
+    }
+
+    .sidebar .nav-btn:hover {
+      transform: translate3d(2px, 0, 0);
+    }
+
+    .sidebar .nav-btn:active {
+      transform: scale(0.97) !important;
+    }
+
+    .sidebar .nav-btn.active {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -18362,26 +18570,32 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "CREATOR: Whenever someone asks who made, created, built or developed this app (or you), answer: \"Study Time Counter was made by Shuvo.\" (Instagram: @shuv.rizzz).",
           "Be concise, friendly and accurate as both an App Guide and a Study Tutor: explain concepts clearly, show step-by-step Maths/Science solutions when asked, and keep answers easy to read on mobile. For formulas you may use LaTeX like \\( x^2 \\) or \\[ ... \\].",
           "",
-          "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
-          "1) Navigation & Quick AI Access: Bottom bar has 5 tabs — Home, Peoples, Leaderboard, Chats, and Study AI. A glowing circular AI shortcut button is also placed in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats so users can jump straight to Study AI from anywhere.",
+          "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
+          "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
           "3) Check-in & 6-Hour Rule: Every 60, 90, or 120 minutes (set in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your hours, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time stays safe.",
           "4) Idle Detection: If inactive, the timer auto-pauses and asks 'Count this time?'. Tap KEEP to include the gap or DISCARD to remove it.",
           "5) Daily Goal & Fire Streak: Default daily goal is 4 hours (change via Daily Goal button on Home or Settings). Studying at least 1 hour in a day earns a streak dot and grows your fire streak. Tap the Streak Card to see your best streak and today's progress.",
           "6) Sessions & Calendar: Forgot to start the timer? Tap '+ Add' under Today's Sessions on Home, or open All Study Sessions -> '+ Add Missed Session'. Sessions can be edited or deleted, and midnight-crossing sessions auto-split across both days. Calendar shows the monthly heatmap, Month Total, Active Days, and Daily Average.",
-          "7) Peoples Tab: Shows all registered users in rounded Liquid Glass cards with live Studying / Offline status, fire streaks, and last studied time (clean layout without DM text previews). Studying between 12 AM and 6 AM IST earns the Night Owl badge. Tap a user's photo for full-screen PFP view, or tap the chat icon on their card to open a 1-on-1 DM. Use Refresh to update or Alerts to enable notifications.",
-          "8) Leaderboard Tab: Switch between Today and This Week to see the Top 100 students (Asia/Kolkata IST). Only confirmed & synced study hours count. Tap Refresh to update and check your rank.",
-          "9) Chats Tab (1-on-1 DMs — Step-by-Step Guide):",
-          "   - Opening a chat: Go to Chats tab and tap any friend (or tap the DM icon on their card in Peoples). Use Search or filter chips (All / Unread / Studying) to find chats fast.",
-          "   - Sending text messages: Type in the floating glass 'Message...' pill at the bottom and tap the green Send button (or press Enter).",
-          "   - Sending photos (with or without text): Tap the circular photo/gallery icon on the left side of the message box, pick an image from your gallery/camera, optionally add a caption (or leave text blank — photo-only sends work directly!), and tap the green Send button. Photos auto-compress cleanly so they send fast.",
-          "   - Viewing & saving photos: Tap any photo inside a chat bubble to open it full-screen; tap the Download icon at the top-right to save it or X to close.",
-          "   - Copy or Delete messages: Tap the delete icon next to your message or long-press a message bubble to open the action sheet (Copy / Delete for Everyone).",
-          "   - 7-Day Auto-Delete: All personal DMs (text & photos) automatically delete after 7 days (shown by the '7d auto-delete' pill in the floating header).",
-          "   - Theme & Wallpapers: Chat uses a floating Liquid Glass UI and automatically switches between the custom Study Time Counter Light doodle wallpaper (in Light / System Light mode) and Dark doodle wallpaper (in Dark mode).",
-          "   - Push Notifications: Tap the 'Alerts' button in Chats or Peoples header to allow instant background DM notifications.",
-          "10) Study AI Tab (this chat): Ask any study doubt (Maths, Science, SST, English, Sanskrit, IT, coding) or any question about how Study Time Counter works. Supports quick prompt chips, voice input (mic button), photo/camera doubts, and Clear chat. Tap a reply while it types to skip the typing animation.",
-          "11) Settings & Appearance: Tap the circular gear icon (icon-only, next to your profile photo in the top-right header) to open Settings. Includes Appearance (System / Light / Dark Liquid Glass theme), Study Preferences (Daily Goal, Check-in interval, Auto-Pause on App Back, Keep Screen Always On, Offline Study Mode, Sound, Haptic Feedback), Account & Cloud Sync (Google Sign-In or email login, upload profile photo, edit display name, Sync Now, Logout), Data Backup (Export/Import JSON), and Danger Zone (Clear All Data).",
+          "7) Peoples Tab (3-State Live Presence): Shows all registered users in rounded Liquid Glass cards with live Studying (green), Online (blue), or Offline (grey) status, fire streaks, and last studied time. Studying between 12 AM and 6 AM IST earns the Night Owl badge. Tap a user's photo for full-screen PFP lightbox, or tap their card/DM button to open a 1-on-1 chat.",
+          "8) Leaderboard Tab (3D Liquid Glass Podium): Switch between Today and This Week to see the Top 100 students (Asia/Kolkata IST) with 3D beveled metallic Gold/Silver/Bronze podium blocks for Top 3. Only confirmed & synced study hours count. Tap Refresh to update and check your rank.",
+          "9) Chats Tab (WhatsApp-style 1-on-1 DMs — Step-by-Step Guide):",
+          "   - Opening a chat & filters: Go to Chats tab and tap any friend (filter with All / Unread / Online / Studying or Search). Tap any friend's profile photo (PFP) in the Chats list or inside the open chat header to view it full-screen.",
+          "   - Live Typing Indicators (Snapchat-style): When a friend is typing, you see green 'typing...' in Chats list and chat header, an animated bouncing '• • •' Liquid Glass bubble inside the open chat, plus an in-app/push notification alert.",
+          "   - Text & Photos: Type in the floating glass 'Message...' pill and tap Send. Tap the gallery icon on the left to send photos with or without caption; tap any photo to zoom full-screen & download.",
+          "   - Voice Messages: Tap the Mic button next to Send to record a voice note (Opus compressed, up to 60 seconds) with a floating recording bar (pulsing dot, live timer, waveform, Cancel bin, Send). Sent voice notes play inline with play/pause, interactive waveform scrubber (tap bar to seek), and 1x / 1.5x / 2x speed toggle.",
+          "   - Message Reply: Swipe right on any message bubble to reply! A floating Liquid Glass reply bar opens above the composer. Sent replies show a quoted preview; tap the quote to jump to the original message with a glow highlight.",
+          "   - Emoji Reactions: Long-press / right-click any message to open the floating Liquid Glass emoji bar (thumbs up, heart, laugh, surprised, sad, folded hands, moai, plus extra emojis via +). Tap the same emoji again to remove your reaction.",
+          "   - Message Edit: Long-press your own text message -> tap the Pencil (Edit) icon in the top selection bar. Edit in the floating Liquid Glass bar above the composer and tap Send; edited messages show an 'Edited' label.",
+          "   - Clean Top Selection Bar & Delete: Normal chat header stays clean (no extra bin icon or 7d auto-delete pill). When you long-press/right-click a message, the header turns into a rounded Liquid Glass selection bar showing '← 1', Pencil icon (for own text messages), and Bin icon (to delete for everyone or delete for me). To delete an entire chat, long-press the chat row in the Chats list.",
+          "   - 7-Day Auto-Delete: All personal DMs (text, photos & voice notes) automatically delete after 7 days.",
+          "   - Loud Notification Alerts: Incoming DMs and typing alerts show a large iPhone Liquid Glass top banner with square sender photo and a loud iPhone Tri-tone chime.",
+          "10) Smart Study Notification System (Settings -> Smart Study Notifications):",
+          "   - 3 Categories of Hinglish reminders: Late Night (12:00 AM–6:00 AM only), Normal Study Reminders, and Savage/Funny Mode.",
+          "   - Smart Scheduling: Randomized with no consecutive repeats, custom interval (15m to 2h, default 45m), automatically pauses while your study timer is running, and respects Quiet Hours (supports midnight wrap-around).",
+          "   - Android & Browser Alerts: Requests Android/browser notification permission (with live Allowed / Blocked / Not Asked badge, Allow button, and Test button), plus Apple Liquid Glass in-app fallback banner (works in Light & Dark themes). Honest note: scheduled web reminders run while the app/tab is open.",
+          "11) Study AI Tab (this chat): Powered by Gemini with a hyper-glossy Liquid Glass design, color-tinted quick prompt chips, voice input, photo/camera doubts, and Clear chat. Tap a reply while it types to skip the animation.",
+          "12) Settings & Appearance: Tap the circular gear icon in the top-right header. Account & Cloud Sync is at the very TOP (above Study Preferences) — includes Google Sign-In or email login (no Sign Up / Create Account button on login screen), upload/remove profile photo, change display name, Sync Now, and Logout. Below it: Study Preferences (Daily Goal, Check-in interval, Auto-Pause, Keep Screen Always On, Offline Mode, Sound, Haptic Feedback, System/Light/Dark theme), Smart Study Notifications, Data Backup (Export/Import JSON), and Danger Zone (Clear All Data).",
           "Tip to share: Keep internet on when tapping Stop or Confirm so study hours sync to Firebase and the Leaderboard right away.",
           "",
           "When a LIVE LEADERBOARD DATA block is appended below, answer questions about who is on top, the user's rank, and study hours using only that data.",
@@ -21659,11 +21873,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             const row = e.target.closest('[data-wa-open-dm]');
             if (!row) return;
             const avatarEl = e.target.closest('.wa-row-avatar');
-            if (avatarEl && typeof openPfpLightbox === 'function') {
+            if (avatarEl) {
+              e.preventDefault();
               e.stopPropagation();
               const uid = row.getAttribute('data-wa-open-dm');
               const name = row.getAttribute('data-wa-name') || 'Friend';
-              openPfpLightbox(uid, name, false, avatarEl);
+              if (typeof openPfpLightbox === 'function') {
+                openPfpLightbox(uid, name, false, avatarEl);
+              }
               return;
             }
             openDmChat(row.getAttribute('data-wa-open-dm'), row.getAttribute('data-wa-name'));
@@ -21810,6 +22027,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             const mId = dmSelectedMsg.id;
             clearDmMessageSelection();
             startDmEditMessage(mId);
+          });
+        }
+        const dmPeerAvatarEl = document.getElementById('dmPeerAvatar');
+        if (dmPeerAvatarEl) {
+          dmPeerAvatarEl.addEventListener('click', function (e) {
+            if (!state.dm || !state.dm.activePeerUid) return;
+            e.stopPropagation();
+            if (typeof openPfpLightbox === 'function') {
+              openPfpLightbox(state.dm.activePeerUid, state.dm.activePeerName || 'Friend', false, dmPeerAvatarEl);
+            }
           });
         }
         const btnDmSelCancel = document.getElementById('btnDmSelCancel');
@@ -22497,6 +22724,38 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           stopRecording(false);
           stopDmVoicePlayback();
         });
+      })();
+
+      // ===== STEP 2: SIDEBAR SLIDING ACTIVE INDICATOR (v135) =====
+      (function initSidebarSlidingPill() {
+        const navList = document.querySelector('.sidebar .nav-list');
+        if (!navList) return;
+        let pill = navList.querySelector('.sidebar-active-pill');
+        if (!pill) {
+          pill = document.createElement('span');
+          pill.className = 'sidebar-active-pill';
+          pill.setAttribute('aria-hidden', 'true');
+          navList.insertBefore(pill, navList.firstChild);
+        }
+        function syncPill() {
+          const activeBtn = navList.querySelector('.nav-btn.active');
+          if (!activeBtn || !activeBtn.offsetHeight) {
+            pill.style.opacity = '0';
+            return;
+          }
+          pill.style.height = activeBtn.offsetHeight + 'px';
+          pill.style.transform = 'translate3d(0,' + activeBtn.offsetTop + 'px,0)';
+          pill.style.opacity = '1';
+        }
+        navList.addEventListener('click', function () {
+          requestAnimationFrame(syncPill);
+        });
+        window.addEventListener('resize', syncPill, { passive: true });
+        const mo = new MutationObserver(syncPill);
+        navList.querySelectorAll('.nav-btn').forEach(function (btn) {
+          mo.observe(btn, { attributes: true, attributeFilter: ['class'] });
+        });
+        requestAnimationFrame(syncPill);
       })();
 
       // ===== SMART STUDY NOTIFICATION SYSTEM (v123) =====
