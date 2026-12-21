@@ -11176,6 +11176,41 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       border-color: rgba(255, 255, 255, 0.24) !important;
     }
 
+
+    /* Chats & Study AI translucent glass over the living tree (v143) */
+    body.show-growth-tree #view-dm .wa-shell,
+    body.show-growth-tree #view-chat .chat-card {
+      background: linear-gradient(155deg, rgba(10, 15, 26, 0.36), rgba(6, 10, 20, 0.46)) !important;
+      border-color: rgba(255, 255, 255, 0.18) !important;
+      backdrop-filter: blur(4px) saturate(130%) !important;
+      -webkit-backdrop-filter: blur(4px) saturate(130%) !important;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    body.show-growth-tree #view-dm .wa-top-bar {
+      background: rgba(10, 15, 26, 0.26) !important;
+      border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+    }
+    body.low-end-device.show-growth-tree #view-dm .wa-shell,
+    body.low-end-device.show-growth-tree #view-chat .chat-card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: linear-gradient(155deg, rgba(10, 15, 26, 0.48), rgba(6, 10, 20, 0.56)) !important;
+    }
+    html[data-theme="light"] body.show-growth-tree #view-dm .wa-shell,
+    html[data-theme="light"] body.show-growth-tree #view-chat .chat-card {
+      background: linear-gradient(155deg, rgba(14, 22, 36, 0.40), rgba(10, 16, 28, 0.50)) !important;
+      border-color: rgba(255, 255, 255, 0.28) !important;
+      color: #f8fafc !important;
+    }
+    html[data-theme="light"] body.show-growth-tree #view-dm .wa-title,
+    html[data-theme="light"] body.show-growth-tree #view-dm .wa-row-name,
+    html[data-theme="light"] body.show-growth-tree #view-chat .chat-card .lb-sub {
+      color: #f8fafc !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    }
+    html[data-theme="light"] body.show-growth-tree #view-dm .wa-row-preview {
+      color: rgba(226, 232, 240, 0.80) !important;
+    }
     /* ===== LIVING FOCUS TREE INFO CARD (Home only, replaces Yesterday/2 Days Ago, v140) ===== */
     .tree-story-card {
       position: relative;
@@ -11511,19 +11546,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                   </span>
                   <div class="tree-story-title">Living Focus Tree</div>
                 </div>
-                <span class="tree-story-badge" id="treeStoryBadge">Bare &bull; 0%</span>
+                <span class="tree-story-badge" id="treeStoryBadge">Fail Fruit &bull; 0%</span>
               </div>
-              <p class="tree-story-copy">Your Home background evolves quietly with today’s study goal. Keep logging focused hours to carry it from bare winter branches to fresh leaves, soft blossoms, and ripe fruit.</p>
+              <p class="tree-story-copy">Your focus tree evolves with today’s study goal &mdash; start at the Fail Fruit on bare branches and grow through Leaves (30&ndash;40%), Canopy (50&ndash;60%), Bloom (70&ndash;80%), to full ripe Fruit (80&ndash;100%).</p>
               <div class="tree-story-track-wrap">
                 <div class="tree-story-track" aria-hidden="true">
                   <div class="tree-story-fill" id="treeStoryFill"></div>
                 </div>
                 <div class="tree-story-stages" id="treeStoryStages">
-                  <span data-min="0" class="is-reached">Bare</span>
-                  <span data-min="8">Leaves</span>
-                  <span data-min="35">Canopy</span>
-                  <span data-min="55">Bloom</span>
-                  <span data-min="80">Fruit</span>
+                  <span data-min="0" class="is-reached">Fail Fruit</span>
+                  <span data-min="8">30&ndash;40%</span>
+                  <span data-min="35">50&ndash;60%</span>
+                  <span data-min="55">70&ndash;80%</span>
+                  <span data-min="80">80&ndash;100%</span>
                 </div>
               </div>
             </div>
@@ -18919,7 +18954,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "",
           "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
           "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
-          "1.5) Realistic Living Focus Tree (Home, Peoples & Leaderboard; Default Dark Mode): The app now defaults to Dark Mode (you can still switch to Light or System in Settings). The photorealistic 6-stage living tree shines behind crisp translucent Liquid Glass cards on Home, Peoples, and Leaderboard (Chats, Study AI, and Settings stay in their normal layout), and is optimized for smooth performance on older phones. Right below the Streak card on Home, the full-width Living Focus Tree card shows your live growth stage (Bare → Leaves → Canopy → Bloom → Fruit) and progress bar synced to today’s study goal: 0% bare branches, 1–22% sprouting young leaves, 22–48% dense canopy, 48–70% soft blossoms, 70–86% small young fruits, and 86–100% plump ripe fruits with a warm golden glow. Once leaves appear (8%+), realistic leaves (and later petals/fireflies) drift gently across the background. Yesterday and older logs stay available in Weekly Overview, Calendar, and Sessions history.",
+          "1.5) Realistic Living Focus Tree (All 5 Tabs; Default Dark Mode): The app defaults to Dark Mode (Light & System available in Settings). The photorealistic 6-stage living tree now shines behind crisp translucent Liquid Glass cards across Home, Peoples, Leaderboard, Chats, and Study AI (Settings stays clean), optimized for older phones with full-screen drifting leaves & petals starting from 1%+ progress. Right below the Streak card on Home, the Living Focus Tree card shows funny exam-marks stages synced to today’s goal: Bare = Fail Fruit (0%), Leaves = 30–40% marks fruit (8–34%), Canopy = 50–60% marks fruit (35–54%), Bloom = 70–80% marks fruit (55–79%), and Fruit = 80–100% marks fruit (80–100% full ripe harvest with golden glow). Yesterday and older logs stay available in Weekly Overview, Calendar, and Sessions history.",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
           "3) Check-in & 6-Hour Rule: Every 60, 90, or 120 minutes (set in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your hours, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time stays safe.",
           "4) Idle Detection: If inactive, the timer auto-pauses and asks 'Count this time?'. Tap KEEP to include the gap or DISCARD to remove it.",
@@ -23158,12 +23193,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           // Update Living Focus Tree card live badge & stage bar
           const pctInt = Math.round(currentPct);
-          const stageLabel = pctInt >= 100 ? 'Full Harvest'
-            : pctInt >= 80 ? 'Fruiting'
-            : pctInt >= 55 ? 'In Bloom'
-            : pctInt >= 35 ? 'Lush Canopy'
-            : pctInt >= 8 ? 'Sprouting'
-            : 'Bare';
+          const stageLabel = pctInt >= 100 ? '80–100% Marks Harvest'
+            : pctInt >= 80 ? '80–100% Fruit'
+            : pctInt >= 55 ? '70–80% Bloom'
+            : pctInt >= 35 ? '50–60% Canopy'
+            : pctInt >= 8 ? '30–40% Leaves'
+            : 'Fail Fruit';
           const badgeEl = document.getElementById('treeStoryBadge');
           if (badgeEl) badgeEl.textContent = stageLabel + ' • ' + pctInt + '%';
           const fillEl = document.getElementById('treeStoryFill');
@@ -23191,7 +23226,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
 
         function syncVisibility(viewName) {
-          isHomeVisible = (viewName === 'home' || viewName === 'peoples' || viewName === 'leaderboard' || !viewName);
+          isHomeVisible = (viewName === 'home' || viewName === 'peoples' || viewName === 'leaderboard' || viewName === 'dm' || viewName === 'chat' || !viewName);
           document.body.classList.toggle('show-growth-tree', isHomeVisible);
           maybeSyncLoop();
         }
