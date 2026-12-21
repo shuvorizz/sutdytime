@@ -10750,6 +10750,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       margin-right: 4px;
       letter-spacing: 0.01em;
     }
+    .wa-row-avatar { cursor: pointer; }
   </style>
 </head>
 <body>
@@ -11328,6 +11329,66 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <button class="settings-popup-close" id="btnSettingsPopupClose" type="button" aria-label="Close settings">&times;</button>
         </div>
         <div class="settings-grid">
+          <div class="card cloud-card" style="grid-column: 1 / -1;">
+              <div class="section-header" style="margin-bottom:10px;">
+                <div class="section-title">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                  Account &amp; Cloud Sync
+                </div>
+                <span class="badge" id="cloudStatusPill">Local Only</span>
+              </div>
+
+              <!-- Logged-out state -->
+              <div id="cloudLoggedOutBox">
+                <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:12px;">
+                  App works 100% offline without login. Sign in with Firebase to sync your sessions, edits, deletes, daily goal, and idle timer across Android &amp; laptop.
+                </p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" id="btnOpenLogin" type="button">Login</button>
+                  <button class="btn btn-secondary btn-sm" id="btnOpenSignup" type="button" style="display:none;">Create Account</button>
+                </div>
+              </div>
+
+              <!-- Logged-in state -->
+              <div id="cloudLoggedInBox" style="display:none;">
+                <div class="settings-profile-row">
+                  <div class="settings-profile-avatar" id="settingsProfileAvatar">S</div>
+                  <div style="flex:1;min-width:140px;">
+                    <div class="account-email" id="cloudUserEmail">user@example.com</div>
+                    <div class="account-meta" id="cloudSyncMeta">Synced with Firestore</div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
+                      <button class="btn btn-secondary btn-sm" id="btnUploadPhoto" type="button">Upload Photo</button>
+                      <button class="btn btn-secondary btn-sm" id="btnRemovePhoto" type="button" style="display:none;color:#fca5a5;">Remove</button>
+                      <input type="file" id="profilePhotoInput" accept="image/*" style="display:none;">
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" id="btnCloudSyncNow" type="button">Sync Now</button>
+                  <button class="btn btn-secondary btn-sm" id="btnOpenChangeName" type="button">Change Name</button>
+                  <button class="btn btn-secondary btn-sm" id="btnCloudLogout" type="button" style="color:#fca5a5;">Logout</button>
+                </div>
+                <div class="google-link-row" id="googleLinkRow">
+                  <button class="btn-google-connect" id="btnConnectGoogle" type="button" style="display:none;">
+                    <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    <span id="btnConnectGoogleLabel">Connect to Google</span>
+                  </button>
+                  <span class="google-connected-pill" id="googleConnectedBadge" style="display:none;">
+                    <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    <span>Connected</span>
+                  </span>
+                </div>
+                <div id="changeNameBox" style="display:none;margin-top:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);">
+                  <label for="changeNameInput" style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px;">Display Name (Leaderboard &amp; Peoples)</label>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <input type="text" id="changeNameInput" maxlength="60" placeholder="Enter your name" autocomplete="name" style="flex:1;min-width:160px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(15,17,26,0.72);color:#fff;font-size:13.5px;outline:none;" />
+                    <button class="btn btn-primary btn-sm" id="btnSaveDisplayName" type="button">Save</button>
+                    <button class="btn btn-secondary btn-sm" id="btnCancelChangeName" type="button">Cancel</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           <!-- Study Preferences -->
           <div class="card">
             <div class="section-header">
@@ -11518,65 +11579,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 Scheduled web reminders run while this app or browser tab is open and never fire while your study timer is running. In-app Liquid Glass alerts work even without browser permission.
               </p>
             </div>
-            <div class="card cloud-card">
-              <div class="section-header" style="margin-bottom:10px;">
-                <div class="section-title">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-                  Account &amp; Cloud Sync
-                </div>
-                <span class="badge" id="cloudStatusPill">Local Only</span>
-              </div>
 
-              <!-- Logged-out state -->
-              <div id="cloudLoggedOutBox">
-                <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:12px;">
-                  App works 100% offline without login. Sign in with Firebase to sync your sessions, edits, deletes, daily goal, and idle timer across Android &amp; laptop.
-                </p>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button class="btn btn-primary btn-sm" id="btnOpenLogin" type="button">Login</button>
-                  <button class="btn btn-secondary btn-sm" id="btnOpenSignup" type="button" style="display:none;">Create Account</button>
-                </div>
-              </div>
-
-              <!-- Logged-in state -->
-              <div id="cloudLoggedInBox" style="display:none;">
-                <div class="settings-profile-row">
-                  <div class="settings-profile-avatar" id="settingsProfileAvatar">S</div>
-                  <div style="flex:1;min-width:140px;">
-                    <div class="account-email" id="cloudUserEmail">user@example.com</div>
-                    <div class="account-meta" id="cloudSyncMeta">Synced with Firestore</div>
-                    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
-                      <button class="btn btn-secondary btn-sm" id="btnUploadPhoto" type="button">Upload Photo</button>
-                      <button class="btn btn-secondary btn-sm" id="btnRemovePhoto" type="button" style="display:none;color:#fca5a5;">Remove</button>
-                      <input type="file" id="profilePhotoInput" accept="image/*" style="display:none;">
-                    </div>
-                  </div>
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button class="btn btn-primary btn-sm" id="btnCloudSyncNow" type="button">Sync Now</button>
-                  <button class="btn btn-secondary btn-sm" id="btnOpenChangeName" type="button">Change Name</button>
-                  <button class="btn btn-secondary btn-sm" id="btnCloudLogout" type="button" style="color:#fca5a5;">Logout</button>
-                </div>
-                <div class="google-link-row" id="googleLinkRow">
-                  <button class="btn-google-connect" id="btnConnectGoogle" type="button" style="display:none;">
-                    <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-                    <span id="btnConnectGoogleLabel">Connect to Google</span>
-                  </button>
-                  <span class="google-connected-pill" id="googleConnectedBadge" style="display:none;">
-                    <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-                    <span>Connected</span>
-                  </span>
-                </div>
-                <div id="changeNameBox" style="display:none;margin-top:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);">
-                  <label for="changeNameInput" style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px;">Display Name (Leaderboard &amp; Peoples)</label>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                    <input type="text" id="changeNameInput" maxlength="60" placeholder="Enter your name" autocomplete="name" style="flex:1;min-width:160px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(15,17,26,0.72);color:#fff;font-size:13.5px;outline:none;" />
-                    <button class="btn btn-primary btn-sm" id="btnSaveDisplayName" type="button">Save</button>
-                    <button class="btn btn-secondary btn-sm" id="btnCancelChangeName" type="button">Cancel</button>
-                  </div>
-                </div>
-              </div>
-            </div>
 
             <div class="card">
               <div class="section-header">
@@ -11650,8 +11653,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       </button>
 
       <button class="bottom-nav-btn" data-view="dm" type="button" aria-label="Chats">
-        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 5.24a1.9 1.9 0 0 0-1.6-2.4H5.02a1.9 1.9 0 0 0-1.58 2.97l5.3 7.66 2.92 6.82a1.9 1.9 0 0 0 3.46.06l5.26-15.11z"/><line x1="15.2" y1="8.8" x2="8.74" y2="13.47"/></svg>
-        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.38 5.24a1.9 1.9 0 0 0-1.6-2.4H5.02a1.9 1.9 0 0 0-1.58 2.97l4.38 6.32 6.46-4.56a1 1 0 0 1 1.15 1.64l-6.12 4.32 2.35 5.48a1.9 1.9 0 0 0 3.46.06l5.26-15.11z"/></svg>
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.426 2.574a1.25 1.25 0 0 0-1.278-.298L2.84 8.392a1.25 1.25 0 0 0-.08 2.328l7.33 2.933a.75.75 0 0 1 .417.417l2.933 7.33a1.25 1.25 0 0 0 2.328-.08l6.116-17.308a1.25 1.25 0 0 0-.458-1.438zM10.8 11.79L17.9 6.1l-5.69 7.1a.75.75 0 0 1-1.05.12.75.75 0 0 1-.12-1.05c.07-.09.16-.17.24-.24z"/></svg>
         <span class="nav-dm-badge is-mobile" id="mobileDmBadge" style="display:none;"></span>
       </button>
 
@@ -21655,6 +21658,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             }
             const row = e.target.closest('[data-wa-open-dm]');
             if (!row) return;
+            const avatarEl = e.target.closest('.wa-row-avatar');
+            if (avatarEl && typeof openPfpLightbox === 'function') {
+              e.stopPropagation();
+              const uid = row.getAttribute('data-wa-open-dm');
+              const name = row.getAttribute('data-wa-name') || 'Friend';
+              openPfpLightbox(uid, name, false, avatarEl);
+              return;
+            }
             openDmChat(row.getAttribute('data-wa-open-dm'), row.getAttribute('data-wa-name'));
           });
         }
