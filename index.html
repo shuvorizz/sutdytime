@@ -10398,6 +10398,253 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       pointer-events: auto;
       transform: translate(-50%, 0) scale(1);
     }
+
+    /* ===== WHATSAPP-STYLE VOICE MESSAGES IN CHATS (v129 — LIQUID GLASS) ===== */
+    .dm-mic-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+      color: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .dm-mic-btn:active {
+      transform: scale(0.92);
+    }
+    .dm-mic-btn.is-recording {
+      background: linear-gradient(145deg, rgba(239, 68, 68, 0.9), rgba(220, 38, 38, 0.95));
+      border-color: rgba(254, 202, 202, 0.65);
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25), 0 8px 20px rgba(239, 68, 68, 0.45);
+      animation: dmMicPulse 1.15s ease-in-out infinite;
+    }
+    @keyframes dmMicPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    html[data-theme="light"] .dm-mic-btn,
+    body[data-theme="light"] .dm-mic-btn {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 249, 0.94));
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Floating Recording Bar directly above composer */
+    .dm-voice-rec-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: calc(68px + max(0px, env(safe-area-inset-bottom)));
+      z-index: 15;
+      padding: 10px 12px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(30, 38, 52, 0.94), rgba(18, 22, 34, 0.96));
+      border: 1px solid rgba(248, 113, 113, 0.36);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      animation: dmReplyBarIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dm-voice-rec-bar.open {
+      display: flex;
+    }
+    .dm-rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+      flex-shrink: 0;
+      animation: dmRecDotBlink 1s ease-in-out infinite;
+    }
+    @keyframes dmRecDotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    .dm-rec-timer {
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+      min-width: 38px;
+      flex-shrink: 0;
+    }
+    .dm-rec-wave {
+      flex: 1;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      overflow: hidden;
+    }
+    .dm-rec-wave span {
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #34d399, #60a5fa);
+      height: 8px;
+      animation: dmRecWaveBounce 0.9s ease-in-out infinite;
+    }
+    .dm-rec-wave span:nth-child(2n) { animation-delay: 0.12s; }
+    .dm-rec-wave span:nth-child(3n) { animation-delay: 0.24s; }
+    .dm-rec-wave span:nth-child(4n) { animation-delay: 0.36s; }
+    .dm-rec-wave span:nth-child(5n) { animation-delay: 0.48s; }
+    @keyframes dmRecWaveBounce {
+      0%, 100% { height: 6px; opacity: 0.6; }
+      50% { height: 22px; opacity: 1; }
+    }
+    .dm-rec-btn-cancel,
+    .dm-rec-btn-send {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+    .dm-rec-btn-cancel:active,
+    .dm-rec-btn-send:active {
+      transform: scale(0.9);
+    }
+    .dm-rec-btn-cancel {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+    .dm-rec-btn-send {
+      background: linear-gradient(145deg, #22c55e, #10b981);
+      color: #ffffff;
+      border-color: rgba(167, 243, 208, 0.5);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+    }
+    html[data-theme="light"] .dm-voice-rec-bar,
+    body[data-theme="light"] .dm-voice-rec-bar {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.98));
+      border-color: rgba(239, 68, 68, 0.35);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+    html[data-theme="light"] .dm-rec-timer,
+    body[data-theme="light"] .dm-rec-timer {
+      color: #0f172a;
+    }
+
+    /* Voice message player bubble */
+    .dm-bubble.has-audio {
+      min-width: 228px;
+      max-width: min(290px, 78vw);
+      padding: 9px 11px 7px;
+    }
+    .dm-voice-player {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 3px;
+    }
+    .dm-voice-play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.95), rgba(16, 185, 129, 0.92));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+      transition: transform 0.14s ease;
+    }
+    .dm-voice-play-btn:active {
+      transform: scale(0.9);
+    }
+    .dm-msg-row.is-them .dm-voice-play-btn {
+      background: linear-gradient(145deg, rgba(96, 165, 250, 0.92), rgba(59, 130, 246, 0.92));
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.32);
+    }
+    .dm-voice-mid {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dm-voice-bars {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .dm-voice-bar {
+      flex: 1;
+      min-width: 2px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.34);
+      transition: background 0.12s ease;
+    }
+    .dm-voice-bar.is-played {
+      background: #6ee7b7;
+    }
+    .dm-msg-row.is-them .dm-voice-bar.is-played {
+      background: #93c5fd;
+    }
+    html[data-theme="light"] .dm-voice-bar,
+    body[data-theme="light"] .dm-voice-bar {
+      background: rgba(15, 23, 42, 0.22);
+    }
+    html[data-theme="light"] .dm-voice-bar.is-played,
+    body[data-theme="light"] .dm-voice-bar.is-played {
+      background: #059669;
+    }
+    html[data-theme="light"] .dm-msg-row.is-them .dm-voice-bar.is-played,
+    body[data-theme="light"] .dm-msg-row.is-them .dm-voice-bar.is-played {
+      background: #2563eb;
+    }
+    .dm-voice-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .dm-voice-dur {
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.84;
+    }
+    .dm-voice-speed {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: inherit;
+      cursor: pointer;
+    }
+    html[data-theme="light"] .dm-voice-speed,
+    body[data-theme="light"] .dm-voice-speed {
+      border-color: rgba(15, 23, 42, 0.14);
+      background: rgba(15, 23, 42, 0.06);
+    }
   </style>
 </head>
 <body>
@@ -11844,12 +12091,30 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         </div>
         <button class="dm-reply-preview-close" id="btnDmCancelReply" type="button" aria-label="Cancel reply">&times;</button>
       </div>
+      <div class="dm-voice-rec-bar" id="dmVoiceRecBar" role="region" aria-label="Recording voice message">
+        <span class="dm-rec-dot" aria-hidden="true"></span>
+        <span class="dm-rec-timer" id="dmVoiceRecTimer">0:00</span>
+        <div class="dm-rec-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <button class="dm-rec-btn-cancel" id="btnDmVoiceCancel" type="button" aria-label="Cancel voice recording" title="Cancel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+        <button class="dm-rec-btn-send" id="btnDmVoiceSend" type="button" aria-label="Send voice message" title="Send voice message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
       <form class="dm-composer" id="dmComposerForm" autocomplete="off">
         <input type="file" id="dmPhotoInput" accept="image/*" style="display:none;" />
         <button class="dm-attach-btn" id="btnDmAttachPhoto" type="button" aria-label="Send photo" title="Send photo">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" ry="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
         </button>
         <textarea class="dm-input" id="dmMessageInput" rows="1" maxlength="1000" placeholder="Message..."></textarea>
+        <button class="dm-mic-btn" id="btnDmVoiceRecord" type="button" aria-label="Record voice message" title="Voice message">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
         <button class="dm-send-btn" id="dmSendBtn" type="submit" aria-label="Send message">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
@@ -20228,6 +20493,29 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const imgHtml = hasImg
             ? '<img class="dm-bubble-img" src="' + escapeHtml(m.image) + '" alt="Photo" loading="lazy" data-dm-zoom-img="1" />'
             : '';
+          const hasAudio = typeof m.audio === 'string' && m.audio.startsWith('data:audio/');
+          let audioHtml = '';
+          if (hasAudio) {
+            const durSec = Math.max(0, Number(m.audioDuration) || 0);
+            const durLbl = formatDmVoiceSec(durSec);
+            const heights = [7, 13, 19, 11, 16, 22, 10, 15, 20, 12, 18, 9, 14, 21, 13, 17, 10, 16, 12, 8];
+            const barsHtml = heights.map(function (h, bi) {
+              return '<span class="dm-voice-bar" data-bar-idx="' + bi + '" style="height:' + h + 'px;"></span>';
+            }).join('');
+            audioHtml =
+              '<div class="dm-voice-player" data-dm-voice-msg="' + msgIdAttr + '" data-dm-voice-dur="' + durSec + '">' +
+                '<button class="dm-voice-play-btn" type="button" data-dm-voice-play="' + msgIdAttr + '" aria-label="Play voice message">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>' +
+                '</button>' +
+                '<div class="dm-voice-mid">' +
+                  '<div class="dm-voice-bars" data-dm-voice-seek="' + msgIdAttr + '">' + barsHtml + '</div>' +
+                  '<div class="dm-voice-sub">' +
+                    '<span class="dm-voice-dur" data-dm-voice-dur-label="' + msgIdAttr + '">' + escapeHtml(durLbl) + '</span>' +
+                    '<button class="dm-voice-speed" type="button" data-dm-voice-speed="' + msgIdAttr + '">1x</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          }
           const txtVal = String(m.text || '').replace(/\u200B/g, '').trim();
           const txtHtml = txtVal
             ? '<span class="dm-bubble-text">' + escapeHtml(txtVal) + '</span>'
@@ -20275,8 +20563,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               '<div class="dm-msg-wrap">' +
                 delBtnHtml +
                 '<div class="dm-msg-col">' +
-                  '<div class="dm-bubble' + (hasImg ? ' has-photo' : '') + '">' +
+                  '<div class="dm-bubble' + (hasImg ? ' has-photo' : '') + (hasAudio ? ' has-audio' : '') + '">' +
                     replyQuoteHtml +
+                    audioHtml +
                     imgHtml +
                     txtHtml +
                     '<span class="dm-bubble-meta">' + escapeHtml(formatDmTimeIST(ts)) + (isMe ? getDoubleTickSvg(isRead) : '') + '</span>' +
@@ -20678,10 +20967,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
       }
 
-      async function sendDmMessage(textRaw, imageRaw) {
+      async function sendDmMessage(textRaw, imageRaw, audioRaw, audioDurRaw) {
         const text = String(textRaw || '').trim().slice(0, 1000);
         const imageData = (typeof imageRaw === 'string' && imageRaw.startsWith('data:image/')) ? imageRaw : '';
-        if ((!text && !imageData) || !state.cloud.uid || !fbDb || !state.dm.activePeerUid) return;
+        const audioData = (typeof audioRaw === 'string' && audioRaw.startsWith('data:audio/')) ? audioRaw : '';
+        const audioDuration = Math.max(1, Math.min(60, Math.round(Number(audioDurRaw) || 0)));
+        if ((!text && !imageData && !audioData) || !state.cloud.uid || !fbDb || !state.dm.activePeerUid) return;
+        if (audioData && audioData.length > 760000) {
+          showToast('Voice message is too large. Please keep it under 60 seconds.', 'error');
+          return;
+        }
         const myUid = state.cloud.uid;
         const peerUid = state.dm.activePeerUid;
         const myName = getCurrentLeaderboardName() || 'Scholar';
@@ -20706,7 +21001,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           typingAt[myUid] = 0;
           dmTypingLastWriteAt = 0;
           if (dmTypingClearTimer) { clearTimeout(dmTypingClearTimer); dmTypingClearTimer = null; }
-          const previewText = imageData ? (text ? ('📷 ' + text) : '📷 Photo') : text;
+          const previewText = audioData
+            ? ('🎤 Voice message (' + formatDmVoiceSec(audioDuration) + ')')
+            : (imageData ? (text ? ('📷 ' + text) : '📷 Photo') : text);
 
           // Ensure parent thread doc exists before adding subcollection message (required by Firestore security rules)
           await threadRef.set({
@@ -20724,11 +21021,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const msgPayload = {
             senderUid: myUid,
             senderName: myName,
-            text: text || (imageData ? '\u200B' : ''),
+            text: text || ((imageData || audioData) ? '\u200B' : ''),
             createdAt: nowMs,
             expiresAt: expiresAt
           };
           if (imageData) msgPayload.image = imageData;
+          if (audioData) {
+            msgPayload.audio = audioData;
+            msgPayload.audioDuration = audioDuration;
+          }
           if (dmReplyTarget && dmReplyTarget.msgId) {
             msgPayload.replyTo = {
               msgId: dmReplyTarget.msgId,
@@ -20834,7 +21135,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const isMe = m.senderUid === myUid;
         const cleanTxt = String(m.text || '').replace(/\u200B/g, '').trim();
         const hasImage = typeof m.image === 'string' && m.image.startsWith('data:image/');
-        const previewTxt = cleanTxt ? (hasImage ? ('📷 ' + cleanTxt) : cleanTxt) : (hasImage ? '📷 Photo' : 'Message');
+        const hasAudio = typeof m.audio === 'string' && m.audio.startsWith('data:audio/');
+        const previewTxt = cleanTxt
+          ? (hasImage ? ('📷 ' + cleanTxt) : (hasAudio ? ('🎤 ' + cleanTxt) : cleanTxt))
+          : (hasImage ? '📷 Photo' : (hasAudio ? ('🎤 Voice message (' + formatDmVoiceSec(Number(m.audioDuration) || 0) + ')') : 'Message'));
         const senderName = isMe ? 'You' : (m.senderName || state.dm.activePeerName || 'Friend');
         dmReplyTarget = {
           msgId: m.id,
@@ -21671,6 +21975,296 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             }
           });
         }
+      })();
+
+      // ===== WHATSAPP-STYLE VOICE MESSAGES CONTROLLER (v129) =====
+      function formatDmVoiceSec(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return m + ':' + (r < 10 ? '0' : '') + r;
+      }
+
+      const dmVoicePlayback = {
+        audioEl: null,
+        activeMsgId: '',
+        speed: 1
+      };
+
+      const PLAY_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      const PAUSE_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+
+      function stopDmVoicePlayback() {
+        const prevId = dmVoicePlayback.activeMsgId;
+        if (dmVoicePlayback.audioEl) {
+          try {
+            dmVoicePlayback.audioEl.pause();
+            dmVoicePlayback.audioEl.currentTime = 0;
+          } catch (_) {}
+          dmVoicePlayback.audioEl = null;
+        }
+        dmVoicePlayback.activeMsgId = '';
+        if (prevId) {
+          const btn = document.querySelector('[data-dm-voice-play="' + CSS.escape(prevId) + '"]');
+          if (btn) btn.innerHTML = PLAY_ICON_SVG;
+          const player = document.querySelector('[data-dm-voice-msg="' + CSS.escape(prevId) + '"]');
+          if (player) {
+            player.querySelectorAll('.dm-voice-bar').forEach(function (b) { b.classList.remove('is-played'); });
+            const durLbl = player.querySelector('[data-dm-voice-dur-label]');
+            const total = Number(player.getAttribute('data-dm-voice-dur')) || 0;
+            if (durLbl) durLbl.textContent = formatDmVoiceSec(total);
+          }
+        }
+      }
+
+      function toggleDmVoicePlay(msgId) {
+        const m = (typeof getDmMessageById === 'function') ? getDmMessageById(msgId) : null;
+        if (!m || !m.audio) return;
+
+        if (dmVoicePlayback.activeMsgId === msgId && dmVoicePlayback.audioEl) {
+          if (dmVoicePlayback.audioEl.paused) {
+            dmVoicePlayback.audioEl.play().catch(function () {});
+            const btn = document.querySelector('[data-dm-voice-play="' + CSS.escape(msgId) + '"]');
+            if (btn) btn.innerHTML = PAUSE_ICON_SVG;
+          } else {
+            dmVoicePlayback.audioEl.pause();
+            const btn = document.querySelector('[data-dm-voice-play="' + CSS.escape(msgId) + '"]');
+            if (btn) btn.innerHTML = PLAY_ICON_SVG;
+          }
+          return;
+        }
+
+        stopDmVoicePlayback();
+        const audio = new Audio(m.audio);
+        audio.playbackRate = dmVoicePlayback.speed || 1;
+        dmVoicePlayback.audioEl = audio;
+        dmVoicePlayback.activeMsgId = msgId;
+
+        const syncUI = function () {
+          const player = document.querySelector('[data-dm-voice-msg="' + CSS.escape(msgId) + '"]');
+          if (!player) return;
+          const total = (isFinite(audio.duration) && audio.duration > 0)
+            ? audio.duration
+            : (Number(player.getAttribute('data-dm-voice-dur')) || 1);
+          const ratio = Math.max(0, Math.min(1, audio.currentTime / total));
+          const bars = player.querySelectorAll('.dm-voice-bar');
+          const litCount = Math.round(ratio * bars.length);
+          bars.forEach(function (b, idx) {
+            b.classList.toggle('is-played', idx < litCount);
+          });
+          const durLbl = player.querySelector('[data-dm-voice-dur-label]');
+          if (durLbl) durLbl.textContent = formatDmVoiceSec(audio.currentTime || 0);
+        };
+
+        audio.addEventListener('timeupdate', syncUI);
+        audio.addEventListener('ended', function () {
+          stopDmVoicePlayback();
+        });
+        audio.addEventListener('error', function () {
+          stopDmVoicePlayback();
+          if (typeof showToast === 'function') showToast('Could not play voice message.', 'error');
+        });
+
+        const btn = document.querySelector('[data-dm-voice-play="' + CSS.escape(msgId) + '"]');
+        if (btn) btn.innerHTML = PAUSE_ICON_SVG;
+        audio.play().catch(function () {
+          stopDmVoicePlayback();
+          if (typeof showToast === 'function') showToast('Tap again to play voice note.', 'info');
+        });
+      }
+
+      function cycleDmVoiceSpeed(msgId) {
+        const speeds = [1, 1.5, 2];
+        const nextIdx = (speeds.indexOf(dmVoicePlayback.speed) + 1) % speeds.length;
+        dmVoicePlayback.speed = speeds[nextIdx];
+        if (dmVoicePlayback.audioEl) {
+          dmVoicePlayback.audioEl.playbackRate = dmVoicePlayback.speed;
+        }
+        document.querySelectorAll('.dm-voice-speed').forEach(function (b) {
+          b.textContent = dmVoicePlayback.speed + 'x';
+        });
+        try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+      }
+
+      (function initDmVoiceMessages() {
+        const MAX_REC_SEC = 60;
+        let recorder = null;
+        let recStream = null;
+        let recChunks = [];
+        let recTimerId = null;
+        let recStartedAt = 0;
+        let shouldSendOnStop = false;
+
+        const micBtn = document.getElementById('btnDmVoiceRecord');
+        const recBar = document.getElementById('dmVoiceRecBar');
+        const timerEl = document.getElementById('dmVoiceRecTimer');
+        const cancelBtn = document.getElementById('btnDmVoiceCancel');
+        const sendBtn = document.getElementById('btnDmVoiceSend');
+        const messagesListEl = document.getElementById('dmMessagesList');
+
+        function pickMimeType() {
+          if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+          const prefs = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'];
+          for (let i = 0; i < prefs.length; i++) {
+            if (MediaRecorder.isTypeSupported(prefs[i])) return prefs[i];
+          }
+          return '';
+        }
+
+        function cleanupStream() {
+          if (recTimerId) { clearInterval(recTimerId); recTimerId = null; }
+          if (recStream) {
+            try { recStream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {}
+            recStream = null;
+          }
+          if (micBtn) micBtn.classList.remove('is-recording');
+          if (recBar) recBar.classList.remove('open');
+          if (timerEl) timerEl.textContent = '0:00';
+        }
+
+        async function startRecording() {
+          if (!state.cloud.uid || !fbDb || !state.dm.activePeerUid) {
+            if (typeof showToast === 'function') showToast('Open a chat to send a voice message.', 'info');
+            return;
+          }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+            if (typeof showToast === 'function') showToast('Voice recording is not supported on this browser.', 'error');
+            return;
+          }
+          stopDmVoicePlayback();
+          try {
+            recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          } catch (err) {
+            if (typeof showToast === 'function') showToast('Microphone permission denied. Allow mic access in browser settings.', 'error');
+            return;
+          }
+          const mime = pickMimeType();
+          const opts = { audioBitsPerSecond: 20000 };
+          if (mime) opts.mimeType = mime;
+
+          try {
+            recorder = new MediaRecorder(recStream, opts);
+          } catch (_) {
+            try { recorder = new MediaRecorder(recStream); } catch (e2) {
+              cleanupStream();
+              if (typeof showToast === 'function') showToast('Could not start voice recorder.', 'error');
+              return;
+            }
+          }
+          recChunks = [];
+          shouldSendOnStop = false;
+          recStartedAt = Date.now();
+
+          recorder.addEventListener('dataavailable', function (ev) {
+            if (ev && ev.data && ev.data.size > 0) recChunks.push(ev.data);
+          });
+          recorder.addEventListener('stop', function () {
+            const elapsedSec = Math.max(1, Math.min(MAX_REC_SEC, Math.round((Date.now() - recStartedAt) / 1000)));
+            const doSend = shouldSendOnStop;
+            const finalMime = (recorder && recorder.mimeType) || mime || 'audio/webm';
+            const blob = new Blob(recChunks, { type: finalMime });
+            recChunks = [];
+            recorder = null;
+            cleanupStream();
+            if (!doSend || blob.size < 300) return;
+
+            const reader = new FileReader();
+            reader.onloadend = function () {
+              const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+              if (!dataUrl || !dataUrl.startsWith('data:audio/')) {
+                if (typeof showToast === 'function') showToast('Could not process voice note.', 'error');
+                return;
+              }
+              sendDmMessage('', '', dataUrl, elapsedSec);
+            };
+            reader.readAsDataURL(blob);
+          });
+
+          recorder.start(250);
+          if (micBtn) micBtn.classList.add('is-recording');
+          if (recBar) recBar.classList.add('open');
+          try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+
+          recTimerId = setInterval(function () {
+            const s = Math.floor((Date.now() - recStartedAt) / 1000);
+            if (timerEl) timerEl.textContent = formatDmVoiceSec(s);
+            if (s >= MAX_REC_SEC) {
+              shouldSendOnStop = true;
+              try { if (recorder && recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
+            }
+          }, 250);
+        }
+
+        function stopRecording(send) {
+          if (!recorder || recorder.state === 'inactive') {
+            cleanupStream();
+            return;
+          }
+          shouldSendOnStop = !!send;
+          try { recorder.stop(); } catch (_) { cleanupStream(); }
+          try { if (typeof haptic === 'function') haptic(send ? 'prompt' : 'tap'); } catch (_) {}
+        }
+
+        if (micBtn) {
+          micBtn.addEventListener('click', function () {
+            if (recorder && recorder.state === 'recording') {
+              stopRecording(true);
+            } else {
+              startRecording();
+            }
+          });
+        }
+        if (cancelBtn) {
+          cancelBtn.addEventListener('click', function () { stopRecording(false); });
+        }
+        if (sendBtn) {
+          sendBtn.addEventListener('click', function () { stopRecording(true); });
+        }
+
+        // Delegated click handler for voice message play, seek & speed
+        if (messagesListEl) {
+          messagesListEl.addEventListener('click', function (e) {
+            const playBtn = e.target.closest('[data-dm-voice-play]');
+            if (playBtn) {
+              e.stopPropagation();
+              const mId = playBtn.getAttribute('data-dm-voice-play');
+              if (mId) toggleDmVoicePlay(mId);
+              return;
+            }
+            const speedBtn = e.target.closest('[data-dm-voice-speed]');
+            if (speedBtn) {
+              e.stopPropagation();
+              cycleDmVoiceSpeed(speedBtn.getAttribute('data-dm-voice-speed'));
+              return;
+            }
+            const seekBar = e.target.closest('[data-dm-voice-seek]');
+            if (seekBar) {
+              e.stopPropagation();
+              const mId = seekBar.getAttribute('data-dm-voice-seek');
+              if (dmVoicePlayback.activeMsgId === mId && dmVoicePlayback.audioEl) {
+                const rect = seekBar.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+                const total = isFinite(dmVoicePlayback.audioEl.duration) && dmVoicePlayback.audioEl.duration > 0
+                  ? dmVoicePlayback.audioEl.duration
+                  : 0;
+                if (total > 0) dmVoicePlayback.audioEl.currentTime = ratio * total;
+              }
+            }
+          });
+        }
+
+        // Clean up recording & playback on chat close / page unload
+        const closeBtn = document.getElementById('btnCloseDmOverlay');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function () {
+            stopRecording(false);
+            stopDmVoicePlayback();
+          });
+        }
+        window.addEventListener('pagehide', function () {
+          stopRecording(false);
+          stopDmVoicePlayback();
+        });
       })();
 
       // ===== SMART STUDY NOTIFICATION SYSTEM (v123) =====
