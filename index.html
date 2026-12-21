@@ -23374,18 +23374,18 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 ? (ch * (0.70 + Math.random() * 0.24))
                 : (startX >= 0 && startX <= cw ? -24 : (ch * (0.04 + Math.random() * 0.80))));
           const isPetal = kind === 'petal';
-          const isFruit = kind === 'fruit';
-          const speedX = isFruit
-            ? ((goRight ? 1 : -1) * (6 + Math.random() * 10) * depth)
+          const isSnow = kind === 'snow';
+          const speedX = isSnow
+            ? ((goRight ? 1 : -1) * (5 + Math.random() * 10) * depth)
             : (isPetal
                 ? ((goRight ? 1 : -1) * (8 + Math.random() * 14) * depth)
                 : ((goRight ? 1 : -1) * (14 + Math.random() * 20) * depth));
-          const speedY = isFruit
-            ? ((22 + Math.random() * 18) * depth)
+          const speedY = isSnow
+            ? ((15 + Math.random() * 18) * depth)
             : (isPetal
                 ? ((13 + Math.random() * 15) * depth)
                 : ((8 + Math.random() * 11) * depth));
-          const size = (isFruit ? (6.8 + Math.random() * 4.2) : (isPetal ? (6 + Math.random() * 5.2) : (8 + Math.random() * 7))) * depth;
+          const size = (isSnow ? (3.2 + Math.random() * 4.4) : (isPetal ? (6 + Math.random() * 5.2) : (8 + Math.random() * 7))) * depth;
           const leafPalettes = [
             ['#6ee7b7', '#2f7a53', '#1d4d35'],
             ['#86efac', '#3c8d5a', '#245839'],
@@ -23423,7 +23423,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             flutterSpeed: 1.4 + Math.random() * 1.4,
             rot: (Math.random() - 0.5) * 1.4,
             rotSpeed: (Math.random() - 0.5) * 0.75,
-            maxAlpha: kind === 'fruit' ? (0.78 + Math.random() * 0.20) : (kind === 'petal' ? (0.44 + Math.random() * 0.28) : (0.42 + Math.random() * 0.32)),
+            maxAlpha: kind === 'snow' ? (0.55 + Math.random() * 0.35) : (kind === 'petal' ? (0.44 + Math.random() * 0.28) : (0.42 + Math.random() * 0.32)),
             pal: pal
           });
         }
@@ -23531,6 +23531,42 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           ctx.restore();
         }
 
+        function drawSnowflake(p, alpha) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.globalAlpha = alpha;
+          const r = p.size;
+
+          // Larger flakes render a crisp 6-point crystal; smaller flakes render soft frosted bokeh dots
+          if (r >= 5.2) {
+            ctx.rotate(p.rot * 0.5 + p.age * 0.25);
+            ctx.strokeStyle = 'rgba(240, 249, 255, 0.92)';
+            ctx.lineWidth = Math.max(0.9, r * 0.14);
+            ctx.lineCap = 'round';
+            for (let i = 0; i < 6; i++) {
+              ctx.rotate(Math.PI / 3);
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.lineTo(0, -r);
+              ctx.moveTo(0, -r * 0.58);
+              ctx.lineTo(-r * 0.26, -r * 0.78);
+              ctx.moveTo(0, -r * 0.58);
+              ctx.lineTo(r * 0.26, -r * 0.78);
+              ctx.stroke();
+            }
+          } else {
+            const g = ctx.createRadialGradient(0, 0, 0.2, 0, 0, r * 1.4);
+            g.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+            g.addColorStop(0.5, 'rgba(224, 242, 254, 0.55)');
+            g.addColorStop(1, 'rgba(224, 242, 254, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
         function ensureFireflies(count) {
           while (fireflies.length < count) {
             fireflies.push({
@@ -23547,22 +23583,21 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
 
         function getTargetMaxDrifters() {
-          if (currentPct < 1) return 0;
           if (isLowEndDevice) {
-            if (currentPct < 25) return 4;
-            if (currentPct < 55) return 6;
-            if (currentPct < 85) return 8;
-            return 10;
+            if (currentPct < 25) return 7;
+            if (currentPct < 55) return 9;
+            if (currentPct < 85) return 11;
+            return 12;
           }
-          if (currentPct < 20) return 7;
-          if (currentPct < 48) return 11;
-          if (currentPct < 70) return 18;
-          if (currentPct < 90) return 21;
-          return 24;
+          if (currentPct < 20) return 14;
+          if (currentPct < 48) return 18;
+          if (currentPct < 70) return 22;
+          if (currentPct < 90) return 25;
+          return 28;
         }
 
         function shouldRunLoop() {
-          return Boolean(ctx && !reducedMotion && isHomeVisible && !document.hidden && currentPct >= 1);
+          return Boolean(ctx && !reducedMotion && isHomeVisible && !document.hidden);
         }
 
         function frame(ts) {
@@ -23587,9 +23622,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             const seedCount = Math.min(maxDrifters, isLowEndDevice ? 4 : 8);
             for (let s = 0; s < seedCount; s++) {
               const rnd = Math.random();
-              const fruitChance = currentPct >= 85 ? 0.30 : (currentPct >= 70 ? 0.20 : 0);
-              const petalChance = currentPct >= 62 ? 0.50 : (currentPct >= 48 ? 0.45 : 0);
-              const kind = (rnd < fruitChance) ? 'fruit' : ((rnd < fruitChance + petalChance) ? 'petal' : 'leaf');
+              const snowChance = currentPct < 8 ? 1.0 : 0.40;
+              const petalChance = currentPct >= 62 ? 0.42 : (currentPct >= 48 ? 0.30 : 0);
+              const kind = rnd < snowChance ? 'snow' : ((rnd < snowChance + petalChance) ? 'petal' : 'leaf');
               spawnDrifter(kind, true);
               drifters[drifters.length - 1].age = 1.6 + Math.random() * 3.5;
             }
@@ -23597,9 +23632,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           spawnTimer -= dt;
           if (spawnTimer <= 0 && drifters.length < maxDrifters) {
             const rnd = Math.random();
-            const fruitChance = currentPct >= 85 ? 0.30 : (currentPct >= 70 ? 0.20 : 0);
-            const petalChance = currentPct >= 62 ? 0.50 : (currentPct >= 48 ? 0.45 : 0);
-            const kind = (rnd < fruitChance) ? 'fruit' : ((rnd < fruitChance + petalChance) ? 'petal' : 'leaf');
+            const snowChance = currentPct < 8 ? 1.0 : 0.40;
+            const petalChance = currentPct >= 62 ? 0.42 : (currentPct >= 48 ? 0.30 : 0);
+            const kind = rnd < snowChance ? 'snow' : ((rnd < snowChance + petalChance) ? 'petal' : 'leaf');
             spawnDrifter(kind, false);
             spawnTimer = isLowEndDevice ? (1.2 + Math.random() * 1.4) : (0.65 + Math.random() * 0.95);
           }
@@ -23620,7 +23655,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             const fadeOut = Math.min(1, (1 - lifeFrac) / 0.20);
             const alpha = Math.max(0, Math.min(1, fadeIn * fadeOut)) * p.maxAlpha;
 
-            if (p.kind === 'fruit') drawRealisticFruit(p, alpha);
+            if (p.kind === 'snow') drawSnowflake(p, alpha);
             else if (p.kind === 'petal') drawRealisticPetal(p, alpha);
             else drawRealisticLeaf(p, alpha);
 
