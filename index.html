@@ -10975,7 +10975,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     #view-peoples .peoples-header {
       margin-bottom: 10px !important;
     }
-    /* ===== REALISTIC LIVING GROWTH TREE BACKGROUND (HOME PAGE ONLY, v138) ===== */
+    /* ===== REALISTIC LIVING GROWTH TREE BACKGROUND (HOME PAGE ONLY, v139) ===== */
     .study-growth-tree-bg {
       position: fixed;
       inset: 0;
@@ -10997,16 +10997,17 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
     .stc-tree-stage-wrap {
       position: absolute;
-      inset: -2%;
-      width: 104%;
-      height: 104%;
+      inset: -1.5%;
+      width: 103%;
+      height: 103%;
       transform-origin: 50% 88%;
       animation: stcTreeBreathe 11s ease-in-out infinite;
+      filter: brightness(1.18) contrast(1.08) saturate(1.18);
       will-change: transform;
     }
     @keyframes stcTreeBreathe {
-      0%, 100% { transform: scale(1.01) rotate(0deg) translate3d(0, 0, 0); }
-      50% { transform: scale(1.022) rotate(0.32deg) translate3d(2px, -2px, 0); }
+      0%, 100% { transform: scale(1.0) rotate(0deg) translate3d(0, 0, 0); }
+      50% { transform: scale(1.016) rotate(0.28deg) translate3d(1.5px, -1.5px, 0); }
     }
     @media (prefers-reduced-motion: reduce) {
       .stc-tree-stage-wrap { animation: none !important; }
@@ -11017,7 +11018,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 74%;
+      object-position: center 68%;
       opacity: 0;
       transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity;
@@ -11032,8 +11033,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       inset: 0;
       z-index: 1;
       background:
-        radial-gradient(ellipse 88% 72% at 50% 42%, rgba(7, 12, 22, 0.04) 0%, rgba(7, 12, 22, 0.36) 72%, rgba(5, 9, 18, 0.72) 100%),
-        linear-gradient(180deg, rgba(6, 10, 18, 0.42) 0%, rgba(6, 10, 18, 0.04) 24%, rgba(6, 10, 18, 0.06) 76%, rgba(5, 9, 17, 0.76) 100%);
+        radial-gradient(ellipse 92% 76% at 50% 42%, rgba(7, 12, 22, 0) 0%, rgba(7, 12, 22, 0.14) 70%, rgba(4, 8, 16, 0.42) 100%),
+        linear-gradient(180deg, rgba(6, 10, 18, 0.24) 0%, rgba(6, 10, 18, 0) 20%, rgba(6, 10, 18, 0.02) 78%, rgba(4, 8, 16, 0.48) 100%);
     }
     .study-growth-tree-aura {
       position: absolute;
@@ -11044,14 +11045,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       left: 50%;
       transform: translateX(-50%);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.16) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 72%);
-      opacity: 0.14;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.20) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
+      opacity: 0.16;
       filter: blur(34px);
       transition: opacity 900ms ease, background 900ms ease;
     }
     .study-growth-tree-bg.is-full-bloom .study-growth-tree-aura {
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, rgba(52, 211, 153, 0.14) 45%, transparent 74%);
-      opacity: 0.65;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(52, 211, 153, 0.16) 45%, transparent 74%);
+      opacity: 0.72;
     }
     .stc-tree-leaf-canvas {
       position: absolute;
@@ -11062,26 +11063,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       pointer-events: none;
     }
 
-    /* Light Mode misty morning harmonization on Home */
-    html[data-theme="light"] .stc-tree-stage-wrap {
-      filter: brightness(1.18) contrast(0.94) saturate(1.06);
-    }
-    html[data-theme="light"] .stc-tree-vignette {
-      background:
-        radial-gradient(ellipse 88% 74% at 50% 42%, rgba(242, 248, 252, 0.16) 0%, rgba(232, 241, 248, 0.34) 76%, rgba(226, 236, 246, 0.56) 100%),
-        linear-gradient(180deg, rgba(240, 246, 252, 0.38) 0%, rgba(240, 246, 252, 0.08) 28%, rgba(240, 246, 252, 0.12) 78%, rgba(232, 240, 248, 0.52) 100%);
-    }
-    @media (prefers-color-scheme: light) {
-      html[data-theme="system"] .stc-tree-stage-wrap {
-        filter: brightness(1.18) contrast(0.94) saturate(1.06);
-      }
-      html[data-theme="system"] .stc-tree-vignette {
-        background:
-          radial-gradient(ellipse 88% 74% at 50% 42%, rgba(242, 248, 252, 0.16) 0%, rgba(232, 241, 248, 0.34) 76%, rgba(226, 236, 246, 0.56) 100%),
-          linear-gradient(180deg, rgba(240, 246, 252, 0.38) 0%, rgba(240, 246, 252, 0.08) 28%, rgba(240, 246, 252, 0.12) 78%, rgba(232, 240, 248, 0.52) 100%);
-      }
-    }
-
     /* Keep app shell above fixed tree background */
     .app-shell,
     .main-wrap {
@@ -11089,47 +11070,234 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       z-index: 1;
     }
 
-    /* Translucent Liquid Glass cards ONLY on Home page so the realistic tree shines through; all other pages stay normal */
+    /* Crystal-clear Liquid Glass cards ONLY on Home so the realistic tree stays crisp & vivid in BOTH Dark and Light modes */
     body.show-growth-tree #view-home .card,
     body.show-growth-tree #view-home .card-hero {
-      background: linear-gradient(155deg, rgba(16, 22, 34, 0.34), rgba(8, 12, 22, 0.42)) !important;
-      border-color: rgba(255, 255, 255, 0.16) !important;
-      backdrop-filter: blur(9px) saturate(145%) !important;
-      -webkit-backdrop-filter: blur(9px) saturate(145%) !important;
+      background: linear-gradient(155deg, rgba(10, 15, 26, 0.18), rgba(6, 10, 20, 0.28)) !important;
+      border-color: rgba(255, 255, 255, 0.22) !important;
+      backdrop-filter: blur(2.5px) saturate(132%) !important;
+      -webkit-backdrop-filter: blur(2.5px) saturate(132%) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      color: #f8fafc !important;
     }
     body.show-growth-tree #view-home .mini-stat-card,
     body.show-growth-tree #view-home .session-item,
     body.show-growth-tree #view-home .timer-meta-box,
     body.show-growth-tree #view-home .streak-card,
     body.show-growth-tree #view-home .goal-card {
-      background: rgba(14, 20, 32, 0.32) !important;
-      border-color: rgba(255, 255, 255, 0.14) !important;
-      backdrop-filter: blur(7px) saturate(140%) !important;
-      -webkit-backdrop-filter: blur(7px) saturate(140%) !important;
+      background: rgba(10, 15, 26, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.18) !important;
+      backdrop-filter: blur(2.5px) saturate(130%) !important;
+      -webkit-backdrop-filter: blur(2.5px) saturate(130%) !important;
+      color: #f8fafc !important;
+    }
+    body.show-growth-tree #view-home .card-hero .timer-digits,
+    body.show-growth-tree #view-home .card-hero .timer-display,
+    body.show-growth-tree #view-home .card-hero #timerDigits,
+    body.show-growth-tree #view-home .card-hero #timerPhaseLabel,
+    body.show-growth-tree #view-home .card-hero #timerGoalLabel,
+    body.show-growth-tree #view-home .card-hero .ring-sub,
+    body.show-growth-tree #view-home .streak-card,
+    body.show-growth-tree #view-home .streak-title,
+    body.show-growth-tree #view-home .streak-sub,
+    body.show-growth-tree #view-home .mini-stat-card {
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+    }
+    /* Disabled Pause / Stop buttons stay legible over the vivid tree */
+    body.show-growth-tree #view-home .btn-control:disabled {
+      opacity: 0.78 !important;
+      background: rgba(15, 23, 38, 0.48) !important;
+      border-color: rgba(255, 255, 255, 0.18) !important;
+      backdrop-filter: blur(6px) !important;
+      -webkit-backdrop-filter: blur(6px) !important;
+    }
+
+    /* Light Mode: keep tree vivid & un-washed-out, keep Home glass cards crisp with high-contrast text (like iOS Lock Screen widgets) */
+    html[data-theme="light"] .stc-tree-stage-wrap {
+      filter: brightness(1.22) contrast(1.06) saturate(1.24);
+    }
+    html[data-theme="light"] .stc-tree-vignette {
+      background:
+        radial-gradient(ellipse 92% 76% at 50% 42%, rgba(255, 255, 255, 0) 0%, rgba(15, 23, 42, 0.08) 72%, rgba(10, 16, 30, 0.30) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 20%, rgba(10, 16, 30, 0.04) 80%, rgba(10, 16, 30, 0.34) 100%);
     }
     html[data-theme="light"] body.show-growth-tree #view-home .card,
-    html[data-theme="light"] body.show-growth-tree #view-home .card-hero {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.46), rgba(244, 248, 252, 0.38)) !important;
-      border-color: rgba(15, 23, 42, 0.10) !important;
-      backdrop-filter: blur(9px) saturate(145%) !important;
-      -webkit-backdrop-filter: blur(9px) saturate(145%) !important;
-    }
+    html[data-theme="light"] body.show-growth-tree #view-home .card-hero,
     html[data-theme="light"] body.show-growth-tree #view-home .mini-stat-card,
-    html[data-theme="light"] body.show-growth-tree #view-home .session-item {
-      background: rgba(255, 255, 255, 0.40) !important;
-      border-color: rgba(15, 23, 42, 0.09) !important;
+    html[data-theme="light"] body.show-growth-tree #view-home .session-item,
+    html[data-theme="light"] body.show-growth-tree #view-home .streak-card,
+    html[data-theme="light"] body.show-growth-tree #view-home .goal-card {
+      background: linear-gradient(155deg, rgba(16, 24, 38, 0.22), rgba(10, 16, 28, 0.30)) !important;
+      border-color: rgba(255, 255, 255, 0.34) !important;
+      backdrop-filter: blur(2.5px) saturate(135%) !important;
+      -webkit-backdrop-filter: blur(2.5px) saturate(135%) !important;
+      color: #ffffff !important;
+    }
+    html[data-theme="light"] body.show-growth-tree #view-home .card h1,
+    html[data-theme="light"] body.show-growth-tree #view-home .card h2,
+    html[data-theme="light"] body.show-growth-tree #view-home .card h3,
+    html[data-theme="light"] body.show-growth-tree #view-home .card-hero .timer-digits,
+    html[data-theme="light"] body.show-growth-tree #view-home .card-hero .timer-display,
+    html[data-theme="light"] body.show-growth-tree #view-home .card-hero .ring-center,
+    html[data-theme="light"] body.show-growth-tree #view-home .card-hero .ring-center *,
+    html[data-theme="light"] body.show-growth-tree #view-home .streak-card,
+    html[data-theme="light"] body.show-growth-tree #view-home .streak-card *,
+    html[data-theme="light"] body.show-growth-tree #view-home .mini-stat-card,
+    html[data-theme="light"] body.show-growth-tree #view-home .mini-stat-card *,
+    html[data-theme="light"] body.show-growth-tree #view-home .session-item,
+    html[data-theme="light"] body.show-growth-tree #view-home .session-item * {
+      color: #f8fafc !important;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+    }
+    html[data-theme="light"] body.show-growth-tree #view-home .btn-control:disabled {
+      color: rgba(255, 255, 255, 0.85) !important;
+      background: rgba(15, 23, 38, 0.44) !important;
+      border-color: rgba(255, 255, 255, 0.24) !important;
     }
     @media (prefers-color-scheme: light) {
+      html[data-theme="system"] .stc-tree-stage-wrap {
+        filter: brightness(1.22) contrast(1.06) saturate(1.24);
+      }
+      html[data-theme="system"] .stc-tree-vignette {
+        background:
+          radial-gradient(ellipse 92% 76% at 50% 42%, rgba(255, 255, 255, 0) 0%, rgba(15, 23, 42, 0.08) 72%, rgba(10, 16, 30, 0.30) 100%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 20%, rgba(10, 16, 30, 0.04) 80%, rgba(10, 16, 30, 0.34) 100%);
+      }
       html[data-theme="system"] body.show-growth-tree #view-home .card,
-      html[data-theme="system"] body.show-growth-tree #view-home .card-hero {
-        background: linear-gradient(155deg, rgba(255, 255, 255, 0.46), rgba(244, 248, 252, 0.38)) !important;
-        border-color: rgba(15, 23, 42, 0.10) !important;
-      }
+      html[data-theme="system"] body.show-growth-tree #view-home .card-hero,
       html[data-theme="system"] body.show-growth-tree #view-home .mini-stat-card,
-      html[data-theme="system"] body.show-growth-tree #view-home .session-item {
-        background: rgba(255, 255, 255, 0.40) !important;
-        border-color: rgba(15, 23, 42, 0.09) !important;
+      html[data-theme="system"] body.show-growth-tree #view-home .session-item,
+      html[data-theme="system"] body.show-growth-tree #view-home .streak-card,
+      html[data-theme="system"] body.show-growth-tree #view-home .goal-card {
+        background: linear-gradient(155deg, rgba(16, 24, 38, 0.22), rgba(10, 16, 28, 0.30)) !important;
+        border-color: rgba(255, 255, 255, 0.34) !important;
+        backdrop-filter: blur(2.5px) saturate(135%) !important;
+        -webkit-backdrop-filter: blur(2.5px) saturate(135%) !important;
+        color: #ffffff !important;
       }
+      html[data-theme="system"] body.show-growth-tree #view-home .card h1,
+      html[data-theme="system"] body.show-growth-tree #view-home .card h2,
+      html[data-theme="system"] body.show-growth-tree #view-home .card h3,
+      html[data-theme="system"] body.show-growth-tree #view-home .card-hero .ring-center,
+      html[data-theme="system"] body.show-growth-tree #view-home .card-hero .ring-center *,
+      html[data-theme="system"] body.show-growth-tree #view-home .streak-card,
+      html[data-theme="system"] body.show-growth-tree #view-home .streak-card *,
+      html[data-theme="system"] body.show-growth-tree #view-home .mini-stat-card,
+      html[data-theme="system"] body.show-growth-tree #view-home .mini-stat-card *,
+      html[data-theme="system"] body.show-growth-tree #view-home .session-item,
+      html[data-theme="system"] body.show-growth-tree #view-home .session-item * {
+        color: #f8fafc !important;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+      }
+      html[data-theme="system"] body.show-growth-tree #view-home .btn-control:disabled {
+        color: rgba(255, 255, 255, 0.85) !important;
+        background: rgba(15, 23, 38, 0.44) !important;
+        border-color: rgba(255, 255, 255, 0.24) !important;
+      }
+    }
+
+    /* ===== LIVING FOCUS TREE INFO CARD (Home only, replaces Yesterday/2 Days Ago, v140) ===== */
+    .tree-story-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 20px !important;
+      border-radius: 22px !important;
+      overflow: hidden;
+    }
+    .tree-story-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tree-story-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .tree-story-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.24), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(110, 231, 183, 0.30);
+      color: #a7f3d0;
+    }
+    .tree-story-title {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: #f8fafc;
+      line-height: 1.2;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+    .tree-story-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      color: #d1fae5;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    }
+    .tree-story-copy {
+      margin: 0;
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: rgba(241, 245, 249, 0.88);
+      letter-spacing: -0.005em;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+    }
+    .tree-story-track-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .tree-story-track {
+      position: relative;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .tree-story-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399 0%, #4ade80 38%, #f9a8d4 72%, #fbbf24 100%);
+      transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
+    }
+    .tree-story-stages {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: rgba(226, 232, 240, 0.62);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    }
+    .tree-story-stages span {
+      text-align: center;
+      transition: color 300ms ease, font-weight 300ms ease;
+    }
+    .tree-story-stages span:first-child { text-align: left; }
+    .tree-story-stages span:last-child { text-align: right; }
+    .tree-story-stages span.is-reached {
+      color: #f8fafc;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -11354,27 +11522,30 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               <div class="streak-dots" id="streakDots" aria-hidden="true"></div>
             </div>
 
-            <!-- Previous Days Row -->
-            <div class="prev-days-grid">
-              <button class="mini-stat-card" id="cardYesterday" type="button" title="View yesterday's sessions">
-                <div class="mini-icon blue">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <!-- Living Focus Tree Info Card (v140) -->
+            <div class="card tree-story-card" id="homeTreeStoryCard">
+              <div class="tree-story-top">
+                <div class="tree-story-title-wrap">
+                  <span class="tree-story-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                  </span>
+                  <div class="tree-story-title">Living Focus Tree</div>
                 </div>
-                <div>
-                  <div class="mini-label">Yesterday</div>
-                  <div class="mini-value" id="valYesterday">0m</div>
+                <span class="tree-story-badge" id="treeStoryBadge">Bare &bull; 0%</span>
+              </div>
+              <p class="tree-story-copy">Your Home background evolves quietly with today’s study goal. Keep logging focused hours to carry it from bare winter branches to fresh leaves, soft blossoms, and ripe fruit.</p>
+              <div class="tree-story-track-wrap">
+                <div class="tree-story-track" aria-hidden="true">
+                  <div class="tree-story-fill" id="treeStoryFill"></div>
                 </div>
-              </button>
-
-              <button class="mini-stat-card" id="cardDayBefore" type="button" title="View day before yesterday's sessions">
-                <div class="mini-icon pink">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <div class="tree-story-stages" id="treeStoryStages">
+                  <span data-min="0" class="is-reached">Bare</span>
+                  <span data-min="8">Leaves</span>
+                  <span data-min="35">Canopy</span>
+                  <span data-min="55">Bloom</span>
+                  <span data-min="80">Fruit</span>
                 </div>
-                <div>
-                  <div class="mini-label">2 Days Ago</div>
-                  <div class="mini-value" id="valDayBefore">0m</div>
-                </div>
-              </button>
+              </div>
             </div>
 
             <!-- Weekly Overview & Daily Goal Card -->
@@ -14491,8 +14662,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         document.getElementById('todayTotalHero').textContent = formatDurationHuman(todayTotalMs);
         document.getElementById('sidebarTodayTotal').textContent = formatDurationHuman(todayTotalMs);
-        document.getElementById('valYesterday').textContent = formatDurationHuman(yestMs);
-        document.getElementById('valDayBefore').textContent = formatDurationHuman(dayBeforeMs);
+        const _elYest = document.getElementById('valYesterday');
+        if (_elYest) _elYest.textContent = formatDurationHuman(yestMs);
+        const _elDayBefore = document.getElementById('valDayBefore');
+        if (_elDayBefore) _elDayBefore.textContent = formatDurationHuman(dayBeforeMs);
         const streakInfo = renderStreakUI(dailyMap, todayKey, todayTotalMs);
 
         // Daily Goal Progress
@@ -18208,10 +18381,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
 
         // Previous Days Cards -> Open Day Detail
-        document.getElementById('cardYesterday').addEventListener('click', function () {
+        const _cardYest = document.getElementById('cardYesterday');
+        if (_cardYest) _cardYest.addEventListener('click', function () {
           openDayDetailModal(shiftLocalDateKey(getLocalDateKey(Date.now()), -1));
         });
-        document.getElementById('cardDayBefore').addEventListener('click', function () {
+        const _cardDayBefore = document.getElementById('cardDayBefore');
+        if (_cardDayBefore) _cardDayBefore.addEventListener('click', function () {
           openDayDetailModal(shiftLocalDateKey(getLocalDateKey(Date.now()), -2));
         });
 
@@ -18764,7 +18939,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "",
           "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
           "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
-          "1.5) Realistic Living Growth Tree Background (Home Only): Only the Home page features a photorealistic 6-stage living tree behind translucent Liquid Glass cards (all other tabs stay normal). At 0% daily target the tree is bare, then smoothly cross-fades through sprouting young leaves, a dense lush canopy, blooming flowers, small young fruits, and plump ripe fruits with a warm golden glow at 100%. Once leaves appear, realistic individual leaves (and later petals/fireflies) drift gently across the open background in a calm breeze.",
+          "1.5) Realistic Living Focus Tree (Home Only): Only the Home page features a crisp, photorealistic 6-stage living tree behind ultra-clear Liquid Glass cards in both Dark and Light modes (Peoples, Leaderboard, Chats, Study AI, and Settings stay in their normal layout). Right below the Streak card on Home, the full-width Living Focus Tree card replaces the old Yesterday / 2 Days Ago boxes and displays your live growth stage (Bare → Leaves → Canopy → Bloom → Fruit) and progress bar synced to today’s study goal: 0% bare winter branches, 1–22% sprouting young leaves, 22–48% dense lush canopy, 48–70% soft blossoms, 70–86% small young fruits, and 86–100% plump ripe fruits with a warm golden glow. Once leaves appear (8%+), realistic leaves (and later petals/fireflies) drift gently across the background. Yesterday and older study logs are still available anytime in the Weekly Overview, Calendar, and Sessions history.",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
           "3) Check-in & 6-Hour Rule: Every 60, 90, or 120 minutes (set in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your hours, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time stays safe.",
           "4) Idle Detection: If inactive, the timer auto-pauses and asks 'Count this time?'. Tap KEEP to include the gap or DISCARD to remove it.",
@@ -22993,6 +23168,26 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             auraEl.style.opacity = (0.12 + r * 0.50).toFixed(2);
           }
           bgEl.classList.toggle('is-full-bloom', currentPct >= 99.5);
+
+          // Update Living Focus Tree card live badge & stage bar
+          const pctInt = Math.round(currentPct);
+          const stageLabel = pctInt >= 100 ? 'Full Harvest'
+            : pctInt >= 80 ? 'Fruiting'
+            : pctInt >= 55 ? 'In Bloom'
+            : pctInt >= 35 ? 'Lush Canopy'
+            : pctInt >= 8 ? 'Sprouting'
+            : 'Bare';
+          const badgeEl = document.getElementById('treeStoryBadge');
+          if (badgeEl) badgeEl.textContent = stageLabel + ' • ' + pctInt + '%';
+          const fillEl = document.getElementById('treeStoryFill');
+          if (fillEl) fillEl.style.width = currentPct.toFixed(1) + '%';
+          const stageWrap = document.getElementById('treeStoryStages');
+          if (stageWrap) {
+            stageWrap.querySelectorAll('span[data-min]').forEach(function (sp) {
+              const min = Number(sp.getAttribute('data-min')) || 0;
+              sp.classList.toggle('is-reached', currentPct >= min);
+            });
+          }
 
           layers.forEach(function (img, idx) {
             if (idx === 0) {
