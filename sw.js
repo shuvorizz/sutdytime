@@ -8,13 +8,13 @@ const APP_AI_SUMMARY = {
     'Home: Focus Timer (Start/Pause/Resume/Stop/Discard), Check-in (60/90/120m + 6h rule), Idle Detection, Daily Goal & Fire Streak, Today Sessions, glowing AI corner shortcut',
     'Peoples: Live Studying/Offline status, Night Owl badge (12 AM–6 AM IST), Fullscreen PFP lightbox, clean cards without DM text preview, DM button, Alerts, Refresh, glowing AI corner shortcut',
     'Leaderboard: Top 100 Today & This Week (Asia/Kolkata IST), Refresh, glowing AI corner shortcut',
-    'Chats (1-on-1 DMs): Floating Liquid Glass header & bubbles, send text or photos (with or without caption via left photo button), tap photo to zoom & download, Copy/Delete for Everyone, 15-day auto-delete, Light/Dark doodle wallpapers, Search + All/Unread/Studying filters, Alerts, glowing AI corner shortcut',
+    'Chats (1-on-1 DMs): Floating Liquid Glass header & bubbles, send text or photos (with or without caption via left photo button), tap photo to zoom & download, Copy/Delete for Everyone, 7-day auto-delete, Light/Dark doodle wallpapers, Search + All/Unread/Studying filters, Alerts, glowing AI corner shortcut',
     'Study AI: Built-in Gemini tutor & app guide with quick chips, voice mic, photo doubts, live Leaderboard/Peoples/Delhi Weather/Web context'
   ],
   settings: 'Top-right circular gear icon (icon-only): Appearance (System/Light/Dark), Daily Goal, Check-in interval, Auto-Pause, Keep Screen On, Offline Mode, Sound, Haptics, Google/Email Cloud Sync, JSON Backup, Clear All Data'
 };
 
-const CACHE_NAME = 'study-time-counter-v129';
+const CACHE_NAME = 'study-time-counter-v131';
 const APP_ASSETS = [
   './',
   './index.html',

@@ -10645,6 +10645,111 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       border-color: rgba(15, 23, 42, 0.14);
       background: rgba(15, 23, 42, 0.06);
     }
+
+    /* ===== WHATSAPP-STYLE MESSAGE EDIT OPTION (v130 — LIQUID GLASS) ===== */
+    .dm-sel-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dm-sel-edit-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.14s ease;
+    }
+    .dm-sel-edit-btn:active {
+      transform: scale(0.9);
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .dm-sel-edit-btn:hover {
+      background: rgba(96, 165, 250, 0.2);
+      color: #93c5fd;
+    }
+    html[data-theme="light"] .dm-sel-edit-btn,
+    body[data-theme="light"] .dm-sel-edit-btn {
+      color: #0f172a;
+    }
+
+    .dm-edit-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: calc(68px + max(0px, env(safe-area-inset-bottom)));
+      z-index: 14;
+      padding: 10px 12px 10px 15px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(30, 38, 52, 0.92), rgba(18, 24, 34, 0.95));
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      animation: dmReplyBarIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dm-edit-bar.show {
+      display: flex;
+    }
+    .dm-edit-bar::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4.5px;
+      background: linear-gradient(180deg, #60a5fa, #34d399);
+    }
+    .dm-edit-bar-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .dm-edit-bar-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .dm-edit-bar-text {
+      font-size: 0.82rem;
+      color: rgba(226, 232, 240, 0.78);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html[data-theme="light"] .dm-edit-bar,
+    body[data-theme="light"] .dm-edit-bar {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.96));
+      border-color: rgba(59, 130, 246, 0.34);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+    html[data-theme="light"] .dm-edit-bar-label,
+    body[data-theme="light"] .dm-edit-bar-label {
+      color: #2563eb;
+    }
+    html[data-theme="light"] .dm-edit-bar-text,
+    body[data-theme="light"] .dm-edit-bar-text {
+      color: #475569;
+    }
+
+    .dm-edited-tag {
+      font-size: 0.65rem;
+      font-style: italic;
+      opacity: 0.74;
+      margin-right: 4px;
+      letter-spacing: 0.01em;
+    }
   </style>
 </head>
 <body>
@@ -11190,7 +11295,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           <div class="wa-footer-note">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Personal DMs automatically delete after 15 days</span>
+            <span>Personal DMs automatically delete after 7 days</span>
           </div>
         </div>
       </section>
@@ -12048,7 +12153,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
   </div>
 
   <!-- MODAL: ENLARGED PROFILE PHOTO (LIGHTBOX) -->
-  <!-- 1-ON-1 FRIENDS DM OVERLAY (15-DAY AUTO-DELETE) -->
+  <!-- 1-ON-1 FRIENDS DM OVERLAY (7-DAY AUTO-DELETE) -->
   <div class="dm-overlay" id="dmChatOverlay" role="dialog" aria-modal="true" aria-label="Direct Message">
     <div class="dm-panel">
       <div class="dm-header">
@@ -12068,13 +12173,18 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             </button>
             <span class="dm-sel-count" id="dmSelCount">1</span>
           </div>
-          <button class="dm-sel-bin-btn" id="btnDmSelDelete" type="button" aria-label="Delete message" title="Delete">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-          </button>
+          <div class="dm-sel-actions">
+            <button class="dm-sel-edit-btn" id="btnDmSelEdit" type="button" aria-label="Edit message" title="Edit" style="display:none;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </button>
+            <button class="dm-sel-bin-btn" id="btnDmSelDelete" type="button" aria-label="Delete message" title="Delete">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
         </div>
       </div>
       <div class="dm-messages" id="dmMessagesList">
-        <div class="dm-empty-hint">Say hi! Messages automatically delete after 15 days.</div>
+        <div class="dm-empty-hint">Say hi! Messages automatically delete after 7 days.</div>
       </div>
       <div class="dm-photo-preview-bar" id="dmPhotoPreviewBar" style="display:none;">
         <img class="dm-photo-preview-thumb" id="dmPhotoPreviewImg" src="" alt="Selected photo" />
@@ -12083,6 +12193,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <span class="dm-photo-preview-sub">Add a caption or tap Send</span>
         </div>
         <button class="dm-photo-preview-remove" id="btnDmRemovePhoto" type="button" aria-label="Remove photo">&times;</button>
+      </div>
+      <div class="dm-edit-bar" id="dmEditBar" role="region" aria-label="Editing message">
+        <div class="dm-edit-bar-body">
+          <span class="dm-edit-bar-label">Editing message</span>
+          <span class="dm-edit-bar-text" id="dmEditBarText"></span>
+        </div>
+        <button class="dm-reply-preview-close" id="btnDmCancelEdit" type="button" aria-label="Cancel edit">&times;</button>
       </div>
       <div class="dm-reply-preview-bar" id="dmReplyPreviewBar" role="region" aria-label="Replying to message">
         <div class="dm-reply-preview-body">
@@ -18256,7 +18373,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "   - Sending photos (with or without text): Tap the circular photo/gallery icon on the left side of the message box, pick an image from your gallery/camera, optionally add a caption (or leave text blank — photo-only sends work directly!), and tap the green Send button. Photos auto-compress cleanly so they send fast.",
           "   - Viewing & saving photos: Tap any photo inside a chat bubble to open it full-screen; tap the Download icon at the top-right to save it or X to close.",
           "   - Copy or Delete messages: Tap the delete icon next to your message or long-press a message bubble to open the action sheet (Copy / Delete for Everyone).",
-          "   - 15-Day Auto-Delete: All personal DMs (text & photos) automatically delete after 15 days (shown by the '15d auto-delete' pill in the floating header).",
+          "   - 7-Day Auto-Delete: All personal DMs (text & photos) automatically delete after 7 days (shown by the '7d auto-delete' pill in the floating header).",
           "   - Theme & Wallpapers: Chat uses a floating Liquid Glass UI and automatically switches between the custom Study Time Counter Light doodle wallpaper (in Light / System Light mode) and Dark doodle wallpaper (in Dark mode).",
           "   - Push Notifications: Tap the 'Alerts' button in Chats or Peoples header to allow instant background DM notifications.",
           "10) Study AI Tab (this chat): Ask any study doubt (Maths, Science, SST, English, Sanskrit, IT, coding) or any question about how Study Time Counter works. Supports quick prompt chips, voice input (mic button), photo/camera doubts, and Clear chat. Tap a reply while it types to skip the typing animation.",
@@ -19531,9 +19648,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       })();
 
       /* =====================================================================
-         19. 1-ON-1 FRIENDS DM CHAT + LIVE NOTIFICATIONS + 15-DAY AUTO-DELETE
+         19. 1-ON-1 FRIENDS DM CHAT + LIVE NOTIFICATIONS + 7-DAY AUTO-DELETE
          ===================================================================== */
-      const DM_TTL_DAYS = 15;
+      const DM_TTL_DAYS = 7;
       const DM_TTL_MS = DM_TTL_DAYS * 24 * 60 * 60 * 1000;
       let dmToastTimer = null;
       let dmToastPeer = null;
@@ -20465,7 +20582,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         });
         const listEl = document.getElementById('dmMessagesList');
         if (!listEl) return;
-        const noticeHtml = '<div class="dm-wa-notice">&#128337; Disappearing messages are on. New messages automatically delete after 15 days.</div>';
+        const noticeHtml = '<div class="dm-wa-notice">&#128337; Disappearing messages are on. New messages automatically delete after 7 days.</div>';
         if (!visibleMessages.length) {
           listEl.innerHTML = noticeHtml + '<div class="dm-empty-hint">Say hi to ' + escapeHtml(state.dm.activePeerName || 'your friend') + '!</div>';
           return;
@@ -20568,7 +20685,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                     audioHtml +
                     imgHtml +
                     txtHtml +
-                    '<span class="dm-bubble-meta">' + escapeHtml(formatDmTimeIST(ts)) + (isMe ? getDoubleTickSvg(isRead) : '') + '</span>' +
+                    '<span class="dm-bubble-meta">' + (m.editedAt ? '<span class="dm-edited-tag">Edited</span>' : '') + escapeHtml(formatDmTimeIST(ts)) + (isMe ? getDoubleTickSvg(isRead) : '') + '</span>' +
                   '</div>' +
                   reactionsHtml +
                 '</div>' +
@@ -20678,7 +20795,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           };
         });
 
-        // Only show friends with whom you have an active chat (within 15 days) and not deleted for me
+        // Only show friends with whom you have an active chat (within 7 days) and not deleted for me
         rows = rows.filter(function (r) {
           if (!(r.lastAt > 0 && Boolean(r.lastMessage))) return false;
           const clearedAt = getDmChatClearedAt(r.uid);
@@ -20894,13 +21011,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             markDmThreadRead(threadId);
           }, function (err) {
             if (listEl) {
-              listEl.innerHTML = '<div class="dm-empty-hint">Say hi to ' + escapeHtml(resolvedName) + '!<br>Messages automatically delete after 15 days.</div>';
+              listEl.innerHTML = '<div class="dm-empty-hint">Say hi to ' + escapeHtml(resolvedName) + '!<br>Messages automatically delete after 7 days.</div>';
             }
           });
       }
 
       function closeDmChat() {
         if (typeof clearDmMessageSelection === 'function') clearDmMessageSelection();
+        if (typeof clearDmEditTarget === 'function') clearDmEditTarget();
         if (typeof clearDmReplyTarget === 'function') clearDmReplyTarget();
         if (state.dm && state.dm.activePeerUid) {
           setMyDmTyping(state.dm.activePeerUid, false);
@@ -21053,7 +21171,83 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
       let dmActionTargetMsg = null;
       let dmReplyTarget = null;
+      let dmEditTarget = null;
       let dmSelectedMsg = null;
+
+      function startDmEditMessage(msgId) {
+        const m = getDmMessageById(msgId);
+        if (!m || m.senderUid !== state.cloud.uid) return;
+        const cleanTxt = String(m.text || '').replace(/\u200B/g, '').trim();
+        if (!cleanTxt) return;
+        if (typeof clearDmReplyTarget === 'function') clearDmReplyTarget();
+        dmEditTarget = { msgId: m.id, oldText: cleanTxt };
+        const bar = document.getElementById('dmEditBar');
+        const txtEl = document.getElementById('dmEditBarText');
+        const inp = document.getElementById('dmMessageInput');
+        if (txtEl) txtEl.textContent = cleanTxt;
+        if (bar) bar.classList.add('show');
+        if (inp) {
+          inp.value = cleanTxt;
+          inp.style.height = 'auto';
+          inp.style.height = Math.min(110, inp.scrollHeight) + 'px';
+          setTimeout(function () {
+            try {
+              inp.focus();
+              inp.setSelectionRange(inp.value.length, inp.value.length);
+            } catch (_) {}
+          }, 30);
+        }
+        try { if (typeof haptic === 'function') haptic('tap'); } catch (_) {}
+      }
+
+      function clearDmEditTarget() {
+        dmEditTarget = null;
+        const bar = document.getElementById('dmEditBar');
+        if (bar) bar.classList.remove('show');
+      }
+
+      async function saveDmEditedMessage(newTextRaw) {
+        if (!dmEditTarget || !dmEditTarget.msgId || !fbDb || !state.cloud.uid || !state.dm.activePeerUid) {
+          clearDmEditTarget();
+          return;
+        }
+        const newText = String(newTextRaw || '').trim().slice(0, 1000);
+        const targetId = dmEditTarget.msgId;
+        const oldText = dmEditTarget.oldText;
+        clearDmEditTarget();
+        if (!newText || newText === oldText) return;
+
+        const myUid = state.cloud.uid;
+        const peerUid = state.dm.activePeerUid;
+        const threadId = getDmThreadId(myUid, peerUid);
+        const nowMs = Date.now();
+        const threadRef = fbDb.collection('dmThreads').doc(threadId);
+        const msgRef = threadRef.collection('messages').doc(targetId);
+
+        const msgObj = getDmMessageById(targetId);
+        if (msgObj) {
+          msgObj.text = newText;
+          msgObj.editedAt = nowMs;
+          renderDmMessages(state.dm.activeMessages);
+        }
+
+        try {
+          await msgRef.update({
+            text: newText,
+            editedAt: nowMs
+          });
+          const allMsgs = Array.isArray(state.dm.activeMessages) ? state.dm.activeMessages : [];
+          const latest = allMsgs.length ? allMsgs[allMsgs.length - 1] : null;
+          if (latest && latest.id === targetId) {
+            const hasImg = typeof latest.image === 'string' && latest.image.startsWith('data:image/');
+            const preview = hasImg ? ('📷 ' + newText) : newText;
+            await threadRef.update({ lastMessage: preview.slice(0, 240) }).catch(function () {});
+          }
+          if (typeof showToast === 'function') showToast('Message edited', 'success');
+        } catch (err) {
+          if (typeof showToast === 'function') showToast('Could not edit message. Update Firestore rules.', 'error');
+        }
+      }
 
       function clearDmMessageSelection() {
         dmSelectedMsg = null;
@@ -21089,8 +21283,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         const bar = document.getElementById('dmSelectionBar');
         const countEl = document.getElementById('dmSelCount');
+        const editBtn = document.getElementById('btnDmSelEdit');
         const panel = document.querySelector('#dmChatOverlay .dm-panel');
         if (countEl) countEl.textContent = '1';
+        if (editBtn) editBtn.style.display = (Boolean(isMe) && cleanText.length > 0) ? 'inline-flex' : 'none';
         if (bar) bar.classList.add('open');
         if (panel) panel.classList.add('is-selecting');
 
@@ -21565,6 +21761,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           form.addEventListener('submit', function (e) {
             e.preventDefault();
             const val = input.value;
+            if (dmEditTarget && dmEditTarget.msgId) {
+              if (!val.trim()) return;
+              input.value = '';
+              input.style.height = 'auto';
+              saveDmEditedMessage(val);
+              return;
+            }
             const photoToSend = dmPendingPhotoDataUrl;
             if (!val.trim() && !photoToSend) return;
             input.value = '';
@@ -21580,6 +21783,23 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const btnDmActionDelete = document.getElementById('btnDmActionDelete');
         const btnDmActionCancel = document.getElementById('btnDmActionCancel');
 
+        const btnDmCancelEdit = document.getElementById('btnDmCancelEdit');
+        if (btnDmCancelEdit) {
+          btnDmCancelEdit.addEventListener('click', function () {
+            clearDmEditTarget();
+            const inp = document.getElementById('dmMessageInput');
+            if (inp) { inp.value = ''; inp.style.height = 'auto'; }
+          });
+        }
+        const btnDmSelEdit = document.getElementById('btnDmSelEdit');
+        if (btnDmSelEdit) {
+          btnDmSelEdit.addEventListener('click', function () {
+            if (!dmSelectedMsg) return;
+            const mId = dmSelectedMsg.id;
+            clearDmMessageSelection();
+            startDmEditMessage(mId);
+          });
+        }
         const btnDmSelCancel = document.getElementById('btnDmSelCancel');
         if (btnDmSelCancel) {
           btnDmSelCancel.addEventListener('click', clearDmMessageSelection);
