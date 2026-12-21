@@ -11357,6 +11357,124 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     html[data-theme="light"] body.show-growth-tree .bottom-nav-btn {
       color: rgba(248, 250, 252, 0.84) !important;
     }
+
+    /* ===== UNIFIED TRANSLUCENT LIQUID GLASS POLISH (ALL TREE TABS, v151) ===== */
+    /* Outer shells — crisp ultra-clear glass so the living tree shows through sharply */
+    body.show-growth-tree #view-home .card,
+    body.show-growth-tree #view-home .card-hero,
+    body.show-growth-tree #view-peoples .card,
+    body.show-growth-tree #view-leaderboard .card,
+    body.show-growth-tree #view-dm .wa-shell,
+    body.show-growth-tree #view-chat .chat-card {
+      background: linear-gradient(155deg, rgba(10, 16, 28, 0.14), rgba(6, 10, 20, 0.22)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.20) !important;
+      backdrop-filter: blur(2.5px) saturate(130%) !important;
+      -webkit-backdrop-filter: blur(2.5px) saturate(130%) !important;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+    body.low-end-device.show-growth-tree #view-home .card,
+    body.low-end-device.show-growth-tree #view-home .card-hero,
+    body.low-end-device.show-growth-tree #view-peoples .card,
+    body.low-end-device.show-growth-tree #view-leaderboard .card,
+    body.low-end-device.show-growth-tree #view-dm .wa-shell,
+    body.low-end-device.show-growth-tree #view-chat .chat-card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: linear-gradient(155deg, rgba(10, 16, 28, 0.24), rgba(6, 10, 20, 0.34)) !important;
+    }
+
+    /* Inner rows (light alpha, zero per-row blur for smooth old-phone scrolling) */
+    body.show-growth-tree #view-peoples .people-card,
+    body.show-growth-tree #view-peoples .people-row,
+    body.show-growth-tree #view-leaderboard .lb-row,
+    body.show-growth-tree #view-home .mini-stat-card,
+    body.show-growth-tree #view-home .session-item {
+      background: rgba(10, 16, 28, 0.18) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    /* Leaderboard podium blocks — translucent tinted glass instead of heavy opaque metal */
+    body.show-growth-tree #view-leaderboard .podium-block {
+      background: linear-gradient(180deg, rgba(226, 232, 240, 0.28), rgba(148, 163, 184, 0.10)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.28) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 18px rgba(0, 0, 0, 0.18) !important;
+    }
+    body.show-growth-tree #view-leaderboard .podium-slot.rank-1 .podium-block {
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.34), rgba(202, 138, 4, 0.10)) !important;
+      border-color: rgba(253, 224, 71, 0.42) !important;
+    }
+    body.show-growth-tree #view-leaderboard .podium-slot.rank-3 .podium-block {
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.32), rgba(120, 53, 15, 0.10)) !important;
+      border-color: rgba(251, 191, 36, 0.30) !important;
+    }
+    body.show-growth-tree #view-leaderboard .lb-segment {
+      background: rgba(10, 16, 28, 0.22) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.18) !important;
+    }
+    body.show-growth-tree #view-leaderboard .lb-segment-pill {
+      background: rgba(255, 255, 255, 0.20) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.28) !important;
+    }
+    body.show-growth-tree #view-leaderboard .lb-my-rank-bar {
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.24), rgba(15, 23, 42, 0.22)) !important;
+      border: 0.75px solid rgba(96, 165, 250, 0.34) !important;
+    }
+
+    /* Chats top bar, search bar & filter chips */
+    body.show-growth-tree #view-dm .wa-top-bar {
+      background: rgba(10, 16, 28, 0.14) !important;
+      border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+    }
+    body.show-growth-tree #view-dm .wa-search-wrap {
+      background: rgba(10, 16, 28, 0.22) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.16) !important;
+    }
+    body.show-growth-tree #view-dm .wa-filter-chip {
+      background: rgba(10, 16, 28, 0.22) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.16) !important;
+      color: rgba(241, 245, 249, 0.90) !important;
+    }
+    body.show-growth-tree #view-dm .wa-filter-chip.active {
+      background: rgba(16, 185, 129, 0.28) !important;
+      border-color: rgba(52, 211, 153, 0.44) !important;
+      color: #d1fae5 !important;
+    }
+
+    /* Study AI bubbles & bottom composer box */
+    body.show-growth-tree #view-chat .chat-msg.ai {
+      background: rgba(10, 16, 28, 0.28) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.18) !important;
+      color: #f8fafc !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    }
+    body.show-growth-tree #view-chat .chat-composer {
+      background: linear-gradient(155deg, rgba(10, 16, 28, 0.22), rgba(6, 10, 20, 0.30)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    }
+
+    /* Bottom nav bar even cleaner ultra-translucent glass */
+    body.show-growth-tree .bottom-nav {
+      background: linear-gradient(155deg, rgba(10, 16, 28, 0.12), rgba(6, 10, 20, 0.18)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.22) !important;
+      backdrop-filter: blur(3px) saturate(135%) !important;
+      -webkit-backdrop-filter: blur(3px) saturate(135%) !important;
+    }
+    body.show-growth-tree .bottom-nav-capsule {
+      background: rgba(255, 255, 255, 0.11) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.24) !important;
+    }
+
+    /* Subtle text shadow across rows so text stays razor-sharp over transparent glass */
+    body.show-growth-tree #view-dm .wa-row-name,
+    body.show-growth-tree #view-dm .wa-row-preview,
+    body.show-growth-tree #view-peoples .people-name,
+    body.show-growth-tree #view-leaderboard .lb-name,
+    body.show-growth-tree #view-leaderboard .lb-time {
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    }
   </style>
 </head>
 <body>
