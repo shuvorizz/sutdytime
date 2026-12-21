@@ -23217,15 +23217,20 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        function spawnDrifter(kind) {
-          const goRight = Math.random() < 0.55;
-          const startX = goRight
-            ? (-24 + Math.random() * cw * 0.35)
-            : (cw + 24 - Math.random() * cw * 0.35);
-          const startY = ch * (0.08 + Math.random() * 0.44);
-          const speedX = (goRight ? 1 : -1) * (15 + Math.random() * 17);
-          const speedY = 6 + Math.random() * 8;
-          const size = kind === 'petal' ? (5.5 + Math.random() * 4.5) : (8.5 + Math.random() * 6.5);
+        function spawnDrifter(kind, scatterInitial) {
+          const goRight = Math.random() < 0.56;
+          const depth = 0.65 + Math.random() * 0.70; // far vs near leaf depth
+          const startX = scatterInitial
+            ? (Math.random() * cw)
+            : (Math.random() < 0.38
+                ? (Math.random() * cw)
+                : (goRight ? (-28 + Math.random() * cw * 0.22) : (cw + 28 - Math.random() * cw * 0.22)));
+          const startY = scatterInitial
+            ? (Math.random() * ch * 0.92)
+            : (startX >= 0 && startX <= cw ? -24 : (ch * (0.04 + Math.random() * 0.80)));
+          const speedX = (goRight ? 1 : -1) * (14 + Math.random() * 20) * depth;
+          const speedY = (8 + Math.random() * 11) * depth;
+          const size = (kind === 'petal' ? (5.5 + Math.random() * 4.8) : (8 + Math.random() * 7)) * depth;
           const leafPalettes = [
             ['#6ee7b7', '#2f7a53', '#1d4d35'],
             ['#86efac', '#3c8d5a', '#245839'],
@@ -23256,7 +23261,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             flutterSpeed: 1.4 + Math.random() * 1.4,
             rot: (Math.random() - 0.5) * 1.4,
             rotSpeed: (Math.random() - 0.5) * 0.75,
-            maxAlpha: kind === 'petal' ? (0.48 + Math.random() * 0.24) : (0.52 + Math.random() * 0.26),
+            maxAlpha: kind === 'petal' ? (0.44 + Math.random() * 0.28) : (0.42 + Math.random() * 0.32),
             pal: pal
           });
         }
@@ -23337,15 +23342,22 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
 
         function getTargetMaxDrifters() {
-          if (currentPct < 8) return 0;
-          if (isLowEndDevice) return currentPct < 50 ? 1 : 2;
-          if (currentPct < 32) return 2;
-          if (currentPct < 68) return 3;
-          return 4;
+          if (currentPct < 1) return 0;
+          if (isLowEndDevice) {
+            if (currentPct < 25) return 3;
+            if (currentPct < 55) return 5;
+            if (currentPct < 85) return 7;
+            return 8;
+          }
+          if (currentPct < 20) return 5;
+          if (currentPct < 45) return 8;
+          if (currentPct < 70) return 11;
+          if (currentPct < 90) return 13;
+          return 15;
         }
 
         function shouldRunLoop() {
-          return Boolean(ctx && !reducedMotion && isHomeVisible && !document.hidden && currentPct >= 8);
+          return Boolean(ctx && !reducedMotion && isHomeVisible && !document.hidden && currentPct >= 1);
         }
 
         function frame(ts) {
@@ -23364,13 +23376,21 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           ctx.clearRect(0, 0, cw, ch);
 
-          // Spawn occasional realistic drifting leaves (and soft petals at >=65%)
+          // Spawn drifting leaves & blossoms across the whole screen (pre-seed on first frame)
           const maxDrifters = getTargetMaxDrifters();
+          if (drifters.length === 0 && maxDrifters > 0) {
+            const seedCount = Math.min(maxDrifters, isLowEndDevice ? 4 : 8);
+            for (let s = 0; s < seedCount; s++) {
+              const wantPetal = currentPct >= 55 && Math.random() < 0.32;
+              spawnDrifter(wantPetal ? 'petal' : 'leaf', true);
+              drifters[drifters.length - 1].age = 1.6 + Math.random() * 3.5;
+            }
+          }
           spawnTimer -= dt;
           if (spawnTimer <= 0 && drifters.length < maxDrifters) {
-            const wantPetal = currentPct >= 65 && Math.random() < 0.30;
-            spawnDrifter(wantPetal ? 'petal' : 'leaf');
-            spawnTimer = 2.6 + Math.random() * 3.4;
+            const wantPetal = currentPct >= 55 && Math.random() < 0.32;
+            spawnDrifter(wantPetal ? 'petal' : 'leaf', false);
+            spawnTimer = isLowEndDevice ? (1.2 + Math.random() * 1.4) : (0.65 + Math.random() * 0.95);
           }
 
           for (let i = drifters.length - 1; i >= 0; i--) {
