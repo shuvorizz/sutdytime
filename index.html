@@ -9,7 +9,7 @@
     (function(){
       try {
         var t = localStorage.getItem('sct_theme_pref_v1');
-        if (t !== 'light' && t !== 'dark' && t !== 'system') t = 'system';
+        if (t !== 'light' && t !== 'dark' && t !== 'system') t = 'dark';
         document.documentElement.setAttribute('data-theme', t);
         var isLight = t === 'light' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
         var m = document.getElementById('metaThemeColor');
@@ -10975,7 +10975,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     #view-peoples .peoples-header {
       margin-bottom: 10px !important;
     }
-    /* ===== REALISTIC LIVING GROWTH TREE BACKGROUND (HOME PAGE ONLY, v139) ===== */
+    /* ===== REALISTIC LIVING GROWTH TREE BACKGROUND (HOME + PEOPLES + LEADERBOARD, OPTIMIZED v141) ===== */
     .study-growth-tree-bg {
       position: fixed;
       inset: 0;
@@ -10985,7 +10985,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       background: #070c16;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), visibility 380ms ease;
+      transition: opacity 280ms ease, visibility 280ms ease;
     }
     body.show-growth-tree .study-growth-tree-bg {
       opacity: 1;
@@ -10993,7 +10993,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
     body.show-growth-tree .liquid-bg-orbs {
       opacity: 0 !important;
-      transition: opacity 340ms ease;
+      transition: opacity 260ms ease;
     }
     .stc-tree-stage-wrap {
       position: absolute;
@@ -11001,13 +11001,20 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       width: 103%;
       height: 103%;
       transform-origin: 50% 88%;
-      animation: stcTreeBreathe 11s ease-in-out infinite;
+      animation: stcTreeBreathe 12s ease-in-out infinite;
       filter: brightness(1.18) contrast(1.08) saturate(1.18);
-      will-change: transform;
     }
     @keyframes stcTreeBreathe {
-      0%, 100% { transform: scale(1.0) rotate(0deg) translate3d(0, 0, 0); }
-      50% { transform: scale(1.016) rotate(0.28deg) translate3d(1.5px, -1.5px, 0); }
+      0%, 100% { transform: scale(1.0) rotate(0deg); }
+      50% { transform: scale(1.015) rotate(0.24deg); }
+    }
+    /* Old / low-end phones: zero continuous zoom/rotate & zero GPU blur passes */
+    body.low-end-device .stc-tree-stage-wrap {
+      animation: none !important;
+      transform: none !important;
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
     @media (prefers-reduced-motion: reduce) {
       .stc-tree-stage-wrap { animation: none !important; }
@@ -11020,8 +11027,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       object-fit: cover;
       object-position: center 68%;
       opacity: 0;
-      transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity;
+      transition: opacity 720ms ease;
       user-select: none;
       -webkit-user-drag: none;
     }
@@ -11036,6 +11042,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         radial-gradient(ellipse 92% 76% at 50% 42%, rgba(7, 12, 22, 0) 0%, rgba(7, 12, 22, 0.14) 70%, rgba(4, 8, 16, 0.42) 100%),
         linear-gradient(180deg, rgba(6, 10, 18, 0.24) 0%, rgba(6, 10, 18, 0) 20%, rgba(6, 10, 18, 0.02) 78%, rgba(4, 8, 16, 0.48) 100%);
     }
+    /* Pure radial gradient aura — no expensive filter:blur() for old phone GPU */
     .study-growth-tree-aura {
       position: absolute;
       z-index: 1;
@@ -11045,13 +11052,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       left: 50%;
       transform: translateX(-50%);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.20) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
-      opacity: 0.16;
-      filter: blur(34px);
-      transition: opacity 900ms ease, background 900ms ease;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.18) 0%, rgba(56, 189, 248, 0.06) 40%, transparent 70%);
+      opacity: 0.18;
+      transition: opacity 700ms ease;
     }
     .study-growth-tree-bg.is-full-bloom .study-growth-tree-aura {
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(52, 211, 153, 0.16) 45%, transparent 74%);
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.26) 0%, rgba(52, 211, 153, 0.14) 42%, transparent 72%);
       opacity: 0.72;
     }
     .stc-tree-leaf-canvas {
@@ -11070,26 +11076,41 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       z-index: 1;
     }
 
-    /* Crystal-clear Liquid Glass cards ONLY on Home so the realistic tree stays crisp & vivid in BOTH Dark and Light modes */
+    /* Crisp translucent glass containers on Home, Peoples & Leaderboard (light blur ONLY on outer cards for smooth 60fps on old phones) */
     body.show-growth-tree #view-home .card,
-    body.show-growth-tree #view-home .card-hero {
-      background: linear-gradient(155deg, rgba(10, 15, 26, 0.18), rgba(6, 10, 20, 0.28)) !important;
+    body.show-growth-tree #view-home .card-hero,
+    body.show-growth-tree #view-peoples .card,
+    body.show-growth-tree #view-leaderboard .card {
+      background: linear-gradient(155deg, rgba(10, 15, 26, 0.20), rgba(6, 10, 20, 0.30)) !important;
       border-color: rgba(255, 255, 255, 0.22) !important;
-      backdrop-filter: blur(2.5px) saturate(132%) !important;
-      -webkit-backdrop-filter: blur(2.5px) saturate(132%) !important;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      backdrop-filter: blur(2.5px) saturate(128%) !important;
+      -webkit-backdrop-filter: blur(2.5px) saturate(128%) !important;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
       color: #f8fafc !important;
     }
+    /* No backdrop-filter on repeating rows/mini-cards -> eliminates scroll lag on low-end phones */
     body.show-growth-tree #view-home .mini-stat-card,
     body.show-growth-tree #view-home .session-item,
     body.show-growth-tree #view-home .timer-meta-box,
     body.show-growth-tree #view-home .streak-card,
-    body.show-growth-tree #view-home .goal-card {
-      background: rgba(10, 15, 26, 0.24) !important;
-      border-color: rgba(255, 255, 255, 0.18) !important;
-      backdrop-filter: blur(2.5px) saturate(130%) !important;
-      -webkit-backdrop-filter: blur(2.5px) saturate(130%) !important;
+    body.show-growth-tree #view-home .goal-card,
+    body.show-growth-tree #view-peoples .people-card,
+    body.show-growth-tree #view-peoples .people-row,
+    body.show-growth-tree #view-leaderboard .lb-row {
+      background: rgba(10, 15, 26, 0.28) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       color: #f8fafc !important;
+    }
+    body.low-end-device.show-growth-tree #view-home .card,
+    body.low-end-device.show-growth-tree #view-home .card-hero,
+    body.low-end-device.show-growth-tree #view-peoples .card,
+    body.low-end-device.show-growth-tree #view-leaderboard .card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: linear-gradient(155deg, rgba(10, 15, 26, 0.30), rgba(6, 10, 20, 0.40)) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22) !important;
     }
     body.show-growth-tree #view-home .card-hero .timer-digits,
     body.show-growth-tree #view-home .card-hero .timer-display,
@@ -11100,19 +11121,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     body.show-growth-tree #view-home .streak-card,
     body.show-growth-tree #view-home .streak-title,
     body.show-growth-tree #view-home .streak-sub,
-    body.show-growth-tree #view-home .mini-stat-card {
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+    body.show-growth-tree #view-peoples .people-name,
+    body.show-growth-tree #view-leaderboard .lb-name,
+    body.show-growth-tree #view-leaderboard .lb-time {
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.62);
     }
     /* Disabled Pause / Stop buttons stay legible over the vivid tree */
     body.show-growth-tree #view-home .btn-control:disabled {
-      opacity: 0.78 !important;
-      background: rgba(15, 23, 38, 0.48) !important;
+      opacity: 0.80 !important;
+      background: rgba(15, 23, 38, 0.50) !important;
       border-color: rgba(255, 255, 255, 0.18) !important;
-      backdrop-filter: blur(6px) !important;
-      -webkit-backdrop-filter: blur(6px) !important;
     }
 
-    /* Light Mode: keep tree vivid & un-washed-out, keep Home glass cards crisp with high-contrast text (like iOS Lock Screen widgets) */
+    /* Light Mode: keep tree vivid & un-washed-out, keep Home / Peoples / Leaderboard glass crisp with readable white text */
     html[data-theme="light"] .stc-tree-stage-wrap {
       filter: brightness(1.22) contrast(1.06) saturate(1.24);
     }
@@ -11123,77 +11144,36 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
     html[data-theme="light"] body.show-growth-tree #view-home .card,
     html[data-theme="light"] body.show-growth-tree #view-home .card-hero,
-    html[data-theme="light"] body.show-growth-tree #view-home .mini-stat-card,
-    html[data-theme="light"] body.show-growth-tree #view-home .session-item,
-    html[data-theme="light"] body.show-growth-tree #view-home .streak-card,
-    html[data-theme="light"] body.show-growth-tree #view-home .goal-card {
-      background: linear-gradient(155deg, rgba(16, 24, 38, 0.22), rgba(10, 16, 28, 0.30)) !important;
-      border-color: rgba(255, 255, 255, 0.34) !important;
-      backdrop-filter: blur(2.5px) saturate(135%) !important;
-      -webkit-backdrop-filter: blur(2.5px) saturate(135%) !important;
-      color: #ffffff !important;
+    html[data-theme="light"] body.show-growth-tree #view-peoples .card,
+    html[data-theme="light"] body.show-growth-tree #view-leaderboard .card {
+      background: linear-gradient(155deg, rgba(16, 24, 38, 0.24), rgba(10, 16, 28, 0.34)) !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      color: #f8fafc !important;
     }
     html[data-theme="light"] body.show-growth-tree #view-home .card h1,
     html[data-theme="light"] body.show-growth-tree #view-home .card h2,
     html[data-theme="light"] body.show-growth-tree #view-home .card h3,
-    html[data-theme="light"] body.show-growth-tree #view-home .card-hero .timer-digits,
-    html[data-theme="light"] body.show-growth-tree #view-home .card-hero .timer-display,
     html[data-theme="light"] body.show-growth-tree #view-home .card-hero .ring-center,
     html[data-theme="light"] body.show-growth-tree #view-home .card-hero .ring-center *,
     html[data-theme="light"] body.show-growth-tree #view-home .streak-card,
     html[data-theme="light"] body.show-growth-tree #view-home .streak-card *,
-    html[data-theme="light"] body.show-growth-tree #view-home .mini-stat-card,
-    html[data-theme="light"] body.show-growth-tree #view-home .mini-stat-card *,
-    html[data-theme="light"] body.show-growth-tree #view-home .session-item,
-    html[data-theme="light"] body.show-growth-tree #view-home .session-item * {
+    html[data-theme="light"] body.show-growth-tree #view-peoples .card h1,
+    html[data-theme="light"] body.show-growth-tree #view-peoples .card h2,
+    html[data-theme="light"] body.show-growth-tree #view-peoples .people-name,
+    html[data-theme="light"] body.show-growth-tree #view-peoples .people-sub,
+    html[data-theme="light"] body.show-growth-tree #view-leaderboard .card h1,
+    html[data-theme="light"] body.show-growth-tree #view-leaderboard .card h2,
+    html[data-theme="light"] body.show-growth-tree #view-leaderboard .lb-name,
+    html[data-theme="light"] body.show-growth-tree #view-leaderboard .lb-time,
+    html[data-theme="light"] body.show-growth-tree #view-leaderboard .podium-name,
+    html[data-theme="light"] body.show-growth-tree #view-leaderboard .podium-time {
       color: #f8fafc !important;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.62);
     }
     html[data-theme="light"] body.show-growth-tree #view-home .btn-control:disabled {
-      color: rgba(255, 255, 255, 0.85) !important;
-      background: rgba(15, 23, 38, 0.44) !important;
+      color: rgba(255, 255, 255, 0.86) !important;
+      background: rgba(15, 23, 38, 0.46) !important;
       border-color: rgba(255, 255, 255, 0.24) !important;
-    }
-    @media (prefers-color-scheme: light) {
-      html[data-theme="system"] .stc-tree-stage-wrap {
-        filter: brightness(1.22) contrast(1.06) saturate(1.24);
-      }
-      html[data-theme="system"] .stc-tree-vignette {
-        background:
-          radial-gradient(ellipse 92% 76% at 50% 42%, rgba(255, 255, 255, 0) 0%, rgba(15, 23, 42, 0.08) 72%, rgba(10, 16, 30, 0.30) 100%),
-          linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 20%, rgba(10, 16, 30, 0.04) 80%, rgba(10, 16, 30, 0.34) 100%);
-      }
-      html[data-theme="system"] body.show-growth-tree #view-home .card,
-      html[data-theme="system"] body.show-growth-tree #view-home .card-hero,
-      html[data-theme="system"] body.show-growth-tree #view-home .mini-stat-card,
-      html[data-theme="system"] body.show-growth-tree #view-home .session-item,
-      html[data-theme="system"] body.show-growth-tree #view-home .streak-card,
-      html[data-theme="system"] body.show-growth-tree #view-home .goal-card {
-        background: linear-gradient(155deg, rgba(16, 24, 38, 0.22), rgba(10, 16, 28, 0.30)) !important;
-        border-color: rgba(255, 255, 255, 0.34) !important;
-        backdrop-filter: blur(2.5px) saturate(135%) !important;
-        -webkit-backdrop-filter: blur(2.5px) saturate(135%) !important;
-        color: #ffffff !important;
-      }
-      html[data-theme="system"] body.show-growth-tree #view-home .card h1,
-      html[data-theme="system"] body.show-growth-tree #view-home .card h2,
-      html[data-theme="system"] body.show-growth-tree #view-home .card h3,
-      html[data-theme="system"] body.show-growth-tree #view-home .card-hero .ring-center,
-      html[data-theme="system"] body.show-growth-tree #view-home .card-hero .ring-center *,
-      html[data-theme="system"] body.show-growth-tree #view-home .streak-card,
-      html[data-theme="system"] body.show-growth-tree #view-home .streak-card *,
-      html[data-theme="system"] body.show-growth-tree #view-home .mini-stat-card,
-      html[data-theme="system"] body.show-growth-tree #view-home .mini-stat-card *,
-      html[data-theme="system"] body.show-growth-tree #view-home .session-item,
-      html[data-theme="system"] body.show-growth-tree #view-home .session-item * {
-        color: #f8fafc !important;
-        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
-      }
-      html[data-theme="system"] body.show-growth-tree #view-home .btn-control:disabled {
-        color: rgba(255, 255, 255, 0.85) !important;
-        background: rgba(15, 23, 38, 0.44) !important;
-        border-color: rgba(255, 255, 255, 0.24) !important;
-      }
     }
 
     /* ===== LIVING FOCUS TREE INFO CARD (Home only, replaces Yesterday/2 Days Ago, v140) ===== */
@@ -18087,9 +18067,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         function getSavedThemeMode() {
           try {
             const v = window.localStorage.getItem(THEME_PREF_KEY);
-            return THEME_ORDER.includes(v) ? v : 'system';
+            return THEME_ORDER.includes(v) ? v : 'dark';
           } catch (e) {
-            return 'system';
+            return 'dark';
           }
         }
 
@@ -18113,7 +18093,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
 
         function applyThemeMode(mode, animate) {
-          const validMode = THEME_ORDER.includes(mode) ? mode : 'system';
+          const validMode = THEME_ORDER.includes(mode) ? mode : 'dark';
           if (animate) {
             document.documentElement.classList.add('theme-transitioning');
             setTimeout(function () {
@@ -18939,7 +18919,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "",
           "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
           "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
-          "1.5) Realistic Living Focus Tree (Home Only): Only the Home page features a crisp, photorealistic 6-stage living tree behind ultra-clear Liquid Glass cards in both Dark and Light modes (Peoples, Leaderboard, Chats, Study AI, and Settings stay in their normal layout). Right below the Streak card on Home, the full-width Living Focus Tree card replaces the old Yesterday / 2 Days Ago boxes and displays your live growth stage (Bare → Leaves → Canopy → Bloom → Fruit) and progress bar synced to today’s study goal: 0% bare winter branches, 1–22% sprouting young leaves, 22–48% dense lush canopy, 48–70% soft blossoms, 70–86% small young fruits, and 86–100% plump ripe fruits with a warm golden glow. Once leaves appear (8%+), realistic leaves (and later petals/fireflies) drift gently across the background. Yesterday and older study logs are still available anytime in the Weekly Overview, Calendar, and Sessions history.",
+          "1.5) Realistic Living Focus Tree (Home, Peoples & Leaderboard; Default Dark Mode): The app now defaults to Dark Mode (you can still switch to Light or System in Settings). The photorealistic 6-stage living tree shines behind crisp translucent Liquid Glass cards on Home, Peoples, and Leaderboard (Chats, Study AI, and Settings stay in their normal layout), and is optimized for smooth performance on older phones. Right below the Streak card on Home, the full-width Living Focus Tree card shows your live growth stage (Bare → Leaves → Canopy → Bloom → Fruit) and progress bar synced to today’s study goal: 0% bare branches, 1–22% sprouting young leaves, 22–48% dense canopy, 48–70% soft blossoms, 70–86% small young fruits, and 86–100% plump ripe fruits with a warm golden glow. Once leaves appear (8%+), realistic leaves (and later petals/fireflies) drift gently across the background. Yesterday and older logs stay available in Weekly Overview, Calendar, and Sessions history.",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
           "3) Check-in & 6-Hour Rule: Every 60, 90, or 120 minutes (set in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your hours, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time stays safe.",
           "4) Idle Detection: If inactive, the timer auto-pauses and asks 'Count this time?'. Tap KEEP to include the gap or DISCARD to remove it.",
@@ -23135,6 +23115,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         const layers = Array.from(bgEl.querySelectorAll('.stc-tree-layer'));
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isLowEndDevice = Boolean(
+          (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+          (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+        );
+        if (isLowEndDevice) {
+          document.body.classList.add('low-end-device');
+        }
 
         // 6 photorealistic pixel-locked stages:
         // 0: Bare (0%) | 1: Sprouting leaves (0->22%) | 2: Lush dense canopy (22->48%)
@@ -23204,7 +23191,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
 
         function syncVisibility(viewName) {
-          isHomeVisible = (viewName === 'home' || !viewName);
+          isHomeVisible = (viewName === 'home' || viewName === 'peoples' || viewName === 'leaderboard' || !viewName);
           document.body.classList.toggle('show-growth-tree', isHomeVisible);
           maybeSyncLoop();
         }
@@ -23222,7 +23209,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         function resizeCanvas() {
           if (!canvas || !ctx) return;
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          dpr = isLowEndDevice ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
           cw = window.innerWidth || 390;
           ch = window.innerHeight || 844;
           canvas.width = Math.round(cw * dpr);
@@ -23351,6 +23338,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         function getTargetMaxDrifters() {
           if (currentPct < 8) return 0;
+          if (isLowEndDevice) return currentPct < 50 ? 1 : 2;
           if (currentPct < 32) return 2;
           if (currentPct < 68) return 3;
           return 4;
@@ -23366,7 +23354,12 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             if (ctx) ctx.clearRect(0, 0, cw, ch);
             return;
           }
-          const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+          const minFrameMs = isLowEndDevice ? 33 : 16;
+          if (lastTs && (ts - lastTs) < minFrameMs) {
+            rafId = requestAnimationFrame(frame);
+            return;
+          }
+          const dt = lastTs ? Math.min(0.06, (ts - lastTs) / 1000) : 0.032;
           lastTs = ts;
 
           ctx.clearRect(0, 0, cw, ch);
