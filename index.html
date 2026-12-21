@@ -12380,6 +12380,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <input type="text" class="input-field" id="editNote" maxlength="80" placeholder="e.g., Maths Revision, Physics Numericals">
         </div>
         <div style="font-size:0.82rem;color:var(--purple-400);font-weight:700;" id="editDurationPreview">Duration: --</div>
+        <div id="manualAddLimitHint" style="font-size:0.78rem;color:var(--text-muted);font-weight:600;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);display:none;"></div>
         <div class="form-error" id="sessionFormError"></div>
         <div class="modal-actions">
           <button class="btn btn-secondary" data-close-modal="sessionEditorModal" type="button">Cancel</button>
@@ -14908,7 +14909,60 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         openModal('dayDetailModal');
       }
 
+      const MANUAL_ADD_DAILY_LIMIT = 4;
+      function getManualAddLimitStorageKey() {
+        const uid = (typeof auth !== 'undefined' && auth && auth.currentUser && auth.currentUser.uid)
+          ? auth.currentUser.uid
+          : ((typeof state !== 'undefined' && state.user && state.user.uid) ? state.user.uid : 'guest');
+        return 'stc_manual_add_limit_v1_' + uid;
+      }
+      function getManualAddsUsedToday() {
+        try {
+          const today = getLocalDateKey(Date.now());
+          const raw = window.localStorage.getItem(getManualAddLimitStorageKey());
+          if (!raw) return 0;
+          const parsed = JSON.parse(raw);
+          if (!parsed || parsed.dateKey !== today) return 0;
+          return Math.max(0, Number(parsed.count) || 0);
+        } catch (e) {
+          return 0;
+        }
+      }
+      function incrementManualAddsToday() {
+        try {
+          const today = getLocalDateKey(Date.now());
+          const next = getManualAddsUsedToday() + 1;
+          window.localStorage.setItem(getManualAddLimitStorageKey(), JSON.stringify({ dateKey: today, count: next }));
+          return next;
+        } catch (e) {
+          return 0;
+        }
+      }
+      function updateManualAddLimitHintUI(isEditing) {
+        const hintEl = document.getElementById('manualAddLimitHint');
+        if (!hintEl) return;
+        if (isEditing) {
+          hintEl.style.display = 'none';
+          return;
+        }
+        const used = getManualAddsUsedToday();
+        const left = Math.max(0, MANUAL_ADD_DAILY_LIMIT - used);
+        hintEl.style.display = 'block';
+        hintEl.textContent = left > 0
+          ? ('Manual adds left today: ' + left + ' / ' + MANUAL_ADD_DAILY_LIMIT + ' (resets at midnight)')
+          : ('Daily limit reached (' + MANUAL_ADD_DAILY_LIMIT + '/' + MANUAL_ADD_DAILY_LIMIT + ' added today). Try again tomorrow.');
+        hintEl.style.color = left > 0 ? 'var(--text-muted)' : '#fca5a5';
+      }
+
       function openSessionEditor(sessionId, defaultDateKey) {
+        if (!sessionId && getManualAddsUsedToday() >= MANUAL_ADD_DAILY_LIMIT) {
+          if (typeof showToast === 'function') {
+            showToast('Daily limit reached (4/4 manual sessions added today). Try again tomorrow.', 'error');
+          }
+          return;
+        }
+        updateManualAddLimitHintUI(Boolean(sessionId));
+
         const errEl = document.getElementById('sessionFormError');
         errEl.textContent = '';
         errEl.classList.remove('visible');
@@ -15000,6 +15054,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         errEl.classList.remove('visible');
 
         const editId = document.getElementById('editSessionId').value.trim();
+        if (!editId && getManualAddsUsedToday() >= MANUAL_ADD_DAILY_LIMIT) {
+          showErr('Daily limit reached: you can manually add up to ' + MANUAL_ADD_DAILY_LIMIT + ' sessions per day. Try again tomorrow.');
+          return;
+        }
         const note = document.getElementById('editNote').value.trim().slice(0, 80);
         const ts = computeEditorTimestamps();
 
@@ -15041,7 +15099,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           showToast('Session updated.', 'success');
         } else {
           state.sessions.push.apply(state.sessions, newSegments);
-          showToast(newSegments.length > 1 ? 'Session added and split across midnight.' : 'Session added.', 'success');
+          const usedAfter = incrementManualAddsToday();
+          const leftAfter = Math.max(0, MANUAL_ADD_DAILY_LIMIT - usedAfter);
+          const baseMsg = newSegments.length > 1 ? 'Session added and split across midnight.' : 'Session added.';
+          showToast(baseMsg + ' (' + leftAfter + '/' + MANUAL_ADD_DAILY_LIMIT + ' manual adds left today)', 'success');
         }
 
         persistSessions();
@@ -18955,6 +19016,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
           "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
           "1.5) Realistic Living Focus Tree (All 5 Tabs; Default Dark Mode): The app defaults to Dark Mode (Light & System available in Settings). The photorealistic 6-stage living tree now shines behind crisp translucent Liquid Glass cards across Home, Peoples, Leaderboard, Chats, and Study AI (Settings stays clean), optimized for older phones with full-screen drifting leaves & petals starting from 1%+ progress. Right below the Streak card on Home, the Living Focus Tree card shows funny exam-marks stages synced to today’s goal: Bare = Fail Fruit (0%), Leaves = 30–40% marks fruit (8–34%), Canopy = 50–60% marks fruit (35–54%), Bloom = 70–80% marks fruit (55–79%), and Fruit = 80–100% marks fruit (80–100% full ripe harvest with golden glow). Yesterday and older logs stay available in Weekly Overview, Calendar, and Sessions history.",
+          "1.6) Manual Add Session Limit: Each user can manually add up to 4 missed study sessions per day (resets automatically at midnight local time; shows remaining count inside the Add Session modal). Editing existing sessions and logging time with the live focus timer are NOT limited.",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
           "3) Check-in & 6-Hour Rule: Every 60, 90, or 120 minutes (set in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your hours, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time stays safe.",
           "4) Idle Detection: If inactive, the timer auto-pauses and asks 'Count this time?'. Tap KEEP to include the gap or DISCARD to remove it.",
