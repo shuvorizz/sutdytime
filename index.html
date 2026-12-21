@@ -10959,9 +10959,207 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         scroll-behavior: auto !important;
       }
     }
+    /* ===== CLEANUP: HIDE EXTRA SETTINGS ICON & SUBTITLES (v136) ===== */
+    #btnHeaderHelp,
+    #heroTimerCard .hero-title-group > svg,
+    #heroTimerCard .hero-prompt,
+    #lbSubText,
+    #view-leaderboard .lb-header-actions,
+    #peoplesSubText,
+    #btnDmNotifPerm {
+      display: none !important;
+    }
+    #view-leaderboard .lb-header {
+      margin-bottom: 0 !important;
+    }
+    #view-peoples .peoples-header {
+      margin-bottom: 10px !important;
+    }
+    /* ===== LIVING STUDY GROWTH TREE BACKGROUND + TRANSLUCENT GLASS BOXES (v137) ===== */
+    .study-growth-tree-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 340ms ease;
+    }
+    body.hide-growth-tree .study-growth-tree-bg {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .study-growth-tree-aura {
+      position: absolute;
+      width: min(540px, 125vw);
+      height: min(540px, 125vw);
+      bottom: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, rgba(56, 189, 248, 0.08) 46%, transparent 72%);
+      opacity: 0.16;
+      filter: blur(26px);
+      transition: opacity 700ms ease, background 700ms ease;
+    }
+    .study-growth-tree-bg.is-full-bloom .study-growth-tree-aura {
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(52, 211, 153, 0.20) 44%, transparent 74%);
+      opacity: 0.72;
+    }
+    .study-growth-tree-svg {
+      width: min(520px, 108vw);
+      height: min(88vh, 780px);
+      max-height: 100vh;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.35));
+      transform-origin: bottom center;
+    }
+    .tree-canopy-sway {
+      transform-box: fill-box;
+      transform-origin: 50% 85%;
+      animation: stcTreeSway 7.5s ease-in-out infinite;
+    }
+    @keyframes stcTreeSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.15deg); }
+    }
+    .tree-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 680ms cubic-bezier(0.22, 1.18, 0.36, 1), opacity 520ms ease;
+      will-change: transform, opacity;
+    }
+    .tree-firefly {
+      opacity: 0;
+      transition: opacity 700ms ease;
+      animation: stcFireflyFloat 5.2s ease-in-out infinite;
+    }
+    .study-growth-tree-bg.is-full-bloom .tree-firefly {
+      opacity: 0.92;
+    }
+    @keyframes stcFireflyFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(4px, -16px, 0); }
+    }
+    html[data-theme="light"] .study-growth-tree-svg {
+      filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.14));
+    }
+
+    /* Keep app shell above fixed tree background */
+    .app-shell,
+    .main-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Make cards & boxes cleanly translucent on Home, Peoples & Leaderboard so the living tree shines through */
+    body:not(.hide-growth-tree) .card,
+    body:not(.hide-growth-tree) .card-hero {
+      background: linear-gradient(155deg, rgba(20, 26, 40, 0.36), rgba(10, 14, 24, 0.44)) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      backdrop-filter: blur(10px) saturate(155%) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(155%) !important;
+    }
+    body:not(.hide-growth-tree) .mini-stat-card,
+    body:not(.hide-growth-tree) .people-card,
+    body:not(.hide-growth-tree) .lb-row,
+    body:not(.hide-growth-tree) .session-item,
+    body:not(.hide-growth-tree) .timer-meta-box,
+    body:not(.hide-growth-tree) .streak-card,
+    body:not(.hide-growth-tree) .goal-card {
+      background: rgba(16, 22, 34, 0.34) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      backdrop-filter: blur(8px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(145%) !important;
+    }
+    html[data-theme="light"] body:not(.hide-growth-tree) .card,
+    html[data-theme="light"] body:not(.hide-growth-tree) .card-hero {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.46), rgba(244, 247, 252, 0.38)) !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+      backdrop-filter: blur(10px) saturate(155%) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(155%) !important;
+    }
+    html[data-theme="light"] body:not(.hide-growth-tree) .mini-stat-card,
+    html[data-theme="light"] body:not(.hide-growth-tree) .people-card,
+    html[data-theme="light"] body:not(.hide-growth-tree) .lb-row,
+    html[data-theme="light"] body:not(.hide-growth-tree) .session-item {
+      background: rgba(255, 255, 255, 0.42) !important;
+      border-color: rgba(15, 23, 42, 0.09) !important;
+    }
+    @media (prefers-color-scheme: light) {
+      html[data-theme="system"] body:not(.hide-growth-tree) .card,
+      html[data-theme="system"] body:not(.hide-growth-tree) .card-hero {
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.46), rgba(244, 247, 252, 0.38)) !important;
+        border-color: rgba(15, 23, 42, 0.10) !important;
+      }
+      html[data-theme="system"] body:not(.hide-growth-tree) .mini-stat-card,
+      html[data-theme="system"] body:not(.hide-growth-tree) .people-card,
+      html[data-theme="system"] body:not(.hide-growth-tree) .lb-row,
+      html[data-theme="system"] body:not(.hide-growth-tree) .session-item {
+        background: rgba(255, 255, 255, 0.42) !important;
+        border-color: rgba(15, 23, 42, 0.09) !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- LIVING STUDY GROWTH TREE BACKGROUND (Home / Peoples / Leaderboard; hidden on Chats & AI) -->
+  <div class="study-growth-tree-bg" id="studyGrowthTreeBg" aria-hidden="true">
+    <div class="study-growth-tree-aura" id="studyGrowthTreeAura"></div>
+    <svg class="study-growth-tree-svg" id="studyGrowthTreeSvg" viewBox="0 0 420 760" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="stcTrunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3b261c"/>
+          <stop offset="45%" stop-color="#6b4532"/>
+          <stop offset="82%" stop-color="#4e3123"/>
+          <stop offset="100%" stop-color="#2c1b13"/>
+        </linearGradient>
+        <linearGradient id="stcGroundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1e3a2f" stop-opacity="0.62"/>
+          <stop offset="100%" stop-color="#0b1519" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="stcFruitGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="48%" stop-color="#fb7185"/>
+          <stop offset="100%" stop-color="#be123c"/>
+        </radialGradient>
+        <radialGradient id="stcGoldFruitGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="55%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#b45309"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="210" cy="738" rx="195" ry="44" fill="url(#stcGroundGrad)"/>
+      <g id="stcTreeWood">
+        <path d="M182 728 C192 670 194 590 196 510 C198 440 192 385 186 340 L232 340 C226 388 222 444 224 510 C227 592 232 672 246 728 C230 718 220 712 210 712 C199 712 190 718 182 728 Z" fill="url(#stcTrunkGrad)"/>
+        <path d="M192 695 C170 710 144 722 118 728 C146 728 172 720 196 710 Z" fill="#462b1f"/>
+        <path d="M230 695 C254 712 280 722 308 728 C278 728 250 720 226 710 Z" fill="#3a2319"/>
+        <path d="M200 390 C168 355 128 328 74 306" stroke="url(#stcTrunkGrad)" stroke-width="15" stroke-linecap="round" fill="none"/>
+        <path d="M218 386 C252 350 294 322 348 298" stroke="url(#stcTrunkGrad)" stroke-width="15" stroke-linecap="round" fill="none"/>
+        <path d="M204 358 C184 302 152 256 108 214" stroke="url(#stcTrunkGrad)" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M216 355 C238 298 272 252 316 208" stroke="url(#stcTrunkGrad)" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M210 352 C208 286 210 226 210 156" stroke="url(#stcTrunkGrad)" stroke-width="11" stroke-linecap="round" fill="none"/>
+        <path d="M138 336 C116 300 94 276 62 254" stroke="#5b3a29" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+        <path d="M148 342 C122 352 94 362 66 354" stroke="#533425" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <path d="M284 330 C306 294 330 270 362 248" stroke="#5b3a29" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+        <path d="M276 336 C302 348 328 356 356 348" stroke="#533425" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <path d="M166 276 C176 238 172 206 154 176" stroke="#5b3a29" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <path d="M254 272 C246 234 252 202 272 172" stroke="#5b3a29" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <path d="M210 226 C188 196 172 178 148 158" stroke="#5b3a29" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <path d="M210 224 C232 194 250 176 276 156" stroke="#5b3a29" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      </g>
+      <g class="tree-canopy-sway" id="stcTreeCanopyGroup">
+        <g id="stcTreeDenseFoliage"></g>
+        <g id="stcTreeEarlyLeaves"></g>
+        <g id="stcTreeFlowers"></g>
+        <g id="stcTreeFruits"></g>
+        <g id="stcTreeFireflies"></g>
+      </g>
+    </svg>
+  </div>
   <div class="liquid-bg-orbs" aria-hidden="true">
     <div class="liquid-orb orb-1"></div>
     <div class="liquid-orb orb-2"></div>
@@ -15256,6 +15454,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (triggerEl) runFullScreenViewMorph(triggerEl);
 
         state.activeView = viewName;
+        if (typeof window.__syncGrowthTreeVisibility === 'function') {
+          window.__syncGrowthTreeVisibility(viewName);
+        }
         document.querySelectorAll('.view-section').forEach(function (sec) {
           const isActive = sec.id === 'view-' + viewName;
           sec.classList.remove('dir-right', 'dir-left', 'is-morph-entering');
@@ -15370,6 +15571,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const savedTodayMs = getTodayTotalWithLiveMs(buildDailyTotalsMap(), nowTs);
         const todayRingMs = savedTodayMs + Math.max(0, elapsedMs || 0);
         const ratio = Math.min(1, Math.max(0, todayRingMs / goalMs));
+        if (typeof window.__updateGrowthTreeRatio === 'function') {
+          window.__updateGrowthTreeRatio(ratio);
+        }
         const offset = TIMER_RING_CIRC * (1 - ratio);
         ringEl.style.strokeDashoffset = offset.toFixed(2);
         if (kickerEl) {
@@ -18572,6 +18776,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "",
           "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
           "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
+          "1.5) Living Growth Tree Background: Home, Peoples, and Leaderboard have a dynamic living tree behind translucent Liquid Glass cards (hidden on Chats & Study AI). At 0% daily target the tree is bare, then progressively grows early leaves (1%–42%), a dense lush canopy (32%–72%), blossoming flowers (60%–86%), and small fruits that grow bigger and ripe until 100% target completion with golden fireflies.",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
           "3) Check-in & 6-Hour Rule: Every 60, 90, or 120 minutes (set in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your hours, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time stays safe.",
           "4) Idle Detection: If inactive, the timer auto-pauses and asks 'Count this time?'. Tap KEEP to include the gap or DISCARD to remove it.",
@@ -18595,7 +18800,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "   - Smart Scheduling: Randomized with no consecutive repeats, custom interval (15m to 2h, default 45m), automatically pauses while your study timer is running, and respects Quiet Hours (supports midnight wrap-around).",
           "   - Android & Browser Alerts: Requests Android/browser notification permission (with live Allowed / Blocked / Not Asked badge, Allow button, and Test button), plus Apple Liquid Glass in-app fallback banner (works in Light & Dark themes). Honest note: scheduled web reminders run while the app/tab is open.",
           "11) Study AI Tab (this chat): Powered by Gemini with a hyper-glossy Liquid Glass design, color-tinted quick prompt chips, voice input, photo/camera doubts, and Clear chat. Tap a reply while it types to skip the animation.",
-          "12) Settings & Appearance: Tap the circular gear icon in the top-right header. Account & Cloud Sync is at the very TOP (above Study Preferences) — includes Google Sign-In or email login (no Sign Up / Create Account button on login screen), upload/remove profile photo, change display name, Sync Now, and Logout. Below it: Study Preferences (Daily Goal, Check-in interval, Auto-Pause, Keep Screen Always On, Offline Mode, Sound, Haptic Feedback, System/Light/Dark theme), Smart Study Notifications, Data Backup (Export/Import JSON), and Danger Zone (Clear All Data).",
+          "12) Settings & Appearance: Tap your circular Profile Photo (PFP) in the top-right header to open Settings directly (there is no separate gear icon). Account & Cloud Sync is at the very TOP (above Study Preferences) — includes Google Sign-In or email login (no Sign Up / Create Account button on login screen), upload/remove profile photo, change display name, Sync Now, and Logout. Below it: Study Preferences (Daily Goal, Check-in interval, Auto-Pause, Keep Screen Always On, Offline Mode, Sound, Haptic Feedback, System/Light/Dark theme), Smart Study Notifications, Data Backup (Export/Import JSON), and Danger Zone (Clear All Data).",
           "Tip to share: Keep internet on when tapping Stop or Confirm so study hours sync to Firebase and the Leaderboard right away.",
           "",
           "When a LIVE LEADERBOARD DATA block is appended below, answer questions about who is on top, the user's rank, and study hours using only that data.",
@@ -22756,6 +22961,202 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           mo.observe(btn, { attributes: true, attributeFilter: ['class'] });
         });
         requestAnimationFrame(syncPill);
+      })();
+
+      // ===== LIVING STUDY GROWTH TREE ENGINE (v137) =====
+      (function initLivingGrowthTree() {
+        const NS = 'http://www.w3.org/2000/svg';
+        const bgEl = document.getElementById('studyGrowthTreeBg');
+        const auraEl = document.getElementById('studyGrowthTreeAura');
+        const gDense = document.getElementById('stcTreeDenseFoliage');
+        const gEarly = document.getElementById('stcTreeEarlyLeaves');
+        const gFlowers = document.getElementById('stcTreeFlowers');
+        const gFruits = document.getElementById('stcTreeFruits');
+        const gFlies = document.getElementById('stcTreeFireflies');
+        if (!bgEl || !gDense || !gEarly || !gFlowers || !gFruits) return;
+
+        function svgEl(tag, attrs) {
+          const el = document.createElementNS(NS, tag);
+          for (const k in attrs) el.setAttribute(k, String(attrs[k]));
+          return el;
+        }
+
+        const earlyCoords = [
+          [78,302,-32],[112,318,-18],[144,334,-12],[64,256,-40],[96,282,-26],
+          [110,218,-35],[138,248,-22],[162,216,-14],[152,174,-28],[184,186,-10],
+          [210,152,0],[210,188,8],[242,184,16],[272,170,26],[256,214,20],
+          [314,210,34],[286,246,24],[360,248,38],[328,278,28],[346,298,32],
+          [304,322,18],[274,336,12],[72,350,-15],[348,346,16]
+        ];
+        const earlyNodes = earlyCoords.map(function (c, idx) {
+          const g = svgEl('g', { class: 'tree-node', transform: 'translate(' + c[0] + ',' + c[1] + ') rotate(' + c[2] + ')' });
+          const color = idx % 2 === 0 ? '#34d399' : '#4ade80';
+          g.appendChild(svgEl('path', {
+            d: 'M0 0 C-10 -12 -10 -24 0 -32 C10 -24 10 -12 0 0 Z',
+            fill: color,
+            opacity: '0.88'
+          }));
+          g.appendChild(svgEl('path', {
+            d: 'M0 -3 L0 -26',
+            stroke: '#d1fae5',
+            'stroke-width': '1.1',
+            opacity: '0.55'
+          }));
+          g.style.opacity = '0';
+          g.style.transform = 'scale(0)';
+          gEarly.appendChild(g);
+          return g;
+        });
+
+        const denseCoords = [
+          [210,144,44,'#15803d'],[164,162,40,'#166534'],[258,162,40,'#166534'],
+          [124,198,42,'#15803d'],[298,198,42,'#15803d'],[210,192,48,'#16a34a'],
+          [82,248,40,'#166534'],[340,248,40,'#166534'],[156,232,46,'#22c55e'],
+          [264,232,46,'#22c55e'],[112,282,44,'#15803d'],[310,282,44,'#15803d'],
+          [210,256,52,'#16a34a'],[68,310,36,'#14532d'],[352,310,36,'#14532d'],
+          [156,296,44,'#22c55e'],[266,296,44,'#22c55e'],[98,342,34,'#166534'],
+          [322,342,34,'#166534'],[210,308,42,'#15803d'],[186,126,34,'#22c55e'],
+          [238,128,34,'#34d399'],[134,158,32,'#34d399'],[288,158,32,'#34d399']
+        ];
+        const denseNodes = denseCoords.map(function (c) {
+          const el = svgEl('circle', {
+            class: 'tree-node',
+            cx: c[0],
+            cy: c[1],
+            r: c[2],
+            fill: c[3],
+            opacity: '0'
+          });
+          el.style.transform = 'scale(0)';
+          gDense.appendChild(el);
+          return el;
+        });
+
+        const flowerCoords = [
+          [194,142],[232,148],[146,184],[274,182],[104,234],
+          [318,232],[174,218],[246,216],[210,186],[82,286],
+          [338,284],[140,276],[282,274],[210,264],[116,326],[304,324]
+        ];
+        const flowerNodes = flowerCoords.map(function (c, idx) {
+          const g = svgEl('g', { class: 'tree-node' });
+          const petalFill = idx % 2 === 0 ? '#fbcfe8' : '#fef3c7';
+          for (let p = 0; p < 5; p++) {
+            const ang = (p * 72) * Math.PI / 180;
+            const px = c[0] + Math.cos(ang) * 6.2;
+            const py = c[1] + Math.sin(ang) * 6.2;
+            g.appendChild(svgEl('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: '4.4', fill: petalFill }));
+          }
+          g.appendChild(svgEl('circle', { cx: c[0], cy: c[1], r: '3.2', fill: '#f59e0b' }));
+          g.style.opacity = '0';
+          g.style.transform = 'scale(0)';
+          gFlowers.appendChild(g);
+          return g;
+        });
+
+        const fruitCoords = [
+          [210,162],[158,196],[262,196],[118,248],[302,248],
+          [182,252],[242,254],[88,308],[332,306],[148,314],
+          [272,312],[210,292],[132,168],[288,168]
+        ];
+        const fruitNodes = fruitCoords.map(function (c, idx) {
+          const g = svgEl('g', { class: 'tree-node' });
+          const fillUrl = idx % 3 === 0 ? 'url(#stcGoldFruitGrad)' : 'url(#stcFruitGrad)';
+          g.appendChild(svgEl('path', {
+            d: 'M' + c[0] + ' ' + (c[1] - 11) + ' Q' + (c[0] + 2) + ' ' + (c[1] - 16) + ' ' + (c[0] + 5) + ' ' + (c[1] - 15),
+            stroke: '#4d7c0f',
+            'stroke-width': '1.8',
+            'stroke-linecap': 'round',
+            fill: 'none'
+          }));
+          g.appendChild(svgEl('circle', { cx: c[0], cy: c[1], r: '10.5', fill: fillUrl }));
+          g.appendChild(svgEl('ellipse', {
+            cx: c[0] - 3.2,
+            cy: c[1] - 3.6,
+            rx: '2.6',
+            ry: '1.7',
+            fill: '#ffffff',
+            opacity: '0.62'
+          }));
+          g.style.opacity = '0';
+          g.style.transform = 'scale(0)';
+          gFruits.appendChild(g);
+          return g;
+        });
+
+        const flyCoords = [[96,190],[170,118],[254,114],[332,192],[74,340],[348,336],[210,96],[140,260],[284,262]];
+        if (gFlies) {
+          flyCoords.forEach(function (c, idx) {
+            const el = svgEl('circle', {
+              class: 'tree-firefly',
+              cx: c[0],
+              cy: c[1],
+              r: idx % 2 === 0 ? '2.8' : '2.1',
+              fill: '#fde047'
+            });
+            el.style.animationDelay = (idx * 0.55).toFixed(2) + 's';
+            gFlies.appendChild(el);
+          });
+        }
+
+        let lastStep = -1;
+        function applyGrowthRatio(rawRatio) {
+          const r = Math.max(0, Math.min(1, Number(rawRatio) || 0));
+          const step = Math.round(r * 200);
+          if (step === lastStep) return;
+          lastStep = step;
+          const pct = r * 100;
+
+          if (auraEl) {
+            auraEl.style.opacity = (0.12 + r * 0.52).toFixed(2);
+          }
+          bgEl.classList.toggle('is-full-bloom', pct >= 99.5);
+
+          earlyNodes.forEach(function (node, i) {
+            const start = 1 + (i / earlyNodes.length) * 36;
+            const local = Math.max(0, Math.min(1, (pct - start) / 8));
+            node.style.opacity = local > 0 ? (0.35 + local * 0.65).toFixed(2) : '0';
+            node.style.transform = 'scale(' + (local > 0 ? (0.25 + local * 0.85) : 0).toFixed(3) + ')';
+          });
+
+          denseNodes.forEach(function (node, i) {
+            const start = 30 + (i / denseNodes.length) * 34;
+            const local = Math.max(0, Math.min(1, (pct - start) / 12));
+            node.style.opacity = local > 0 ? (local * 0.72).toFixed(2) : '0';
+            node.style.transform = 'scale(' + (local > 0 ? (0.2 + local * 0.86) : 0).toFixed(3) + ')';
+          });
+
+          flowerNodes.forEach(function (node, i) {
+            const start = 60 + (i / flowerNodes.length) * 20;
+            const local = Math.max(0, Math.min(1, (pct - start) / 8));
+            node.style.opacity = local > 0 ? local.toFixed(2) : '0';
+            node.style.transform = 'scale(' + (local > 0 ? (0.2 + local * 0.85) : 0).toFixed(3) + ')';
+          });
+
+          fruitNodes.forEach(function (node, i) {
+            const start = 76 + (i / fruitNodes.length) * 14;
+            if (pct <= start) {
+              node.style.opacity = '0';
+              node.style.transform = 'scale(0)';
+            } else {
+              const span = Math.max(8, 100 - start);
+              const grow = Math.max(0, Math.min(1, (pct - start) / span));
+              const sc = 0.28 + grow * 0.82;
+              node.style.opacity = Math.min(1, 0.45 + grow * 0.55).toFixed(2);
+              node.style.transform = 'scale(' + sc.toFixed(3) + ')';
+            }
+          });
+        }
+
+        function syncVisibility(viewName) {
+          const hide = (viewName === 'dm' || viewName === 'chat');
+          document.body.classList.toggle('hide-growth-tree', hide);
+        }
+
+        window.__updateGrowthTreeRatio = applyGrowthRatio;
+        window.__syncGrowthTreeVisibility = syncVisibility;
+
+        syncVisibility((typeof state !== 'undefined' && state.activeView) ? state.activeView : 'home');
+        applyGrowthRatio(0);
       })();
 
       // ===== SMART STUDY NOTIFICATION SYSTEM (v123) =====
