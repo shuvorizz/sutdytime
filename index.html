@@ -11061,12 +11061,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       opacity: 0.72;
     }
     .stc-tree-leaf-canvas {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      z-index: 2;
+      z-index: 1100;
       width: 100%;
       height: 100%;
       pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 280ms ease, visibility 280ms ease;
+    }
+    body.show-growth-tree .stc-tree-leaf-canvas {
+      opacity: 1;
+      visibility: visible;
     }
 
     /* Keep app shell above fixed tree background */
@@ -11314,6 +11321,42 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       color: #f8fafc;
       font-weight: 600;
     }
+
+    /* Transparent Liquid Glass bottom nav bar over the living tree (v147) */
+    body.show-growth-tree .bottom-nav {
+      background: linear-gradient(155deg, rgba(10, 15, 26, 0.14), rgba(6, 10, 20, 0.22)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.22) !important;
+      backdrop-filter: blur(4px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(4px) saturate(140%) !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+    }
+    body.show-growth-tree .bottom-nav-capsule {
+      background: rgba(255, 255, 255, 0.12) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+    }
+    body.show-growth-tree .bottom-nav-btn {
+      color: rgba(241, 245, 249, 0.78) !important;
+    }
+    body.show-growth-tree .bottom-nav-btn.active {
+      color: #60a5fa !important;
+    }
+    body.low-end-device.show-growth-tree .bottom-nav {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(10, 15, 26, 0.28) !important;
+    }
+    html[data-theme="light"] body.show-growth-tree .bottom-nav {
+      background: linear-gradient(155deg, rgba(16, 24, 38, 0.18), rgba(10, 16, 28, 0.28)) !important;
+      border-color: rgba(255, 255, 255, 0.34) !important;
+    }
+    html[data-theme="light"] body.show-growth-tree .bottom-nav-capsule {
+      background: rgba(255, 255, 255, 0.18) !important;
+      border-color: rgba(255, 255, 255, 0.36) !important;
+    }
+    html[data-theme="light"] body.show-growth-tree .bottom-nav-btn {
+      color: rgba(248, 250, 252, 0.84) !important;
+    }
   </style>
 </head>
 <body>
@@ -11329,8 +11372,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     </div>
     <div class="stc-tree-vignette"></div>
     <div class="study-growth-tree-aura" id="studyGrowthTreeAura"></div>
-    <canvas class="stc-tree-leaf-canvas" id="studyGrowthLeafCanvas"></canvas>
   </div>
+  <canvas class="stc-tree-leaf-canvas" id="studyGrowthLeafCanvas" aria-hidden="true"></canvas>
   <div class="liquid-bg-orbs" aria-hidden="true">
     <div class="liquid-orb orb-1"></div>
     <div class="liquid-orb orb-2"></div>
@@ -23317,17 +23360,32 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         function spawnDrifter(kind, scatterInitial) {
           const goRight = Math.random() < 0.56;
           const depth = 0.65 + Math.random() * 0.70; // far vs near leaf depth
+          const nearNavZone = Math.random() < 0.45;
           const startX = scatterInitial
             ? (Math.random() * cw)
-            : (Math.random() < 0.38
-                ? (Math.random() * cw)
-                : (goRight ? (-28 + Math.random() * cw * 0.22) : (cw + 28 - Math.random() * cw * 0.22)));
+            : (nearNavZone
+                ? (goRight ? (-24 + Math.random() * cw * 0.16) : (cw + 24 - Math.random() * cw * 0.16))
+                : (Math.random() < 0.38
+                    ? (Math.random() * cw)
+                    : (goRight ? (-28 + Math.random() * cw * 0.22) : (cw + 28 - Math.random() * cw * 0.22))));
           const startY = scatterInitial
-            ? (Math.random() * ch * 0.92)
-            : (startX >= 0 && startX <= cw ? -24 : (ch * (0.04 + Math.random() * 0.80)));
-          const speedX = (goRight ? 1 : -1) * (14 + Math.random() * 20) * depth;
-          const speedY = (8 + Math.random() * 11) * depth;
-          const size = (kind === 'petal' ? (5.5 + Math.random() * 4.8) : (8 + Math.random() * 7)) * depth;
+            ? (nearNavZone ? (ch * (0.72 + Math.random() * 0.24)) : (Math.random() * ch * 0.92))
+            : (nearNavZone
+                ? (ch * (0.70 + Math.random() * 0.24))
+                : (startX >= 0 && startX <= cw ? -24 : (ch * (0.04 + Math.random() * 0.80))));
+          const isPetal = kind === 'petal';
+          const isFruit = kind === 'fruit';
+          const speedX = isFruit
+            ? ((goRight ? 1 : -1) * (6 + Math.random() * 10) * depth)
+            : (isPetal
+                ? ((goRight ? 1 : -1) * (8 + Math.random() * 14) * depth)
+                : ((goRight ? 1 : -1) * (14 + Math.random() * 20) * depth));
+          const speedY = isFruit
+            ? ((22 + Math.random() * 18) * depth)
+            : (isPetal
+                ? ((13 + Math.random() * 15) * depth)
+                : ((8 + Math.random() * 11) * depth));
+          const size = (isFruit ? (6.8 + Math.random() * 4.2) : (isPetal ? (6 + Math.random() * 5.2) : (8 + Math.random() * 7))) * depth;
           const leafPalettes = [
             ['#6ee7b7', '#2f7a53', '#1d4d35'],
             ['#86efac', '#3c8d5a', '#245839'],
@@ -23338,9 +23396,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             ['#fff5f7', '#fbcfe8', '#f9a8d4'],
             ['#ffffff', '#fce7f3', '#f5d0fe']
           ];
-          const pal = kind === 'petal'
-            ? petalPalettes[Math.floor(Math.random() * petalPalettes.length)]
-            : leafPalettes[Math.floor(Math.random() * leafPalettes.length)];
+          const fruitPalettes = [
+            ['#fda4af', '#e11d48', '#881337'],
+            ['#fde047', '#f59e0b', '#b45309'],
+            ['#fdba74', '#ea580c', '#9a3412']
+          ];
+          const pal = kind === 'fruit'
+            ? fruitPalettes[Math.floor(Math.random() * fruitPalettes.length)]
+            : (kind === 'petal'
+                ? petalPalettes[Math.floor(Math.random() * petalPalettes.length)]
+                : leafPalettes[Math.floor(Math.random() * leafPalettes.length)]);
 
           drifters.push({
             kind: kind,
@@ -23358,7 +23423,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             flutterSpeed: 1.4 + Math.random() * 1.4,
             rot: (Math.random() - 0.5) * 1.4,
             rotSpeed: (Math.random() - 0.5) * 0.75,
-            maxAlpha: kind === 'petal' ? (0.44 + Math.random() * 0.28) : (0.42 + Math.random() * 0.32),
+            maxAlpha: kind === 'fruit' ? (0.78 + Math.random() * 0.20) : (kind === 'petal' ? (0.44 + Math.random() * 0.28) : (0.42 + Math.random() * 0.32)),
             pal: pal
           });
         }
@@ -23423,6 +23488,49 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           ctx.restore();
         }
 
+        function drawRealisticFruit(p, alpha) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * 0.8 + Math.sin(p.age * 1.4 + p.swayPhase) * 0.24);
+          ctx.globalAlpha = alpha;
+
+          const r = p.size;
+          // Curved stem
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.72);
+          ctx.quadraticCurveTo(r * 0.22, -r * 1.38, r * 0.48, -r * 1.24);
+          ctx.strokeStyle = '#65a30d';
+          ctx.lineWidth = Math.max(1.2, r * 0.16);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Tiny leaf on stem
+          ctx.beginPath();
+          ctx.moveTo(r * 0.08, -r * 0.92);
+          ctx.quadraticCurveTo(r * 0.62, -r * 1.30, r * 0.86, -r * 0.86);
+          ctx.quadraticCurveTo(r * 0.42, -r * 0.72, r * 0.08, -r * 0.92);
+          ctx.fillStyle = '#4ade80';
+          ctx.fill();
+
+          // Glossy spherical fruit body
+          const grad = ctx.createRadialGradient(-r * 0.32, -r * 0.32, r * 0.1, 0, 0, r * 1.05);
+          grad.addColorStop(0, p.pal[0]);
+          grad.addColorStop(0.55, p.pal[1]);
+          grad.addColorStop(1, p.pal[2]);
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Specular glossy highlight
+          ctx.beginPath();
+          ctx.ellipse(-r * 0.32, -r * 0.34, r * 0.28, r * 0.17, -0.55, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.fill();
+
+          ctx.restore();
+        }
+
         function ensureFireflies(count) {
           while (fireflies.length < count) {
             fireflies.push({
@@ -23441,16 +23549,16 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         function getTargetMaxDrifters() {
           if (currentPct < 1) return 0;
           if (isLowEndDevice) {
-            if (currentPct < 25) return 3;
-            if (currentPct < 55) return 5;
-            if (currentPct < 85) return 7;
-            return 8;
+            if (currentPct < 25) return 4;
+            if (currentPct < 55) return 6;
+            if (currentPct < 85) return 8;
+            return 10;
           }
-          if (currentPct < 20) return 5;
-          if (currentPct < 45) return 8;
-          if (currentPct < 70) return 11;
-          if (currentPct < 90) return 13;
-          return 15;
+          if (currentPct < 20) return 7;
+          if (currentPct < 48) return 11;
+          if (currentPct < 70) return 18;
+          if (currentPct < 90) return 21;
+          return 24;
         }
 
         function shouldRunLoop() {
@@ -23478,15 +23586,21 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           if (drifters.length === 0 && maxDrifters > 0) {
             const seedCount = Math.min(maxDrifters, isLowEndDevice ? 4 : 8);
             for (let s = 0; s < seedCount; s++) {
-              const wantPetal = currentPct >= 55 && Math.random() < 0.32;
-              spawnDrifter(wantPetal ? 'petal' : 'leaf', true);
+              const rnd = Math.random();
+              const fruitChance = currentPct >= 85 ? 0.30 : (currentPct >= 70 ? 0.20 : 0);
+              const petalChance = currentPct >= 62 ? 0.50 : (currentPct >= 48 ? 0.45 : 0);
+              const kind = (rnd < fruitChance) ? 'fruit' : ((rnd < fruitChance + petalChance) ? 'petal' : 'leaf');
+              spawnDrifter(kind, true);
               drifters[drifters.length - 1].age = 1.6 + Math.random() * 3.5;
             }
           }
           spawnTimer -= dt;
           if (spawnTimer <= 0 && drifters.length < maxDrifters) {
-            const wantPetal = currentPct >= 55 && Math.random() < 0.32;
-            spawnDrifter(wantPetal ? 'petal' : 'leaf', false);
+            const rnd = Math.random();
+            const fruitChance = currentPct >= 85 ? 0.30 : (currentPct >= 70 ? 0.20 : 0);
+            const petalChance = currentPct >= 62 ? 0.50 : (currentPct >= 48 ? 0.45 : 0);
+            const kind = (rnd < fruitChance) ? 'fruit' : ((rnd < fruitChance + petalChance) ? 'petal' : 'leaf');
+            spawnDrifter(kind, false);
             spawnTimer = isLowEndDevice ? (1.2 + Math.random() * 1.4) : (0.65 + Math.random() * 0.95);
           }
 
@@ -23497,15 +23611,17 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             p.rot += dt * p.rotSpeed;
 
             const breezeWave = Math.sin(p.age * p.swayFreq + p.swayPhase);
-            p.x += (p.vx + breezeWave * 6) * dt;
-            p.y += (p.vy + Math.cos(p.age * p.swayFreq * 0.8 + p.swayPhase) * 4.5) * dt;
+            const driftMult = p.kind === 'petal' ? 22 : 6;
+            p.x += (p.vx + breezeWave * driftMult) * dt;
+            p.y += (p.vy + Math.cos(p.age * p.swayFreq * 0.8 + p.swayPhase) * (p.kind === 'petal' ? 6 : 4.5)) * dt;
 
             const lifeFrac = p.age / p.maxAge;
             const fadeIn = Math.min(1, lifeFrac / 0.14);
             const fadeOut = Math.min(1, (1 - lifeFrac) / 0.20);
             const alpha = Math.max(0, Math.min(1, fadeIn * fadeOut)) * p.maxAlpha;
 
-            if (p.kind === 'petal') drawRealisticPetal(p, alpha);
+            if (p.kind === 'fruit') drawRealisticFruit(p, alpha);
+            else if (p.kind === 'petal') drawRealisticPetal(p, alpha);
             else drawRealisticLeaf(p, alpha);
 
             if (p.age >= p.maxAge || p.x < -60 || p.x > cw + 60 || p.y > ch + 40) {
