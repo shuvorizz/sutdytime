@@ -11762,6 +11762,80 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       transition: opacity 260ms ease;
     }
     .game-browser-loading.hidden { opacity: 0; }
+
+    /* ===== IN-TAB EMBEDDED EDUPORT GAMES BOX (v157) ===== */
+    .eduport-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px !important;
+      height: calc(100dvh - 186px);
+      min-height: 460px;
+    }
+    .eduport-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .eduport-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+    .eduport-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .eduport-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 0.75px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .eduport-pill-btn:active { transform: scale(0.95); }
+    .eduport-frame-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 0.75px solid rgba(255, 255, 255, 0.18);
+      background: rgba(7, 12, 22, 0.45);
+    }
+    .eduport-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: transparent;
+    }
+    .eduport-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: rgba(226, 232, 240, 0.84);
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+    .eduport-loading.hidden { opacity: 0; }
   </style>
 </head>
 <body>
@@ -12187,71 +12261,27 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         </div>
       </section>
 
-      <!-- VIEW 2C: STUDY GAMES (6 SUBJECT LIQUID GLASS BOXES, v153) -->
+      <!-- VIEW 2C: IN-TAB EDUPORT GAMES (v157) -->
       <section class="view-section" id="view-game" aria-label="Study Games">
-        <div class="card">
-          <div id="gameHomePane">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-              <div>
-                <h2 style="margin:0;font-size:1.35rem;font-weight:750;letter-spacing:-0.02em;">Quiz Arena &#127918;</h2>
-                <p class="lb-sub" style="margin:3px 0 0;">Tap a subject to open its live Class 10 Quiz</p>
-              </div>
-              <span class="badge" style="font-size:0.74rem;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,0.12);border:0.5px solid rgba(255,255,255,0.22);color:#f8fafc;">6 Subjects</span>
-            </div>
-
-            <div class="game-grid">
-              <a class="game-subject-card" href="https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=English&amp;class=10&amp;showans=true" target="_blank" rel="noopener noreferrer" data-game-subject="english" style="text-decoration:none;">
-                <span class="game-subj-icon eng">En</span>
-                <div class="game-subj-name">English</div>
-                <div class="game-subj-meta">Grammar &amp; Literature</div>
-                <span class="game-play-pill">Open Quiz &#8599;</span>
-              </a>
-
-              <a class="game-subject-card" href="https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=Hindi&amp;class=10&amp;showans=true" target="_blank" rel="noopener noreferrer" data-game-subject="hindi" style="text-decoration:none;">
-                <span class="game-subj-icon hin">&#2309;</span>
-                <div class="game-subj-name">Hindi</div>
-                <div class="game-subj-meta">Vyakaran &amp; Sahitya</div>
-                <span class="game-play-pill">Open Quiz &#8599;</span>
-              </a>
-
-              <a class="game-subject-card" href="https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=Maths&amp;class=10&amp;showans=true" target="_blank" rel="noopener noreferrer" data-game-subject="maths" style="text-decoration:none;">
-                <span class="game-subj-icon mat">&pi;</span>
-                <div class="game-subj-name">Maths</div>
-                <div class="game-subj-meta">Algebra, Trig &amp; Geometry</div>
-                <span class="game-play-pill">Open Quiz &#8599;</span>
-              </a>
-
-              <a class="game-subject-card" href="https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=Social-st&amp;class=10&amp;showans=true" target="_blank" rel="noopener noreferrer" data-game-subject="sst" style="text-decoration:none;">
-                <span class="game-subj-icon sst">&#127757;</span>
-                <div class="game-subj-name">S.ST</div>
-                <div class="game-subj-meta">History, Geo &amp; Civics</div>
-                <span class="game-play-pill">Open Quiz &#8599;</span>
-              </a>
-
-              <a class="game-subject-card" href="https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=Science&amp;class=10&amp;showans=true" target="_blank" rel="noopener noreferrer" data-game-subject="science" style="text-decoration:none;">
-                <span class="game-subj-icon sci">&#9883;</span>
-                <div class="game-subj-name">Science</div>
-                <div class="game-subj-meta">Physics, Chem &amp; Bio</div>
-                <span class="game-play-pill">Open Quiz &#8599;</span>
-              </a>
-
-              <a class="game-subject-card" href="https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=Sanskrit&amp;class=10&amp;showans=true" target="_blank" rel="noopener noreferrer" data-game-subject="sanskrit" style="text-decoration:none;">
-                <span class="game-subj-icon skt">&#2384;</span>
-                <div class="game-subj-name">Sanskrit</div>
-                <div class="game-subj-meta">Sandhi, Pratyay &amp; Shlok</div>
-                <span class="game-play-pill">Open Quiz &#8599;</span>
-              </a>
+        <div class="card eduport-card">
+          <div class="eduport-top-bar">
+            <h2 class="eduport-title">Games &#127918;</h2>
+            <div class="eduport-actions">
+              <button class="eduport-pill-btn" id="btnEduportReload" type="button" title="Reload" aria-label="Reload">&#8635; Reload</button>
+              <a class="eduport-pill-btn" href="https://games.eduport.in/" target="_blank" rel="noopener noreferrer" title="Open in browser" aria-label="Open in external browser">&#8599;</a>
             </div>
           </div>
-
-          <div id="gameQuizPane" style="display:none;">
-            <div class="game-quiz-top">
-              <button class="btn btn-secondary btn-sm" id="btnGameBack" type="button">&larr; Subjects</button>
-              <div style="font-weight:700;font-size:0.95rem;" id="gameQuizSubjTitle">Quiz</div>
-              <div style="font-size:0.82rem;font-weight:700;color:#fde047;" id="gameQuizScore">Score: 0</div>
-            </div>
-            <div class="game-quiz-progress"><div class="game-quiz-progress-fill" id="gameQuizProgressFill"></div></div>
-            <div id="gameQuizBody"></div>
+          <div class="eduport-frame-wrap">
+            <div class="eduport-loading" id="eduportLoading">Loading Eduport Games...</div>
+            <iframe
+              class="eduport-iframe"
+              id="eduportIframe"
+              title="Eduport Games"
+              data-src="https://games.eduport.in/"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock"
+              allow="fullscreen; autoplay"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
           </div>
         </div>
       </section>
@@ -16220,6 +16250,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (typeof window.__syncGrowthTreeVisibility === 'function') {
           window.__syncGrowthTreeVisibility(viewName);
         }
+        if (viewName === 'game' && typeof window.__ensureEduportGamesLoaded === 'function') {
+          window.__ensureEduportGamesLoaded();
+        }
         document.querySelectorAll('.view-section').forEach(function (sec) {
           const isActive = sec.id === 'view-' + viewName;
           sec.classList.remove('dir-right', 'dir-left', 'is-morph-entering');
@@ -19540,7 +19573,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "Be concise, friendly and accurate as both an App Guide and a Study Tutor: explain concepts clearly, show step-by-step Maths/Science solutions when asked, and keep answers easy to read on mobile. For formulas you may use LaTeX like \\( x^2 \\) or \\[ ... \\].",
           "",
           "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
-          "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 6 tabs — Home, Peoples, Leaderboard, Game (controller icon — Quiz Arena with 6 separate frosted Liquid Glass boxes for English, Hindi, Maths, S.ST, Science & Sanskrit that open live StudifySuccess Class 10 quizzes directly in the browser (reliable across Chrome, Safari, and Android)), Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
+          "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 6 tabs — Home, Peoples, Leaderboard, Game (controller icon — embeds https://games.eduport.in/ directly inside the frosted Liquid Glass card in-tab, with Reload and external Open buttons), Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
           "1.5) Realistic Living Focus Tree (All 5 Tabs; Default Dark Mode): The app defaults to Dark Mode (Light & System available in Settings). The photorealistic 6-stage living tree now shines behind crisp translucent Liquid Glass cards across Home, Peoples, Leaderboard, Chats, and Study AI (Settings stays clean), optimized for older phones with full-screen drifting leaves & petals starting from 1%+ progress. Right below the Streak card on Home, the Living Focus Tree card shows funny exam-marks stages synced to today’s goal: Bare = Fail Fruit (0%), Leaves = 30–40% marks fruit (8–34%), Canopy = 50–60% marks fruit (35–54%), Bloom = 70–80% marks fruit (55–79%), and Fruit = 80–100% marks fruit (80–100% full ripe harvest with golden glow). Yesterday and older logs stay available in Weekly Overview, Calendar, and Sessions history.",
           "1.6) Manual Add Session Limit: Each user can manually add up to 4 missed study sessions per day (resets automatically at midnight local time; shows remaining count inside the Add Session modal). Editing existing sessions and logging time with the live focus timer are NOT limited.",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
@@ -24199,13 +24232,37 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         syncVisibility((typeof state !== 'undefined' && state.activeView) ? state.activeView : 'home');
         applyGrowthRatio(0);
       })();
-      // ===== QUIZ ARENA DIRECT LINK HANDLER (6 SUBJECTS, v156) =====
-      (function initStudyGameArena() {
-        document.querySelectorAll('a[data-game-subject]').forEach(function (card) {
-          card.addEventListener('click', function () {
-            if (typeof haptic === 'function') haptic('select');
-          });
+      // ===== IN-TAB EDUPORT GAMES LOADER (v157) =====
+      (function initEduportGamesTab() {
+        const iframe = document.getElementById('eduportIframe');
+        const loading = document.getElementById('eduportLoading');
+        const reloadBtn = document.getElementById('btnEduportReload');
+        if (!iframe) return;
+        const TARGET_URL = iframe.getAttribute('data-src') || 'https://games.eduport.in/';
+        let loadedOnce = false;
+
+        function ensureLoaded() {
+          if (loadedOnce) return;
+          loadedOnce = true;
+          if (loading) loading.classList.remove('hidden');
+          iframe.src = TARGET_URL;
+        }
+
+        iframe.addEventListener('load', function () {
+          if (loading && loadedOnce) loading.classList.add('hidden');
         });
+        if (reloadBtn) {
+          reloadBtn.addEventListener('click', function () {
+            loadedOnce = true;
+            if (loading) loading.classList.remove('hidden');
+            iframe.src = TARGET_URL;
+          });
+        }
+
+        window.__ensureEduportGamesLoaded = ensureLoaded;
+        if (typeof state !== 'undefined' && state.activeView === 'game') {
+          ensureLoaded();
+        }
       })();
       // ===== SMART STUDY NOTIFICATION SYSTEM (v123) =====
       (function initSmartStudyNotificationSystem() {
