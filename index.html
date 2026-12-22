@@ -11630,23 +11630,23 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       0% { transform: translateX(-8%); }
       100% { transform: translateX(8%); }
     }
-    /* Natural layered winter fog/mist */
+    /* Ultra-subtle winter fog/mist (barely noticeable so the tree stays crisp) */
     .stc-weather-fog {
       position: absolute;
       inset: 0;
       opacity: 0;
       background:
-        linear-gradient(180deg, rgba(203, 213, 225, 0.22) 0%, rgba(203, 213, 225, 0.08) 34%, rgba(148, 163, 184, 0.18) 68%, rgba(226, 232, 240, 0.34) 100%);
+        linear-gradient(180deg, rgba(203, 213, 225, 0.05) 0%, transparent 38%, rgba(148, 163, 184, 0.04) 72%, rgba(226, 232, 240, 0.08) 100%);
       transition: opacity 1000ms ease;
     }
     .stc-fog-band {
       position: absolute;
       left: -25%;
       width: 150%;
-      height: 44%;
+      height: 36%;
       background:
-        radial-gradient(ellipse 48% 50% at 30% 55%, rgba(241, 245, 249, 0.24) 0%, transparent 74%),
-        radial-gradient(ellipse 52% 46% at 72% 48%, rgba(226, 232, 240, 0.20) 0%, transparent 76%);
+        radial-gradient(ellipse 46% 48% at 30% 55%, rgba(241, 245, 249, 0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 44% at 72% 48%, rgba(226, 232, 240, 0.06) 0%, transparent 72%);
       animation: stcFogDrift 26s ease-in-out infinite alternate;
     }
     .stc-fog-band.b1 { top: 6%; }
@@ -11676,7 +11676,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       background: linear-gradient(180deg, rgba(100, 116, 139, 0.20) 0%, rgba(51, 65, 85, 0.10) 58%, transparent 100%);
     }
     .study-growth-tree-bg[data-weather="fog"] .stc-weather-fog { opacity: 1; }
-    .study-growth-tree-bg[data-weather="fog"] .stc-weather-clouds { opacity: 0.40; }
+    .study-growth-tree-bg[data-weather="fog"] .stc-weather-clouds { opacity: 0.14; }
     .study-growth-tree-bg[data-weather="rain"] .stc-weather-clouds { opacity: 0.90; }
     .study-growth-tree-bg[data-weather="rain"] .stc-weather-tint {
       opacity: 1;
@@ -19580,7 +19580,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "",
           "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
           "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
-          "1.5) Realistic Living Focus Tree (All 5 Tabs; Default Dark Mode): The app defaults to Dark Mode (Light & System available in Settings). The photorealistic 6-stage living tree now shines behind crisp translucent Liquid Glass cards across Home, Peoples, Leaderboard, Chats, and Study AI (Settings stays clean), optimized for older phones with full-screen drifting leaves & petals starting from 1%+ progress. Right below the Streak card on Home, the Living Focus Tree card shows funny exam-marks stages synced to today’s goal: Bare = Fail Fruit (0%), Leaves = 30–40% marks fruit (8–34%), Canopy = 50–60% marks fruit (35–54%), Bloom = 70–80% marks fruit (55–79%), and Fruit = 80–100% marks fruit (80–100% full ripe harvest with golden glow). The sky behind the tree mirrors live Delhi weather via Open-Meteo (sunny sun, night moon & stars, drifting clouds, winter fog veil, or diagonal rain streaks) with a live Delhi weather pill inside the Living Focus Tree card. Yesterday and older logs stay available in Weekly Overview, Calendar, and Sessions history.",
+          "1.5) Realistic Living Focus Tree & Live Delhi Weather Sky (All 5 Tabs; Default Dark Mode): The app defaults to Dark Mode (Light & System available in Settings). The photorealistic 6-stage living tree shines behind translucent Liquid Glass cards across Home, Peoples, Leaderboard, Chats, and Study AI (Settings stays clean), optimized for older phones with full-screen drifting leaves & blossom petals (flowers appear at 48%+). Snowfall only runs at night from 6:00 PM IST to 6:00 AM IST (daytime shows leaves & petals only; fireflies and bird animations were removed). Right below the Streak card on Home, the Living Focus Tree card shows exam-marks stages synced to today’s goal: Bare = Fail Fruit (0%), Leaves = 30–40% (8–34%), Canopy = 50–60% (35–54%), Bloom = 70–80% (55–79%), and Fruit = 80–100% (80–100% full ripe harvest with golden glow). The sky behind the tree mirrors live Delhi weather via Open-Meteo with seamless atmospheric lighting (sunny golden glow + soft diagonal sun rays, photorealistic cratered full moon behind the top-right profile picture with a 24-star twinkling night sky & drifting bottom mist, feathered cloud wisps, an ultra-subtle barely noticeable winter fog veil, or diagonal rain streaks) plus a live Delhi weather pill inside the Living Focus Tree card. The floating bottom navigation bar has 5 clear transparent Liquid Glass tabs: Home, Peoples, Leaderboard, Chats, and AI Chat (no Game tab). Yesterday and older logs stay available in Weekly Overview, Calendar, and Sessions history.",
+          "1.6) Study Playlist (Embedded Spotify Liquid Glass Mini-Player): Inside the Focus card top-right row, right next to the purple AI button, there is a circular Music button that opens/minimizes an embedded Spotify playlist drawer (playlist ID 605WnshSvUcVRN3qt85z0b). Tapping Start auto-opens the mini-player and Stop minimizes it; minimizing keeps the iframe mounted so music keeps playing while switching tabs. Because browser security blocks silent cross-origin autoplay inside Spotify embeds, the user taps Play inside the player once, and full uninterrupted tracks require Spotify login in the browser or tapping Open App ↗ to launch Spotify directly. No MP3 uploads to GitHub are needed.",
           "1.6) Manual Add Session Limit: Each user can manually add up to 4 missed study sessions per day (resets automatically at midnight local time; shows remaining count inside the Add Session modal). Editing existing sessions and logging time with the live focus timer are NOT limited.",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
           "3) Check-in & 6-Hour Rule: Every 60, 90, or 120 minutes (set in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your hours, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time stays safe.",

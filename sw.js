@@ -5,7 +5,7 @@ const APP_AI_SUMMARY = {
   aiIdentity: 'Study AI — official built-in study tutor and app guide of Study Time Counter',
   design: 'iOS 26 Liquid Glass UI with automatic System / Light / Dark theme switching and custom Study Time Counter Light & Dark chat wallpapers',
   navigation: [
-    'Home: Focus Timer (Start/Pause/Resume/Stop/Discard), Check-in (60/90/120m + 6h rule), Idle Detection, Daily Goal & Fire Streak, Today Sessions, glowing AI corner shortcut',
+    'Home: Focus Timer (Start/Pause/Resume/Stop/Discard), Check-in (60/90/120m + 6h rule), Idle Detection, Daily Goal & Fire Streak, Living Focus Tree (6 stages + live Delhi weather sky + subtle fog + realistic moon behind PFP + 6PM-6AM IST snowfall), Study Playlist (embedded Spotify Liquid Glass mini-player button beside AI button), Today Sessions, max 4 manual adds/day, glowing AI corner shortcut',
     'Peoples: Live Studying/Offline status, Night Owl badge (12 AM–6 AM IST), Fullscreen PFP lightbox, clean cards without DM text preview, DM button, Alerts, Refresh, glowing AI corner shortcut',
     'Leaderboard: Top 100 Today & This Week (Asia/Kolkata IST), Refresh, glowing AI corner shortcut',
     'Chats (1-on-1 DMs): Floating Liquid Glass header & bubbles, send text or photos (with or without caption via left photo button), tap photo to zoom & download, Copy/Delete for Everyone, 7-day auto-delete, Light/Dark doodle wallpapers, Search + All/Unread/Studying filters, Alerts, glowing AI corner shortcut',
@@ -14,7 +14,7 @@ const APP_AI_SUMMARY = {
   settings: 'Top-right circular gear icon (icon-only): Appearance (System/Light/Dark), Daily Goal, Check-in interval, Auto-Pause, Keep Screen On, Offline Mode, Sound, Haptics, Google/Email Cloud Sync, JSON Backup, Clear All Data'
 };
 
-const CACHE_NAME = 'study-time-counter-v166';
+const CACHE_NAME = 'study-time-counter-v167';
 const APP_ASSETS = [
   './',
   './index.html',
