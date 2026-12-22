@@ -11358,19 +11358,22 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       color: rgba(248, 250, 252, 0.84) !important;
     }
 
-    /* ===== UNIFIED TRANSLUCENT LIQUID GLASS POLISH (ALL TREE TABS, v151) ===== */
-    /* Outer shells — crisp ultra-clear glass so the living tree shows through sharply */
+    /* ===== REFERENCE-MATCHED FROSTED LIQUID GLASS (ALL TREE TABS, v152) ===== */
+    /* Matches reference frosted capsule: smooth creamy blur + luminous specular rim + balanced translucency */
     body.show-growth-tree #view-home .card,
     body.show-growth-tree #view-home .card-hero,
     body.show-growth-tree #view-peoples .card,
     body.show-growth-tree #view-leaderboard .card,
     body.show-growth-tree #view-dm .wa-shell,
     body.show-growth-tree #view-chat .chat-card {
-      background: linear-gradient(155deg, rgba(10, 16, 28, 0.14), rgba(6, 10, 20, 0.22)) !important;
-      border: 0.75px solid rgba(255, 255, 255, 0.20) !important;
-      backdrop-filter: blur(2.5px) saturate(130%) !important;
-      -webkit-backdrop-filter: blur(2.5px) saturate(130%) !important;
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+      background: linear-gradient(155deg, rgba(22, 30, 46, 0.36), rgba(12, 18, 30, 0.46)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.24) !important;
+      backdrop-filter: blur(15px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(15px) saturate(165%) !important;
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
     }
     body.low-end-device.show-growth-tree #view-home .card,
     body.low-end-device.show-growth-tree #view-home .card-hero,
@@ -11380,101 +11383,383 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     body.low-end-device.show-growth-tree #view-chat .chat-card {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      background: linear-gradient(155deg, rgba(10, 16, 28, 0.24), rgba(6, 10, 20, 0.34)) !important;
+      background: linear-gradient(155deg, rgba(18, 26, 40, 0.56), rgba(10, 15, 26, 0.64)) !important;
     }
 
-    /* Inner rows (light alpha, zero per-row blur for smooth old-phone scrolling) */
+    /* Inner rows — subtle frosted lift with crisp hairline edge, zero per-row blur for smooth old-phone scrolling */
     body.show-growth-tree #view-peoples .people-card,
     body.show-growth-tree #view-peoples .people-row,
     body.show-growth-tree #view-leaderboard .lb-row,
     body.show-growth-tree #view-home .mini-stat-card,
     body.show-growth-tree #view-home .session-item {
-      background: rgba(10, 16, 28, 0.18) !important;
-      border-color: rgba(255, 255, 255, 0.14) !important;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09), rgba(14, 20, 34, 0.34)) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
 
-    /* Leaderboard podium blocks — translucent tinted glass instead of heavy opaque metal */
+    /* Leaderboard podium blocks — smooth frosted tinted glass matching reference */
     body.show-growth-tree #view-leaderboard .podium-block {
-      background: linear-gradient(180deg, rgba(226, 232, 240, 0.28), rgba(148, 163, 184, 0.10)) !important;
-      border: 0.75px solid rgba(255, 255, 255, 0.28) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 18px rgba(0, 0, 0, 0.18) !important;
+      background: linear-gradient(180deg, rgba(226, 232, 240, 0.42), rgba(148, 163, 184, 0.18)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.34) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.46), 0 8px 20px rgba(0, 0, 0, 0.22) !important;
     }
     body.show-growth-tree #view-leaderboard .podium-slot.rank-1 .podium-block {
-      background: linear-gradient(180deg, rgba(250, 204, 21, 0.34), rgba(202, 138, 4, 0.10)) !important;
-      border-color: rgba(253, 224, 71, 0.42) !important;
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.48), rgba(202, 138, 4, 0.18)) !important;
+      border-color: rgba(253, 224, 71, 0.50) !important;
     }
     body.show-growth-tree #view-leaderboard .podium-slot.rank-3 .podium-block {
-      background: linear-gradient(180deg, rgba(217, 119, 6, 0.32), rgba(120, 53, 15, 0.10)) !important;
-      border-color: rgba(251, 191, 36, 0.30) !important;
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.46), rgba(120, 53, 15, 0.18)) !important;
+      border-color: rgba(251, 191, 36, 0.38) !important;
     }
     body.show-growth-tree #view-leaderboard .lb-segment {
-      background: rgba(10, 16, 28, 0.22) !important;
-      border: 0.75px solid rgba(255, 255, 255, 0.18) !important;
+      background: rgba(16, 24, 38, 0.34) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.20) !important;
     }
     body.show-growth-tree #view-leaderboard .lb-segment-pill {
-      background: rgba(255, 255, 255, 0.20) !important;
-      border: 0.5px solid rgba(255, 255, 255, 0.28) !important;
+      background: rgba(255, 255, 255, 0.24) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.34) !important;
     }
     body.show-growth-tree #view-leaderboard .lb-my-rank-bar {
-      background: linear-gradient(135deg, rgba(30, 64, 175, 0.24), rgba(15, 23, 42, 0.22)) !important;
-      border: 0.75px solid rgba(96, 165, 250, 0.34) !important;
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.34), rgba(15, 23, 42, 0.34)) !important;
+      border: 0.75px solid rgba(96, 165, 250, 0.38) !important;
     }
 
     /* Chats top bar, search bar & filter chips */
     body.show-growth-tree #view-dm .wa-top-bar {
-      background: rgba(10, 16, 28, 0.14) !important;
-      border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+      background: rgba(16, 24, 38, 0.22) !important;
+      border-bottom-color: rgba(255, 255, 255, 0.14) !important;
     }
     body.show-growth-tree #view-dm .wa-search-wrap {
-      background: rgba(10, 16, 28, 0.22) !important;
-      border: 0.75px solid rgba(255, 255, 255, 0.16) !important;
+      background: rgba(16, 24, 38, 0.34) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.18) !important;
     }
     body.show-growth-tree #view-dm .wa-filter-chip {
-      background: rgba(10, 16, 28, 0.22) !important;
-      border: 0.75px solid rgba(255, 255, 255, 0.16) !important;
-      color: rgba(241, 245, 249, 0.90) !important;
+      background: rgba(16, 24, 38, 0.32) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.18) !important;
+      color: rgba(241, 245, 249, 0.92) !important;
     }
     body.show-growth-tree #view-dm .wa-filter-chip.active {
-      background: rgba(16, 185, 129, 0.28) !important;
-      border-color: rgba(52, 211, 153, 0.44) !important;
-      color: #d1fae5 !important;
+      background: rgba(16, 185, 129, 0.34) !important;
+      border-color: rgba(52, 211, 153, 0.48) !important;
+      color: #ecfdf5 !important;
     }
 
-    /* Study AI bubbles & bottom composer box */
+    /* Study AI bubbles & bottom composer box — creamy frosted readability */
     body.show-growth-tree #view-chat .chat-msg.ai {
-      background: rgba(10, 16, 28, 0.28) !important;
-      border: 0.75px solid rgba(255, 255, 255, 0.18) !important;
+      background: linear-gradient(155deg, rgba(24, 34, 52, 0.46), rgba(14, 20, 34, 0.54)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
       color: #f8fafc !important;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     }
     body.show-growth-tree #view-chat .chat-composer {
-      background: linear-gradient(155deg, rgba(10, 16, 28, 0.22), rgba(6, 10, 20, 0.30)) !important;
-      border: 0.75px solid rgba(255, 255, 255, 0.22) !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      background: linear-gradient(155deg, rgba(24, 34, 52, 0.42), rgba(12, 18, 30, 0.50)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.26) !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
     }
 
-    /* Bottom nav bar even cleaner ultra-translucent glass */
+    /* Bottom nav bar — reference frosted glass capsule */
     body.show-growth-tree .bottom-nav {
-      background: linear-gradient(155deg, rgba(10, 16, 28, 0.12), rgba(6, 10, 20, 0.18)) !important;
-      border: 0.75px solid rgba(255, 255, 255, 0.22) !important;
-      backdrop-filter: blur(3px) saturate(135%) !important;
-      -webkit-backdrop-filter: blur(3px) saturate(135%) !important;
+      background: linear-gradient(155deg, rgba(24, 34, 52, 0.36), rgba(12, 18, 30, 0.46)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.28) !important;
+      backdrop-filter: blur(18px) saturate(175%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(175%) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
     }
     body.show-growth-tree .bottom-nav-capsule {
-      background: rgba(255, 255, 255, 0.11) !important;
-      border: 0.75px solid rgba(255, 255, 255, 0.24) !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.12)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.34) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+    }
+    body.low-end-device.show-growth-tree .bottom-nav {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(18, 26, 40, 0.62) !important;
     }
 
-    /* Subtle text shadow across rows so text stays razor-sharp over transparent glass */
+    /* Subtle text shadow for crisp legibility */
     body.show-growth-tree #view-dm .wa-row-name,
     body.show-growth-tree #view-dm .wa-row-preview,
     body.show-growth-tree #view-peoples .people-name,
     body.show-growth-tree #view-leaderboard .lb-name,
     body.show-growth-tree #view-leaderboard .lb-time {
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.50);
     }
+
+    /* ===== GAME TAB & 6 FROSTED LIQUID GLASS SUBJECT BOXES (v153) ===== */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (min-width: 720px) {
+      .game-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+    .game-subject-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 16px 14px;
+      border-radius: 22px;
+      text-align: left;
+      cursor: pointer;
+      background: linear-gradient(155deg, rgba(24, 34, 54, 0.40), rgba(12, 18, 32, 0.50));
+      border: 0.75px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(15px) saturate(165%);
+      -webkit-backdrop-filter: blur(15px) saturate(165%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+      transition: transform 220ms cubic-bezier(0.22, 1.2, 0.36, 1), border-color 220ms ease, background 220ms ease;
+    }
+    .game-subject-card:hover {
+      border-color: rgba(255, 255, 255, 0.40);
+      transform: translateY(-2px);
+    }
+    .game-subject-card:active {
+      transform: scale(0.96);
+    }
+    body.low-end-device .game-subject-card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: linear-gradient(155deg, rgba(18, 26, 42, 0.62), rgba(10, 16, 28, 0.70));
+    }
+    .game-subj-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border: 0.75px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+    .game-subj-icon.eng { background: linear-gradient(145deg, rgba(59, 130, 246, 0.36), rgba(99, 102, 241, 0.24)); color: #dbeafe; }
+    .game-subj-icon.hin { background: linear-gradient(145deg, rgba(245, 158, 11, 0.38), rgba(234, 88, 12, 0.24)); color: #fef3c7; }
+    .game-subj-icon.mat { background: linear-gradient(145deg, rgba(168, 85, 247, 0.38), rgba(124, 58, 237, 0.24)); color: #f3e8ff; }
+    .game-subj-icon.sst { background: linear-gradient(145deg, rgba(16, 185, 129, 0.36), rgba(20, 184, 166, 0.24)); color: #d1fae5; }
+    .game-subj-icon.sci { background: linear-gradient(145deg, rgba(14, 165, 233, 0.38), rgba(6, 182, 212, 0.24)); color: #e0f2fe; }
+    .game-subj-icon.skt { background: linear-gradient(145deg, rgba(244, 63, 94, 0.36), rgba(236, 72, 153, 0.24)); color: #ffe4e6; }
+    .game-subj-name {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #f8fafc;
+      line-height: 1.15;
+    }
+    .game-subj-meta {
+      font-size: 0.74rem;
+      color: rgba(226, 232, 240, 0.78);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .game-play-pill {
+      margin-top: auto;
+      font-size: 0.72rem;
+      font-weight: 650;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 0.5px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+    }
+    .game-quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .game-quiz-progress {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .game-quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399);
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .game-q-text {
+      font-size: 1.02rem;
+      font-weight: 650;
+      line-height: 1.45;
+      color: #f8fafc;
+      margin: 0 0 14px;
+    }
+    .game-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .game-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 550;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.10);
+      border: 0.75px solid rgba(255, 255, 255, 0.20);
+      transition: transform 160ms ease, background 180ms ease, border-color 180ms ease;
+    }
+    .game-opt-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .game-opt-btn:active:not(:disabled) { transform: scale(0.985); }
+    .game-opt-btn.is-correct {
+      background: rgba(16, 185, 129, 0.34) !important;
+      border-color: rgba(52, 211, 153, 0.65) !important;
+      color: #ecfdf5 !important;
+    }
+    .game-opt-btn.is-wrong {
+      background: rgba(239, 68, 68, 0.32) !important;
+      border-color: rgba(248, 113, 113, 0.65) !important;
+      color: #fee2e2 !important;
+    }
+    .game-explain {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: rgba(241, 245, 249, 0.92);
+      background: rgba(15, 23, 42, 0.38);
+      border: 0.75px solid rgba(255, 255, 255, 0.16);
+    }
+    .game-result-box {
+      text-align: center;
+      padding: 18px 10px 8px;
+    }
+    .game-score-big {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fde047, #34d399, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 4px 0 8px;
+    }
+    body.show-growth-tree #view-game .card {
+      background: linear-gradient(155deg, rgba(22, 30, 46, 0.36), rgba(12, 18, 30, 0.46)) !important;
+      border: 0.75px solid rgba(255, 255, 255, 0.24) !important;
+      backdrop-filter: blur(15px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(15px) saturate(165%) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+      color: #f8fafc !important;
+    }
+    body.low-end-device.show-growth-tree #view-game .card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: linear-gradient(155deg, rgba(18, 26, 40, 0.56), rgba(10, 15, 26, 0.64)) !important;
+    }
+    /* Ensure 6 bottom nav buttons fit comfortably on narrow phones */
+    .bottom-nav-btn {
+      min-width: 0 !important;
+      flex: 1 1 0 !important;
+      padding-left: 4px !important;
+      padding-right: 4px !important;
+    }
+
+    /* ===== IN-APP QUIZ BROWSER OVERLAY (v154) ===== */
+    .game-browser-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      display: none;
+      flex-direction: column;
+      background: #070c16;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .game-browser-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+    .game-browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+      background: linear-gradient(180deg, rgba(16, 24, 40, 0.92), rgba(10, 16, 28, 0.86));
+      border-bottom: 0.75px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      flex-shrink: 0;
+    }
+    .game-browser-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+    .game-browser-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 0.75px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.10);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .game-browser-btn:active { transform: scale(0.95); }
+    .game-browser-frame-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: #0b1120;
+    }
+    .game-browser-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+    .game-browser-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #0b1120;
+      color: rgba(226, 232, 240, 0.85);
+      font-size: 0.88rem;
+      font-weight: 500;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+    .game-browser-loading.hidden { opacity: 0; }
   </style>
 </head>
 <body>
@@ -11526,6 +11811,10 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <button class="nav-btn" data-view="leaderboard" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           Leaderboard
+        </button>
+        <button class="nav-btn" data-view="game" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+          Game
         </button>
         <button class="nav-btn" data-view="dm" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -11893,6 +12182,75 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           </div>
           <div id="lbPodiumContainer"></div>
           <div class="lb-list" id="lbListContainer"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2C: STUDY GAMES (6 SUBJECT LIQUID GLASS BOXES, v153) -->
+      <section class="view-section" id="view-game" aria-label="Study Games">
+        <div class="card">
+          <div id="gameHomePane">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <h2 style="margin:0;font-size:1.35rem;font-weight:750;letter-spacing:-0.02em;">Quiz Arena &#127918;</h2>
+                <p class="lb-sub" style="margin:3px 0 0;">Tap a subject to open its live Class 10 Quiz</p>
+              </div>
+              <span class="badge" style="font-size:0.74rem;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,0.12);border:0.5px solid rgba(255,255,255,0.22);color:#f8fafc;">6 Subjects</span>
+            </div>
+
+            <div class="game-grid">
+              <button class="game-subject-card" type="button" data-game-subject="english">
+                <span class="game-subj-icon eng">En</span>
+                <div class="game-subj-name">English</div>
+                <div class="game-subj-meta">Grammar &amp; Literature</div>
+                <span class="game-play-pill">Play &rarr;</span>
+              </button>
+
+              <button class="game-subject-card" type="button" data-game-subject="hindi">
+                <span class="game-subj-icon hin">&#2309;</span>
+                <div class="game-subj-name">Hindi</div>
+                <div class="game-subj-meta">Vyakaran &amp; Sahitya</div>
+                <span class="game-play-pill">Play &rarr;</span>
+              </button>
+
+              <button class="game-subject-card" type="button" data-game-subject="maths">
+                <span class="game-subj-icon mat">&pi;</span>
+                <div class="game-subj-name">Maths</div>
+                <div class="game-subj-meta">Algebra, Trig &amp; Geometry</div>
+                <span class="game-play-pill">Play &rarr;</span>
+              </button>
+
+              <button class="game-subject-card" type="button" data-game-subject="sst">
+                <span class="game-subj-icon sst">&#127757;</span>
+                <div class="game-subj-name">S.ST</div>
+                <div class="game-subj-meta">History, Geo &amp; Civics</div>
+                <span class="game-play-pill">Play &rarr;</span>
+              </button>
+
+              <button class="game-subject-card" type="button" data-game-subject="science">
+                <span class="game-subj-icon sci">&#9883;</span>
+                <div class="game-subj-name">Science</div>
+                <div class="game-subj-meta">Physics, Chem &amp; Bio</div>
+                <span class="game-play-pill">Play &rarr;</span>
+              </button>
+
+              <button class="game-subject-card" type="button" data-game-subject="sanskrit">
+                <span class="game-subj-icon skt">&#2384;</span>
+                <div class="game-subj-name">Sanskrit</div>
+                <div class="game-subj-meta">Sandhi, Pratyay &amp; Shlok</div>
+                <span class="game-play-pill">Play &rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="gameQuizPane" style="display:none;">
+            <div class="game-quiz-top">
+              <button class="btn btn-secondary btn-sm" id="btnGameBack" type="button">&larr; Subjects</button>
+              <div style="font-weight:700;font-size:0.95rem;" id="gameQuizSubjTitle">Quiz</div>
+              <div style="font-size:0.82rem;font-weight:700;color:#fde047;" id="gameQuizScore">Score: 0</div>
+            </div>
+            <div class="game-quiz-progress"><div class="game-quiz-progress-fill" id="gameQuizProgressFill"></div></div>
+            <div id="gameQuizBody"></div>
+          </div>
         </div>
       </section>
 
@@ -12391,6 +12749,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       <button class="bottom-nav-btn" data-view="leaderboard" type="button" aria-label="Leaderboard">
         <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
         <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1h1.5a3.5 3.5 0 0 1 0 7h-1.84a7.01 7.01 0 0 1-5.66 4.92V19h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.08A7.01 7.01 0 0 1 5.34 11H3.5a3.5 3.5 0 0 1 0-7H5V3zm0 3H3.5a1.5 1.5 0 0 0 0 3H5V6zm14 0v3h1.5a1.5 1.5 0 0 0 0-3H19z"/></svg>
+      </button>
+
+      <button class="bottom-nav-btn" data-view="game" type="button" aria-label="Game">
+        <svg class="icon-outline" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="13" r="0.9" fill="currentColor" stroke="none"/><circle cx="18" cy="11" r="0.9" fill="currentColor" stroke="none"/></svg>
+        <svg class="icon-filled" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6h8a6 6 0 1 1 0 12H8A6 6 0 1 1 8 6zm0 3a1 1 0 0 0-1 1v1H6a1 1 0 1 0 0 2h1v1a1 1 0 1 0 2 0v-1h1a1 1 0 1 0 0-2H9v-1a1 1 0 0 0-1-1zm7.5 3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm2.5-2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>
       </button>
 
       <button class="bottom-nav-btn" data-view="dm" type="button" aria-label="Chats">
@@ -15722,7 +16085,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }, 3200);
       }
 
-      const TAB_ORDER = ['home', 'peoples', 'leaderboard', 'dm', 'chat'];
+      const TAB_ORDER = ['home', 'peoples', 'leaderboard', 'game', 'dm', 'chat'];
 
       /* ---------- Left / Right Swipe Navigation Between Tabs ---------- */
       (function initTabSwipeNavigation() {
@@ -19175,7 +19538,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "Be concise, friendly and accurate as both an App Guide and a Study Tutor: explain concepts clearly, show step-by-step Maths/Science solutions when asked, and keep answers easy to read on mobile. For formulas you may use LaTeX like \\( x^2 \\) or \\[ ... \\].",
           "",
           "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
-          "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
+          "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 6 tabs — Home, Peoples, Leaderboard, Game (controller icon — Quiz Arena with 6 separate frosted Liquid Glass boxes for English, Hindi, Maths, S.ST, Science & Sanskrit that open live StudifySuccess Class 10 quizzes inside an in-app browser with Back, Reload, and Open External buttons), Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
           "1.5) Realistic Living Focus Tree (All 5 Tabs; Default Dark Mode): The app defaults to Dark Mode (Light & System available in Settings). The photorealistic 6-stage living tree now shines behind crisp translucent Liquid Glass cards across Home, Peoples, Leaderboard, Chats, and Study AI (Settings stays clean), optimized for older phones with full-screen drifting leaves & petals starting from 1%+ progress. Right below the Streak card on Home, the Living Focus Tree card shows funny exam-marks stages synced to today’s goal: Bare = Fail Fruit (0%), Leaves = 30–40% marks fruit (8–34%), Canopy = 50–60% marks fruit (35–54%), Bloom = 70–80% marks fruit (55–79%), and Fruit = 80–100% marks fruit (80–100% full ripe harvest with golden glow). Yesterday and older logs stay available in Weekly Overview, Calendar, and Sessions history.",
           "1.6) Manual Add Session Limit: Each user can manually add up to 4 missed study sessions per day (resets automatically at midnight local time; shows remaining count inside the Add Session modal). Editing existing sessions and logging time with the live focus timer are NOT limited.",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
@@ -23449,7 +23812,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
 
         function syncVisibility(viewName) {
-          isHomeVisible = (viewName === 'home' || viewName === 'peoples' || viewName === 'leaderboard' || viewName === 'dm' || viewName === 'chat' || !viewName);
+          isHomeVisible = (viewName === 'home' || viewName === 'peoples' || viewName === 'leaderboard' || viewName === 'game' || viewName === 'dm' || viewName === 'chat' || !viewName);
           document.body.classList.toggle('show-growth-tree', isHomeVisible);
           maybeSyncLoop();
         }
@@ -23833,6 +24196,65 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         syncVisibility((typeof state !== 'undefined' && state.activeView) ? state.activeView : 'home');
         applyGrowthRatio(0);
+      })();
+      // ===== QUIZ ARENA IN-APP BROWSER ENGINE (6 SUBJECTS, v154) =====
+      (function initStudyGameArena() {
+        const QUIZ_URLS = {
+          english:  { name: 'English Quiz',  url: 'https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=English&class=10&showans=true' },
+          hindi:    { name: 'Hindi Quiz',    url: 'https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=Hindi&class=10&showans=true' },
+          maths:    { name: 'Maths Quiz',    url: 'https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=Maths&class=10&showans=true' },
+          sst:      { name: 'S.ST Quiz',     url: 'https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=Social-st&class=10&showans=true' },
+          science:  { name: 'Science Quiz',  url: 'https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=Science&class=10&showans=true' },
+          sanskrit: { name: 'Sanskrit Quiz', url: 'https://www.studifysuccess.com/online-QUIZ/quiz/#?subject=Sanskrit&class=10&showans=true' }
+        };
+
+        const overlay = document.getElementById('gameBrowserOverlay');
+        const iframe = document.getElementById('gameBrowserIframe');
+        const titleEl = document.getElementById('gameBrowserTitle');
+        const loadingEl = document.getElementById('gameBrowserLoading');
+        const closeBtn = document.getElementById('btnGameBrowserClose');
+        const reloadBtn = document.getElementById('btnGameBrowserReload');
+        const extLink = document.getElementById('btnGameBrowserExternal');
+        if (!overlay || !iframe) return;
+
+        let activeUrl = '';
+
+        function openQuizBrowser(key) {
+          const item = QUIZ_URLS[key];
+          if (!item) return;
+          activeUrl = item.url;
+          if (titleEl) titleEl.textContent = item.name;
+          if (extLink) extLink.setAttribute('href', item.url);
+          if (loadingEl) loadingEl.classList.remove('hidden');
+          iframe.src = item.url;
+          overlay.classList.add('open');
+          if (typeof haptic === 'function') haptic('select');
+        }
+
+        function closeQuizBrowser() {
+          overlay.classList.remove('open');
+          iframe.src = 'about:blank';
+          activeUrl = '';
+        }
+
+        iframe.addEventListener('load', function () {
+          if (loadingEl && activeUrl) loadingEl.classList.add('hidden');
+        });
+        if (closeBtn) closeBtn.addEventListener('click', closeQuizBrowser);
+        if (reloadBtn) reloadBtn.addEventListener('click', function () {
+          if (!activeUrl) return;
+          if (loadingEl) loadingEl.classList.remove('hidden');
+          iframe.src = activeUrl;
+        });
+
+        document.querySelectorAll('[data-game-subject]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            openQuizBrowser(card.getAttribute('data-game-subject'));
+          });
+        });
+
+        window.__openQuizBrowser = openQuizBrowser;
+        window.__closeQuizBrowser = closeQuizBrowser;
       })();
       // ===== SMART STUDY NOTIFICATION SYSTEM (v123) =====
       (function initSmartStudyNotificationSystem() {
@@ -24351,5 +24773,18 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
     })();
   </script>
+  <!-- IN-APP QUIZ BROWSER OVERLAY (v154) -->
+  <div class="game-browser-overlay" id="gameBrowserOverlay" role="dialog" aria-modal="true" aria-label="Quiz Browser">
+    <div class="game-browser-bar">
+      <button class="game-browser-btn" id="btnGameBrowserClose" type="button" aria-label="Back">&larr; Back</button>
+      <div class="game-browser-title" id="gameBrowserTitle">Quiz</div>
+      <button class="game-browser-btn" id="btnGameBrowserReload" type="button" title="Reload" aria-label="Reload">&#8635;</button>
+      <a class="game-browser-btn" id="btnGameBrowserExternal" href="#" target="_blank" rel="noopener noreferrer" title="Open in browser" aria-label="Open in external browser">&#8599;</a>
+    </div>
+    <div class="game-browser-frame-wrap">
+      <div class="game-browser-loading" id="gameBrowserLoading">Loading quiz...</div>
+      <iframe class="game-browser-iframe" id="gameBrowserIframe" title="Class 10 Quiz" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
 </body>
 </html>
