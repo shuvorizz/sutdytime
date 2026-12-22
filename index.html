@@ -11749,105 +11749,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       50% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.48), 0 0 24px rgba(52,211,153,0.52), 0 4px 14px rgba(0,0,0,0.24); }
     }
     body.low-end-device .hero-music-btn.is-playing { animation: none; }
-    /* Spotify Playlist Liquid Glass Drawer (v166) */
-    .stc-spotify-drawer {
-      position: fixed;
-      left: 50%;
-      bottom: calc(92px + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%) translateY(20px) scale(0.96);
-      width: min(calc(100vw - 24px), 420px);
-      border-radius: 22px;
-      padding: 10px 10px 12px;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 0.75px solid rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 18px 44px rgba(0, 0, 0, 0.48);
-      z-index: 1250;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .stc-spotify-drawer.is-open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
-    .stc-spotify-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 4px 8px;
-    }
-    .stc-spotify-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #f1f5f9;
-      letter-spacing: -0.01em;
-    }
-    .stc-spotify-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #1db954;
-      box-shadow: 0 0 8px rgba(29, 185, 84, 0.8);
-    }
-    .stc-spotify-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .stc-spotify-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #d1fae5;
-      background: rgba(29, 185, 84, 0.18);
-      border: 0.5px solid rgba(29, 185, 84, 0.45);
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .stc-spotify-close {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 0.5px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.10);
-      color: #f8fafc;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .stc-spotify-frame {
-      width: 100%;
-      height: 152px;
-      border: 0;
-      border-radius: 14px;
-      display: block;
-      background: #121212;
-    }
-    .stc-spotify-note {
-      margin-top: 6px;
-      padding: 0 4px;
-      font-size: 10.5px;
-      line-height: 1.35;
-      color: rgba(203, 213, 225, 0.72);
-    }
-    body.low-end-device .stc-spotify-drawer {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: rgba(15, 23, 42, 0.94);
-    }
   </style>
 </head>
 <body>
@@ -11989,7 +11890,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                   <span class="hero-clock" id="heroClock" title="India (Delhi) time" aria-label="Current time in India">--:-- -- IST</span>
                 </div>
                 <div class="hero-top-actions">
-                  <button class="hero-music-btn is-enabled" id="btnHomeFocusMusic" type="button" aria-label="Toggle Study Music" title="Open Study Playlist" aria-pressed="true">
+                  <button class="hero-music-btn is-enabled" id="btnHomeFocusMusic" type="button" aria-label="Toggle Study Music" title="Study Music: On" aria-pressed="true">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M9 18V5l12-2v13"/>
                       <circle cx="6" cy="18" r="3"/>
@@ -19581,7 +19482,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
           "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
           "1.5) Realistic Living Focus Tree & Live Delhi Weather Sky (All 5 Tabs; Default Dark Mode): The app defaults to Dark Mode (Light & System available in Settings). The photorealistic 6-stage living tree shines behind translucent Liquid Glass cards across Home, Peoples, Leaderboard, Chats, and Study AI (Settings stays clean), optimized for older phones with full-screen drifting leaves & blossom petals (flowers appear at 48%+). Snowfall only runs at night from 6:00 PM IST to 6:00 AM IST (daytime shows leaves & petals only; fireflies and bird animations were removed). Right below the Streak card on Home, the Living Focus Tree card shows exam-marks stages synced to today’s goal: Bare = Fail Fruit (0%), Leaves = 30–40% (8–34%), Canopy = 50–60% (35–54%), Bloom = 70–80% (55–79%), and Fruit = 80–100% (80–100% full ripe harvest with golden glow). The sky behind the tree mirrors live Delhi weather via Open-Meteo with seamless atmospheric lighting (sunny golden glow + soft diagonal sun rays, photorealistic cratered full moon behind the top-right profile picture with a 24-star twinkling night sky & drifting bottom mist, feathered cloud wisps, an ultra-subtle barely noticeable winter fog veil, or diagonal rain streaks) plus a live Delhi weather pill inside the Living Focus Tree card. The floating bottom navigation bar has 5 clear transparent Liquid Glass tabs: Home, Peoples, Leaderboard, Chats, and AI Chat (no Game tab). Yesterday and older logs stay available in Weekly Overview, Calendar, and Sessions history.",
-          "1.6) Study Playlist (Embedded Spotify Liquid Glass Mini-Player): Inside the Focus card top-right row, right next to the purple AI button, there is a circular Music button that opens/minimizes an embedded Spotify playlist drawer (playlist ID 605WnshSvUcVRN3qt85z0b). Tapping Start auto-opens the mini-player and Stop minimizes it; minimizing keeps the iframe mounted so music keeps playing while switching tabs. Because browser security blocks silent cross-origin autoplay inside Spotify embeds, the user taps Play inside the player once, and full uninterrupted tracks require Spotify login in the browser or tapping Open App ↗ to launch Spotify directly. No MP3 uploads to GitHub are needed.",
+          "1.6) Focus Study Music (Root MP3 Random Repeat): Spotify embed was removed. Inside the Focus card top-right row, right next to the purple AI button, there is a circular Music toggle button (ON/OFF saved locally). It randomly loops through 1.mp3 to 10.mp3 placed directly in the GitHub repo root (no folder needed), automatically skipping any missing numbers. Tapping Start/Resume plays a random song, Pause pauses it, and Stop stops & resets it.",
           "1.6) Manual Add Session Limit: Each user can manually add up to 4 missed study sessions per day (resets automatically at midnight local time; shows remaining count inside the Add Session modal). Editing existing sessions and logging time with the live focus timer are NOT limited.",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
           "3) Check-in & 6-Hour Rule: Every 60, 90, or 120 minutes (set in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your hours, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time stays safe.",
@@ -24869,84 +24770,155 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     })();
   </script>
 
-  <div class="stc-spotify-drawer" id="stcSpotifyDrawer" role="region" aria-label="Study Music Spotify Player">
-    <div class="stc-spotify-head">
-      <div class="stc-spotify-title">
-        <span class="stc-spotify-dot" aria-hidden="true"></span>
-        <span>Study Playlist</span>
-      </div>
-      <div class="stc-spotify-actions">
-        <a class="stc-spotify-chip" href="https://open.spotify.com/playlist/605WnshSvUcVRN3qt85z0b" target="_blank" rel="noopener noreferrer">Open App ↗</a>
-        <button class="stc-spotify-close" id="btnCloseSpotifyDrawer" type="button" aria-label="Minimize music player" title="Minimize">✕</button>
-      </div>
-    </div>
-    <iframe
-      class="stc-spotify-frame"
-      id="stcSpotifyIframe"
-      title="Study Time Counter Spotify Playlist"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      loading="lazy"
-      data-src="https://open.spotify.com/embed/playlist/605WnshSvUcVRN3qt85z0b?utm_source=generator&amp;theme=0"></iframe>
-    <div class="stc-spotify-note">Minimize karne par bhi music chalta rahega. Full songs ke liye browser me Spotify login rakho ya Open App dabao.</div>
-  </div>
-
   <script>
     (function initFocusMusicController() {
-      const btn = document.getElementById('btnHomeFocusMusic');
-      const drawer = document.getElementById('stcSpotifyDrawer');
-      const iframe = document.getElementById('stcSpotifyIframe');
-      const closeBtn = document.getElementById('btnCloseSpotifyDrawer');
-      if (!btn || !drawer || !iframe) return;
-
-      let isOpen = false;
-      let loaded = false;
-
-      function ensureLoaded() {
-        if (loaded) return;
-        const src = iframe.getAttribute('data-src');
-        if (src) {
-          iframe.src = src;
-          loaded = true;
-        }
+      const PREF_KEY = 'stc_focus_music_enabled_v1';
+      const TRACKS = [];
+      for (let i = 1; i <= 10; i++) {
+        TRACKS.push({ num: i, name: 'Track ' + i, url: './' + i + '.mp3' });
       }
 
+      const btn = document.getElementById('btnHomeFocusMusic');
+      if (!btn) return;
+
+      const audio = new Audio();
+      audio.preload = 'none';
+      audio.volume = 0.65;
+
+      let enabled = true;
+      try {
+        const saved = localStorage.getItem(PREF_KEY);
+        if (saved === '0' || saved === 'false') enabled = false;
+      } catch (e) {}
+
+      let isTimerActive = false;
+      let lastUrl = '';
+      let currentName = '';
+      const missingUrls = new Set();
+
       function updateBtnUI() {
-        btn.classList.toggle('is-enabled', true);
-        btn.classList.toggle('is-muted', false);
-        btn.classList.toggle('is-playing', isOpen);
-        btn.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
-        const label = isOpen ? 'Hide Study Playlist' : 'Open Study Playlist';
+        const playing = enabled && !audio.paused && !audio.ended;
+        btn.classList.toggle('is-enabled', enabled);
+        btn.classList.toggle('is-muted', !enabled);
+        btn.classList.toggle('is-playing', playing);
+        btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        const label = enabled
+          ? (playing && currentName ? ('Playing: ' + currentName) : 'Study Music: On (starts with timer)')
+          : 'Study Music: Off';
         btn.setAttribute('title', label);
         btn.setAttribute('aria-label', label);
       }
 
-      function setOpen(next) {
-        isOpen = !!next;
-        if (isOpen) ensureLoaded();
-        drawer.classList.toggle('is-open', isOpen);
-        updateBtnUI();
+      function toast(msg, type) {
+        try {
+          if (typeof window.showToast === 'function') window.showToast(msg, type || 'info');
+        } catch (e) {}
       }
 
-      btn.addEventListener('click', function () {
-        setOpen(!isOpen);
+      function pickRandomTrack() {
+        const avail = TRACKS.filter(function (t) { return !missingUrls.has(t.url); });
+        if (!avail.length) return null;
+        if (avail.length === 1) return avail[0];
+        let pool = avail.filter(function (t) { return t.url !== lastUrl; });
+        if (!pool.length) pool = avail;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function playRandomTrack(showNotice) {
+        if (!enabled) { updateBtnUI(); return; }
+        const track = pickRandomTrack();
+        if (!track) {
+          if (showNotice) toast('Upload 1.mp3–10.mp3 directly in your GitHub repo root.', 'info');
+          updateBtnUI();
+          return;
+        }
+        lastUrl = track.url;
+        currentName = track.name;
+        audio.src = track.url;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            updateBtnUI();
+            if (showNotice) toast('♪ Playing ' + track.name, 'info');
+          }).catch(function () {
+            // Will retry another track via error listener if file is missing
+            updateBtnUI();
+          });
+        } else {
+          updateBtnUI();
+        }
+      }
+
+      audio.addEventListener('play', updateBtnUI);
+      audio.addEventListener('pause', updateBtnUI);
+      audio.addEventListener('ended', function () {
+        if (enabled && isTimerActive) {
+          playRandomTrack(false);
+        } else {
+          updateBtnUI();
+        }
+      });
+      audio.addEventListener('error', function () {
+        if (!audio.src) return;
+        const failed = lastUrl;
+        if (failed) missingUrls.add(failed);
+        if (enabled && isTimerActive) {
+          const next = pickRandomTrack();
+          if (next) {
+            playRandomTrack(false);
+          } else {
+            toast('No MP3 files found (1.mp3–10.mp3 in repo root).', 'info');
+            updateBtnUI();
+          }
+        } else {
+          updateBtnUI();
+        }
       });
 
-      if (closeBtn) {
-        closeBtn.addEventListener('click', function () {
-          setOpen(false);
-        });
-      }
+      btn.addEventListener('click', function () {
+        enabled = !enabled;
+        try { localStorage.setItem(PREF_KEY, enabled ? '1' : '0'); } catch (e) {}
+        if (!enabled) {
+          try { audio.pause(); } catch (e) {}
+          updateBtnUI();
+          toast('Study music off', 'info');
+        } else {
+          updateBtnUI();
+          if (isTimerActive) {
+            if (audio.src && audio.paused && audio.currentTime > 0 && !audio.ended) {
+              audio.play().then(updateBtnUI).catch(function () { playRandomTrack(true); });
+            } else {
+              playRandomTrack(true);
+            }
+          } else {
+            toast('Study music on — plays when you tap Start', 'info');
+          }
+        }
+      });
 
       window.FocusMusicController = {
         onTimerStartOrResume: function () {
-          ensureLoaded();
-          setOpen(true);
+          isTimerActive = true;
+          if (!enabled) { updateBtnUI(); return; }
+          if (audio.src && audio.paused && audio.currentTime > 0 && !audio.ended) {
+            audio.play().then(updateBtnUI).catch(function () { playRandomTrack(true); });
+          } else {
+            playRandomTrack(true);
+          }
         },
         onTimerPause: function () {
-          // Keep Spotify iframe untouched so user controls playback directly
+          isTimerActive = false;
+          try { audio.pause(); } catch (e) {}
+          updateBtnUI();
         },
         onTimerStop: function () {
-          setOpen(false);
+          isTimerActive = false;
+          try {
+            audio.pause();
+            audio.currentTime = 0;
+          } catch (e) {}
+          currentName = '';
+          updateBtnUI();
         }
       };
 
