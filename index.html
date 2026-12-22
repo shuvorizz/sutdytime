@@ -11490,7 +11490,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
 
 
-    /* ===== LIVE DELHI WEATHER SKY OVER LIVING TREE (v159) ===== */
+    /* ===== PHOTOREALISTIC ATMOSPHERIC DELHI WEATHER SKY (v160) ===== */
     .stc-weather-layer {
       position: absolute;
       inset: 0;
@@ -11498,88 +11498,117 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       pointer-events: none;
       overflow: hidden;
     }
+    /* Seamless full-sky golden sunlight bloom + soft crepuscular rays (NO hard CSS circle!) */
     .stc-weather-sun {
       position: absolute;
-      top: 7%;
-      right: 11%;
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 250, 205, 0.96) 0%, rgba(253, 224, 71, 0.80) 32%, rgba(251, 146, 60, 0.28) 60%, rgba(251, 191, 36, 0) 76%);
-      box-shadow: 0 0 60px rgba(253, 224, 71, 0.45);
+      inset: 0;
       opacity: 0;
-      transform: scale(0.82);
-      transition: opacity 900ms ease, transform 900ms ease;
+      background:
+        radial-gradient(ellipse 68% 48% at 84% 12%, rgba(255, 248, 214, 0.48) 0%, rgba(253, 218, 120, 0.24) 24%, rgba(251, 168, 76, 0.10) 48%, rgba(251, 146, 60, 0) 76%),
+        radial-gradient(ellipse 115% 65% at 72% 0%, rgba(255, 232, 165, 0.18) 0%, rgba(253, 186, 116, 0.06) 44%, transparent 72%),
+        linear-gradient(218deg, rgba(255, 244, 198, 0.16) 0%, rgba(255, 230, 150, 0.05) 30%, transparent 56%);
+      mix-blend-mode: screen;
+      transition: opacity 900ms ease;
     }
+    /* Natural diagonal sun rays gently filtering over the canopy */
+    .stc-weather-sun::after {
+      content: '';
+      position: absolute;
+      inset: -10% -10% 10% -10%;
+      background:
+        conic-gradient(
+          from 200deg at 86% 6%,
+          transparent 0deg,
+          rgba(255, 243, 196, 0.10) 9deg,
+          transparent 18deg,
+          rgba(255, 238, 173, 0.07) 26deg,
+          transparent 36deg,
+          rgba(255, 245, 204, 0.08) 44deg,
+          transparent 58deg
+        );
+      mask-image: radial-gradient(ellipse 90% 85% at 84% 8%, #000 0%, rgba(0,0,0,0.4) 48%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 85% at 84% 8%, #000 0%, rgba(0,0,0,0.4) 48%, transparent 82%);
+      opacity: 0.72;
+    }
+    /* Seamless silvery atmospheric moonlight wash (NO hard disc) */
     .stc-weather-moon {
       position: absolute;
-      top: 8%;
-      right: 13%;
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 36% 36%, #ffffff 0%, #e2e8f0 56%, #94a3b8 100%);
-      box-shadow: 0 0 38px rgba(226, 232, 240, 0.55), 0 0 90px rgba(148, 163, 184, 0.28);
+      inset: 0;
       opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 900ms ease, transform 900ms ease;
+      background:
+        radial-gradient(circle at 82% 11%, rgba(255, 255, 255, 0.88) 0%, rgba(235, 243, 255, 0.56) 2.6%, rgba(196, 214, 240, 0.22) 7%, rgba(148, 176, 216, 0.09) 18%, transparent 44%),
+        radial-gradient(ellipse 95% 58% at 76% 6%, rgba(186, 210, 245, 0.16) 0%, rgba(120, 152, 200, 0.05) 48%, transparent 78%);
+      mix-blend-mode: screen;
+      transition: opacity 900ms ease;
     }
     .stc-weather-stars {
       position: absolute;
-      inset: 0 0 52% 0;
+      inset: 0 0 54% 0;
       opacity: 0;
       background-image:
-        radial-gradient(1.6px 1.6px at 14% 18%, rgba(255,255,255,0.85), transparent),
-        radial-gradient(1.4px 1.4px at 28% 12%, rgba(255,255,255,0.75), transparent),
-        radial-gradient(2px 2px at 44% 22%, rgba(240,249,255,0.9), transparent),
-        radial-gradient(1.3px 1.3px at 60% 10%, rgba(255,255,255,0.8), transparent),
-        radial-gradient(1.7px 1.7px at 74% 26%, rgba(224,242,254,0.82), transparent),
-        radial-gradient(1.4px 1.4px at 88% 16%, rgba(255,255,255,0.72), transparent),
-        radial-gradient(1.3px 1.3px at 20% 34%, rgba(255,255,255,0.65), transparent),
-        radial-gradient(1.5px 1.5px at 52% 38%, rgba(255,255,255,0.62), transparent);
+        radial-gradient(1.5px 1.5px at 14% 18%, rgba(255,255,255,0.80), transparent),
+        radial-gradient(1.2px 1.2px at 28% 11%, rgba(255,255,255,0.68), transparent),
+        radial-gradient(1.8px 1.8px at 44% 21%, rgba(240,249,255,0.82), transparent),
+        radial-gradient(1.2px 1.2px at 60% 9%, rgba(255,255,255,0.72), transparent),
+        radial-gradient(1.5px 1.5px at 72% 24%, rgba(224,242,254,0.74), transparent),
+        radial-gradient(1.2px 1.2px at 88% 16%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1.1px 1.1px at 20% 32%, rgba(255,255,255,0.52), transparent),
+        radial-gradient(1.3px 1.3px at 52% 36%, rgba(255,255,255,0.50), transparent);
+      mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.55) 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.55) 60%, transparent 100%);
       transition: opacity 900ms ease;
     }
+    /* Feathered atmospheric cloud wisps (NO oval blobs) */
     .stc-weather-clouds {
       position: absolute;
-      inset: 0 0 42% 0;
+      inset: 0 0 38% 0;
       opacity: 0;
       transition: opacity 900ms ease;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.55) 58%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.55) 58%, transparent 100%);
     }
     .stc-cloud {
       position: absolute;
-      border-radius: 999px;
-      background: radial-gradient(ellipse at 50% 45%, rgba(226, 232, 240, 0.34) 0%, rgba(148, 163, 184, 0.16) 58%, transparent 78%);
-      animation: stcCloudDrift 28s linear infinite;
+      width: 140%;
+      height: 55%;
+      left: -20%;
+      background:
+        radial-gradient(ellipse 36% 42% at 22% 42%, rgba(226, 232, 240, 0.22) 0%, transparent 72%),
+        radial-gradient(ellipse 44% 48% at 58% 36%, rgba(203, 213, 225, 0.20) 0%, transparent 74%),
+        radial-gradient(ellipse 32% 38% at 86% 52%, rgba(226, 232, 240, 0.16) 0%, transparent 72%);
+      animation: stcCloudDrift 38s ease-in-out infinite alternate;
     }
-    .stc-cloud.c1 { width: 280px; height: 92px; top: 6%; left: -120px; animation-duration: 34s; }
-    .stc-cloud.c2 { width: 340px; height: 110px; top: 14%; left: 30%; animation-duration: 42s; animation-delay: -14s; }
-    .stc-cloud.c3 { width: 260px; height: 86px; top: 24%; left: 62%; animation-duration: 38s; animation-delay: -22s; }
+    .stc-cloud.c1 { top: -6%; }
+    .stc-cloud.c2 { top: 10%; opacity: 0.85; animation-duration: 50s; animation-direction: alternate-reverse; }
+    .stc-cloud.c3 { top: 20%; opacity: 0.55; animation-duration: 44s; animation-delay: -12s; }
     @keyframes stcCloudDrift {
-      0% { transform: translateX(-20vw); }
-      100% { transform: translateX(120vw); }
+      0% { transform: translateX(-8%); }
+      100% { transform: translateX(8%); }
     }
+    /* Natural layered winter fog/mist */
     .stc-weather-fog {
       position: absolute;
       inset: 0;
       opacity: 0;
       background:
-        linear-gradient(180deg, rgba(203, 213, 225, 0.30) 0%, rgba(203, 213, 225, 0.16) 36%, rgba(148, 163, 184, 0.28) 72%, rgba(203, 213, 225, 0.42) 100%);
+        linear-gradient(180deg, rgba(203, 213, 225, 0.22) 0%, rgba(203, 213, 225, 0.08) 34%, rgba(148, 163, 184, 0.18) 68%, rgba(226, 232, 240, 0.34) 100%);
       transition: opacity 1000ms ease;
     }
     .stc-fog-band {
       position: absolute;
-      left: -30%;
-      width: 160%;
-      height: 36%;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(226, 232, 240, 0.36) 0%, rgba(203, 213, 225, 0.12) 55%, transparent 78%);
-      animation: stcFogDrift 20s ease-in-out infinite alternate;
+      left: -25%;
+      width: 150%;
+      height: 44%;
+      background:
+        radial-gradient(ellipse 48% 50% at 30% 55%, rgba(241, 245, 249, 0.24) 0%, transparent 74%),
+        radial-gradient(ellipse 52% 46% at 72% 48%, rgba(226, 232, 240, 0.20) 0%, transparent 76%);
+      animation: stcFogDrift 26s ease-in-out infinite alternate;
     }
-    .stc-fog-band.b1 { top: 8%; }
-    .stc-fog-band.b2 { bottom: 6%; animation-duration: 26s; animation-direction: alternate-reverse; }
+    .stc-fog-band.b1 { top: 6%; }
+    .stc-fog-band.b2 { bottom: -4%; animation-duration: 32s; animation-direction: alternate-reverse; }
     @keyframes stcFogDrift {
-      0% { transform: translateX(-6%); }
-      100% { transform: translateX(6%); }
+      0% { transform: translateX(-5%); }
+      100% { transform: translateX(5%); }
     }
     .stc-weather-tint {
       position: absolute;
@@ -11589,24 +11618,24 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
 
     /* Active Delhi Weather Modes */
-    .study-growth-tree-bg[data-weather="sunny"] .stc-weather-sun { opacity: 1; transform: scale(1); }
+    .study-growth-tree-bg[data-weather="sunny"] .stc-weather-sun { opacity: 1; }
     .study-growth-tree-bg[data-weather="sunny"] .stc-weather-tint {
       opacity: 1;
-      background: linear-gradient(180deg, rgba(251, 191, 36, 0.16) 0%, rgba(56, 189, 248, 0.10) 45%, transparent 100%);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.10) 0%, rgba(56, 189, 248, 0.05) 46%, transparent 100%);
     }
-    .study-growth-tree-bg[data-weather="moon"] .stc-weather-moon { opacity: 0.96; transform: scale(1); }
+    .study-growth-tree-bg[data-weather="moon"] .stc-weather-moon { opacity: 1; }
     .study-growth-tree-bg[data-weather="moon"] .stc-weather-stars { opacity: 0.85; }
     .study-growth-tree-bg[data-weather="cloudy"] .stc-weather-clouds { opacity: 1; }
     .study-growth-tree-bg[data-weather="cloudy"] .stc-weather-tint {
       opacity: 1;
-      background: linear-gradient(180deg, rgba(100, 116, 139, 0.24) 0%, rgba(51, 65, 85, 0.14) 55%, transparent 100%);
+      background: linear-gradient(180deg, rgba(100, 116, 139, 0.20) 0%, rgba(51, 65, 85, 0.10) 58%, transparent 100%);
     }
     .study-growth-tree-bg[data-weather="fog"] .stc-weather-fog { opacity: 1; }
-    .study-growth-tree-bg[data-weather="fog"] .stc-weather-clouds { opacity: 0.45; }
-    .study-growth-tree-bg[data-weather="rain"] .stc-weather-clouds { opacity: 0.95; }
+    .study-growth-tree-bg[data-weather="fog"] .stc-weather-clouds { opacity: 0.40; }
+    .study-growth-tree-bg[data-weather="rain"] .stc-weather-clouds { opacity: 0.90; }
     .study-growth-tree-bg[data-weather="rain"] .stc-weather-tint {
       opacity: 1;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(30, 58, 138, 0.22) 55%, rgba(15, 23, 42, 0.30) 100%);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.36) 0%, rgba(30, 58, 138, 0.16) 56%, rgba(15, 23, 42, 0.26) 100%);
     }
     body.low-end-device .stc-cloud,
     body.low-end-device .stc-fog-band {
@@ -23884,6 +23913,31 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           if (fireflies.length > count) fireflies.length = count;
         }
 
+        function isSnowfallTimeIST() {
+          try {
+            const h = parseInt(new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false
+            }).format(new Date()), 10);
+            return h >= 18 || h < 6; // 6:00 PM IST to 6:00 AM IST
+          } catch (e) {
+            const h = new Date().getHours();
+            return h >= 18 || h < 6;
+          }
+        }
+
+        function pickDrifterKind(allowSnow) {
+          const rnd = Math.random();
+          if (allowSnow) {
+            const snowChance = currentPct < 8 ? 1.0 : 0.40;
+            const petalChance = currentPct >= 62 ? 0.42 : (currentPct >= 48 ? 0.30 : 0);
+            return rnd < snowChance ? 'snow' : ((rnd < snowChance + petalChance) ? 'petal' : 'leaf');
+          }
+          // Daytime (6 AM - 5:59 PM IST): leaves & blossoms only (no snowfall)
+          if (currentPct < 8) return 'leaf';
+          const petalChance = currentPct >= 62 ? 0.50 : (currentPct >= 48 ? 0.38 : 0);
+          return rnd < petalChance ? 'petal' : 'leaf';
+        }
+
         function getTargetMaxDrifters() {
           if (isLowEndDevice) {
             if (currentPct < 25) return 7;
@@ -23918,26 +23972,26 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
           ctx.clearRect(0, 0, cw, ch);
 
-          // Spawn drifting leaves & blossoms across the whole screen (pre-seed on first frame)
+          // Snowfall runs after 6:00 PM IST until 6:00 AM IST
+          const allowSnowNow = isSnowfallTimeIST();
+          if (!allowSnowNow) {
+            for (let j = drifters.length - 1; j >= 0; j--) {
+              if (drifters[j].kind === 'snow') drifters.splice(j, 1);
+            }
+          }
+
+          // Spawn drifting leaves, blossoms & night snowfall across the whole screen (pre-seed on first frame)
           const maxDrifters = getTargetMaxDrifters();
           if (drifters.length === 0 && maxDrifters > 0) {
             const seedCount = Math.min(maxDrifters, isLowEndDevice ? 4 : 8);
             for (let s = 0; s < seedCount; s++) {
-              const rnd = Math.random();
-              const snowChance = currentPct < 8 ? 1.0 : 0.40;
-              const petalChance = currentPct >= 62 ? 0.42 : (currentPct >= 48 ? 0.30 : 0);
-              const kind = rnd < snowChance ? 'snow' : ((rnd < snowChance + petalChance) ? 'petal' : 'leaf');
-              spawnDrifter(kind, true);
+              spawnDrifter(pickDrifterKind(allowSnowNow), true);
               drifters[drifters.length - 1].age = 1.6 + Math.random() * 3.5;
             }
           }
           spawnTimer -= dt;
           if (spawnTimer <= 0 && drifters.length < maxDrifters) {
-            const rnd = Math.random();
-            const snowChance = currentPct < 8 ? 1.0 : 0.40;
-            const petalChance = currentPct >= 62 ? 0.42 : (currentPct >= 48 ? 0.30 : 0);
-            const kind = rnd < snowChance ? 'snow' : ((rnd < snowChance + petalChance) ? 'petal' : 'leaf');
-            spawnDrifter(kind, false);
+            spawnDrifter(pickDrifterKind(allowSnowNow), false);
             spawnTimer = isLowEndDevice ? (1.2 + Math.random() * 1.4) : (0.65 + Math.random() * 0.95);
           }
 
