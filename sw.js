@@ -14,7 +14,7 @@ const APP_AI_SUMMARY = {
   settings: 'Top-right circular gear icon (icon-only): Appearance (System/Light/Dark), Daily Goal, Check-in interval, Auto-Pause, Keep Screen On, Offline Mode, Sound, Haptics, Google/Email Cloud Sync, JSON Backup, Clear All Data'
 };
 
-const CACHE_NAME = 'study-time-counter-v163';
+const CACHE_NAME = 'study-time-counter-v166';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -114,6 +114,7 @@ self.addEventListener('notificationclick', function (event) {
 });
 
 self.addEventListener('fetch', function (event) {
+  if (event.request.url.includes('/song/')) return;
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
