@@ -24569,9 +24569,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           const p = (typeof overrideProgress === 'number' && !isNaN(overrideProgress))
             ? Math.max(0, Math.min(1, overrideProgress))
             : computeMoonProgress(new Date());
-          // Left (East, moonrise at sunset) -> Top-Center (midnight) -> Right (West, moonset at sunrise)
-          const moonX = (12 + p * 76).toFixed(2) + '%';
-          const moonY = (26 - Math.sin(p * Math.PI) * 19.6).toFixed(2) + '%';
+          // Left (8%, 18.5% above clock) -> Top-Center (50%, 7.2% header arc) -> Right (92%, 18.5% above AI btn)
+          const moonX = (8 + p * 84).toFixed(2) + '%';
+          const moonY = (18.5 - Math.sin(p * Math.PI) * 11.3).toFixed(2) + '%';
           moonEl.style.setProperty('--moon-x', moonX);
           moonEl.style.setProperty('--moon-y', moonY);
         }
