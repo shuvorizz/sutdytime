@@ -11537,26 +11537,29 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
     /* Photorealistic full moon + soft silvery atmospheric halo */
     .stc-weather-moon {
+      --moon-x: 50%;
+      --moon-y: 8%;
       position: absolute;
       inset: 0;
       opacity: 0;
       background:
-        radial-gradient(circle at 89% 6.4%, rgba(219, 234, 254, 0.40) 0%, rgba(191, 219, 254, 0.19) 8%, rgba(148, 176, 216, 0.08) 20%, transparent 46%),
+        radial-gradient(circle at var(--moon-x) var(--moon-y), rgba(219, 234, 254, 0.40) 0%, rgba(191, 219, 254, 0.19) 8%, rgba(148, 176, 216, 0.08) 20%, transparent 46%),
         radial-gradient(ellipse 72% 24% at 46% 18%, rgba(165, 204, 255, 0.16) 0%, rgba(110, 152, 224, 0.08) 42%, transparent 76%),
         radial-gradient(ellipse 46% 22% at 14% 26%, rgba(148, 118, 196, 0.13) 0%, rgba(92, 74, 148, 0.05) 48%, transparent 78%),
         radial-gradient(ellipse 40% 18% at 88% 36%, rgba(162, 120, 186, 0.11) 0%, rgba(88, 108, 172, 0.04) 50%, transparent 78%),
         linear-gradient(156deg, rgba(16, 24, 48, 0.0) 12%, rgba(96, 136, 204, 0.10) 32%, rgba(140, 124, 198, 0.07) 44%, rgba(16, 24, 48, 0.0) 64%),
         radial-gradient(ellipse 100% 52% at 62% 8%, rgba(125, 168, 226, 0.16) 0%, rgba(71, 108, 168, 0.06) 46%, transparent 78%),
         radial-gradient(ellipse 120% 28% at 50% 78%, rgba(148, 197, 253, 0.14) 0%, rgba(100, 148, 206, 0.06) 52%, transparent 82%);
-      transition: opacity 900ms ease;
+      transition: opacity 900ms ease, background 1200ms ease;
     }
     .stc-weather-moon-wrap {
       position: absolute;
-      top: calc(6.4% - 44px);
-      left: calc(89% - 44px);
+      top: calc(var(--moon-y) - 44px);
+      left: calc(var(--moon-x) - 44px);
       width: 88px;
       height: 88px;
       pointer-events: none;
+      transition: top 1200ms ease, left 1200ms ease;
       filter:
         drop-shadow(0 0 10px rgba(226, 238, 255, 0.44))
         drop-shadow(0 0 26px rgba(186, 214, 252, 0.20));
@@ -14833,6 +14836,43 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         syncMyPresence(false, true, false, { isExplicitStopOrPause: true });
       }
 
+      // Auto-pause timer while user is in Chats (dm view) and auto-resume when leaving (v178)
+      function autoPauseForChats() {
+        if (state.timer.status !== 'running') return false;
+        const now = Date.now();
+        if (checkStrictSixHourExpiration(now)) return false;
+        state.timer.accumulatedMs = getCurrentElapsedMs(now);
+        state.timer.segmentStartMs = null;
+        state.timer.status = 'paused';
+        state.timer.pausedReason = 'chats';
+        persistTimer();
+        releaseWakeLock();
+        if (window.FocusMusicController) window.FocusMusicController.onTimerPause();
+        renderTimerUI();
+        syncMyPresence(false, true, false, { isExplicitStopOrPause: true });
+        if (typeof showToast === 'function') showToast('Timer paused while chatting', 'info');
+        return true;
+      }
+
+      function autoResumeAfterChats() {
+        if (state.timer.status !== 'paused' || state.timer.pausedReason !== 'chats') return false;
+        const now = Date.now();
+        if (checkStrictSixHourExpiration(now)) return false;
+        state.timer.status = 'running';
+        state.timer.segmentStartMs = now;
+        state.timer.pausedReason = null;
+        state.timer.idleStartMs = null;
+        state.lastVisibleActivityMs = now;
+        persistTimer();
+        requestWakeLock(true);
+        if (window.FocusMusicController) window.FocusMusicController.onTimerStartOrResume();
+        renderTimerUI();
+        renderDashboardStats();
+        syncMyPresence(true, true, false, { isExplicitStopOrPause: true });
+        if (typeof showToast === 'function') showToast('Timer resumed', 'success');
+        return true;
+      }
+
       function autoPauseOnBackground(fromUnload) {
         if (!state.settings || state.settings.autoPauseOnBack === false) return false;
         if (state.timer.status !== 'running') return false;
@@ -16352,6 +16392,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (triggerEl) runFullScreenViewMorph(triggerEl);
 
         state.activeView = viewName;
+        if (prevView !== viewName) {
+          if (viewName === 'dm') {
+            autoPauseForChats();
+          } else if (prevView === 'dm') {
+            autoResumeAfterChats();
+          }
+        }
         if (typeof window.__syncGrowthTreeVisibility === 'function') {
           window.__syncGrowthTreeVisibility(viewName);
         }
@@ -24487,6 +24534,48 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           }
         }
 
+        // Moon East -> West arc (Left -> Top-Center -> Right) synced to Delhi night (sunset -> sunrise)
+        function computeMoonProgress(nowDate) {
+          const now = (nowDate || new Date()).getTime();
+          const srMs = parseIstLocalIsoToMs(currentSunriseIso);
+          const ssMs = parseIstLocalIsoToMs(currentSunsetIso);
+          if (!isNaN(srMs) && !isNaN(ssMs) && ssMs > srMs) {
+            const DAY_MS = 86400000;
+            let nightStart = ssMs;
+            let nightEnd = srMs + DAY_MS;
+            if (now < srMs) {
+              // Early morning before sunrise (00:00 -> sunrise)
+              nightStart = ssMs - DAY_MS;
+              nightEnd = srMs;
+            }
+            if (nightEnd > nightStart) {
+              return Math.max(0, Math.min(1, (now - nightStart) / (nightEnd - nightStart)));
+            }
+          }
+          // Fallback: Delhi IST approximate night 18:00 (1080m) -> 06:30 (390m)
+          const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
+          }).formatToParts(new Date(now));
+          const h = Number((parts.find(function (x) { return x.type === 'hour'; }) || {}).value || 0);
+          const min = Number((parts.find(function (x) { return x.type === 'minute'; }) || {}).value || 0);
+          let totalMin = h * 60 + min;
+          if (totalMin < 390) totalMin += 1440; // past midnight
+          return Math.max(0, Math.min(1, (totalMin - 1080) / (1830 - 1080)));
+        }
+
+        function updateMoonPosition(overrideProgress) {
+          const moonEl = document.querySelector('.stc-weather-moon');
+          if (!moonEl) return;
+          const p = (typeof overrideProgress === 'number' && !isNaN(overrideProgress))
+            ? Math.max(0, Math.min(1, overrideProgress))
+            : computeMoonProgress(new Date());
+          // Left (East, moonrise at sunset) -> Top-Center (midnight) -> Right (West, moonset at sunrise)
+          const moonX = (12 + p * 76).toFixed(2) + '%';
+          const moonY = (26 - Math.sin(p * Math.PI) * 19.6).toFixed(2) + '%';
+          moonEl.style.setProperty('--moon-x', moonX);
+          moonEl.style.setProperty('--moon-y', moonY);
+        }
+
         function applyWeatherState(info, tempC, moonPhaseVal, sunriseIso, sunsetIso, isDayFlag) {
           activeWeatherMode = info.mode;
           bgEl.setAttribute('data-weather', info.mode);
@@ -24508,6 +24597,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           if (typeof sunriseIso === 'string') currentSunriseIso = sunriseIso;
           if (typeof sunsetIso === 'string') currentSunsetIso = sunsetIso;
           updateSunPosition();
+          updateMoonPosition();
           renderRealMoonPhase(effectivePhase);
           updateStarBrightnessForMoon(effectivePhase);
           syncStarfieldLoop();
@@ -24919,13 +25009,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         };
         window.__setSunProgress = function (p) { updateSunPosition(p); };
         updateSunPosition();
+        updateMoonPosition();
         resizeStarCanvas();
         renderRealMoonPhase(currentMoonPhase);
         updateStarBrightnessForMoon(currentMoonPhase);
         syncStarfieldLoop();
         fetchDelhiWeather(false);
         setInterval(function () { fetchDelhiWeather(true); }, WEATHER_TTL_MS);
-        setInterval(function () { updateSunPosition(); }, 60000);
+        setInterval(function () { updateSunPosition(); updateMoonPosition(); }, 60000);
+        window.__setMoonProgress = function (p) { updateMoonPosition(p); };
 
         syncVisibility((typeof state !== 'undefined' && state.activeView) ? state.activeView : 'home');
         applyGrowthRatio(0);
