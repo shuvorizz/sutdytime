@@ -11810,12 +11810,34 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       gap: 5px;
       font-size: 11px;
       font-weight: 600;
-      color: rgba(241, 245, 249, 0.88);
+      color: rgba(241, 245, 249, 0.90);
       padding: 4px 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.10);
-      border: 0.5px solid rgba(255, 255, 255, 0.20);
-      align-self: flex-start;
+      border: 0.5px solid rgba(255, 255, 255, 0.22);
+      align-self: center;
+    }
+    .hero-weather-pill {
+      padding: 5px 9px;
+      font-size: 11px;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 148px;
+      flex: 0 1 auto;
+      min-width: 0;
+      background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border: 0.6px solid rgba(255, 255, 255, 0.22);
+    }
+    .hero-title-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
     /* Focus Music Toggle Button (top-right inside Focus card, beside AI button) */
     .hero-top-actions {
@@ -12061,6 +12083,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                   <span class="hero-prompt">How much did you study today?</span>
                   <span class="hero-clock" id="heroClock" title="India (Delhi) time" aria-label="Current time in India">--:-- -- IST</span>
+                  <span class="tree-weather-pill hero-weather-pill" id="treeWeatherPill" title="Live Delhi weather">&#127780;&#65039; --°C</span>
                 </div>
                 <div class="hero-top-actions">
                   <button class="hero-music-btn is-enabled" id="btnHomeFocusMusic" type="button" aria-label="Toggle Study Music" title="Study Music: On" aria-pressed="true">
@@ -12181,7 +12204,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                 </div>
                 <span class="tree-story-badge" id="treeStoryBadge">Fail Fruit &bull; 0%</span>
               </div>
-              <p class="tree-story-copy">Your focus tree evolves with today’s study goal &mdash; start at the Fail Fruit on bare branches and grow through Leaves (30&ndash;40%), Canopy (50&ndash;60%), Bloom (70&ndash;80%), to full ripe Fruit (80&ndash;100%).</p>
+              <p class="tree-story-copy">Watch your tree grow with today's goal</p>
               <div class="tree-story-track-wrap">
                 <div class="tree-story-track" aria-hidden="true">
                   <div class="tree-story-fill" id="treeStoryFill"></div>
@@ -12194,7 +12217,6 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
                   <span data-min="80">80&ndash;100%</span>
                 </div>
               </div>
-              <div class="tree-weather-pill" id="treeWeatherPill">&#127780;&#65039; Delhi &bull; Loading weather...</div>
             </div>
 
             <!-- Weekly Overview & Daily Goal Card -->
@@ -24493,7 +24515,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           if (pill) {
             const tempStr = (typeof tempC === 'number' && !isNaN(tempC)) ? (Math.round(tempC) + '°C • ') : '';
             const moonStr = info.mode === 'moon' ? (' • ' + getMoonPhaseName(effectivePhase)) : '';
-            pill.textContent = info.icon + ' Delhi • ' + tempStr + info.label + moonStr;
+            pill.textContent = info.icon + ' ' + tempStr + info.label;
+            pill.title = 'Delhi • ' + tempStr + info.label + moonStr;
           }
         }
 
