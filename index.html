@@ -8677,6 +8677,76 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
 
     /* === Full-App iOS 26 Liquid Glass Polish: Peoples, Leaderboard, Home & All Cards (v106) === */
+    /* ===== LEADERBOARD GHOST MODE (v183) ===== */
+    .lb-ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      color: rgba(248, 250, 252, 0.94);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+      border: 0.85px solid rgba(255, 255, 255, 0.30);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease, color 220ms ease, transform 120ms ease;
+    }
+    .lb-ghost-btn:active { transform: scale(0.96); }
+    .lb-ghost-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .lb-ghost-btn.is-ghost-on {
+      color: #e0e7ff;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(139, 92, 246, 0.26));
+      border-color: rgba(165, 180, 252, 0.62);
+      box-shadow: 0 0 14px rgba(129, 140, 248, 0.30);
+    }
+    .lb-ghost-btn.is-ghost-locked {
+      opacity: 0.72;
+      color: #fecaca;
+      background: rgba(127, 29, 29, 0.26);
+      border-color: rgba(248, 113, 113, 0.45);
+      cursor: not-allowed;
+    }
+    .lb-ghost-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e0e7ff;
+      background: rgba(79, 70, 229, 0.20);
+      border: 0.75px dashed rgba(165, 180, 252, 0.50);
+    }
+    .lb-ghost-banner.is-visible {
+      display: flex;
+    }
+    body.light-theme .lb-ghost-btn {
+      color: #1e293b;
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+    body.light-theme .lb-ghost-btn.is-ghost-on {
+      color: #3730a3;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(139, 92, 246, 0.14));
+      border-color: rgba(99, 102, 241, 0.55);
+    }
+    body.light-theme .lb-ghost-banner {
+      color: #3730a3;
+      background: rgba(99, 102, 241, 0.10);
+      border-color: rgba(99, 102, 241, 0.40);
+    }
     .lb-header-actions {
       display: inline-flex;
       align-items: center;
@@ -12490,9 +12560,19 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             <div class="lb-header" style="margin-bottom:0;width:100%;">
               <div class="section-title-ai-row">
                 <h2 class="lb-title">Peoples</h2>
-                <button class="wa-ai-corner-btn" id="btnPeoplesOpenAi" data-open-study-ai="1" type="button" aria-label="Open Study AI" title="Ask Study AI"><span class="wa-ai-ring" aria-hidden="true"></span><svg class="wa-ai-spark" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L14.3 9.2L21 11.5L14.3 13.8L12 20.5L9.7 13.8L3 11.5L9.7 9.2L12 2.5Z" fill="url(#peoplesAiSparkGrad)"/><defs><linearGradient id="peoplesAiSparkGrad" x1="3" y1="2.5" x2="21" y2="20.5" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="0.5" stop-color="#818cf8"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs></svg></button>
+                <div style="display:inline-flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;">
+                  <button class="lb-ghost-btn" id="btnLbGhostMode" type="button" aria-pressed="false" title="Hide yourself from Peoples &amp; Leaderboard (max 6h/day)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg>
+                    <span id="lbGhostBtnLabel">Ghost Mode</span>
+                  </button>
+                  <button class="wa-ai-corner-btn" id="btnPeoplesOpenAi" data-open-study-ai="1" type="button" aria-label="Open Study AI" title="Ask Study AI"><span class="wa-ai-ring" aria-hidden="true"></span><svg class="wa-ai-spark" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L14.3 9.2L21 11.5L14.3 13.8L12 20.5L9.7 13.8L3 11.5L9.7 9.2L12 2.5Z" fill="url(#peoplesAiSparkGrad)"/><defs><linearGradient id="peoplesAiSparkGrad" x1="3" y1="2.5" x2="21" y2="20.5" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="0.5" stop-color="#818cf8"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs></svg></button>
+                </div>
               </div>
               <p class="lb-sub" id="peoplesSubText">Live study presence &bull; Firebase</p>
+            </div>
+            <div class="lb-ghost-banner" id="lbGhostBanner" role="status" style="width:100%;margin:4px 0 6px;">
+              <span aria-hidden="true">👻</span>
+              <span id="lbGhostBannerText">Ghost Mode is ON — hidden from Peoples &amp; Leaderboard.</span>
             </div>
             <div class="peoples-header-actions">
               <button class="dm-notif-btn" id="btnDmNotifPerm" type="button" title="Enable DM Notifications">
@@ -18035,7 +18115,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             weekKey: stats.weekKey,
             weekMs: stats.weekMs,
             createdAt: createdAtMs,
-            updatedAt: Date.now()
+            updatedAt: Date.now(),
+            ghostMode: Boolean(isLbGhostModeEnabled())
           };
 
           const docRef = fbDb.collection('leaderboard').doc(state.cloud.uid);
@@ -18043,6 +18124,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             // Full overwrite (no merge) prevents stray legacy fields from failing firestore.rules hasOnly()
             await docRef.set(fullPayload);
           } catch (writeErr) {
+            // Try without ghostMode if older firestore.rules hasOnly() rejects it
+            if (writeErr && writeErr.code === 'permission-denied' && Object.prototype.hasOwnProperty.call(fullPayload, 'ghostMode')) {
+              try {
+                const legacyPayload = Object.assign({}, fullPayload);
+                delete legacyPayload.ghostMode;
+                await docRef.set(legacyPayload);
+                return;
+              } catch (e2) {}
+            }
             // Backward-compatibility fallback if older firestore.rules without createdAt is still live
             if (writeErr && (writeErr.code === 'permission-denied' || String(writeErr.message || '').indexOf('permission') !== -1)) {
               const legacyPayload = {
@@ -18095,12 +18185,15 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             ? Math.round(Number(d.createdAt))
             : Number.MAX_SAFE_INTEGER;
 
+          const isMeEntry = Boolean(state.cloud.uid && uid === state.cloud.uid);
+          const isGhosted = isMeEntry ? isLbGhostModeEnabled() : Boolean(d.ghostMode);
           byUid[uid] = {
             uid: uid,
             name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar',
             ms: ms,
             createdAt: createdAt,
-            isMe: Boolean(state.cloud.uid && uid === state.cloud.uid)
+            isMe: isMeEntry,
+            ghostMode: isGhosted
           };
         }
 
@@ -18114,17 +18207,48 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           return 0;
         });
 
-        const myIdx = list.findIndex(function (e) { return e.isMe; });
-        state.leaderboard.totalRegistered = list.length;
-        state.leaderboard.allEntriesCount = list.length;
-        state.leaderboard.myRank = (myIdx >= 0 && list[myIdx].ms > 0) ? (myIdx + 1) : null;
-        state.leaderboard.myScoreMs = myIdx >= 0 ? list[myIdx].ms : 0;
-        state.leaderboard.entries = list.slice(0, 100);
+        const myRawEntry = list.find(function (e) { return e.isMe; });
+        const visibleList = list.filter(function (e) { return !e.ghostMode; });
+        const myVisibleIdx = visibleList.findIndex(function (e) { return e.isMe; });
+        state.leaderboard.totalRegistered = visibleList.length;
+        state.leaderboard.allEntriesCount = visibleList.length;
+        state.leaderboard.myRank = (!isLbGhostModeEnabled() && myVisibleIdx >= 0 && visibleList[myVisibleIdx].ms > 0)
+          ? (myVisibleIdx + 1)
+          : null;
+        state.leaderboard.myScoreMs = myRawEntry ? myRawEntry.ms : 0;
+        state.leaderboard.entries = visibleList.slice(0, 100);
 
         if (state.activeView === 'leaderboard') {
           renderLeaderboardUI();
         }
       }
+
+      window.__onLbGhostToggle = function (nextVal) {
+        try {
+          if (Array.isArray(state.leaderboard && state.leaderboard.rawDocs)) {
+            processLeaderboardDocs(state.leaderboard.rawDocs);
+          } else {
+            renderLeaderboardUI();
+          }
+          if (typeof renderPeoplesUI === 'function') {
+            renderPeoplesUI();
+          }
+          if (state.cloud && state.cloud.uid && fbDb) {
+            fbDb.collection('leaderboard').doc(state.cloud.uid).update({
+              ghostMode: Boolean(nextVal),
+              updatedAt: Date.now()
+            }).catch(function () {});
+            // Immediately push offline/not-studying when Ghost turns ON, or restore real state when OFF
+            if (typeof syncMyPresence === 'function') {
+              const runningNow = Boolean(state.timer && state.timer.status === 'running');
+              syncMyPresence(nextVal ? false : runningNow, true, false, {
+                isExplicitStopOrPause: true,
+                isOnline: nextVal ? false : (typeof document === 'undefined' || document.visibilityState === 'visible')
+              });
+            }
+          }
+        } catch (e) {}
+      };
 
       async function loadLeaderboardData(silent) {
         const reqSeq = ++state.leaderboard.requestSeq;
@@ -18257,9 +18381,14 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         if (rankBar && rankLeft && rankRight) {
           if (state.cloud.uid && !state.leaderboard.error) {
             rankBar.style.display = 'flex';
-            rankLeft.textContent = state.leaderboard.myRank
-              ? ('Your Rank: #' + state.leaderboard.myRank)
-              : ((state.leaderboard.myScoreMs || 0) <= 0 ? 'Your Rank: —' : 'Your Rank: Syncing...');
+            syncLbGhostUI();
+            if (isLbGhostModeEnabled()) {
+              rankLeft.textContent = '👻 Ghost Mode (Hidden)';
+            } else {
+              rankLeft.textContent = state.leaderboard.myRank
+                ? ('Your Rank: #' + state.leaderboard.myRank)
+                : ((state.leaderboard.myScoreMs || 0) <= 0 ? 'Your Rank: —' : 'Your Rank: Syncing...');
+            }
             const pendingLiveMs = getPendingElapsedMs();
             const pendingHint = pendingLiveMs >= 60000 ? (' • ' + formatDurationHuman(pendingLiveMs) + ' pending') : '';
             rankRight.textContent = 'Synced: ' + formatLeaderboardDuration(state.leaderboard.myScoreMs || 0) + pendingHint;
@@ -18554,9 +18683,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
         const myName = (getCurrentLeaderboardName() || 'Scholar').slice(0, 80);
         const mySeq = ++state.presence.writeSeq;
-        const isOnlineVal = typeof opts.isOnline === 'boolean'
-          ? opts.isOnline
-          : (typeof document === 'undefined' || document.visibilityState === 'visible');
+        const ghostActiveNow = (typeof isLbGhostModeEnabled === 'function') && isLbGhostModeEnabled();
+        if (ghostActiveNow) isStudying = false;
+        const isOnlineVal = ghostActiveNow
+          ? false
+          : (typeof opts.isOnline === 'boolean'
+            ? opts.isOnline
+            : (typeof document === 'undefined' || document.visibilityState === 'visible'));
         const nowSeenMs = Math.max(0, Math.round(nowMs));
 
         // Offline handling: record explicit state locally and flush once reconnected
@@ -18737,20 +18870,33 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
 
         const byUid = Object.create(null);
+        const ghostUids = Object.create(null);
         const lbDocs = Array.isArray(state.leaderboard.rawDocs) ? state.leaderboard.rawDocs : [];
         for (let i = 0; i < lbDocs.length; i++) {
           const d = lbDocs[i];
           if (!d) continue;
           const uid = String(d.id || d.uid || '').trim();
           if (!uid) continue;
+          const isMeLb = Boolean(state.cloud.uid && uid === state.cloud.uid);
+          const isUserGhosted = isMeLb
+            ? ((typeof isLbGhostModeEnabled === 'function') && isLbGhostModeEnabled())
+            : Boolean(d.ghostMode);
+          if (isUserGhosted) {
+            ghostUids[uid] = true;
+            continue;
+          }
           byUid[uid] = {
             uid: uid,
             name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar'
           };
         }
+        if (state.cloud.uid && (typeof isLbGhostModeEnabled === 'function') && isLbGhostModeEnabled()) {
+          ghostUids[state.cloud.uid] = true;
+        }
 
         const presMap = state.presence.byUid || {};
         Object.keys(presMap).forEach(function (uid) {
+          if (ghostUids[uid]) return;
           const p = presMap[uid];
           if (!p) return;
           if (!byUid[uid]) {
@@ -25637,6 +25783,220 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         window.addEventListener('beforeunload', cleanupSmartNotif);
       })();
 
+    })();
+  </script>
+
+  <script>
+    // ===== GLOBAL GHOST MODE: Leaderboard + Peoples + 6h/day limit + 24h cooldown (v184) =====
+    const LB_GHOST_KEY = 'stc_lb_ghost_mode_v1';
+    const LB_GHOST_STATE_KEY = 'stc_lb_ghost_state_v1';
+    const GHOST_DAILY_LIMIT_MS = 6 * 60 * 60 * 1000; // 6 hours max per IST day
+    const GHOST_COOLDOWN_MS = 24 * 60 * 60 * 1000;   // 24 hours lock after hitting 6h limit
+
+    function getGhostIstDayKey() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(new Date());
+      } catch (e) {
+        const d = new Date(Date.now() + 5.5 * 3600000);
+        return d.toISOString().slice(0, 10);
+      }
+    }
+
+    function formatGhostDuration(ms) {
+      const totalMin = Math.max(0, Math.ceil(ms / 60000));
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      if (h > 0 && m > 0) return h + 'h ' + m + 'm';
+      if (h > 0) return h + 'h';
+      return m + 'm';
+    }
+
+    function readGhostState() {
+      const todayKey = getGhostIstDayKey();
+      let st = {
+        enabled: false,
+        dayKey: todayKey,
+        usedMsToday: 0,
+        sessionStartMs: null,
+        cooldownUntilMs: 0
+      };
+      try {
+        const raw = localStorage.getItem(LB_GHOST_STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') st = Object.assign(st, parsed);
+        } else if (localStorage.getItem(LB_GHOST_KEY) === '1') {
+          st.enabled = true;
+          st.sessionStartMs = Date.now();
+        }
+      } catch (e) {}
+
+      // Reset daily usage when IST calendar day rolls over
+      if (st.dayKey !== todayKey) {
+        st.dayKey = todayKey;
+        st.usedMsToday = 0;
+        if (st.enabled && st.sessionStartMs) {
+          st.sessionStartMs = Date.now();
+        }
+      }
+      // Clear expired 24h cooldown
+      if (st.cooldownUntilMs && Date.now() >= st.cooldownUntilMs) {
+        st.cooldownUntilMs = 0;
+      }
+      return st;
+    }
+
+    function saveGhostState(st) {
+      try {
+        localStorage.setItem(LB_GHOST_STATE_KEY, JSON.stringify(st));
+        localStorage.setItem(LB_GHOST_KEY, st.enabled ? '1' : '0');
+      } catch (e) {}
+    }
+
+    function getGhostEffectiveUsedMs(st) {
+      const s = st || readGhostState();
+      const liveMs = (s.enabled && s.sessionStartMs) ? Math.max(0, Date.now() - Number(s.sessionStartMs)) : 0;
+      return Math.max(0, Number(s.usedMsToday) || 0) + liveMs;
+    }
+
+    function isLbGhostModeEnabled() {
+      const st = readGhostState();
+      if (st.cooldownUntilMs && Date.now() < st.cooldownUntilMs) return false;
+      return Boolean(st.enabled);
+    }
+
+    function enforceGhostDailyLimit(showToastOnLock) {
+      const st = readGhostState();
+      if (!st.enabled) {
+        saveGhostState(st);
+        return false;
+      }
+      const used = getGhostEffectiveUsedMs(st);
+      if (used >= GHOST_DAILY_LIMIT_MS) {
+        // Reached 6h limit -> turn OFF immediately & lock for 24h
+        st.enabled = false;
+        st.usedMsToday = 0;
+        st.sessionStartMs = null;
+        st.cooldownUntilMs = Date.now() + GHOST_COOLDOWN_MS;
+        saveGhostState(st);
+        syncLbGhostUI();
+        if (typeof window.__onLbGhostToggle === 'function') {
+          window.__onLbGhostToggle(false);
+        }
+        if (showToastOnLock && typeof window.showToast === 'function') {
+          window.showToast('6h Ghost limit reached — locked for 24h', 'info');
+        }
+        return true;
+      }
+      return false;
+    }
+
+    function syncLbGhostUI() {
+      const st = readGhostState();
+      const now = Date.now();
+      const locked = Boolean(st.cooldownUntilMs && now < st.cooldownUntilMs);
+      const on = !locked && Boolean(st.enabled);
+      const btn = document.getElementById('btnLbGhostMode');
+      const lbl = document.getElementById('lbGhostBtnLabel');
+      const banner = document.getElementById('lbGhostBanner');
+      const bannerText = document.getElementById('lbGhostBannerText');
+
+      if (btn) {
+        btn.classList.toggle('is-ghost-on', on);
+        btn.classList.toggle('is-ghost-locked', locked);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.setAttribute('title',
+          locked
+            ? ('Ghost Mode locked for ' + formatGhostDuration(st.cooldownUntilMs - now) + ' (6h limit reached)')
+            : (on
+              ? 'Ghost Mode is ON — hidden from Leaderboard & Peoples. Tap to turn off.'
+              : 'Hide yourself from Leaderboard & Peoples (max 6h/day)')
+        );
+      }
+      if (lbl) {
+        lbl.textContent = locked
+          ? ('Locked ' + formatGhostDuration(st.cooldownUntilMs - now))
+          : (on ? 'Ghost: ON' : 'Ghost Mode');
+      }
+      if (banner) {
+        banner.classList.toggle('is-visible', on || locked);
+      }
+      if (bannerText) {
+        if (locked) {
+          bannerText.textContent = 'Ghost Mode limit (6h) reached — available again in ' + formatGhostDuration(st.cooldownUntilMs - now) + '.';
+        } else if (on) {
+          const leftMs = Math.max(0, GHOST_DAILY_LIMIT_MS - getGhostEffectiveUsedMs(st));
+          bannerText.textContent = 'Ghost Mode is ON — hidden from Leaderboard & Peoples • ' + formatGhostDuration(leftMs) + ' left today.';
+        }
+      }
+    }
+
+    (function initLbGhostMode() {
+      enforceGhostDailyLimit(false);
+      syncLbGhostUI();
+      // Check every 15 seconds to enforce the 6h cap and update remaining time live
+      setInterval(function () {
+        enforceGhostDailyLimit(true);
+        syncLbGhostUI();
+      }, 15000);
+
+      const btn = document.getElementById('btnLbGhostMode');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        const st = readGhostState();
+        const now = Date.now();
+        if (st.cooldownUntilMs && now < st.cooldownUntilMs) {
+          syncLbGhostUI();
+          if (typeof window.showToast === 'function') {
+            window.showToast('Ghost Mode locked — ' + formatGhostDuration(st.cooldownUntilMs - now) + ' left', 'info');
+          }
+          return;
+        }
+        if (st.enabled) {
+          // Turn OFF & bank elapsed session time toward today's 6h quota
+          st.usedMsToday = getGhostEffectiveUsedMs(st);
+          st.enabled = false;
+          st.sessionStartMs = null;
+          if (st.usedMsToday >= GHOST_DAILY_LIMIT_MS) {
+            st.usedMsToday = 0;
+            st.cooldownUntilMs = now + GHOST_COOLDOWN_MS;
+          }
+          saveGhostState(st);
+          syncLbGhostUI();
+          if (typeof window.showToast === 'function') {
+            window.showToast(
+              st.cooldownUntilMs
+                ? 'Ghost Mode OFF — 6h reached, locked for 24h'
+                : 'Ghost Mode OFF — visible on Leaderboard & Peoples',
+              'info'
+            );
+          }
+          if (typeof window.__onLbGhostToggle === 'function') window.__onLbGhostToggle(false);
+        } else {
+          // Turn ON (persists until user turns OFF or hits 6h daily limit)
+          if (st.usedMsToday >= GHOST_DAILY_LIMIT_MS) {
+            st.usedMsToday = 0;
+            st.cooldownUntilMs = now + GHOST_COOLDOWN_MS;
+            saveGhostState(st);
+            syncLbGhostUI();
+            if (typeof window.showToast === 'function') {
+              window.showToast('6h Ghost limit reached — locked for 24h', 'info');
+            }
+            return;
+          }
+          st.enabled = true;
+          st.sessionStartMs = now;
+          saveGhostState(st);
+          syncLbGhostUI();
+          const leftStr = formatGhostDuration(Math.max(0, GHOST_DAILY_LIMIT_MS - st.usedMsToday));
+          if (typeof window.showToast === 'function') {
+            window.showToast('👻 Ghost Mode ON — hidden everywhere (' + leftStr + ' left today)', 'info');
+          }
+          if (typeof window.__onLbGhostToggle === 'function') window.__onLbGhostToggle(true);
+        }
+      });
     })();
   </script>
 

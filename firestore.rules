@@ -9,7 +9,7 @@ service cloud.firestore {
       allow write: if request.auth != null
         && request.auth.uid == uid
         && request.resource.data.uid == uid
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'todayKey', 'todayMs', 'weekKey', 'weekMs', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'todayKey', 'todayMs', 'weekKey', 'weekMs', 'createdAt', 'updatedAt', 'ghostMode'])
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1
         && request.resource.data.name.size() <= 80
@@ -18,7 +18,8 @@ service cloud.firestore {
         && request.resource.data.todayMs is number && request.resource.data.todayMs >= 0 && request.resource.data.todayMs <= 86400000
         && request.resource.data.weekMs is number && request.resource.data.weekMs >= 0 && request.resource.data.weekMs <= 604800000
         && request.resource.data.updatedAt is number
-        && (!('createdAt' in request.resource.data) || request.resource.data.createdAt is number);
+        && (!('createdAt' in request.resource.data) || request.resource.data.createdAt is number)
+        && (!('ghostMode' in request.resource.data) || request.resource.data.ghostMode is bool);
     }
     match /presence/{uid} {
       allow read: if request.auth != null;
