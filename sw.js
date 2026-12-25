@@ -14,7 +14,7 @@ const APP_AI_SUMMARY = {
   settings: 'Top-right circular gear icon (icon-only): Appearance (System/Light/Dark), Daily Goal, Check-in interval, Auto-Pause, Keep Screen On, Offline Mode, Sound, Haptics, Google/Email Cloud Sync, JSON Backup, Clear All Data, Privacy card at bottom: Hide from Leaderboard toggle (unlimited time, hides from public Top 100 Leaderboard)'
 };
 
-const CACHE_NAME = 'study-time-counter-v187';
+const CACHE_NAME = 'study-time-counter-christmas-v190';
 const APP_ASSETS = [
   './',
   './index.html',
