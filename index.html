@@ -8709,6 +8709,46 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       border-color: rgba(165, 180, 252, 0.62);
       box-shadow: 0 0 14px rgba(129, 140, 248, 0.30);
     }
+    /* ===== SETTINGS PRIVACY CARD SWITCH (v187) ===== */
+    .privacy-switch-btn {
+      position: relative;
+      width: 50px;
+      height: 30px;
+      border-radius: 999px;
+      border: 0.85px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .privacy-switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #f8fafc;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .privacy-switch-btn[aria-checked="true"] {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-color: rgba(199, 210, 254, 0.72);
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.42);
+    }
+    .privacy-switch-btn[aria-checked="true"] .privacy-switch-knob {
+      transform: translateX(20px);
+    }
+    body.light-theme .privacy-switch-btn {
+      background: rgba(15, 23, 42, 0.14);
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+    body.light-theme .privacy-switch-btn[aria-checked="true"] {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      border-color: rgba(79, 70, 229, 0.6);
+    }
     .lb-ghost-btn.is-ghost-locked {
       opacity: 0.72;
       color: #fecaca;
@@ -12561,7 +12601,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               <div class="section-title-ai-row">
                 <h2 class="lb-title">Peoples</h2>
                 <div style="display:inline-flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;">
-                  <button class="lb-ghost-btn" id="btnLbGhostMode" type="button" aria-pressed="false" title="Hide yourself from Peoples &amp; Leaderboard (max 6h/day)">
+                  <button class="lb-ghost-btn" id="btnLbGhostMode" type="button" aria-pressed="false" title="Hide your Studying &amp; Online status in Peoples (max 6h/day)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg>
                     <span id="lbGhostBtnLabel">Ghost Mode</span>
                   </button>
@@ -12964,6 +13004,25 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
               </p>
               <button class="btn btn-danger" id="btnClearAllData" type="button">Clear All Data</button>
             </div>
+          </div>
+        </div>
+
+        <!-- Privacy Card (Unlimited Hide from Leaderboard, v187) -->
+        <div class="card privacy-settings-card" style="margin-top:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div class="card-title" style="display:flex;align-items:center;gap:8px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Privacy
+            </div>
+          </div>
+          <div class="setting-row" style="border-bottom:none;padding-bottom:2px;">
+            <div class="setting-info">
+              <h4>Hide from Leaderboard</h4>
+              <p>Keep your name &amp; study time hidden from the public Top 100 leaderboard. No time limit.</p>
+            </div>
+            <button type="button" class="privacy-switch-btn" id="btnPrivacyHideLeaderboard" role="switch" aria-checked="false" aria-label="Hide from Leaderboard">
+              <span class="privacy-switch-knob" aria-hidden="true"></span>
+            </button>
           </div>
         </div>
 
@@ -18186,7 +18245,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             : Number.MAX_SAFE_INTEGER;
 
           const isMeEntry = Boolean(state.cloud.uid && uid === state.cloud.uid);
-          const isGhosted = isMeEntry ? isLbGhostModeEnabled() : Boolean(d.ghostMode);
+          const isGhosted = isMeEntry ? isHiddenFromLeaderboard() : Boolean(d.ghostMode);
           byUid[uid] = {
             uid: uid,
             name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar',
@@ -18212,7 +18271,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         const myVisibleIdx = visibleList.findIndex(function (e) { return e.isMe; });
         state.leaderboard.totalRegistered = visibleList.length;
         state.leaderboard.allEntriesCount = visibleList.length;
-        state.leaderboard.myRank = (!isLbGhostModeEnabled() && myVisibleIdx >= 0 && visibleList[myVisibleIdx].ms > 0)
+        state.leaderboard.myRank = (!isHiddenFromLeaderboard() && myVisibleIdx >= 0 && visibleList[myVisibleIdx].ms > 0)
           ? (myVisibleIdx + 1)
           : null;
         state.leaderboard.myScoreMs = myRawEntry ? myRawEntry.ms : 0;
@@ -18225,27 +18284,37 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
 
       window.__onLbGhostToggle = function (nextVal) {
         try {
+          // Ghost Mode ONLY hides Studying & Online live status in Peoples (keeps user in Peoples & Leaderboard)
+          if (state.cloud && state.cloud.uid && fbDb && typeof syncMyPresence === 'function') {
+            const runningNow = Boolean(state.timer && state.timer.status === 'running');
+            syncMyPresence(nextVal ? false : runningNow, true, false, {
+              isExplicitStopOrPause: true,
+              isOnline: nextVal ? false : (typeof document === 'undefined' || document.visibilityState === 'visible')
+            });
+          } else if (state.cloud && state.cloud.uid && state.presence && state.presence.byUid && state.presence.byUid[state.cloud.uid]) {
+            if (nextVal) {
+              state.presence.byUid[state.cloud.uid].isStudying = false;
+              state.presence.byUid[state.cloud.uid].isOnline = false;
+            }
+          }
+          if (typeof renderPeoplesUI === 'function') {
+            renderPeoplesUI();
+          }
+        } catch (e) {}
+      };
+
+      window.__onPrivacyHideLeaderboardToggle = function (nextVal) {
+        try {
           if (Array.isArray(state.leaderboard && state.leaderboard.rawDocs)) {
             processLeaderboardDocs(state.leaderboard.rawDocs);
           } else {
             renderLeaderboardUI();
-          }
-          if (typeof renderPeoplesUI === 'function') {
-            renderPeoplesUI();
           }
           if (state.cloud && state.cloud.uid && fbDb) {
             fbDb.collection('leaderboard').doc(state.cloud.uid).update({
               ghostMode: Boolean(nextVal),
               updatedAt: Date.now()
             }).catch(function () {});
-            // Immediately push offline/not-studying when Ghost turns ON, or restore real state when OFF
-            if (typeof syncMyPresence === 'function') {
-              const runningNow = Boolean(state.timer && state.timer.status === 'running');
-              syncMyPresence(nextVal ? false : runningNow, true, false, {
-                isExplicitStopOrPause: true,
-                isOnline: nextVal ? false : (typeof document === 'undefined' || document.visibilityState === 'visible')
-              });
-            }
           }
         } catch (e) {}
       };
@@ -18382,8 +18451,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           if (state.cloud.uid && !state.leaderboard.error) {
             rankBar.style.display = 'flex';
             syncLbGhostUI();
-            if (isLbGhostModeEnabled()) {
-              rankLeft.textContent = '👻 Ghost Mode (Hidden)';
+            if (isHiddenFromLeaderboard()) {
+              rankLeft.textContent = '🔒 Hidden (Privacy)';
             } else {
               rankLeft.textContent = state.leaderboard.myRank
                 ? ('Your Rank: #' + state.leaderboard.myRank)
@@ -18870,33 +18939,20 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         }
 
         const byUid = Object.create(null);
-        const ghostUids = Object.create(null);
         const lbDocs = Array.isArray(state.leaderboard.rawDocs) ? state.leaderboard.rawDocs : [];
         for (let i = 0; i < lbDocs.length; i++) {
           const d = lbDocs[i];
           if (!d) continue;
           const uid = String(d.id || d.uid || '').trim();
           if (!uid) continue;
-          const isMeLb = Boolean(state.cloud.uid && uid === state.cloud.uid);
-          const isUserGhosted = isMeLb
-            ? ((typeof isLbGhostModeEnabled === 'function') && isLbGhostModeEnabled())
-            : Boolean(d.ghostMode);
-          if (isUserGhosted) {
-            ghostUids[uid] = true;
-            continue;
-          }
           byUid[uid] = {
             uid: uid,
             name: (typeof d.name === 'string' && d.name.trim()) ? d.name.trim() : 'Scholar'
           };
         }
-        if (state.cloud.uid && (typeof isLbGhostModeEnabled === 'function') && isLbGhostModeEnabled()) {
-          ghostUids[state.cloud.uid] = true;
-        }
 
         const presMap = state.presence.byUid || {};
         Object.keys(presMap).forEach(function (uid) {
-          if (ghostUids[uid]) return;
           const p = presMap[uid];
           if (!p) return;
           if (!byUid[uid]) {
@@ -19896,11 +19952,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "CREATOR: Whenever someone asks who made, created, built or developed this app (or you), answer: \"Study Time Counter was made by Shuvo.\" (Instagram: @shuv.rizzz).",
           "Be concise, friendly and accurate as both an App Guide and a Study Tutor: explain concepts clearly, show step-by-step Maths/Science solutions when asked, and keep answers easy to read on mobile. For formulas you may use LaTeX like \\( x^2 \\) or \\[ ... \\].",
           "",
-          "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v134 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
+          "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v187 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
           "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
-          "1.5) Realistic Living Focus Tree & Live Delhi Weather Sky (All 5 Tabs; Default Dark Mode): The app defaults to Dark Mode (Light & System available in Settings). The photorealistic 6-stage living tree shines behind translucent Liquid Glass cards across Home, Peoples, Leaderboard, Chats, and Study AI (Settings stays clean), optimized for older phones with full-screen drifting leaves & blossom petals (flowers appear at 48%+). Snowfall only runs at night from 6:00 PM IST to 6:00 AM IST (daytime shows leaves & petals only; fireflies and bird animations were removed). Right below the Streak card on Home, the Living Focus Tree card shows exam-marks stages synced to today’s goal: Bare = Fail Fruit (0%), Leaves = 30–40% (8–34%), Canopy = 50–60% (35–54%), Bloom = 70–80% (55–79%), and Fruit = 80–100% (80–100% full ripe harvest with golden glow). The sky behind the tree mirrors live Delhi weather via Open-Meteo with seamless atmospheric lighting (sunny golden glow + soft diagonal sun rays, photorealistic cratered full moon behind the top-right profile picture with a 24-star twinkling night sky & drifting bottom mist, feathered cloud wisps, an ultra-subtle barely noticeable winter fog veil, or diagonal rain streaks) plus a live Delhi weather pill inside the Living Focus Tree card. The floating bottom navigation bar has 5 clear transparent Liquid Glass tabs: Home, Peoples, Leaderboard, Chats, and AI Chat (no Game tab). Yesterday and older logs stay available in Weekly Overview, Calendar, and Sessions history.",
-          "1.6) Focus Study Music (Root MP3 Random Repeat): Spotify embed was removed. Inside the Focus card top-right row, right next to the purple AI button, there is a circular Music toggle button (ON/OFF saved locally). It randomly loops through 1.mp3 to 10.mp3 placed directly in the GitHub repo root (no folder needed), automatically skipping any missing numbers. Tapping Start/Resume plays a random song, Pause pauses it, and Stop stops & resets it.",
-          "1.6) Manual Add Session Limit: Each user can manually add up to 4 missed study sessions per day (resets automatically at midnight local time; shows remaining count inside the Add Session modal). Editing existing sessions and logging time with the live focus timer are NOT limited.",
+          "1.5) Realistic Living Focus Tree, Live Delhi Weather Sky, Sun/Moon Arc & Milky Way (Default Dark Mode): The app defaults to Dark Mode (Light & System in Settings). The photorealistic 6-stage living focus tree (copy: Watch your tree grow with today's goal) shines behind translucent Liquid Glass cards across all 5 tabs (Home, Peoples, Leaderboard, Chats, Study AI) with full-screen drifting leaves, blossom petals (from 48%+), and 6:00 PM–5:59 AM IST snowfall. Live Delhi weather comes from Open-Meteo (sunny, clear night, cloudy, foggy, rain) and displays in a compact Liquid Glass weather pill right in the Home top bar between the IST clock and Music button (full Delhi + moon phase info in tooltip). The Sun moves left-to-right (East to West) synced to real Delhi sunrise-to-sunset with warm dawn/dusk glow; during daytime winter fog, golden volumetric sun rays pierce the fog from the live sun position. The photorealistic Moon uses real Open-Meteo daily moon_phase with a true transparent SVG mask (no black circle — unlit side blends invisibly into the sky, with astronomical synodic-cycle fallback), glides left-to-right (East to West) across the upper-sky curve (sunset to sunrise) BEHIND the real tree leaves & canopy cutout layer. Clear nights feature a diagonal Milky Way dust band, ~210 clustered twinkling stars with spectral colors (dimming slightly near Full Moon), faint constellation lines, occasional shooting stars, and a misty cool blue-teal layered forest horizon around the tree trunk (no fireflies or birds).",
+          "1.6) Focus Study Music (Root MP3 Random Repeat, Default OFF): Spotify embed was removed. Inside the Focus card top-right row beside the AI button is a circular Music toggle button that defaults to OFF and stays permanently OFF once toggled off (saved in localStorage + synced across tabs + race-proof silencing). When the user turns it ON, tapping Start/Resume randomly plays and repeats 1.mp3–10.mp3 placed directly in the GitHub repo root (no folder needed), auto-skipping missing files. Pause pauses and Stop resets.",
+          "1.7) Chats Auto-Pause & Auto-Resume: When the study timer is running and the user enters the Chats (dm) tab (by tap or swipe), the timer and focus music automatically pause (with a toast: Timer paused while chatting). Leaving Chats automatically resumes the timer and music (Timer resumed). Manual pauses and idle timers are untouched, and the 6-hour limit still applies.",
+          "1.8) Ghost Mode (Peoples Tab) vs Privacy — Hide from Leaderboard (Settings): There are two separate privacy features. (a) Ghost Mode (Liquid Glass toggle pill ONLY in the Peoples tab right beside the Peoples heading, left of the AI button): turning it ON hides ONLY the user's live Studying and Online status in Peoples (they still appear in Peoples as Offline, and stay visible on the Leaderboard). It has a 6-hour daily IST limit with live remaining time shown in the Peoples banner; hitting 6 hours auto-turns it OFF and locks it for 24 hours (Locked Xh Ym). (b) Privacy -> Hide from Leaderboard (at the very bottom of Settings, below Danger Zone): an unlimited toggle switch with NO time limit and NO cooldown that permanently hides the user's name and score from the public Top 100 Leaderboard (only they see their private synced time under Hidden (Privacy)).",
+          "1.9) Leaderboard Rank Colors: Top 3 have Gold/Silver/Bronze podium cards; Rank #4 has a Liquid Glass Blue row highlight and Rank #5 has a Light Blue row highlight (with Light Mode overrides).",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
           "3) Check-in & 6-Hour Rule: Every 60, 90, or 120 minutes (set in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your hours, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time stays safe.",
           "4) Idle Detection: If inactive, the timer auto-pauses and asks 'Count this time?'. Tap KEEP to include the gap or DISCARD to remove it.",
@@ -25787,7 +25845,39 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
   </script>
 
   <script>
-    // ===== GLOBAL GHOST MODE: Leaderboard + Peoples + 6h/day limit + 24h cooldown (v184) =====
+    // ===== PRIVACY: Hide from Leaderboard (Settings, NO time limit, v187) =====
+    const PRIVACY_HIDE_LB_KEY = 'stc_hide_from_leaderboard_v1';
+    function isHiddenFromLeaderboard() {
+      try { return localStorage.getItem(PRIVACY_HIDE_LB_KEY) === '1'; } catch (e) { return false; }
+    }
+    function syncPrivacyHideLbUI() {
+      const sw = document.getElementById('btnPrivacyHideLeaderboard');
+      if (!sw) return;
+      sw.setAttribute('aria-checked', isHiddenFromLeaderboard() ? 'true' : 'false');
+    }
+    (function initPrivacyHideLeaderboard() {
+      syncPrivacyHideLbUI();
+      const sw = document.getElementById('btnPrivacyHideLeaderboard');
+      if (!sw) return;
+      sw.addEventListener('click', function () {
+        const next = !isHiddenFromLeaderboard();
+        try { localStorage.setItem(PRIVACY_HIDE_LB_KEY, next ? '1' : '0'); } catch (e) {}
+        syncPrivacyHideLbUI();
+        if (typeof window.showToast === 'function') {
+          window.showToast(
+            next
+              ? 'Hidden from Leaderboard (no time limit)'
+              : 'Visible on Leaderboard again',
+            'info'
+          );
+        }
+        if (typeof window.__onPrivacyHideLeaderboardToggle === 'function') {
+          window.__onPrivacyHideLeaderboardToggle(next);
+        }
+      });
+    })();
+
+    // ===== GHOST MODE: Peoples Studying & Online status only + 6h/day limit + 24h cooldown (v187) =====
     const LB_GHOST_KEY = 'stc_lb_ghost_mode_v1';
     const LB_GHOST_STATE_KEY = 'stc_lb_ghost_state_v1';
     const GHOST_DAILY_LIMIT_MS = 6 * 60 * 60 * 1000; // 6 hours max per IST day
@@ -25911,8 +26001,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           locked
             ? ('Ghost Mode locked for ' + formatGhostDuration(st.cooldownUntilMs - now) + ' (6h limit reached)')
             : (on
-              ? 'Ghost Mode is ON — hidden from Leaderboard & Peoples. Tap to turn off.'
-              : 'Hide yourself from Leaderboard & Peoples (max 6h/day)')
+              ? 'Ghost Mode is ON — Studying & Online status hidden in Peoples. Tap to turn off.'
+              : 'Hide your Studying & Online status in Peoples (max 6h/day)')
         );
       }
       if (lbl) {
@@ -25928,7 +26018,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           bannerText.textContent = 'Ghost Mode limit (6h) reached — available again in ' + formatGhostDuration(st.cooldownUntilMs - now) + '.';
         } else if (on) {
           const leftMs = Math.max(0, GHOST_DAILY_LIMIT_MS - getGhostEffectiveUsedMs(st));
-          bannerText.textContent = 'Ghost Mode is ON — hidden from Leaderboard & Peoples • ' + formatGhostDuration(leftMs) + ' left today.';
+          bannerText.textContent = 'Ghost Mode is ON — Studying & Online status hidden in Peoples • ' + formatGhostDuration(leftMs) + ' left today.';
         }
       }
     }
@@ -25969,7 +26059,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
             window.showToast(
               st.cooldownUntilMs
                 ? 'Ghost Mode OFF — 6h reached, locked for 24h'
-                : 'Ghost Mode OFF — visible on Leaderboard & Peoples',
+                : 'Ghost Mode OFF — Studying & Online status visible',
               'info'
             );
           }
@@ -25992,7 +26082,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           syncLbGhostUI();
           const leftStr = formatGhostDuration(Math.max(0, GHOST_DAILY_LIMIT_MS - st.usedMsToday));
           if (typeof window.showToast === 'function') {
-            window.showToast('👻 Ghost Mode ON — hidden everywhere (' + leftStr + ' left today)', 'info');
+            window.showToast('👻 Ghost Mode ON — status hidden (' + leftStr + ' left today)', 'info');
           }
           if (typeof window.__onLbGhostToggle === 'function') window.__onLbGhostToggle(true);
         }

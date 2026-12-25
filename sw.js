@@ -5,16 +5,16 @@ const APP_AI_SUMMARY = {
   aiIdentity: 'Study AI — official built-in study tutor and app guide of Study Time Counter',
   design: 'iOS 26 Liquid Glass UI with automatic System / Light / Dark theme switching and custom Study Time Counter Light & Dark chat wallpapers',
   navigation: [
-    'Home: Focus Timer (Start/Pause/Resume/Stop/Discard), Check-in (60/90/120m + 6h rule), Idle Detection, Daily Goal & Fire Streak, Living Focus Tree (6 stages + live Delhi weather sky + subtle fog + realistic moon behind PFP + 6PM-6AM IST snowfall), Focus Music toggle button beside AI button (randomly repeats 1.mp3–10.mp3 from repo root), Today Sessions, max 4 manual adds/day, glowing AI corner shortcut',
-    'Peoples: Live Studying/Offline status, Night Owl badge (12 AM–6 AM IST), Fullscreen PFP lightbox, clean cards without DM text preview, DM button, Alerts, Refresh, glowing AI corner shortcut',
-    'Leaderboard: Top 100 Today & This Week (Asia/Kolkata IST), Refresh, glowing AI corner shortcut',
-    'Chats (1-on-1 DMs): Floating Liquid Glass header & bubbles, send text or photos (with or without caption via left photo button), tap photo to zoom & download, Copy/Delete for Everyone, 7-day auto-delete, Light/Dark doodle wallpapers, Search + All/Unread/Studying filters, Alerts, glowing AI corner shortcut',
+    'Home: Focus Timer (Start/Pause/Resume/Stop/Discard), Check-in (60/90/120m + 6h rule), Idle Detection, Daily Goal & Fire Streak, Living Focus Tree (6 stages, Watch your tree grow with todays goal, live Delhi Open-Meteo weather pill between IST clock & Music button, East-to-West Sun arc with daytime fog sun rays, East-to-West real-phase transparent-mask Moon moving behind real tree leaves, Milky Way + ~210 twinkling stars + constellations + shooting stars, misty night forest horizon, 6PM-6AM IST snowfall), Focus Music toggle (default OFF, permanently saved, random-repeat 1.mp3–10.mp3 from repo root), Today Sessions, max 4 manual adds/day, glowing AI corner shortcut',
+    'Peoples: Liquid Glass Ghost Mode toggle beside Peoples heading (left of AI button) — hides ONLY Studying & Online live status in Peoples (6h/day IST limit, then 24h cooldown lock; user stays visible as Offline & stays on Leaderboard), live Studying/Offline status, Night Owl badge (12 AM–6 AM IST), Fullscreen PFP lightbox, DM button, Alerts, Refresh, glowing AI corner shortcut',
+    'Leaderboard: Top 100 Today & This Week (Asia/Kolkata IST), Blue Rank #4 & Light Blue Rank #5 Liquid Glass row highlights, hides Ghost Mode users, Refresh, glowing AI corner shortcut',
+    'Chats (1-on-1 DMs): Auto-pauses study timer & music while chatting and auto-resumes on exit, floating Liquid Glass header & bubbles, text/photo messages, tap photo to zoom & download, Copy/Delete for Everyone, 7-day auto-delete, Light/Dark doodle wallpapers, Search + All/Unread/Studying filters, Alerts, glowing AI corner shortcut',
     'Study AI: Built-in Gemini tutor & app guide with quick chips, voice mic, photo doubts, live Leaderboard/Peoples/Delhi Weather/Web context'
   ],
-  settings: 'Top-right circular gear icon (icon-only): Appearance (System/Light/Dark), Daily Goal, Check-in interval, Auto-Pause, Keep Screen On, Offline Mode, Sound, Haptics, Google/Email Cloud Sync, JSON Backup, Clear All Data'
+  settings: 'Top-right circular gear icon (icon-only): Appearance (System/Light/Dark), Daily Goal, Check-in interval, Auto-Pause, Keep Screen On, Offline Mode, Sound, Haptics, Google/Email Cloud Sync, JSON Backup, Clear All Data, Privacy card at bottom: Hide from Leaderboard toggle (unlimited time, hides from public Top 100 Leaderboard)'
 };
 
-const CACHE_NAME = 'study-time-counter-v185';
+const CACHE_NAME = 'study-time-counter-v187';
 const APP_ASSETS = [
   './',
   './index.html',
