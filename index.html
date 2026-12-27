@@ -11933,6 +11933,44 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     }
     .study-growth-tree-bg[data-weather="fog"] .stc-weather-fog { opacity: 1; }
     .study-growth-tree-bg[data-weather="fog"] .stc-weather-clouds { opacity: 0.14; }
+    /* ===== REALISTIC RAIN STREAKS & CARD TOP-EDGE SPLASHES (v189, ref 12331.mp4) ===== */
+    .stc-rain-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 700ms ease;
+      z-index: 4;
+    }
+    .study-growth-tree-bg[data-weather="rain"] .stc-rain-canvas {
+      opacity: 1;
+    }
+    #heroTimerCard {
+      position: relative;
+    }
+    .stc-card-splash-canvas {
+      position: absolute;
+      top: -22px;
+      left: 6px;
+      right: 6px;
+      width: calc(100% - 12px);
+      height: 30px;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      transition: opacity 600ms ease;
+    }
+    body.stc-weather-is-rain .stc-card-splash-canvas {
+      opacity: 1;
+    }
+    body.stc-weather-is-rain #heroTimerCard {
+      box-shadow:
+        inset 0 1px 0 rgba(219, 234, 254, 0.42),
+        0 0 18px rgba(148, 197, 253, 0.10),
+        0 12px 32px rgba(0, 0, 0, 0.28);
+    }
     .study-growth-tree-bg[data-weather="rain"] .stc-weather-clouds { opacity: 0.90; }
     .study-growth-tree-bg[data-weather="rain"] .stc-weather-tint {
       opacity: 1;
@@ -12109,6 +12147,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <div class="stc-cloud c2"></div>
         <div class="stc-cloud c3"></div>
       </div>
+      <canvas id="stcRainCanvas" class="stc-rain-canvas" aria-hidden="true"></canvas>
       <div class="stc-weather-fog">
         <div class="stc-fog-band b1"></div>
         <div class="stc-fog-band b2"></div>
@@ -12219,6 +12258,7 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           <div class="home-col-left">
             <!-- Hero Timer Card -->
             <div class="card card-hero" id="heroTimerCard">
+              <canvas id="stcCardSplashCanvas" class="stc-card-splash-canvas" aria-hidden="true"></canvas>
               <div class="hero-top">
                 <div class="hero-title-group">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -19960,9 +20000,9 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "CREATOR: Whenever someone asks who made, created, built or developed this app (or you), answer: \"Study Time Counter was made by Shuvo.\" (Instagram: @shuv.rizzz).",
           "Be concise, friendly and accurate as both an App Guide and a Study Tutor: explain concepts clearly, show step-by-step Maths/Science solutions when asked, and keep answers easy to read on mobile. For formulas you may use LaTeX like \\( x^2 \\) or \\[ ... \\].",
           "",
-          "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v188 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
+          "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v189 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
           "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
-          "1.5) Realistic Living Focus Tree, Live Delhi Weather Sky, Sun/Moon Arc & Milky Way (Default Dark Mode): The app defaults to Dark Mode (Light & System in Settings). The photorealistic 6-stage living focus tree (copy: Watch your tree grow with today's goal) shines behind translucent Liquid Glass cards across all 5 tabs (Home, Peoples, Leaderboard, Chats, Study AI) with full-screen drifting leaves, blossom petals (from 48%+), and 6:00 PM–5:59 AM IST snowfall. Live Delhi weather comes from Open-Meteo (sunny, clear night, cloudy, foggy, rain) and displays in a compact Liquid Glass weather pill right in the Home top bar between the IST clock and Music button (full Delhi + moon phase info in tooltip). The Sun moves left-to-right (East to West) synced to real Delhi sunrise-to-sunset with warm dawn/dusk glow; during daytime winter fog, golden volumetric sun rays pierce the fog from the live sun position. The photorealistic Moon uses real Open-Meteo daily moon_phase with a true transparent SVG mask (no black circle — unlit side blends invisibly into the sky, with astronomical synodic-cycle fallback), glides left-to-right (East to West) across the upper-sky curve (sunset to sunrise) BEHIND the real tree leaves & canopy cutout layer. Clear nights feature a diagonal Milky Way dust band, ~210 clustered twinkling stars with spectral colors (dimming slightly near Full Moon), faint constellation lines, occasional shooting stars, and a misty cool blue-teal layered forest horizon around the tree trunk (no fireflies or birds).",
+          "1.5) Realistic Living Focus Tree, Live Delhi Weather Sky, Sun/Moon Arc & Milky Way (Default Dark Mode): The app defaults to Dark Mode (Light & System in Settings). The photorealistic 6-stage living focus tree (copy: Watch your tree grow with today's goal) shines behind translucent Liquid Glass cards across all 5 tabs (Home, Peoples, Leaderboard, Chats, Study AI) with full-screen drifting leaves, blossom petals (from 48%+), and 6:00 PM–5:59 AM IST snowfall. Live Delhi weather comes from Open-Meteo (sunny, clear night, cloudy, foggy, rain — during rain, slanted falling raindrops splash with bouncing droplets & wet shimmer right along the top edge of the Home focus card) and displays in a compact Liquid Glass weather pill right in the Home top bar between the IST clock and Music button (full Delhi + moon phase info in tooltip). The Sun moves left-to-right (East to West) synced to real Delhi sunrise-to-sunset with warm dawn/dusk glow; during daytime winter fog, golden volumetric sun rays pierce the fog from the live sun position. The photorealistic Moon uses real Open-Meteo daily moon_phase with a true transparent SVG mask (no black circle — unlit side blends invisibly into the sky, with astronomical synodic-cycle fallback), glides left-to-right (East to West) across the upper-sky curve (sunset to sunrise) BEHIND the real tree leaves & canopy cutout layer. Clear nights feature a diagonal Milky Way dust band, ~210 clustered twinkling stars with spectral colors (dimming slightly near Full Moon), faint constellation lines, occasional shooting stars, and a misty cool blue-teal layered forest horizon around the tree trunk (no fireflies or birds).",
           "1.6) Focus Study Music (Root MP3 Random Repeat, Default OFF): Spotify embed was removed. Inside the Focus card top-right row beside the AI button is a circular Music toggle button that defaults to OFF and stays permanently OFF once toggled off (saved in localStorage + synced across tabs + race-proof silencing). When the user turns it ON, tapping Start/Resume randomly plays and repeats 1.mp3–10.mp3 placed directly in the GitHub repo root (no folder needed), auto-skipping missing files. Pause pauses and Stop resets.",
           "1.7) Chats Auto-Pause & Auto-Resume: When the study timer is running and the user enters the Chats (dm) tab (by tap or swipe), the timer and focus music automatically pause (with a toast: Timer paused while chatting). Leaving Chats automatically resumes the timer and music (Timer resumed). Manual pauses and idle timers are untouched, and the 6-hour limit still applies.",
           "1.8) Ghost Mode (Peoples Tab) vs Privacy — Hide from Leaderboard (Settings): There are two separate privacy features. (a) Ghost Mode (Liquid Glass toggle pill ONLY in the Peoples tab right beside the Peoples heading, left of the AI button): turning it ON hides ONLY the user's live Studying and Online status in Peoples (they still appear in Peoples as Offline, and stay visible on the Leaderboard). Ghost Mode can only be turned ON after the user clicks Start on the focus timer, and it automatically turns OFF when the user stops the timer. It has a 6-hour daily IST limit with live remaining time shown in the Peoples banner; hitting 6 hours auto-turns it OFF and locks it for 24 hours (Locked Xh Ym). (b) Privacy -> Hide from Leaderboard (at the very bottom of Settings, below Danger Zone): an unlimited toggle switch with NO time limit and NO cooldown that permanently hides the user's name and score from the public Top 100 Leaderboard (only they see their private synced time under Hidden (Privacy)).",
@@ -24891,6 +24931,8 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         function applyWeatherState(info, tempC, moonPhaseVal, sunriseIso, sunsetIso, isDayFlag) {
           activeWeatherMode = info.mode;
           bgEl.setAttribute('data-weather', info.mode);
+          document.body.classList.toggle('stc-weather-is-rain', info.mode === 'rain');
+          if (typeof syncRainLoop === 'function') syncRainLoop();
           let resolvedIsDay = (typeof isDayFlag === 'number' || typeof isDayFlag === 'boolean')
             ? (Number(isDayFlag) === 1)
             : (info.mode === 'sunny');
@@ -25319,6 +25361,194 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         window.__triggerShootingStar = function () {
           if (starW && starH) spawnMeteor(performance.now());
         };
+
+        // ===== REALISTIC RAIN STREAKS + HERO CARD TOP-EDGE SPLASHES (v189, ref 12331.mp4) =====
+        const rainCanvas = document.getElementById('stcRainCanvas');
+        const rainCtx = rainCanvas ? rainCanvas.getContext('2d') : null;
+        const splashCanvas = document.getElementById('stcCardSplashCanvas');
+        const splashCtx = splashCanvas ? splashCanvas.getContext('2d') : null;
+        let rainW = 0, rainH = 0, splashW = 0, splashH = 30;
+        let rainDrops = [];
+        let rimSplashes = [];
+        let rimRipples = [];
+        let rainRafId = null;
+        let lastRainTs = 0;
+
+        function resizeRainCanvases() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (rainCanvas && rainCtx) {
+            const rr = rainCanvas.getBoundingClientRect();
+            if (rr.width > 10 && rr.height > 10) {
+              rainW = rr.width;
+              rainH = rr.height;
+              rainCanvas.width = Math.round(rainW * dpr);
+              rainCanvas.height = Math.round(rainH * dpr);
+              rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+          }
+          if (splashCanvas && splashCtx) {
+            const sr = splashCanvas.getBoundingClientRect();
+            if (sr.width > 10) {
+              splashW = sr.width;
+              splashH = sr.height || 30;
+              splashCanvas.width = Math.round(splashW * dpr);
+              splashCanvas.height = Math.round(splashH * dpr);
+              splashCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+          }
+          const isLow = document.body.classList.contains('low-end-device');
+          const count = isLow ? 34 : 78;
+          rainDrops = [];
+          for (let i = 0; i < count; i++) {
+            const depth = Math.random(); // 0 = far/fine, 1 = close/bright
+            rainDrops.push({
+              x: Math.random() * (rainW || window.innerWidth),
+              y: Math.random() * (rainH || window.innerHeight),
+              len: 14 + depth * 28,
+              speed: 360 + depth * 420,
+              alpha: 0.14 + depth * 0.44,
+              width: 0.65 + depth * 0.75,
+              depth: depth
+            });
+          }
+        }
+
+        function spawnRimSplash(xPx) {
+          if (!splashW) return;
+          const x = (typeof xPx === 'number') ? xPx : (14 + Math.random() * (splashW - 28));
+          const isLow = document.body.classList.contains('low-end-device');
+          const baseY = splashH - 8; // sits right along top border of #heroTimerCard
+          rimRipples.push({
+            x: x,
+            y: baseY,
+            r: 2,
+            maxR: 12 + Math.random() * 14,
+            alpha: 0.65
+          });
+          const count = isLow ? 2 : (3 + Math.floor(Math.random() * 3));
+          for (let i = 0; i < count; i++) {
+            const side = (i % 2 === 0 ? -1 : 1) * (0.4 + Math.random() * 0.9);
+            rimSplashes.push({
+              x: x,
+              y: baseY,
+              vx: side * (28 + Math.random() * 44),
+              vy: -(52 + Math.random() * 68),
+              r: 1.0 + Math.random() * 1.15,
+              life: 0,
+              maxLife: 0.28 + Math.random() * 0.20
+            });
+          }
+        }
+
+        function drawRainFrame(nowTs) {
+          if (activeWeatherMode !== 'rain' || document.visibilityState === 'hidden') {
+            rainRafId = null;
+            return;
+          }
+          const dt = Math.min(0.05, lastRainTs ? (nowTs - lastRainTs) / 1000 : 0.016);
+          lastRainTs = nowTs;
+          if (!rainW || !rainH) resizeRainCanvases();
+
+          // 1. Slanted falling rain streaks
+          if (rainCtx && rainW && rainH) {
+            rainCtx.clearRect(0, 0, rainW, rainH);
+            const slantX = -0.18; // ~10 deg wind tilt matching weather app reference
+            rainCtx.lineCap = 'round';
+            for (let i = 0; i < rainDrops.length; i++) {
+              const d = rainDrops[i];
+              d.y += d.speed * dt;
+              d.x += d.speed * slantX * dt;
+              if (d.y > rainH + d.len) {
+                d.y = -d.len - Math.random() * 60;
+                d.x = Math.random() * (rainW + 140);
+              }
+              if (d.x < -40) d.x += rainW + 120;
+
+              const tx = d.x - d.len * slantX;
+              const ty = d.y - d.len;
+              const g = rainCtx.createLinearGradient(tx, ty, d.x, d.y);
+              g.addColorStop(0, 'rgba(203, 224, 248, 0)');
+              g.addColorStop(1, 'rgba(226, 240, 255, ' + d.alpha.toFixed(3) + ')');
+              rainCtx.strokeStyle = g;
+              rainCtx.lineWidth = d.width;
+              rainCtx.beginPath();
+              rainCtx.moveTo(tx, ty);
+              rainCtx.lineTo(d.x, d.y);
+              rainCtx.stroke();
+            }
+          }
+
+          // 2. Crisp raindrop micro-splashes & bouncing droplets along the top rim of #heroTimerCard
+          if (splashCtx && splashW) {
+            splashCtx.clearRect(0, 0, splashW, splashH);
+            const spawnChance = document.body.classList.contains('low-end-device') ? 0.08 : 0.19;
+            if (Math.random() < spawnChance) spawnRimSplash();
+
+            // Subtle wet-glass horizontal ripple gleams
+            for (let i = rimRipples.length - 1; i >= 0; i--) {
+              const rp = rimRipples[i];
+              rp.r += 38 * dt;
+              rp.alpha -= 1.85 * dt;
+              if (rp.alpha <= 0 || rp.r >= rp.maxR) {
+                rimRipples.splice(i, 1);
+                continue;
+              }
+              const rg = splashCtx.createLinearGradient(rp.x - rp.r, rp.y, rp.x + rp.r, rp.y);
+              rg.addColorStop(0, 'rgba(219, 234, 254, 0)');
+              rg.addColorStop(0.5, 'rgba(240, 249, 255, ' + rp.alpha.toFixed(3) + ')');
+              rg.addColorStop(1, 'rgba(219, 234, 254, 0)');
+              splashCtx.strokeStyle = rg;
+              splashCtx.lineWidth = 1.6;
+              splashCtx.beginPath();
+              splashCtx.moveTo(rp.x - rp.r, rp.y);
+              splashCtx.lineTo(rp.x + rp.r, rp.y);
+              splashCtx.stroke();
+            }
+
+            // Bouncing crown droplets arcing off the card's top border
+            for (let i = rimSplashes.length - 1; i >= 0; i--) {
+              const sp = rimSplashes[i];
+              sp.life += dt;
+              if (sp.life >= sp.maxLife) {
+                rimSplashes.splice(i, 1);
+                continue;
+              }
+              sp.x += sp.vx * dt;
+              sp.y += sp.vy * dt;
+              sp.vy += 320 * dt; // realistic gravity pull back onto card edge
+              const fade = 1 - (sp.life / sp.maxLife);
+              splashCtx.fillStyle = 'rgba(232, 244, 255, ' + (0.85 * fade).toFixed(3) + ')';
+              splashCtx.beginPath();
+              splashCtx.arc(sp.x, sp.y, sp.r * (0.65 + fade * 0.45), 0, Math.PI * 2);
+              splashCtx.fill();
+            }
+          }
+
+          rainRafId = requestAnimationFrame(drawRainFrame);
+        }
+
+        function syncRainLoop() {
+          const shouldRun = activeWeatherMode === 'rain' && document.visibilityState === 'visible';
+          if (!shouldRun) {
+            if (rainRafId !== null) {
+              cancelAnimationFrame(rainRafId);
+              rainRafId = null;
+            }
+            if (rainCtx && rainW && rainH) rainCtx.clearRect(0, 0, rainW, rainH);
+            if (splashCtx && splashW) splashCtx.clearRect(0, 0, splashW, splashH);
+            return;
+          }
+          resizeRainCanvases();
+          if (rainRafId === null) {
+            lastRainTs = 0;
+            rainRafId = requestAnimationFrame(drawRainFrame);
+          }
+        }
+
+        window.addEventListener('resize', function () {
+          if (activeWeatherMode === 'rain') resizeRainCanvases();
+        }, { passive: true });
+        document.addEventListener('visibilitychange', syncRainLoop);
         window.__setSunProgress = function (p) { updateSunPosition(p); };
         updateSunPosition();
         updateMoonPosition();
