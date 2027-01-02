@@ -1,7 +1,7 @@
 // Study Time Counter — Complete App Summary & AI Guide Reference (v111)
 const APP_AI_SUMMARY = {
   appName: 'Study Time Counter',
-  creator: 'Shuvo (@shuv.rizzz)',
+  creator: 'shuv (Instagram @fizz.shuv)',
   aiIdentity: 'Study AI — official built-in study tutor and app guide of Study Time Counter',
   design: 'iOS 26 Liquid Glass UI with automatic System / Light / Dark theme switching and custom Study Time Counter Light & Dark chat wallpapers',
   navigation: [
@@ -9,12 +9,12 @@ const APP_AI_SUMMARY = {
     'Peoples: Liquid Glass Ghost Mode toggle beside Peoples heading (left of AI button) — hides ONLY Studying & Online live status in Peoples (6h/day IST limit, then 24h cooldown lock; user stays visible as Offline & stays on Leaderboard), live Studying/Offline status, Night Owl badge (12 AM–6 AM IST), Fullscreen PFP lightbox, DM button, Alerts, Refresh, glowing AI corner shortcut',
     'Leaderboard: Top 100 Today & This Week (Asia/Kolkata IST), Blue Rank #4 & Light Blue Rank #5 Liquid Glass row highlights, hides Ghost Mode users, Refresh, glowing AI corner shortcut',
     'Chats (1-on-1 DMs): Auto-pauses study timer & music while chatting and auto-resumes on exit, floating Liquid Glass header & bubbles, text/photo messages, tap photo to zoom & download, Copy/Delete for Everyone, 7-day auto-delete, Light/Dark doodle wallpapers, Search + All/Unread/Studying filters, Alerts, glowing AI corner shortcut',
-    'Study AI: Built-in Gemini tutor & app guide with quick chips, voice mic, photo doubts, live Leaderboard/Peoples/Delhi Weather/Web context'
+    'Study AI: Built-in Gemini tutor & app guide (knows all features: rain splashes on all glass pills, East-West sun & moon behind leaves, Milky Way, Chats auto-pause, Ghost Mode linked to Start/Stop, unlimited Settings Privacy Hide from Leaderboard, Focus Music default OFF root 1-10.mp3, Made with 💓 by shuv -> @fizz.shuv)'
   ],
   settings: 'Top-right circular gear icon (icon-only): Appearance (System/Light/Dark), Daily Goal, Check-in interval, Auto-Pause, Keep Screen On, Offline Mode, Sound, Haptics, Google/Email Cloud Sync, JSON Backup, Clear All Data, Privacy card at bottom: Hide from Leaderboard toggle (unlimited time, hides from public Top 100 Leaderboard)'
 };
 
-const CACHE_NAME = 'study-time-counter-v190';
+const CACHE_NAME = 'study-time-counter-v191';
 const APP_ASSETS = [
   './',
   './index.html',
