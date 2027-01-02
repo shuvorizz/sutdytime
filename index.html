@@ -12141,6 +12141,169 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
       color: #2563eb;
       border-bottom-color: rgba(37, 99, 235, 0.50);
     }
+    /* ===== LOGIN SCREEN ASK AI BUTTON & SANDBOXED CHAT SHEET (v192) ===== */
+    .auth-ask-ai-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.26), rgba(236, 72, 153, 0.20));
+      border: 0.9px solid rgba(196, 181, 253, 0.55);
+      box-shadow: 0 0 16px rgba(129, 140, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 200ms ease;
+    }
+    .auth-ask-ai-btn:active { transform: scale(0.95); }
+    .login-ai-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(6, 10, 20, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .login-ai-backdrop.is-open { display: flex; }
+    .login-ai-sheet {
+      width: min(440px, 100%);
+      max-height: 76vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(18, 26, 44, 0.92), rgba(12, 18, 32, 0.90));
+      border: 1px solid rgba(196, 181, 253, 0.34);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      color: #f1f5f9;
+    }
+    .login-ai-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .login-ai-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .login-ai-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .login-ai-sub {
+      font-size: 0.72rem;
+      color: rgba(196, 181, 253, 0.90);
+      font-weight: 600;
+    }
+    .login-ai-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 0.75px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .login-ai-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 14px 6px;
+      scrollbar-width: none;
+    }
+    .login-ai-chips::-webkit-scrollbar { display: none; }
+    .login-ai-chip {
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 0.75px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
+    .login-ai-msgs {
+      flex: 1 1 auto;
+      min-height: 190px;
+      max-height: 44vh;
+      overflow-y: auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .login-ai-msg {
+      max-width: 88%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      line-height: 1.44;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .login-ai-msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.09);
+      border: 0.7px solid rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+    }
+    .login-ai-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+      color: #fff;
+    }
+    .login-ai-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .login-ai-input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 0.8px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .login-ai-input::placeholder { color: rgba(203, 213, 225, 0.65); }
+    .login-ai-send {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .login-ai-send:disabled { opacity: 0.5; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -13393,6 +13556,11 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
         <span id="authCloseLabel">Continue Offline</span>
       </button>
 
+
+      <button type="button" class="auth-ask-ai-btn" id="btnLoginAskAi" aria-label="Ask AI for help" title="Ask AI for help">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L14.3 9.2L21 11.5L14.3 13.8L12 20.5L9.7 13.8L3 11.5L9.7 9.2L12 2.5Z" fill="url(#loginAiGrad)"/><defs><linearGradient id="loginAiGrad" x1="3" y1="2.5" x2="21" y2="20.5" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="0.5" stop-color="#818cf8"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs></svg>
+        <span>Ask AI</span>
+      </button>
 
       <!-- Mobile Brand Header (shown only on phones < 720px) -->
       <div class="auth-mobile-brand">
@@ -20045,13 +20213,13 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
           "CREATOR: Whenever someone asks who made, created, built or developed this app (or you), answer: \"Study Time Counter was made by Shuvo.\" (Instagram: @shuv.rizzz).",
           "Be concise, friendly and accurate as both an App Guide and a Study Tutor: explain concepts clearly, show step-by-step Maths/Science solutions when asked, and keep answers easy to read on mobile. For formulas you may use LaTeX like \\( x^2 \\) or \\[ ... \\].",
           "",
-          "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v191 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
+          "COMPLETE APP SUMMARY & STEP-BY-STEP INSTRUCTIONS (v192 — whenever a user asks how to use any feature in Study Time Counter, give exact step-by-step instructions from here):",
           "1) Navigation & Updated Icons: Bottom Liquid Glass nav bar has 5 tabs — Home (rounded-arch house icon), Peoples, Leaderboard, Chats (classic paper-plane icon), and Study AI (Google Gemini 4-point sparkle icon). A glowing circular AI shortcut button is also in the top-right corner of Home, Peoples, Leaderboard, and next to Search in Chats.",
           "1.5) Realistic Living Focus Tree, Live Delhi Weather Sky, Sun/Moon Arc & Milky Way (Default Dark Mode): The app defaults to Dark Mode (Light & System in Settings). The photorealistic 6-stage living focus tree (copy: Watch your tree grow with today's goal) shines behind translucent Liquid Glass cards across all 5 tabs (Home, Peoples, Leaderboard, Chats, Study AI) with full-screen drifting leaves, blossom petals (from 48%+), and 6:00 PM–5:59 AM IST snowfall. Live Delhi weather comes from Open-Meteo (sunny, clear night, cloudy, foggy, rain — during rain, slanted falling raindrops splash with bouncing droplets & wet shimmer right along the top edges of ALL visible glass cards & pills across the app) and displays in a compact Liquid Glass weather pill right in the Home top bar between the IST clock and Music button (full Delhi + moon phase info in tooltip). The Sun moves left-to-right (East to West) synced to real Delhi sunrise-to-sunset with warm dawn/dusk glow; during daytime winter fog, golden volumetric sun rays pierce the fog from the live sun position. The photorealistic Moon uses real Open-Meteo daily moon_phase with a true transparent SVG mask (no black circle — unlit side blends invisibly into the sky, with astronomical synodic-cycle fallback), glides left-to-right (East to West) across the upper-sky curve (sunset to sunrise) BEHIND the real tree leaves & canopy cutout layer. Clear nights feature a diagonal Milky Way dust band, ~210 clustered twinkling stars with spectral colors (dimming slightly near Full Moon), faint constellation lines, occasional shooting stars, and a misty cool blue-teal layered forest horizon around the tree trunk (no fireflies or birds).",
           "1.6) Focus Study Music (Root MP3 Random Repeat, Default OFF): Spotify embed was removed. Inside the Focus card top-right row beside the AI button is a circular Music toggle button that defaults to OFF and stays permanently OFF once toggled off (saved in localStorage + synced across tabs + race-proof silencing). When the user turns it ON, tapping Start/Resume randomly plays and repeats 1.mp3–10.mp3 placed directly in the GitHub repo root (no folder needed), auto-skipping missing files. Pause pauses and Stop resets.",
           "1.7) Chats Auto-Pause & Auto-Resume: When the study timer is running and the user enters the Chats (dm) tab (by tap or swipe), the timer and focus music automatically pause (with a toast: Timer paused while chatting). Leaving Chats automatically resumes the timer and music (Timer resumed). Manual pauses and idle timers are untouched, and the 6-hour limit still applies.",
           "1.8) Ghost Mode (Peoples Tab) vs Privacy — Hide from Leaderboard (Settings): There are two separate privacy features. (a) Ghost Mode (Liquid Glass toggle pill ONLY in the Peoples tab right beside the Peoples heading, left of the AI button): turning it ON hides ONLY the user's live Studying and Online status in Peoples (they still appear in Peoples as Offline, and stay visible on the Leaderboard). Ghost Mode can only be turned ON after the user clicks Start on the focus timer, and it automatically turns OFF when the user stops the timer. It has a 6-hour daily IST limit with live remaining time shown in the Peoples banner; hitting 6 hours auto-turns it OFF and locks it for 24 hours (Locked Xh Ym). (b) Privacy -> Hide from Leaderboard (at the very bottom of Settings, below Danger Zone): an unlimited toggle switch with NO time limit and NO cooldown that permanently hides the user's name and score from the public Top 100 Leaderboard (only they see their private synced time under Hidden (Privacy)).",
-          "1.10) Creator Credit Footer: At the bottom of every tab (Home, Peoples, Leaderboard, Chats, Study AI, Settings) is the text \"Made with 💓 by shuv\", where tapping \"shuv\" opens Instagram @fizz.shuv (https://instagram.com/fizz.shuv).",
+          "1.10) Creator Credit & Launch Date: Study Time Counter was created by shuv (Instagram @fizz.shuv — https://instagram.com/fizz.shuv) on 15 December 2026. Every tab footer displays \"Made with 💓 by shuv\" with a clickable link to @fizz.shuv. The Login Screen also has a sandboxed Ask AI button (Public Mode only — never reveals inside/user data until signed in).",
           "1.9) Leaderboard Rank Colors: Top 3 have Gold/Silver/Bronze podium cards; Rank #4 has a Liquid Glass Blue row highlight and Rank #5 has a Light Blue row highlight (with Light Mode overrides).",
           "2) Home & Focus Timer: Tap Start to begin studying, Pause for a break, Resume to continue, and Stop to save & sync (sessions under 1 second are not saved). 'Discard & Reset Timer' cancels an unconfirmed timer. The circular Liquid Glass ring tracks progress toward your Daily Goal, with live India (IST) time shown at the top.",
           "3) Check-in & 6-Hour Rule: Every 60, 90, or 120 minutes (set in Settings), the app asks 'Are you still studying?'. Tap YES, CONFIRM & SYNC to lock and sync your hours, or REMIND ME LATER to keep running. Unconfirmed time older than 6 hours from session start is auto-cancelled; confirmed time stays safe.",
@@ -26694,5 +26862,182 @@ html[data-theme="light"] body .presence-pill.is-online{background:rgba(52,199,89
     })();
   </script>
   <canvas id="stcGlobalRainSplashCanvas" class="stc-global-rain-splash-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sandboxed Login Screen AI Assistant (v192 — zero private/inner data access) -->
+  <div class="login-ai-backdrop" id="loginAiModal" role="dialog" aria-modal="true" aria-labelledby="loginAiTitle">
+    <div class="login-ai-sheet">
+      <div class="login-ai-head">
+        <div class="login-ai-title-wrap">
+          <div class="login-ai-title" id="loginAiTitle">✨ Study AI — Login Help</div>
+          <div class="login-ai-sub">🔒 Public Mode • Sign in to access personal &amp; community data</div>
+        </div>
+        <button type="button" class="login-ai-close" id="btnCloseLoginAi" aria-label="Close AI">&times;</button>
+      </div>
+      <div class="login-ai-chips" id="loginAiChips">
+        <button type="button" class="login-ai-chip" data-q="Who made this app?">Who made this app?</button>
+        <button type="button" class="login-ai-chip" data-q="When was it made?">When was it made?</button>
+        <button type="button" class="login-ai-chip" data-q="How do I sign in?">How to sign in?</button>
+        <button type="button" class="login-ai-chip" data-q="Forgot password help">Forgot password?</button>
+      </div>
+      <div class="login-ai-msgs" id="loginAiMsgs">
+        <div class="login-ai-msg bot">Hi! I'm Study AI (Login Screen mode). I can help with signing in, creating an account, offline mode, and basic info about Study Time Counter. For leaderboard, Peoples, chats, or personal study data, please sign in first!</div>
+      </div>
+      <form class="login-ai-form" id="loginAiForm">
+        <input type="text" class="login-ai-input" id="loginAiInput" placeholder="Ask about login or app info..." autocomplete="off" maxlength="300">
+        <button type="submit" class="login-ai-send" id="loginAiSend" aria-label="Send">↑</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ===== SANDBOXED LOGIN SCREEN AI (v192 — STRICT NO INNER DATA ACCESS) =====
+    (function initLoginScreenAi() {
+      const openBtn = document.getElementById('btnLoginAskAi');
+      const modal = document.getElementById('loginAiModal');
+      const closeBtn = document.getElementById('btnCloseLoginAi');
+      const form = document.getElementById('loginAiForm');
+      const input = document.getElementById('loginAiInput');
+      const sendBtn = document.getElementById('loginAiSend');
+      const msgs = document.getElementById('loginAiMsgs');
+      const chips = document.getElementById('loginAiChips');
+      if (!openBtn || !modal || !form || !input || !msgs) return;
+
+      const LOGIN_GEMINI_PROXY = 'https://gemini.shuvobag76.workers.dev/';
+      const LOGIN_GROQ_PROXY = 'https://groqapi.shuvobag76.workers.dev/';
+      const LOGIN_SYSTEM_PROMPT = [
+        'You are Study AI running ONLY on the LOGIN SCREEN of Study Time Counter.',
+        'The user is NOT signed in yet.',
+        'CRITICAL SECURITY & PRIVACY RULE: You MUST NEVER reveal, guess, or invent ANY internal/private data — NO leaderboard ranks/names/scores, NO Peoples online/studying list, NO chats/DMs, NO user emails, NO personal study time or streaks. If asked for any inside/user data, politely say: "You are on the Login Screen — please sign in first to access leaderboard, Peoples, chats, or personal study data."',
+        'LANGUAGE RULE: Reply in clear English or Hinglish (Latin script only — never Devanagari Hindi). Keep replies short, friendly, and helpful (2-4 sentences).',
+        'BASIC PUBLIC APP FACTS YOU KNOW:',
+        '- App Name: Study Time Counter',
+        '- Creator: shuv (Instagram @fizz.shuv — https://instagram.com/fizz.shuv)',
+        '- Created / Launched Date: 15 December 2026',
+        '- General Features (public overview only): Focus Timer, Daily Goal & Streak, Living Focus Tree with live Delhi weather sky (sun/moon arc, Milky Way, rain splashes on glass pills), optional Focus Music (1.mp3-10.mp3), Top 100 Leaderboard, Peoples live presence (with Ghost Mode), 1-on-1 Chats, Settings Privacy (Hide from Leaderboard), and built-in Study AI.',
+        '- Login Help: Sign in with Email & Password, tap Sign Up to create a new account, tap Forgot Password? to reset, tap Continue with Google for 1-tap login, or tap Continue Offline to use the timer without cloud sync.'
+      ].join('\n');
+
+      function appendMsg(role, text) {
+        const div = document.createElement('div');
+        div.className = 'login-ai-msg ' + role;
+        div.textContent = text;
+        msgs.appendChild(div);
+        msgs.scrollTop = msgs.scrollHeight;
+        return div;
+      }
+
+      function localFallbackAnswer(q) {
+        const low = q.toLowerCase();
+        if (/leaderboard|rank|#1|top|people|online|studying|chat|dm|message|my time|streak|score|email|password of|data/.test(low)) {
+          return "You're currently on the Login Screen — I can't access leaderboard, Peoples, chats, or personal study data until you sign in. Please log in first!";
+        }
+        if (/who (made|created|built)|creator|owner|developer|kise|kisne|banaya/.test(low)) {
+          return 'Study Time Counter was made by shuv (Instagram: @fizz.shuv — https://instagram.com/fizz.shuv) on 15 December 2026.';
+        }
+        if (/when|date|kab|launch|created|15 dec/.test(low)) {
+          return 'Study Time Counter was created on 15 December 2026 by shuv (@fizz.shuv).';
+        }
+        if (/forgot|reset/.test(low)) {
+          return 'Tap "Forgot Password?" below the password box, enter your registered email address, and check your inbox (or spam folder) for the reset link.';
+        }
+        if (/google|sign in|login|account|signup|sign up|offline/.test(low)) {
+          return 'You can sign in with your Email & Password, tap "Continue with Google" for quick login, or tap "Continue Offline" to use the focus timer without signing in.';
+        }
+        return 'Study Time Counter (made by shuv / @fizz.shuv on 15 December 2026) helps you track focus sessions with a live weather sky, streaks, and study tools. Please sign in to unlock all features — I cannot view inside app data from the Login Screen.';
+      }
+
+      async function askLoginAi(promptText) {
+        const q = String(promptText || '').trim();
+        if (!q) return;
+        appendMsg('user', q);
+        input.value = '';
+        sendBtn.disabled = true;
+        const botBubble = appendMsg('bot', 'Thinking...');
+
+        // Hard client-side guard for private/inner data questions (never even hits proxy)
+        const asksPrivate = /\b(leaderboard|rank|#\d+|top\s*\d+|who is online|who is studying|peoples list|read chat|my chats|show dm|my study time|my streak|my score|my sessions)\b/i.test(q);
+        if (asksPrivate) {
+          botBubble.textContent = "You're currently on the Login Screen — I can't access leaderboard, Peoples, chats, or personal study data until you sign in.";
+          sendBtn.disabled = false;
+          return;
+        }
+
+        let answered = false;
+        try {
+          const r = await fetch(LOGIN_GEMINI_PROXY, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: 'gemini-3.5-flash-lite',
+              input: q,
+              system_instruction: LOGIN_SYSTEM_PROMPT
+            })
+          });
+          if (r.ok) {
+            const d = await r.json();
+            const txt = (d && (d.text || d.output_text || (d.outputs && d.outputs[0] && d.outputs[0].text))) || '';
+            if (txt && String(txt).trim()) {
+              botBubble.textContent = String(txt).trim();
+              answered = true;
+            }
+          }
+        } catch (e) {}
+
+        if (!answered) {
+          try {
+            const r2 = await fetch(LOGIN_GROQ_PROXY, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                model: 'openai/gpt-oss-120b',
+                messages: [
+                  { role: 'system', content: LOGIN_SYSTEM_PROMPT },
+                  { role: 'user', content: q }
+                ],
+                temperature: 0.4,
+                max_tokens: 240
+              })
+            });
+            if (r2.ok) {
+              const d2 = await r2.json();
+              const txt2 = d2 && d2.choices && d2.choices[0] && d2.choices[0].message && d2.choices[0].message.content;
+              if (txt2 && String(txt2).trim()) {
+                botBubble.textContent = String(txt2).trim();
+                answered = true;
+              }
+            }
+          } catch (e2) {}
+        }
+
+        if (!answered) {
+          botBubble.textContent = localFallbackAnswer(q);
+        }
+        msgs.scrollTop = msgs.scrollHeight;
+        sendBtn.disabled = false;
+      }
+
+      openBtn.addEventListener('click', function () {
+        modal.classList.add('is-open');
+        setTimeout(function () { input.focus(); }, 120);
+      });
+      closeBtn.addEventListener('click', function () {
+        modal.classList.remove('is-open');
+      });
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) modal.classList.remove('is-open');
+      });
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        askLoginAi(input.value);
+      });
+      if (chips) {
+        chips.addEventListener('click', function (ev) {
+          const b = ev.target.closest('.login-ai-chip');
+          if (!b) return;
+          askLoginAi(b.getAttribute('data-q') || b.textContent);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
